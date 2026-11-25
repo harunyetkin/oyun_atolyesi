@@ -5,6 +5,13 @@ Her madde yaklaşık bir günlük çalışmadır. Sıra önemlidir; üstten baş
 > Not (2026-11-15): Oyun Unreal Engine 5.8'e geçti (`hikaye_oyun/unreal`). İçerik biçimi aynı (`icerik/*.json`, BICIM.md); araç yine bu dosyaları düzenler. Godot'ya özel alanları (ör. `tur: mh` görünüm parçaları) yeni iş olarak ekleme; MetaHuman görünüm alanları BICIM.md'ye eklenince araca taşı.
 
 ## Sırada
+- [ ] **Seviyedeki nesneleri krokide taşıma (Harun'un kararı 2026-11-25):** köy meydanındaki binalar ve dekor Unreal seviyesine elle
+      konmuş. Harita → yeni "Seviye nesneleri" katmanı: `icerik/haritalar/<harita>_seviye.json`'u (oyun aracının döktüğü ad, etiket,
+      model, konum, açı, taban kutusu) okuyup krokide gri kutular olarak çiz; sürükleme ve döndürme tutamacıyla taşınan her nesne için
+      haritanın `yer_duzeltmeleri` listesine `{ ad, konum, aci, zemine_oturt, not }` yaz (biçim: hikaye_oyun/icerik/BICIM.md,
+      "yer_duzeltmeleri"). Kayıt `ad` ile eşleşir (etiket yalnız gösterim için). Liste görünümünde "eski yerine döndür" (kaydı sil),
+      çakışma uyarısı (taşınan kutu başka bir kutuya ya da yola biniyorsa sarı). Oyun tarafı canlı yenilemeyi yaparsa, oyun açıkken
+      kaydetmek yeterli olur. Oyun tarafı karşılığı: hikaye_oyun/YAPILACAKLAR.md (aynı tarihli madde).
 - [ ] Yeni dosyalar: **`arayuz.json`** (renkler, yazı tipleri, logo, menü müziği, yapımcılar, `menu_sahnesi`) düzenleyicisi;
       karakterler.json'daki yeni oyuncu alanları (`oturma.*`, `dovus.tekme_*`, `kamera.omuz_kaydirma` vb.) için şema açıklamaları
       (şimdilik "yeni" rozetiyle görünüyorlar); `tasarim/` klasörü (malzemeler.json, karakterler.json) okunur liste.
