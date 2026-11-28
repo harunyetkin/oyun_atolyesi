@@ -3,7 +3,9 @@ import "./stil.css";
 import { AYAR, H, Oyun, type Bolum } from "./oyun/dunya";
 import { icerigiUygula, type Icerik } from "./oyun/icerik";
 import { ciz } from "./ciz";
-import { olayiCal, sesiAc, sessizMi, sessizYap } from "./ses";
+import { olayiCal, sesDuzeyi, sesiAc, sessizMi, sessizYap } from "./ses";
+import { HASSASIYET_CARPANI, tercihleriOku, tercihleriYaz, type Tercihler } from "./tercihler";
+import { ogreticiBaslat, ogreticiIlerle, OGRETICI_BITTI, type Ogretici } from "./ogretici";
 
 const parametre = new URLSearchParams(location.search);
 const testKipi = parametre.has("test");
@@ -18,7 +20,22 @@ const REKOR_ANAHTARI = "yanki.rekor";
 try { oyun.rekor = Number(localStorage.getItem(REKOR_ANAHTARI)) || 0; } catch { /* gizli sekme vb. */ }
 let eskiRekor = oyun.rekor;
 /** Çizime giden ek bilgiler: yeni rekor ve bölüm sonucu. */
-const durum = { yeniRekor: false, bolumEnIyi: 0, bolumYeniEnIyi: false };
+const durum: { yeniRekor: boolean; bolumEnIyi: number; bolumYeniEnIyi: boolean; ogretici: Ogretici | null } =
+  { yeniRekor: false, bolumEnIyi: 0, bolumYeniEnIyi: false, ogretici: null };
+
+// ---------------------------------------------------------------- oyuncu tercihleri (ayarlar ekranı)
+const tercih: Tercihler = tercihleriOku();
+function tercihleriUygula() {
+  sessizYap(tercih.sessiz);
+  sesDuzeyi(tercih.ses);
+  oyun.esikCarpani = HASSASIYET_CARPANI[tercih.hassasiyet];
+  document.body.classList.toggle("sol-el", tercih.el === "sol");
+}
+/** Titreşim (tercih kapalıysa titremez). */
+function titret(desen: number | number[]) {
+  if (!tercih.titresim) return;
+  try { navigator.vibrate?.(desen); } catch { /* yok say */ }
+}
 
 // ---------------------------------------------------------------- içerik: ayarlar ve el yapımı bölümler
 // Sıra: tek dosyalık Yanki.html'e gömülü içerik → yayındaki icerik.json → koddaki varsayılanlar.
@@ -33,6 +50,9 @@ async function icerigiYukle() {
   if (sonuc.uyarilar.length) console.warn("Yankı içerik uyarıları:", sonuc.uyarilar);
   if (oyun.durum === "menu") oyun.sifirla(oyun.tohum);   // yeni ayarlarla menüdeki mağara
   menuyuKur();
+  // ?bolum=<kimlik>: o bölüm doğrudan açılır (Oyun Atölyesi'nin "bu bölümü oyna" bağlantısı için)
+  const istenen = bolumler.find(b => b.id === parametre.get("bolum"));
+  if (istenen && oyun.durum === "menu") oyun.bolumBaslat(istenen);
 }
 
 /** Bir bölümün en iyi sonucu (süre, sn; küçük daha iyi) tarayıcıda saklanır. */
@@ -79,12 +99,14 @@ tuval.addEventListener("contextmenu", e => e.preventDefault());
 
 const sesDugmesi = document.getElementById("ses") as HTMLButtonElement;
 function sesDugmesiniGuncelle() { sesDugmesi.textContent = sessizMi() ? "🔇" : "🔊"; sesDugmesi.setAttribute("aria-label", sessizMi() ? "Sesi aç" : "Sesi kapat"); }
-try { if (localStorage.getItem("yanki.sessiz") === "1") sessizYap(true); } catch { /* yok say */ }
+tercihleriUygula();
 sesDugmesiniGuncelle();
 sesDugmesi.addEventListener("pointerdown", e => e.stopPropagation());
 sesDugmesi.addEventListener("click", () => {
-  sessizYap(!sessizMi());
-  try { localStorage.setItem("yanki.sessiz", sessizMi() ? "1" : "0"); } catch { /* yok say */ }
+  tercih.sessiz = !sessizMi();
+  sessizYap(tercih.sessiz);
+  tercihleriYaz(tercih);
+  try { localStorage.setItem("yanki.sessiz", tercih.sessiz ? "1" : "0"); } catch { /* yok say */ }
   sesDugmesiniGuncelle();
 });
 
@@ -124,6 +146,42 @@ function menuyuKur() {
   }
 }
 
+// ---------------------------------------------------------------- ayarlar ekranı
+const ayarlarDugmesi = document.getElementById("ayarlar-dugmesi") as HTMLButtonElement;
+const ayarlarPaneli = document.getElementById("ayarlar-paneli") as HTMLDivElement;
+const sesKaydirici = document.getElementById("ses-duzeyi") as HTMLInputElement;
+const sesDegeri = document.getElementById("ses-degeri") as HTMLSpanElement;
+const titresimKutusu = document.getElementById("titresim") as HTMLInputElement;
+for (const el of [ayarlarDugmesi, ayarlarPaneli]) el.addEventListener("pointerdown", e => e.stopPropagation());
+function ayarlariGoster() {
+  sesKaydirici.value = String(Math.round(tercih.ses * 100));
+  sesDegeri.textContent = `%${sesKaydirici.value}`;
+  titresimKutusu.checked = tercih.titresim;
+  for (const [kap, deger] of [["hassasiyet", tercih.hassasiyet], ["el", tercih.el]] as const)
+    document.querySelectorAll<HTMLButtonElement>(`#${kap} button`).forEach(b => b.classList.toggle("secili", b.dataset.deger === deger));
+}
+function ayarlariAc() { if (oyun.durum === "oyun") oyun.duraklat(); ayarlariGoster(); ayarlarPaneli.hidden = false; }
+function degisti() { tercihleriUygula(); tercihleriYaz(tercih); ayarlariGoster(); sesDugmesiniGuncelle(); }
+ayarlarDugmesi.addEventListener("click", ayarlariAc);
+(document.getElementById("duraklat-ayarlar") as HTMLButtonElement).addEventListener("click", ayarlariAc);
+(document.getElementById("ayarlar-kapat") as HTMLButtonElement).addEventListener("click", () => { ayarlarPaneli.hidden = true; });
+sesKaydirici.addEventListener("input", () => {
+  tercih.ses = Number(sesKaydirici.value) / 100;
+  if (tercih.ses > 0 && tercih.sessiz) tercih.sessiz = false;   // düzeyi açan sesi duymak ister
+  degisti();
+});
+sesKaydirici.addEventListener("change", () => { sesiAc(); olayiCal("bocek"); });   // örnek ses
+titresimKutusu.addEventListener("change", () => { tercih.titresim = titresimKutusu.checked; degisti(); titret(40); });
+document.querySelectorAll<HTMLButtonElement>("#hassasiyet button").forEach(b =>
+  b.addEventListener("click", () => { tercih.hassasiyet = b.dataset.deger as Tercihler["hassasiyet"]; degisti(); }));
+document.querySelectorAll<HTMLButtonElement>("#el button").forEach(b =>
+  b.addEventListener("click", () => { tercih.el = b.dataset.deger as Tercihler["el"]; degisti(); }));
+(document.getElementById("ogretici-tekrar") as HTMLButtonElement).addEventListener("click", () => {
+  tercih.ogreticiGoruldu = false; tercihleriYaz(tercih); durum.ogretici = null;
+  ayarlarPaneli.hidden = true;
+  if (oyun.durum !== "menu") { oyun.menuyeDon(); menuyuKur(); }   // sonraki oyunda baştan gösterilir
+});
+
 // ---------------------------------------------------------------- duraklatma
 const duraklatDugmesi = document.getElementById("duraklat") as HTMLButtonElement;
 const duraklatPaneli = document.getElementById("duraklat-paneli") as HTMLDivElement;
@@ -140,17 +198,26 @@ function dugmeleriGuncelle() {
   duraklatDugmesi.hidden = !oynuyor || oyun.duraklatildi;
   duraklatPaneli.hidden = !(oynuyor && oyun.duraklatildi);
   menuPaneli.hidden = oyun.durum !== "menu";
+  ayarlarDugmesi.hidden = oyun.durum !== "menu" || !ayarlarPaneli.hidden;
   sonPaneli.hidden = !((oyun.durum === "tamam" || oyun.durum === "bitti") && oyun.bitisT >= AYAR.yenidenBaslamaBeklemesi);
 }
 
 // ---------------------------------------------------------------- döngü (sabit adım: her cihazda aynı fizik)
 const ADIM = 1 / 120;
 let birikim = 0, onceki = performance.now(), duraklatildi = false;
-function olaylariIsle() {
-  for (const olay of oyun.olaylariAl()) {
+function olaylariIsle(dt: number) {
+  const olaylar = oyun.olaylariAl();
+  // ilk oyunda öğretici: "basla" ile açılır, oyuncu her adımı yapınca ilerler
+  if (!tercih.ogreticiGoruldu && olaylar.includes("basla") && !durum.ogretici) durum.ogretici = ogreticiBaslat();
+  if (durum.ogretici && oyun.durum === "oyun" && !oyun.duraklatildi && ogreticiIlerle(durum.ogretici, olaylar, dt)) {
+    tercih.ogreticiGoruldu = true;
+    tercihleriYaz(tercih);
+  }
+  if (durum.ogretici && durum.ogretici.adim >= OGRETICI_BITTI) durum.ogretici = null;
+  for (const olay of olaylar) {
     olayiCal(olay);
     if (olay === "carpma") {
-      try { navigator.vibrate?.(70); } catch { /* yok say */ }
+      titret(70);
       durum.yeniRekor = oyun.rekor > eskiRekor;
       if (durum.yeniRekor) { try { localStorage.setItem(REKOR_ANAHTARI, String(oyun.rekor)); } catch { /* yok say */ } }
     }
@@ -160,10 +227,10 @@ function olaylariIsle() {
       durum.bolumYeniEnIyi = !eski || oyun.sure < eski;
       durum.bolumEnIyi = durum.bolumYeniEnIyi ? oyun.sure : eski;
       if (durum.bolumYeniEnIyi) { try { localStorage.setItem(bolumAnahtari(id), oyun.sure.toFixed(2)); } catch { /* yok say */ } }
-      try { navigator.vibrate?.([30, 60, 30]); } catch { /* yok say */ }
+      titret([30, 60, 30]);
     }
-    if (olay === "bocek") { try { navigator.vibrate?.(12); } catch { /* yok say */ } }
-    if (olay === "ag" || olay === "damla") { try { navigator.vibrate?.(30); } catch { /* yok say */ } }
+    if (olay === "bocek") titret(12);
+    if (olay === "ag" || olay === "damla") titret(30);
   }
 }
 function kare(simdi: number) {
@@ -172,7 +239,7 @@ function kare(simdi: number) {
   if (!duraklatildi) {
     birikim += dt;
     while (birikim >= ADIM) { oyun.adim(ADIM); birikim -= ADIM; }
-    olaylariIsle();
+    olaylariIsle(dt);
   }
   ciz(c, oyun, olcek, ox, oy, durum);
   dugmeleriGuncelle();
@@ -189,6 +256,8 @@ document.addEventListener("visibilitychange", () => {
 // ---------------------------------------------------------------- testler için
 (window as any).__yanki = oyun;
 (window as any).__bolumler = () => bolumler;
+(window as any).__durum = durum;
+(window as any).__tercih = tercih;
 void icerigiYukle();
 (window as any).__cizim = () => ({ olcek, ox, oy, W: oyun.W, tw: tuval.width, th: tuval.height });
 

@@ -2,12 +2,20 @@
 import type { Olay } from "./oyun/dunya";
 
 let ctx: AudioContext | null = null;
+let ana: GainNode | null = null;   // bütün seslerin geçtiği ses düzeyi düğümü
 let sessiz = false;
+let duzey = 0.8;
+
+/** Ses efektlerinin düzeyi (0–1; ayarlar ekranı). */
+export function sesDuzeyi(v: number): void {
+  duzey = Math.max(0, Math.min(1, v));
+  if (ana && ctx) ana.gain.setValueAtTime(duzey, ctx.currentTime);
+}
 
 export function sesiAc(): void {
   if (sessiz) return;
   try {
-    if (!ctx) ctx = new AudioContext();
+    if (!ctx) { ctx = new AudioContext(); ana = ctx.createGain(); ana.gain.value = duzey; ana.connect(ctx.destination); }
     if (ctx.state === "suspended") void ctx.resume();
   } catch { ctx = null; }
 }
@@ -21,7 +29,7 @@ export function sessizYap(v: boolean): void {
 
 /** Frekansı f1'den f2'ye kayan kısa ton. */
 function ton(f1: number, f2: number, sure: number, ses: number, tur: OscillatorType = "sine", gecikme = 0) {
-  if (!ctx || sessiz) return;
+  if (!ctx || !ana || sessiz || duzey <= 0) return;
   const t = ctx.currentTime + gecikme;
   const o = ctx.createOscillator(), g = ctx.createGain();
   o.type = tur;
@@ -30,7 +38,7 @@ function ton(f1: number, f2: number, sure: number, ses: number, tur: OscillatorT
   g.gain.setValueAtTime(0.0001, t);
   g.gain.exponentialRampToValueAtTime(ses, t + 0.01);
   g.gain.exponentialRampToValueAtTime(0.0001, t + sure);
-  o.connect(g).connect(ctx.destination);
+  o.connect(g).connect(ana);
   o.start(t);
   o.stop(t + sure + 0.02);
 }

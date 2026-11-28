@@ -60,6 +60,7 @@ with sync_playwright() as p:
         kontrol("menü paneli oyun başlayınca gizlendi", not s.is_visible("#menu-paneli"))
         kontrol("dokununca oyun başladı", oyun(s, "o.durum") == "oyun")
         kontrol("dokununca yarasa yükseldi", oyun(s, "o.y") < y0 - 30, f"{y0} -> {oyun(s, 'o.y')}")
+        kontrol("ilk oyunda öğretici başladı (1. adım: dokun)", s.evaluate("window.__durum.ogretici && window.__durum.ogretici.adim") == 0)
         time.sleep(0.25)
         kontrol("yankı duvarları aydınlattı", oyun(s, "[...o.isik.values()].filter(v => v[0] > 0.3 || v[1] > 0.3).length") > 10)
         # basılı tut: büyük yankı
@@ -80,6 +81,10 @@ with sync_playwright() as p:
         time.sleep(7)
         kontrol("7 sn uçuş: hâlâ oyunda, skor arttı", oyun(s, "o.durum") == "oyun" and oyun(s, "o.skor") > 15, f"{oyun(s, 'o.durum')} skor {oyun(s, 'o.skor')}")
         kontrol("ateş böcekleri var", oyun(s, "o.bocekler.length") > 0)
+        kontrol("öğretici çırpışlarla ilerledi", (s.evaluate("window.__durum.ogretici ? window.__durum.ogretici.adim : 3") or 0) >= 1)
+        if cihaz == "Pixel 7":
+            s.screenshot(path=f"{CIKTI}/{on}_7_ogretici.png")
+        s.evaluate("window.__durum.ogretici = null")   # karanlık denetimini kutu etkilemesin
         # önü kör: yankı olmadan ekranın ön tarafında hiçbir şey (duvar, böcek, sivri, tehlike) görünmemeli
         parlak = s.evaluate("""() => new Promise(r => {
             const o = window.__yanki, eski = o.sonar;
@@ -147,6 +152,34 @@ with sync_playwright() as p:
             kontrol("menüye dönüldü, bölümün en iyi süresi listede", oyun(s, "o.durum") == "menu"
                     and "sn" in s.inner_text("#bolum-listesi button[data-bolum=ilk_ucus]"))
             s.screenshot(path=f"{CIKTI}/{on}_6_menu_bolumler.png")
+        if cihaz == "Pixel 7":
+            # ayarlar ekranı: menüdeki ⚙; ses düzeyi, titreşim, basılı tutma, el yerleşimi; saklanır
+            kontrol("menüde ayarlar düğmesi görünüyor", s.is_visible("#ayarlar-dugmesi"))
+            s.click("#ayarlar-dugmesi")
+            kontrol("ayarlar ekranı açıldı", s.is_visible("#ayarlar-paneli"))
+            s.evaluate("(() => { const k = document.getElementById('ses-duzeyi'); k.value = '35'; k.dispatchEvent(new Event('input')); })()")
+            s.click("#titresim")
+            s.click("#hassasiyet button[data-deger=uzun]")
+            s.click("#el button[data-deger=sol]")
+            s.screenshot(path=f"{CIKTI}/{on}_8_ayarlar.png")
+            kontrol("ayarlar uygulandı: ses %35, titreşim kapalı, basılı tutma uzun, sol el",
+                    s.evaluate("[window.__tercih.ses, window.__tercih.titresim, window.__yanki.esikCarpani, document.body.classList.contains('sol-el')]") == [0.35, False, 1.6, True])
+            s.click("#ayarlar-kapat")
+            kontrol("ayarlar kapandı", not s.is_visible("#ayarlar-paneli"))
+            s.reload(); s.wait_for_function("!!window.__yanki"); time.sleep(0.4)
+            kontrol("ayarlar yeniden açılışta korunuyor", s.evaluate("[window.__tercih.ses, window.__yanki.esikCarpani, document.body.classList.contains('sol-el'), window.__tercih.ogreticiGoruldu]")[:3] == [0.35, 1.6, True])
+            sb, db = s.locator("#ses").bounding_box(), s.locator("#ayarlar-dugmesi").bounding_box()
+            kontrol("sol el: ses solda, ayarlar sağda", sb["x"] < 100 and db["x"] > g["width"] - 100, f"{sb['x']} {db['x']}")
+            s.click("#ayarlar-dugmesi"); s.click("#ogretici-tekrar")
+            kontrol("'öğreticiyi yeniden göster' sonraki oyunda öğreticiyi açar", s.evaluate("window.__tercih.ogreticiGoruldu") is False)
+            s.click("#sonsuz"); time.sleep(0.1)
+            kontrol("öğretici yeniden başladı", s.evaluate("window.__durum.ogretici && window.__durum.ogretici.adim") == 0)
+            s.click("#duraklat"); time.sleep(0.15)
+            kontrol("duraklatınca ayarlar düğmesi de var", s.is_visible("#duraklat-ayarlar"))
+            s.click("#duraklat-ayarlar")
+            kontrol("oyun sırasında ayarlar açıldı (oyun duraklı)", s.is_visible("#ayarlar-paneli") and oyun(s, "o.duraklatildi"))
+            s.click("#ayarlar-kapat")
+            s.evaluate("window.__yanki.menuyeDon()")
         kontrol("sesi kapat düğmesi çalışıyor", (s.click("#ses"), s.evaluate("localStorage.getItem('yanki.sessiz')"))[1] == "1")
         kontrol("konsol hatası yok", not konsol, "; ".join(konsol[:3]))
         ctx.close()
@@ -199,6 +232,13 @@ with sync_playwright() as p:
     s.goto("file://" + os.path.abspath(os.path.join(KOK, "..", "Yanki.html")) + "?test=1")
     s.wait_for_function("!!window.__yanki")
     time.sleep(0.5)
+    s.goto("file://" + os.path.abspath(os.path.join(KOK, "..", "Yanki.html")) + "?test=1&bolum=dar_gecit")
+    s.wait_for_function("!!window.__yanki")
+    time.sleep(0.4)
+    kontrol("?bolum=dar_gecit o bölümü doğrudan açtı", s.evaluate("window.__yanki.durum === 'oyun' && window.__yanki.bolum && window.__yanki.bolum.id") == "dar_gecit")
+    s.goto("file://" + os.path.abspath(os.path.join(KOK, "..", "Yanki.html")) + "?test=1")
+    s.wait_for_function("!!window.__yanki")
+    time.sleep(0.4)
     kontrol("Yanki.html gömülü içerikle açıldı (3 bölüm)", s.evaluate("window.__bolumler().length") == 3 and s.locator("#bolum-listesi button").count() == 3 and not konsol, "; ".join(konsol[:2]))
     ctx.close()
 

@@ -144,6 +144,8 @@ export class Oyun {
   bolum: Bolum | null = null;
   /** Bu oyunun süresi (sn; duraklatma sayılmaz). */
   sure = 0;
+  /** Oyuncunun "basılı tutma" tercihi: büyük yankı eşiği bu oranla çarpılır (ayarlar ekranı; 1 = oyunun ayarı). */
+  esikCarpani = 1;
   /** Bölümün çıkışının yankıyla görünürlüğü (0–1). */
   cikisIsik = 0;
   private rnd: () => number;
@@ -349,7 +351,7 @@ export class Oyun {
     // büyük sonar: basılı tutunca
     if (this.basili) {
       this.basiliSure += dt;
-      if (!this.buyukKullanildi && this.basiliSure >= AYAR.buyukSonarEsigi) {
+      if (!this.buyukKullanildi && this.basiliSure >= AYAR.buyukSonarEsigi * this.esikCarpani) {
         this.buyukKullanildi = true;
         this.sonar(true);
       }

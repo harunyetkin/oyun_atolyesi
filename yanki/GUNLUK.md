@@ -2,6 +2,72 @@
 
 En yeni girdi en üsttedir.
 
+## 2026-11-29 (gece) — Ayarlar ekranı ve ilk açılış öğreticisi
+**Bu gece yapılanlar**
+- **Ayarlar ekranı:** menüde sol üstteki **⚙** düğmesi; oyun sırasında da duraklatınca **⚙ Ayarlar**. İçinde:
+  - **Ses düzeyi** (kaydırıcı; bırakınca örnek ses çalar),
+  - **Titreşim** aç/kapa,
+  - **Büyük yankı için basılı tutma:** Kısa / Normal / Uzun (yanlışlıkla büyük yankı çıkıyorsa "Uzun", zor çıkıyorsa "Kısa"),
+  - **Düğmelerin yeri:** Sağ el / Sol el (solak oyuncu için duraklat ve ses düğmelerinin yeri değişir),
+  - **Öğreticiyi yeniden göster.** Hepsi telefonda saklanıyor; oyunu kapatıp açınca kalıyor.
+- **İlk açılış öğreticisi:** oyunu ilk kez oynayan birine ekranın altında küçük bir kutu, 3 adım: "Dokun: kanat çırp ve yankı gönder"
+  (3 kez) → "Basılı tut: büyük yankı" → "Ateş böceklerini topla". Her adım yapılınca sıradakine geçiyor; yapamayan takılıp kalmasın
+  diye bir süre sonra kendiliğinden geçiyor. Bir kez bitince bir daha çıkmıyor (ayarlardan yeniden açılabilir).
+- Oyun Atölyesi için: oyunun adresine `?bolum=dar_gecit` gibi bir ek konunca o bölüm doğrudan açılıyor (Atölye'ye "bu bölümü oyna" gelecek).
+- Müzik henüz olmadığı için ayarlarda müzik düzeyi yok; müzik eklenince gelecek (listede).
+- Testler: 33 birim testi + 84 oynanış kontrolü (ayarların uygulanması ve saklanması, sol el yerleşimi, öğreticinin başlayıp ilerlemesi,
+  doğrudan bölüm açma dahil); hepsi geçiyor.
+
+**Ekran görüntüleri:** `gunluk/2026-11-29/ayarlar_ekrani.png`, `ogretici.png`, `menu.png`
+
+**Telefonda nasıl denenir**
+- Bilgisayarda: GitHub Desktop'ta Fetch/Pull, sonra `yanki/Yanki.html`'e çift tıkla. İlk oyunda öğretici çıkar; menüde ⚙'ye bas.
+- Telefonda: GitHub Pages açıksa `https://harunyetkin.github.io/oyun_atolyesi/yanki/oyun/` (açık değilse aşağıdaki haftalık incelemeye bak).
+
+## Haftalık inceleme (23–29 Kasım 2026) — Oyun Atölyesi + Yankı
+
+**Bu hafta eklenenler**
+- *Yankı:*
+  - sarkıt ve dikitler (sonra "duvardan uzayan kaya" görünüşü), duraklat düğmesi, yumuşak başlangıç;
+  - öldürmeyen tehlikeler: örümcek ağı ve su damlası;
+  - **önü tamamen kör** (senin kararın: ateş böcekleri dahil her şey yalnız yankıyla görünür);
+  - **bölümler** (menüde bölüm listesi, bölüm sonu ekranı, en iyi süre, 3 örnek bölüm) ve ayarların/bölümlerin tek dosyaya taşınması;
+  - **ayarlar ekranı** ve **öğretici**;
+  - mobil oyun yol haritası (uygulama kabuğu, otomatik paket, mağaza öncesi tam test kuralı).
+- *Oyun Atölyesi:*
+  - **Mekânlar** sekmesi (köyün 88 kapısı, 43 meşalesi, iç mekânlar, zeminler);
+  - **Alan rehberi** (her kutunun ne işe yaradığı; açıklaması eksik 129 alana açıklama);
+  - **Arayüz** (menü renkleri, yazı tipleri, logo, müzik, yapımcılar) ve oyuncunun 59 yeni ayarı (bankta oturma, tekme, omuz kamerası…);
+  - **Yankı düzenleyicisi** (Yankı'nın ayarları ve yandan görünüşlü bölüm düzenleyici: sarkıt, ağ, damla, böcek, duvar; dar yer uyarısı).
+
+**Denemen gereken 5 şey**
+1. *Atölye → Yankı'yı düzenle → Bölümler:* kendi küçük bölümünü yap. **Bölüm ekle**, birkaç sarkıt ve ateş böceği koy, sonra
+   **Kaydet** ve **Oyna**. Tarayıcıda menüden bölümünü seç.
+2. *Yankı → İlk uçuş:* sonuna kadar uç. "Bölüm bitti" ekranında sürene bak, sonra daha hızlı bitirmeyi dene.
+3. *Yankı'da ⚙:* "Basılı tutma"yı Kısa/Uzun yapıp hangisi sana rahat geliyor dene. Bulduğun ayarı bana yaz.
+4. *Atölye → Oyun içeriğini aç → Genel → Arayüz:* menünün vurgu rengini değiştir, Unreal'de oyunu aç ve menüye bak.
+5. *Telefonda Yankı:* GitHub'da oyun_atolyesi deposu → **Settings → Pages** → Branch: **main**, klasör: **/ (root)** → **Save**.
+   Birkaç dakika sonra `https://harunyetkin.github.io/oyun_atolyesi/yanki/oyun/` adresini telefonda aç, tarayıcı menüsünden
+   "Ana ekrana ekle" de. Yeni gelen öğreticiyi telefonda dene.
+
+**Tasarım ve yön soruları** (cevabını sohbete yazman yeterli)
+- *Bölümlerde ödül:* (a) yalnız en kısa süre (şimdiki), (b) ateş böceklerine göre 1–3 yıldız, (c) ikisi birden (yıldız + süre).
+- *Sıradaki büyük Yankı özelliği:* (a) **müzik** (kodla üretilen mağara ambiyansı), (b) **yankıyı yutan yosun** bölgeleri,
+  (c) **Mor → Buz → Lav** dünyaları (renk, ses, fizik farkı), (d) **uygulama kabuğu** (telefona kurulabilen Android paketi).
+- *Atölye'de önce hangisi:* (a) seçilebilir bedenler (ana menüdeki karakter seçimi), (b) dekor nesneleri ve binaları taşıma
+  (oyun tarafı hazır olunca), (c) konuşma ağacı (diyalog) düzenleyicisi.
+
+**Gelecek haftanın planı**
+- *Yankı:* müzik ve müzik düzeyi, Atölye için uçuş önizlemesine yardımcı olacak küçük işler, sonra yosun ya da senin seçtiğin özellik;
+  uygulama kabuğunun ilk denemesi (Android için imzasız deneme paketi).
+- *Atölye:* seçilebilir bedenler ve modeller.json; Yankı düzenleyicisine "bu bölümü oyna" ve uçuşun önizlemesi.
+
+**Ekran görüntüsü serisi (bu hafta)**
+- *Yankı:* `gunluk/2026-11-23/sarkit_dikit.png` → `gunluk/2026-11-25/ag_ve_damla.png` → `gunluk/2026-11-27/menu_bolumler.png` →
+  `gunluk/2026-11-27/bolum_bitti.png` → `gunluk/2026-11-29/ayarlar_ekrani.png` → `gunluk/2026-11-29/ogretici.png`
+- *Atölye* (kök klasörde): `gunluk/2026-11-24/mekanlar.png` → `gunluk/2026-11-26/arayuz_renkler.png` →
+  `gunluk/2026-11-28/yanki_bolum_duzenleyici.png` → `gunluk/2026-11-28/yanki_dar_yer.png`
+
 ## 2026-11-27 (gece) — Bölümler geldi; ayarlar ve bölümler artık bir dosyada
 **Bu gece yapılanlar**
 - Senin kararınla (ayarlar + el yapımı bölümler) Yankı'nın tarafı tamamlandı:

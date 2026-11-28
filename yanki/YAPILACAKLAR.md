@@ -3,10 +3,6 @@
 Her madde yaklaşık bir gecelik çalışmadır. Sıra önemlidir; üstten başla.
 
 ## Sırada
-- [ ] **Ayarlar ekranı** (menüden ve duraklat ekranından): ses efektleri ve müzik ayrı ses düzeyi, titreşim aç/kapa, dokunma
-      hassasiyeti (basılı tutma süresi), sol/sağ el yerleşimi; tercihler saklanır. ("Ayarlar: titreşimi kapatma" maddesi bunun içinde.)
-- [ ] **İlk açılış öğreticisi:** ilk oyunda 3 kısa adım (dokun = kanat + yankı, basılı tut = büyük yankı, ateş böceği topla);
-      ayarlardan yeniden izlenebilir.
 - [ ] Harun'un telefonda deneme geri bildirimine göre his ayarı (kanat gücü, yerçekimi, mağara genişliği, yankının görünme süresi,
       sarkıt/dikit sıklığı). Geri bildirim gelene kadar bu madde bekler; sıradakine geç.
 - [ ] Yankıyı yutan yosun bölgeleri (o bölgede duvarlar görünmez).
@@ -26,7 +22,7 @@ Google Play / App Store'a gönderilmez (hesaplar henüz açılmadı; açmak ve �
 - [ ] **Gizlilik politikası sayfası** (oyun veri toplamaz; GitHub Pages'te tek sayfa) ve mağaza açıklama metinleri (TR + EN).
 - [ ] **İlerleme kaydı:** açılan bölümler, en iyi süre/skor, toplam ateş böceği; uygulama silinmedikçe kalır.
 - [ ] **Başarımlar** (ör. "ilk 1000 birim", "hiç büyük yankı kullanmadan 2000") ve istatistik ekranı.
-- [ ] **Müzik:** kodla üretilen sakin mağara ambiyansı, bölüme göre değişen; ayrı ses düzeyi.
+- [ ] **Müzik:** kodla üretilen sakin mağara ambiyansı, bölüme göre değişen; ayarlar ekranına ayrı müzik düzeyi.
 - [ ] **Dil seçeneği:** Türkçe + İngilizce (yazılar tek dosyada).
 - [ ] **Erişilebilirlik:** renk körlüğüne uygun renkler, büyük yazı seçeneği, titreşimle yankı ipucu.
 - [ ] **Pil ve hız:** düşük güç kipi (30 kare/sn), eski telefonlarda otomatik düşük kalite; kare süresi ölçümü testte.
@@ -40,6 +36,10 @@ Google Play / App Store'a gönderilmez (hesaplar henüz açılmadı; açmak ve �
 - [ ] Yatay ekranda menü yazılarının yerleşimi
 
 ## Tamamlandı
+- [x] 2026-11-29 (gece) — **Ayarlar ekranı ve ilk açılış öğreticisi:** menüde ⚙ ve duraklatmada "⚙ Ayarlar": ses düzeyi, titreşim,
+      büyük yankı için basılı tutma (kısa/normal/uzun), düğmelerin yeri (sağ/sol el), "öğreticiyi yeniden göster"; tercihler saklanır.
+      İlk oyunda 3 adımlı ipucu (dokun ×3 → basılı tut → ateş böceği; takılırsa süreyle geçer). `?bolum=<kimlik>` bölümü doğrudan açar
+      (Atölye için). Müzik henüz yok; müzik düzeyi müzikle birlikte gelecek. Testler: 33 birim + 84 oynanış.
 - [x] 2026-11-27 (gece) — **Atölye'den düzenlenebilir içerik ve el yapımı bölümler (Harun'un kararı 25.11):** `icerik/yanki.json` (sürüm 1:
       bütün ayarlar + bölümler) ve `icerik/BICIM.md`; oyun içeriği gömülü → `icerik.json` → varsayılan sırasıyla okur, hatalı alanı atlar.
       Menüde **Sonsuz mağara** ve bölüm listesi (en iyi süre); bölümde noktalı ya da tohumlu duvar, yalnız listedeki sivri/tehlike/böcek,

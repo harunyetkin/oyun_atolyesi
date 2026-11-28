@@ -1,4 +1,5 @@
 // Yankı'nın çizimi (canvas 2D). Oyun mantığını yalnızca okur, değiştirmez.
+import { OGRETICI_ALT, OGRETICI_METNI, type Ogretici } from "./ogretici";
 import { AYAR, H, type Oyun } from "./oyun/dunya";
 
 const RENK = {
@@ -73,7 +74,7 @@ function sigdir(c: CanvasRenderingContext2D, metin: string, x: number, y: number
 /** Bir kare çizer. Önce bütün tuval temizlenir (eski karelerden iz kalmasın); oyun alanı `olcek` ile
  *  büyütülüp (ox, oy) kadar kaydırılarak ortalanır. Ekran oranı oyun alanından farklıysa kenarlar koyu kalır. */
 export function ciz(c: CanvasRenderingContext2D, o: Oyun, olcek: number, ox: number, oy: number,
-  enIyi: { yeniRekor: boolean; bolumEnIyi: number; bolumYeniEnIyi: boolean }) {
+  enIyi: { yeniRekor: boolean; bolumEnIyi: number; bolumYeniEnIyi: boolean; ogretici?: Ogretici | null }) {
   const W = o.W;
   c.setTransform(1, 0, 0, 1, 0, 0);
   c.fillStyle = RENK.arka1;
@@ -323,6 +324,21 @@ export function ciz(c: CanvasRenderingContext2D, o: Oyun, olcek: number, ox: num
     sigdir(c, o.enerji >= 1 ? "Büyük yankı hazır: basılı tut" : "Büyük yankı doluyor", W / 2, by + 34, 22, 500, W - 40);
     const etki = [o.etkiler.ag > 0 ? `Ağ: kanat zayıf ${o.etkiler.ag.toFixed(1)} sn` : "", o.etkiler.islak > 0 ? `Islak: ağır ${o.etkiler.islak.toFixed(1)} sn` : ""].filter(Boolean).join("  ·  ");
     if (etki) { c.fillStyle = "#c9e4ff"; sigdir(c, etki, W / 2, by - 26, 22, 600, W - 40); }
+    // ilk oyunda öğretici ipucu (yarı saydam kutu; oyunu kapatmaz)
+    const og = enIyi.ogretici;
+    if (og && og.adim < OGRETICI_METNI.length) {
+      const kw = Math.min(W - 40, 560), kx = (W - kw) / 2, ky = H * 0.66;
+      c.fillStyle = "rgba(20,16,32,0.78)";
+      c.strokeStyle = "rgba(200,185,255,0.45)";
+      c.lineWidth = 2;
+      c.beginPath(); c.roundRect(kx, ky, kw, 104, 18); c.fill(); c.stroke();
+      c.fillStyle = "#b7aed0";
+      sigdir(c, `${og.adim + 1} / 3`, W / 2, ky + 22, 18, 600, kw - 20);
+      c.fillStyle = `rgba(236,232,247,${0.75 + 0.25 * Math.sin(o.t * 4)})`;
+      sigdir(c, OGRETICI_METNI[og.adim] + (og.adim === 0 ? ` (${og.sayac}/3)` : ""), W / 2, ky + 54, 30, 700, kw - 24);
+      c.fillStyle = "#b7aed0";
+      sigdir(c, OGRETICI_ALT[og.adim], W / 2, ky + 86, 20, 500, kw - 24);
+    }
   } else if (o.durum === "menu") {
     c.fillStyle = "rgba(7,6,12,0.45)";   // yazılar duvarların önünde okunsun
     c.fillRect(0, 0, W, H);
