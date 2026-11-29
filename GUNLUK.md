@@ -37,6 +37,40 @@ En yeni girdi en üsttedir.
 **Sıradaki adım:** Atölye: seçilebilir bedenler (ana menüdeki karakter seçimi) ve modeller.json; sonra Yankı düzenleyicisine
 "bu bölümden oyna" ve uçuş önizlemesi.
 
+## 2026-11-30 (gece) — Görevler oyunun yeni biçimine geçti; Yankı'da uçuş önizlemesi
+**Bu gece yapılanlar**
+- **Önce bir onarım:** oyun 26 Kasım'da görevlerin biçimini yeniledi (yeni adım türleri, ödül, başlangıç). Atölye bunları tanımadığı için
+  Köy meydanının görevlerinde "Bilinmeyen tür: konus" gibi uyarılar çıkıyor ve bu adımlar düzenlenemiyordu. Artık tamamı destekleniyor:
+  - Her görevde **Başlangıç** (oyun başında ya da bir kişi konuşmada verince), **Sıralı** (adımlar sırayla) ve **Ödül** (altın + eşyalar).
+  - Yeni adım türleri: **Biriyle konuş**, **Birine eşya ver** (kime ve ne: iki ayrı seçim), **Çantada eşya biriktir**, **Birini yen**,
+    **Bir konuşmayı yap**; eskiler de duruyor. Her adımda **adet** (ör. "3 odun topla").
+  - Eşyalar oyunun **eşya kataloğundan** (esyalar.json) seçiliyor; katalog sol listede de görünüyor (şimdilik yalnız okunur).
+  - Bir kişinin ya da eşyanın kimliğini değiştirince görev adımları da (verme adımının iki parçası dahil) yeni kimliği izliyor.
+- **Yankı düzenleyicisi:**
+  - **Uçuş önizlemesi** (yol simgesi): oyundaki otomatik pilot bölümünü uçup yolunu mavi kesik çizgiyle çiziyor; sağ üstte
+    "Pilot bitirdi (16,5 sn)" ya da "Pilot 1500'de çarptı" yazıyor. Böylece bölümün geçilebilir olup olmadığını oynamadan görüyorsun.
+  - **▷ Bu bölümü oyna:** kaydedilmiş oyunu tarayıcıda doğrudan o bölümle açıyor (menüden seçmen gerekmiyor).
+  - Seçili sarkıt/ağ/böcek **Delete** tuşuyla da siliniyor.
+- Alan rehberi (görev türleri tablosu, önizleme) ve kılavuz güncellendi. Oyunun bu hafta eklediği diğer yeni içerik (beceriler, satıcılar,
+  diyalogların yeni alanları, strateji haritası) yapılacaklar listesine yazıldı.
+- Testler: 55 birim testi + Chrome'da 165 otomatik kontrol + dosya işleri testi; hepsi geçiyor.
+
+**Ekran görüntüleri:** `gunluk/2026-11-30/gorevler_v2.png`, `yanki_ucus_onizlemesi.png`
+
+**Nasıl denenir**
+1. GitHub Desktop: **Fetch origin → Pull origin** (`oyun_atolyesi` ve `hikaye_oyun`), sonra `exe_yap.bat`, sonra `OyunAtolyesi.exe`.
+2. **Oyun içeriğini aç → Köy meydanı → Görevler:** "Fırının odunu" görevinde "Çantada eşya biriktir: Odun, 3 adet" ve "Birine eşya ver:
+   Fırıncı / Odun" görünmeli; üstte uyarı olmamalı. Ödüle bir eşya ekle, Kaydet; oyunda görevi bitirince o eşya verilmeli.
+3. **Yankı'yı düzenle → Bölümler → İlk uçuş:** yol simgesine bas (pilotun yolu çizilir). Bir sarkıtın ucunu tabana kadar çek: önizleme
+   "çarptı" demeli. Geri al (Ctrl+Z), Kaydet, ▷ ile bölümü doğrudan oyna.
+
+**Senin kararın gereken konular**
+- Oyunun yeni **strateji haritası** içeriği (kurallar, kültürler, olaylar, senaryo) için Atölye'de önce hangisini düzenlemek istersin?
+  (a) eşya kataloğu ve satıcılar, (b) beceriler, (c) strateji kuralları/olaylar, (d) konuşma (diyalog) düzenleyicisi.
+
+**Sıradaki adım:** Pazar e-postasındaki üç sorunun ve bu sorunun cevabına göre; cevap gelmezse eşya kataloğu düzenleyicisi ve oyuncunun
+"bekleme hareketleri" alanı.
+
 > **2026-11-29 (gece) — Yankı gecesi:** ayarlar ekranı (ses, titreşim, basılı tutma, sol el) ve ilk açılış öğreticisi; ayrıca iki projenin **haftalık incelemesi** (ayrıntı: [yanki/GUNLUK.md](yanki/GUNLUK.md)).
 
 > **2026-11-27 (gece) — Yankı gecesi:** bölümler geldi (menüde bölüm listesi, bölüm sonu ve en iyi süre); ayarlar ve bölümler artık `yanki/icerik/yanki.json`'da, Atölye'den düzenlenmeye hazır (ayrıntı: [yanki/GUNLUK.md](yanki/GUNLUK.md)).

@@ -56,11 +56,11 @@ export async function yankiAc(degistir = false) {
 }
 
 /** Kaydedilmiş Yankı'yı (Yanki.html) tarayıcıda açar. */
-export async function yankiOyna() {
+export async function yankiOyna(bolum?: string) {
   const ana = useDurum.getState();
   const st = useOyun.getState();
   if (st.degisenler().length) { ana.bildir("Önce kaydet (Ctrl+S): oyun kaydedilen hâliyle açılır.", "hata"); return; }
-  const sonuc = await ana.depo?.yanki_oyna();
+  const sonuc = await ana.depo?.yanki_oyna(bolum || "");
   if (sonuc && sonuc !== true) ana.bildir(String(sonuc).replace(/^!/, ""), "hata");
-  else ana.bildir("Yankı tarayıcıda açıldı. Menüden bölümü seç.");
+  else ana.bildir(bolum ? "Yankı bu bölümle tarayıcıda açıldı." : "Yankı tarayıcıda açıldı. Menüden bölümü seç.");
 }

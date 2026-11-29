@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import ORNEK from "../../../yanki/icerik/yanki.json";
 import {
-  araliklaraBol, bolumCogalt, bolumDenetimi, bolumEkle, bolumOyunu, cizimBolumu, nesneY, noktaEkle, noktalaraCevir, varsayilanAyar, yeniKimlik, type HamBolum,
+  araliklaraBol, ucusOnizlemesi, bolumCogalt, bolumDenetimi, bolumEkle, bolumOyunu, cizimBolumu, nesneY, noktaEkle, noktalaraCevir, varsayilanAyar, yeniKimlik, type HamBolum,
 } from "./yankiIcerik";
 import { YANKI_GRUPLARI } from "./sema";
 import { yolOku } from "./icerik";
@@ -89,6 +89,17 @@ describe("Yankı düzenleyicisi hesapları", () => {
     expect(nesneY(o, "bocek", 800)).toBeCloseTo((u + a) / 2);
     expect(nesneY(o, "bocek", 800, 300)).toBe(300);
     expect(nesneY(o, "damla", 800, 999)).toBeCloseTo(o.sinir(800)[0] + 8);
+  });
+
+  it("uçuş önizlemesi: pilot örnek bölümü bitirir; geçidi kapatan sivride çarpar ve yeri bildirilir", () => {
+    const v = kopya();
+    const tamam = ucusOnizlemesi(v.ayarlar, v.bolumler[0]);
+    expect(tamam.sonuc).toBe("tamam");
+    expect(tamam.yol.length).toBeGreaterThan(100);
+    v.bolumler[0].sivriler.push({ x: 1500, ust: true, boy: 590, taban: 120 });
+    const kotu = ucusOnizlemesi(v.ayarlar, v.bolumler[0]);
+    expect(kotu.sonuc).toBe("carpti");
+    expect(Math.abs(kotu.x - 1500)).toBeLessThan(150);
   });
 
   it("çizim bölümü: eksik listeler boş, sırasız noktalar sıralı, eksik duvar tohumlu", () => {

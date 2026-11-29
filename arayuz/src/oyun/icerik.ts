@@ -226,29 +226,81 @@ export interface Sandik {
   icerik: { ad: string; aciklama?: string; puanlar: Record<string, number>; mesaj?: string };
   [diger: string]: unknown;
 }
-export interface GorevAdimi { metin: string; tur: string; hedef: string }
-export interface Gorev { id: string; ad: string; aciklama?: string; adimlar: GorevAdimi[]; [diger: string]: unknown }
+export interface GorevAdimi { metin: string; tur: string; hedef: string; adet?: number; [diger: string]: unknown }
+/** Görev (BICIM.md "gorevler", sürüm 2, 2026-11-26): başlangıç, sıralı adımlar, adet, ödül. */
+export interface Gorev {
+  id: string; ad: string; aciklama?: string; adimlar: GorevAdimi[];
+  baslangic?: "otomatik" | "diyalog"; sirali?: boolean; odul?: { altin?: number; esyalar?: string[] };
+  [diger: string]: unknown;
+}
 
-/** Adım türleri (oyunun karar kaynakları) ve ekranda görünen adları. */
+/** Adım türleri ve ekranda görünen adları (sürüm 2 türleri önce; esya/sandik/kapi/bitis eski karar türleri). */
 export const GOREV_TURLERI: [string, string][] = [
-  ["diyalog", "Biriyle konuş"], ["esya", "Eşya al"], ["sandik", "Sandık aç"], ["kapi", "Kapı seç"], ["bitis", "Yolun sonuna var"],
+  ["konus", "Biriyle konuş"], ["ver", "Birine eşya ver"], ["sahip", "Çantada eşya biriktir"], ["yen", "Birini yen"],
+  ["diyalog", "Bir konuşmayı yap (diyalog)"], ["esya", "Yerden eşya al"], ["sandik", "Sandık aç"], ["kapi", "Kapı seç"], ["bitis", "Yolun sonuna var"],
 ];
+/** Her türün kısa açıklaması (adımın altında görünür). */
+export const GOREV_TUR_ACIKLAMASI: Record<string, string> = {
+  konus: "Oyuncu bu kişiyle konuşunca tamamlanır.",
+  ver: "Oyuncu bu kişiye bu eşyayı (adet kadar) verince tamamlanır; eşya çantadan çıkar.",
+  sahip: "Çantada bu eşyadan adet kadar olunca tamamlanır (topladıkça sayılır).",
+  yen: "Oyuncu bu kişiyi dövüşte yenince (yere düşürünce) tamamlanır.",
+  diyalog: "Bu konuşma (diyalog dosyası) yapılınca tamamlanır.",
+  esya: "Haritadaki bu eşya yerden alınınca tamamlanır.",
+  sandik: "Bu sandık açılınca tamamlanır.",
+  kapi: "Bu kapı seçilince tamamlanır.",
+  bitis: "Yolun sonundaki bitiş kemerine varınca tamamlanır.",
+};
 
-/** Bir adım türü için haritadaki olası hedefler: [kimlik, görünen ad]. `bitis` hedef almaz. */
-export function gorevHedefleri(harita: any, tur: string): [string, string][] {
-  const ad = (x: any) => (x.ad && x.ad !== x.id ? `${x.ad} (${x.id})` : x.id);
+const kimlikAdi = (x: any) => (x.ad && x.ad !== x.id ? `${x.ad} (${x.id})` : x.id);
+/** Eşya kataloğu (esyalar.json): [kimlik, görünen ad]. */
+export function katalogEsyalari(tum?: Record<string, any>): [string, string][] {
+  return Object.entries(tum?.["esyalar.json"]?.esyalar || {}).map(([id, e]: [string, any]) => [id, e?.ad && e.ad !== id ? `${e.ad} (${id})` : id]);
+}
+/** Diyalog dosyalarının kimlikleri: [kimlik, görünen ad]. */
+export function diyalogKimlikleri(tum?: Record<string, any>): [string, string][] {
+  return Object.entries(tum || {}).filter(([y, v]) => y.startsWith("diyaloglar/") && v?.id).map(([, v]: [string, any]) => [v.id, v.id]);
+}
+/** Aynı kimliği iki kez koymadan birleştirir. */
+const birlestir = (...l: [string, string][][]): [string, string][] => {
+  const gorulen = new Set<string>(); const sonuc: [string, string][] = [];
+  for (const x of l.flat()) if (!gorulen.has(x[0])) { gorulen.add(x[0]); sonuc.push(x); }
+  return sonuc;
+};
+
+/** Bir adım türü için olası hedefler: [kimlik, görünen ad]. `bitis` hedef almaz; `ver` için kişiler (eşya ayrıca: `verEsyalari`).
+ *  `tum`: bütün içerik dosyaları (eşya kataloğu ve diyaloglar için; yoksa yalnız harita). */
+export function gorevHedefleri(harita: any, tur: string, tum?: Record<string, any>): [string, string][] {
+  const kisiler = (harita?.npcler || []).map((n: any) => [n.id, kimlikAdi(n)] as [string, string]);
+  const yerdekiler = (harita?.esyalar || []).map((e: any) => [e.id, kimlikAdi(e)] as [string, string]);
   switch (tur) {
-    case "diyalog": return (harita?.npcler || []).map((n: any) => [n.id, ad(n)]);
-    case "esya": return (harita?.esyalar || []).map((e: any) => [e.id, ad(e)]);
-    case "sandik": return (harita?.sandiklar || []).map((s: any) => [s.id, ad(s)]);
+    case "konus": case "yen": case "ver": return kisiler;
+    case "sahip": return birlestir(katalogEsyalari(tum), yerdekiler);
+    // diyalog: sürüm 2'de diyalog dosyası; eski dosyalarda kişi kimliği yazılmış olabilir, ikisi de geçerli sayılır
+    case "diyalog": return birlestir(diyalogKimlikleri(tum), kisiler);
+    case "esya": return yerdekiler;
+    case "sandik": return (harita?.sandiklar || []).map((s: any) => [s.id, kimlikAdi(s)]);
     case "kapi": return (harita?.kapilar || []).map((k: any) => [k.id, k.soru ? `${k.id}: ${k.soru}` : k.id]);
     default: return [];
   }
 }
+/** "ver" adımında verilecek eşyalar (katalog + haritadakiler). */
+export const verEsyalari = (harita: any, tum?: Record<string, any>) => gorevHedefleri(harita, "sahip", tum);
+/** "ver" hedefi "kisi/esya" biçimindedir. */
+export const verAyir = (hedef: string): [string, string] => { const i = (hedef || "").indexOf("/"); return i < 0 ? [hedef || "", ""] : [hedef.slice(0, i), hedef.slice(i + 1)]; };
+export const verBirlestir = (kisi: string, esya: string) => (esya ? `${kisi}/${esya}` : kisi);
 
-/** Haritadaki bir kimlik değişince görev adımlarındaki hedefi de günceller (aynı türde). */
-export function gorevHedefiniYenile(harita: any, tur: string, eski: string, yeni: string): void {
-  for (const g of harita?.gorevler || []) for (const a of g.adimlar || []) if (a.tur === tur && a.hedef === eski) a.hedef = yeni;
+/** Haritadaki bir kimlik değişince görev adımlarındaki hedefi de günceller. `kaynak`: "kisi" | "esya" | "sandik" | "kapi"
+ *  (eski çağrılar için "diyalog" = kişi). Kişi adı konuş/yen/ver ve eski diyalog adımlarında, eşya adı esya/sahip ve ver'in eşya kısmında değişir. */
+export function gorevHedefiniYenile(harita: any, kaynak: string, eski: string, yeni: string): void {
+  const kisi = kaynak === "kisi" || kaynak === "diyalog";
+  for (const g of harita?.gorevler || []) for (const a of g.adimlar || []) {
+    if (kisi && ["konus", "yen", "diyalog"].includes(a.tur) && a.hedef === eski) a.hedef = yeni;
+    else if (kisi && a.tur === "ver") { const [k, e] = verAyir(a.hedef); if (k === eski) a.hedef = verBirlestir(yeni, e); }
+    else if (kaynak === "esya" && (a.tur === "esya" || a.tur === "sahip") && a.hedef === eski) a.hedef = yeni;
+    else if (kaynak === "esya" && a.tur === "ver") { const [k, e] = verAyir(a.hedef); if (e === eski) a.hedef = verBirlestir(k, yeni); }
+    else if (a.tur === kaynak && a.hedef === eski) a.hedef = yeni;
+  }
 }
 
 /** Haritaya yeni bir sandık ekler (yolun kenarına) ve kimliğini döner. */
@@ -279,7 +331,7 @@ export function sandikCogalt(harita: any, id: string): string | null {
 export function gorevEkle(harita: any): string {
   const liste: Gorev[] = (harita.gorevler ||= []);
   const id = benzersizKimlik("gorev", liste.map(g => g.id));
-  liste.push({ id, ad: "Yeni görev", aciklama: "", adimlar: [{ metin: "", tur: "diyalog", hedef: "" }] });
+  liste.push({ id, ad: "Yeni görev", aciklama: "", baslangic: "otomatik", sirali: true, adimlar: [{ metin: "", tur: "konus", hedef: "" }] });
   return id;
 }
 
@@ -299,23 +351,36 @@ export function sandikUyarilari(harita: any, olcekler: string[]): Uyari[] {
   return sonuc;
 }
 
-/** Görevlerin sorunları: kimlik, adımsız görev, bilinmeyen tür, haritada olmayan hedef. */
-export function gorevUyarilari(harita: any): Uyari[] {
+/** Görevlerin sorunları: kimlik, adımsız görev, bilinmeyen tür, bulunamayan hedef, ödülde bilinmeyen eşya. */
+export function gorevUyarilari(harita: any, tum?: Record<string, any>): Uyari[] {
   const sonuc: Uyari[] = [];
   const gorulen = new Set<string>();
+  const katalog = new Set(katalogEsyalari(tum).map(x => x[0]));
   for (const g of (harita?.gorevler || []) as Gorev[]) {
     const yer = "Görev " + (g.ad || g.id);
     if (!kimlikGecerli(g.id || "")) sonuc.push({ yer, metin: `Kimlik "${g.id}" yalnız küçük harf, rakam ve _ içermeli` });
     if (gorulen.has(g.id)) sonuc.push({ yer, metin: `"${g.id}" kimliği iki kez kullanılmış` });
     gorulen.add(g.id);
     if (!(g.adimlar || []).length) sonuc.push({ yer, metin: "Hiç adımı yok" });
+    if (g.baslangic !== undefined && g.baslangic !== "otomatik" && g.baslangic !== "diyalog") sonuc.push({ yer, metin: `Başlangıç "otomatik" ya da "diyalog" olmalı` });
+    if (katalog.size) for (const e of g.odul?.esyalar || []) if (!katalog.has(e)) sonuc.push({ yer, metin: `Ödüldeki "${e}" eşya kataloğunda (esyalar.json) yok` });
     (g.adimlar || []).forEach((a, i) => {
       const ay = `${yer}, adım ${i + 1}`;
       if (!GOREV_TURLERI.some(t => t[0] === a.tur)) { sonuc.push({ yer: ay, metin: `Bilinmeyen tür: ${a.tur}` }); return; }
       if (!a.metin) sonuc.push({ yer: ay, metin: "Yazısı boş (oyuncu görev listesinde bunu görür)" });
       if (a.tur === "bitis" && a.hedef) sonuc.push({ yer: ay, metin: "“Yolun sonu” adımının hedefi olmaz" });
-      if (a.tur !== "bitis" && a.hedef && !gorevHedefleri(harita, a.tur).some(h => h[0] === a.hedef))
-        sonuc.push({ yer: ay, metin: `Haritada "${a.hedef}" bulunamadı` });
+      if (a.adet !== undefined && !(Number.isInteger(a.adet) && a.adet >= 1)) sonuc.push({ yer: ay, metin: "Adet 1 ya da daha büyük bir tam sayı olmalı" });
+      if (a.tur === "ver") {
+        const [k, e] = verAyir(a.hedef);
+        if (!k || !e) sonuc.push({ yer: ay, metin: "Kime ve hangi eşyanın verileceği seçilmeli" });
+        if (k && !gorevHedefleri(harita, "ver", tum).some(h => h[0] === k)) sonuc.push({ yer: ay, metin: `Haritada "${k}" kişisi bulunamadı` });
+        if (e && katalog.size && !verEsyalari(harita, tum).some(h => h[0] === e)) sonuc.push({ yer: ay, metin: `"${e}" eşyası bulunamadı` });
+        return;
+      }
+      // eski dosyalarda katalog yüklenmemiş olabilir: sahip hedefi yalnız katalog varken denetlenir
+      if (a.tur === "sahip" && !katalog.size) return;
+      if (a.tur !== "bitis" && a.hedef && !gorevHedefleri(harita, a.tur, tum).some(h => h[0] === a.hedef))
+        sonuc.push({ yer: ay, metin: `"${a.hedef}" bulunamadı` });
     });
   }
   return sonuc;

@@ -127,3 +127,23 @@ export function varsayilanAyar(): Record<string, unknown> {
   ayarlariUygula(undefined);
   return JSON.parse(JSON.stringify(AYAR));
 }
+
+/** Uçuş önizlemesi: oyundaki otomatik pilot (geçidin ortasında tutar) bölümü uçar; yolu ve sonucu döner.
+ *  Bölümün "uçulabilir" olup olmadığını gösterir (gerçek oyuncu için kolaylık ölçüsü değildir). */
+export function ucusOnizlemesi(ayarlar: Record<string, unknown> | undefined, h: HamBolum, enFazlaSn = 120):
+  { yol: [number, number][]; sonuc: "tamam" | "carpti" | "zaman"; x: number; neden: string; sure: number } {
+  const o = bolumOyunu(ayarlar, h);
+  o.bolumBaslat(o.bolum!);
+  const adim = 1 / 60, yol: [number, number][] = [[o.yarasaX, o.y]];
+  let t = 0, k = 0;
+  while (o.durum === "oyun" && t < enFazlaSn) {
+    let ust = -1e9, alt = 1e9;
+    for (let dx = 0; dx <= 160; dx += 20) { const [u, a] = o.serbestAralik(o.yarasaX + dx); ust = Math.max(ust, u); alt = Math.min(alt, a); }
+    if (o.y > (ust + alt) / 2 + 10 && o.vy > -100) { o.dokun(); o.birak(); }
+    o.adim(adim);
+    t += adim;
+    if (++k % 3 === 0) yol.push([o.yarasaX, o.y]);
+  }
+  yol.push([o.yarasaX, o.y]);
+  return { yol, sonuc: o.durum === "tamam" ? "tamam" : o.durum === "bitti" ? "carpti" : "zaman", x: o.yarasaX, neden: o.carpmaNedeni, sure: o.sure };
+}

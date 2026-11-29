@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   anahtarDegistir, benzersizKimlik, dosyaTuru, esyaCogalt, esyaEkle, esyaUyarilari, haritaKisileri, kimlikGecerli, kimlikYap,
-  gorevEkle, gorevHedefiniYenile, gorevHedefleri, gorevUyarilari, sandikCogalt, sandikEkle, sandikUyarilari,
+  gorevEkle, gorevHedefiniYenile, gorevHedefleri, gorevUyarilari, verAyir, verBirlestir, sandikCogalt, sandikEkle, sandikUyarilari,
   donusGecisi, gecisCiftiEkle, mekanUyarilari, kisiUyarilari, programDuragiEkle, npcCogalt, npcEkle, npcSeridi, npcUyarilari, unrealYoluSorunu, yolOku, yolYaz,
 } from "./icerik";
 import { HARITA_GRUPLARI, OYUNCU_GRUPLARI } from "./sema";
@@ -130,12 +130,38 @@ describe("oyun içeriği yardımcıları", () => {
     expect(h.gorevler[0].adimlar[2].hedef).toBe("kutu");
     expect(h.gorevler[0].adimlar[0].hedef).toBe("yolcu");   // başka türe dokunmaz
     const u = gorevUyarilari(h).map(x => x.yer + ": " + x.metin).join(" | ");
-    expect(u).toMatch(/adım 3: Haritada "kutu" bulunamadı/);
+    expect(u).toMatch(/adım 3: "kutu" bulunamadı/);
     const id = gorevEkle(h);
     expect(id).toBe("gorev");
     h.gorevler[1].adimlar = [{ metin: "", tur: "bitis", hedef: "x" }, { metin: "a", tur: "uc", hedef: "" }];
     const u2 = gorevUyarilari(h).map(x => x.metin).join(" | ");
     expect(u2).toMatch(/Yazısı boş/); expect(u2).toMatch(/hedefi olmaz/); expect(u2).toMatch(/Bilinmeyen tür: uc/);
+  });
+
+  it("görevler sürüm 2: konuş/ver/sahip/yen/diyalog türleri, adet, ödül; katalog ve diyaloglar; kimlik değişince ver/sahip izler", () => {
+    const h: any = structuredClone(ORNEK_ICERIK["haritalar/deneme_yolu.json"]);
+    const tum: any = { "esyalar.json": { esyalar: { odun: { ad: "Odun" }, ekmek: { ad: "Somun ekmek" } } }, "diyaloglar/yolcu.json": { id: "yolcu" }, "diyaloglar/nene.json": { id: "nene" } };
+    const kisi = h.npcler[0].id;
+    expect(gorevHedefleri(h, "sahip", tum).slice(0, 2)).toEqual([["odun", "Odun (odun)"], ["ekmek", "Somun ekmek (ekmek)"]]);
+    expect(gorevHedefleri(h, "diyalog", tum).map(x => x[0])).toContain("nene");
+    h.gorevler = [{ id: "odun", ad: "Odun", baslangic: "diyalog", sirali: true, odul: { altin: 8, esyalar: ["ekmek", "corek"] }, adimlar: [
+      { metin: "Topla", tur: "sahip", hedef: "odun", adet: 3 },
+      { metin: "Götür", tur: "ver", hedef: `${kisi}/odun` },
+      { metin: "Konuş", tur: "konus", hedef: kisi },
+      { metin: "Yen", tur: "yen", hedef: kisi, adet: 0 },
+      { metin: "Ver", tur: "ver", hedef: kisi },
+    ] }];
+    const u = gorevUyarilari(h, tum).map(x => x.yer + ": " + x.metin).join(" | ");
+    expect(u).toMatch(/"corek" eşya kataloğunda/);
+    expect(u).toMatch(/adım 4: Adet 1/);
+    expect(u).toMatch(/adım 5: Kime ve hangi eşyanın/);
+    expect(u).not.toMatch(/adım [123]:/);
+    gorevHedefiniYenile(h, "kisi", kisi, "yeni_kisi");
+    expect(h.gorevler[0].adimlar.map((a: any) => a.hedef)).toEqual(["odun", "yeni_kisi/odun", "yeni_kisi", "yeni_kisi", "yeni_kisi"]);
+    gorevHedefiniYenile(h, "esya", "odun", "kutuk");
+    expect(h.gorevler[0].adimlar[0].hedef).toBe("kutuk");
+    expect(h.gorevler[0].adimlar[1].hedef).toBe("yeni_kisi/kutuk");
+    expect(verAyir("a/b")).toEqual(["a", "b"]); expect(verBirlestir("a", "")).toBe("a");
   });
 
   it("eşya ekler, çoğaltır ve uyarıları bulur", () => {

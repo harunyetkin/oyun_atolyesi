@@ -245,6 +245,7 @@ const dosyaAdi = (yol: string, veri: any) => {
   if (t === "karakter_olusturma") return "Karakter oluşturma";
   if (t === "arayuz") return "Arayüz (menü ve ekran)";
   if (t === "yanki") return "Yankı: ayarlar ve bölümler";
+  if (yol === "esyalar.json") return "Eşya kataloğu";
   return veri?.ad || veri?.id || yol.split("/").pop()!.replace(/\.json$/, "");
 };
 

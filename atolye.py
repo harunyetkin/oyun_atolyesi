@@ -312,13 +312,25 @@ class Api:
         except Exception as e:  # noqa: BLE001 — içerik kaydedildi; yalnız paket yenilenemedi
             return "!Yanki.html yenilenemedi: " + str(e)[:200]
 
-    def yanki_oyna(self):
-        """Tek dosyalık Yanki.html'i varsayılan tarayıcıda açar."""
+    def yanki_oyna(self, bolum=""):
+        """Tek dosyalık Yanki.html'i varsayılan tarayıcıda açar; `bolum` verilirse o bölüm doğrudan başlar (?bolum=).
+        Windows dosya açarken adresin ?… kısmını atabildiği için küçük bir yönlendirme sayfası açılır."""
+        import urllib.parse
         import webbrowser
         html = os.path.join(self._yanki(), "Yanki.html")
         if not os.path.isfile(html):
             return "!Yanki.html bulunamadı"
-        webbrowser.open("file:///" + os.path.abspath(html).replace(os.sep, "/").lstrip("/"))
+        adres = "file:///" + urllib.parse.quote(os.path.abspath(html).replace(os.sep, "/").lstrip("/"), safe="/:")
+        if bolum:
+            if not re.fullmatch(r"[a-z0-9_]+", str(bolum)):
+                return "!geçersiz bölüm kimliği"
+            adres += "?bolum=" + bolum
+        yonlendirme = os.path.join(KOK, "yanki_ac.html")
+        os.makedirs(KOK, exist_ok=True)
+        with open(yonlendirme, "w", encoding="utf-8") as f:
+            f.write('<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=' + adres + '">'
+                    '<a href="' + adres + '">Yankı açılıyor…</a>')
+        webbrowser.open("file:///" + os.path.abspath(yonlendirme).replace(os.sep, "/").lstrip("/"))
         return True
 
 

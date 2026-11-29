@@ -1134,3 +1134,10 @@ export const ORNEK_ICERIK: Record<string, any> = {
 // 2026-11-26: oyuncunun yeni alanları (bankta oturma, omuz kamerası) — oyundaki karakterler.json'dan.
 ORNEK_ICERIK["karakterler.json"].oyuncu.oturma = {"not": "Bankta oturma (Park Life). Oyuncu banka yürür, arkasını döner, geçiş animasyonunun 'oturus' bölümüyle oturur; otururken 'beklemeler' sırayla (rastgele) değişir; kalkarken 'kalkis' bölümü oynar. Süreler saniye. Kişiler de aynı ayarları kullanır; oyuncu oturan biriyle konuşunca 'konusma' oynar. Relax_03/04/05 kolu yandaki arkalığa atıyor (bizim banklarda kolun koyacağı yer yok), bu yüzden listede değil.", "gecis_animasyonu": "/Game/Animasyonlar/Fab/Park/PRK_Bench_Sit_Stand_Sit_01_MH", "oturus_baslangici": 19.6, "oturus_sonu": 22.6, "kalkis_baslangici": 3.6, "kalkis_sonu": 6.0, "yaklasma_hizi": 0.75, "animasyon_oturak_yuksekligi": 42, "kalca_geride": 45, "arkaliktan": 12, "kalca_yuksekligi": 11, "diz_payi": 15, "diz_onde": 44, "el_onde": 38, "beklemeler": ["/Game/Animasyonlar/Fab/Park/PRK_Bench_Sit_Relax_01_MH", "/Game/Animasyonlar/Fab/Park/PRK_Bench_Sit_Relax_02_MH"], "konusma": "/Game/Animasyonlar/Fab/Park/PRK_Bench_Sit_Talk_02_MH"};
 ORNEK_ICERIK["karakterler.json"].oyuncu.kamera.omuz_kaydirma = [40, 10];
+
+// 2026-11-30: eşya kataloğu (esyalar.json; görevlerin "sahip/ver" adımları ve ödülleri için) — oyundakinden kısaltıldı.
+ORNEK_ICERIK["esyalar.json"] = { surum: 1, ekonomi: { baslangic_altin: 60, satis_orani: 0.5 }, esyalar: {
+  ekmek: { ad: "Somun ekmek", aciklama: "Fırından yeni çıkmış, iri bir somun.", fiyat: 2, tur: "yiyecek" },
+  corek: { ad: "Haşhaşlı çörek", aciklama: "Tatlı, yolda yenecek küçük çörek.", fiyat: 3, tur: "yiyecek" },
+  odun: { ad: "Odun", aciklama: "Bir kucak kuru odun.", fiyat: 1, tur: "malzeme" },
+} };

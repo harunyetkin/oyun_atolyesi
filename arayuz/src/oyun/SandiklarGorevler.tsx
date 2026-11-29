@@ -4,10 +4,11 @@ import { useEffect, useRef } from "react";
 import { ArrowDown, ArrowUp, Box, Copy, Flag, Plus, RotateCcw, Trash2 } from "lucide-react";
 import { useOyun } from "./durum";
 import {
-  GOREV_TURLERI, gorevEkle, gorevHedefiniYenile, gorevHedefleri, gorevUyarilari, kimlikGecerli, sandikCogalt, sandikEkle,
+  GOREV_TUR_ACIKLAMASI, GOREV_TURLERI, gorevEkle, gorevHedefiniYenile, gorevHedefleri, gorevUyarilari, kimlikGecerli, katalogEsyalari, sandikCogalt, sandikEkle,
+  verAyir, verBirlestir, verEsyalari,
   sandikUyarilari, type Gorev, type GorevAdimi, type Sandik,
 } from "./icerik";
-import { KimlikGiris, PuanDuzenleyici, SayiAlani, SecimAlani, Uyarilar, VektorAlani, YaziAlani } from "./girisler";
+import { Anahtar, KimlikGiris, PuanDuzenleyici, SayiAlani, SecimAlani, Uyarilar, VektorAlani, YaziAlani } from "./girisler";
 import { Kroki } from "./Kroki";
 
 /** Sandığın içindeki eşyanın bir alanını yazar (icerik yoksa oluşturur). */
@@ -123,14 +124,16 @@ export function SandiklarListesi({ dosya, harita, olcekler }: { dosya: string; h
 export function GorevlerListesi({ dosya, harita }: { dosya: string; harita: any }) {
   const { degistir, sec } = useOyun.getState();
   const { secili, kap } = useSeciliyeKay("data-gorev");
+  const tum = useOyun(o => o.veri);
   const gorevler: Gorev[] = harita?.gorevler || [];
-  const uyarilar = gorevUyarilari(harita);
+  const uyarilar = gorevUyarilari(harita, tum);
+  const katalog = katalogEsyalari(tum);
   const gDegistir = (id: string, fn: (g: Gorev) => void, anahtar?: string) =>
     degistir(dosya, d => { const g = (d.gorevler || []).find((x: Gorev) => x.id === id); if (g) fn(g); }, anahtar);
   const adimDegistir = (id: string, i: number, fn: (a: GorevAdimi) => void) => gDegistir(id, g => { if (g.adimlar?.[i]) fn(g.adimlar[i]); });
   return <>
-    <p className="sayfa-aciklama">Görevler ve adımları. Bir adım, oyuncu o işi yaptığında (biriyle konuşunca, bir eşyayı alınca, bir sandığı açınca,
-      bir kapıdan geçince ya da yolun sonuna varınca) tamamlanır. Hedef “herhangi biri” ise o türden herhangi bir şey yeter.</p>
+    <p className="sayfa-aciklama">Görevler ve adımları. Bir adım, oyuncu o işi yaptığında (biriyle konuşunca, birine eşya verince, çantada yeterince
+      eşya olunca, birini yenince, bir sandığı açınca…) tamamlanır. Hedef “herhangi biri” ise o türden herhangi bir şey yeter. Görev bitince ödül verilir.</p>
     <Uyarilar liste={uyarilar} />
     {!gorevler.length && <div className="bos-durum" style={{ padding: 16 }}>Bu haritada görev yok. Aşağıdan ekleyebilirsin.</div>}
     <div className="kartlar" ref={kap}>
@@ -155,10 +158,32 @@ export function GorevlerListesi({ dosya, harita }: { dosya: string; harita: any 
             <YaziAlani deger={g.ad} testId={"gorev-ad-" + g.id} degisti={v => gDegistir(g.id, x => { x.ad = v; })} />
             <label>Açıklama</label>
             <YaziAlani deger={g.aciklama} cokSatir ipucu="Görev listesinde görünen kısa açıklama" degisti={v => gDegistir(g.id, x => { x.aciklama = v; })} />
+            <label title="Otomatik: oyun başında görev günlüğünde. Diyalogla: bir kişi konuşmada görevi verene kadar gizli.">Başlangıç</label>
+            <SecimAlani deger={g.baslangic} secenekler={[["otomatik", "Oyun başında (otomatik)"], ["diyalog", "Bir kişi verince (diyalogla)"]]} varsayilan="(oyunun varsayılanı)"
+              testId={"gorev-baslangic-" + g.id} degisti={v => gDegistir(g.id, x => { if (v) x.baslangic = v as Gorev["baslangic"]; else delete x.baslangic; })} />
+            <label title="Açıksa adımlar sırayla ilerler; görev günlüğünde sıradaki adımdan sonrakiler gizli kalır.">Sıralı</label>
+            <Anahtar alan={{ tur: "anahtar", ad: "", acik: "Adımlar sırayla", kapali: "Adımlar herhangi bir sırayla", mantik: true }} deger={g.sirali}
+              testId={"gorev-sirali-" + g.id} degisti={v => gDegistir(g.id, x => { x.sirali = !!v; })} />
+            <label title="Görev bitince verilen altın ve eşyalar">Ödül</label>
+            <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+              <SayiAlani alan={{ tur: "sayi", ad: "", birim: "altın", min: 0, adim: 1 }} deger={g.odul?.altin} ipucu="0" testId={"gorev-odul-altin-" + g.id}
+                degisti={v => gDegistir(g.id, x => { x.odul = { ...(x.odul || {}) }; if (v) x.odul.altin = Math.round(v); else delete x.odul.altin; })} />
+              {(g.odul?.esyalar || []).map((e, k) => (
+                <div key={k} className="puan-satiri">
+                  <div style={{ flex: 1 }}><SecimAlani deger={e} secenekler={katalog.length ? katalog : [[e, e]]} testId={`gorev-odul-esya-${g.id}-${k}`}
+                    degisti={v => gDegistir(g.id, x => { if (v) x.odul!.esyalar![k] = v; })} /></div>
+                  <button className="ikon-dugme" title="Kaldır" onClick={() => gDegistir(g.id, x => { x.odul!.esyalar!.splice(k, 1); })}><Trash2 size={13} /></button>
+                </div>
+              ))}
+              <button className="dugme hayalet" style={{ alignSelf: "flex-start" }} disabled={!katalog.length} data-testid={"gorev-odul-esya-ekle-" + g.id}
+                title={katalog.length ? "" : "Eşya kataloğu (esyalar.json) yok"}
+                onClick={() => gDegistir(g.id, x => { x.odul = { ...(x.odul || {}) }; (x.odul.esyalar ||= []).push(katalog[0][0]); })}><Plus size={13} /> Ödül eşyası</button>
+            </div>
             <label>Adımlar</label>
             <div className="gorev-adimlari" data-testid={"gorev-adimlar-" + g.id}>
               {(g.adimlar || []).map((a, i) => {
-                const hedefler = gorevHedefleri(harita, a.tur);
+                const hedefler = gorevHedefleri(harita, a.tur, tum);
+                const [verKisi, verEsya] = verAyir(a.hedef);
                 return (
                   <div key={i} className="gorev-adimi">
                     <span className="adim-no">{i + 1}</span>
@@ -166,15 +191,24 @@ export function GorevlerListesi({ dosya, harita }: { dosya: string; harita: any 
                       <YaziAlani deger={a.metin} ipucu="Oyuncunun gördüğü yazı, ör. Kuyu bilgesiyle konuş" testId={`gorev-adim-metin-${g.id}-${i}`}
                         degisti={v => adimDegistir(g.id, i, x => { x.metin = v; })} />
                     </div>
-                    <div style={{ flex: 1.3, minWidth: 160 }}>
+                    <div style={{ flex: 1.3, minWidth: 160 }} title={GOREV_TUR_ACIKLAMASI[a.tur] || ""}>
                       <SecimAlani deger={a.tur} secenekler={GOREV_TURLERI} testId={`gorev-adim-tur-${g.id}-${i}`}
-                        degisti={v => adimDegistir(g.id, i, x => { x.tur = v || "diyalog"; x.hedef = ""; })} />
+                        degisti={v => adimDegistir(g.id, i, x => { x.tur = v || "konus"; x.hedef = ""; })} />
                     </div>
-                    <div style={{ flex: 1.3, minWidth: 160 }}>
+                    <div style={{ flex: 1.3, minWidth: 160, display: "flex", gap: 4 }}>
                       {a.tur === "bitis" ? <span className="cok-soluk">—</span>
-                        : <SecimAlani deger={a.hedef} secenekler={hedefler} varsayilan="(herhangi biri)" testId={`gorev-adim-hedef-${g.id}-${i}`}
-                          degisti={v => adimDegistir(g.id, i, x => { x.hedef = v ?? ""; })} />}
+                        : a.tur === "ver" ? <>
+                          <div style={{ flex: 1 }}><SecimAlani deger={verKisi} secenekler={hedefler} varsayilan="(kime)" testId={`gorev-adim-hedef-${g.id}-${i}`}
+                            degisti={v => adimDegistir(g.id, i, x => { x.hedef = verBirlestir(v ?? "", verAyir(x.hedef)[1]); })} /></div>
+                          <div style={{ flex: 1 }}><SecimAlani deger={verEsya} secenekler={verEsyalari(harita, tum)} varsayilan="(ne)" testId={`gorev-adim-esya-${g.id}-${i}`}
+                            degisti={v => adimDegistir(g.id, i, x => { x.hedef = verBirlestir(verAyir(x.hedef)[0], v ?? ""); })} /></div>
+                        </>
+                        : <div style={{ flex: 1 }}><SecimAlani deger={a.hedef} secenekler={hedefler} varsayilan="(herhangi biri)" testId={`gorev-adim-hedef-${g.id}-${i}`}
+                          degisti={v => adimDegistir(g.id, i, x => { x.hedef = v ?? ""; })} /></div>}
                     </div>
+                    {a.tur !== "bitis" && <div style={{ flex: "none" }} title="Kaç kez (sahip: çantada kaç tane)">
+                      <SayiAlani alan={{ tur: "sayi", ad: "", birim: "adet", min: 1, adim: 1 }} deger={a.adet} ipucu="1" testId={`gorev-adim-adet-${g.id}-${i}`}
+                        degisti={v => adimDegistir(g.id, i, x => { if (v && v > 1) x.adet = Math.round(v); else delete x.adet; })} /></div>}
                     <button className="ikon-dugme" title="Yukarı" disabled={i === 0} data-testid={`gorev-adim-yukari-${g.id}-${i}`}
                       onClick={() => gDegistir(g.id, x => { [x.adimlar[i - 1], x.adimlar[i]] = [x.adimlar[i], x.adimlar[i - 1]]; })}><ArrowUp size={13} /></button>
                     <button className="ikon-dugme" title="Aşağı" disabled={i === g.adimlar.length - 1}
@@ -185,7 +219,7 @@ export function GorevlerListesi({ dosya, harita }: { dosya: string; harita: any 
                 );
               })}
               <button className="dugme hayalet" style={{ alignSelf: "flex-start" }} data-testid={`gorev-adim-ekle-${g.id}`}
-                onClick={() => gDegistir(g.id, x => { (x.adimlar ||= []).push({ metin: "", tur: "diyalog", hedef: "" }); })}><Plus size={13} /> Adım ekle</button>
+                onClick={() => gDegistir(g.id, x => { (x.adimlar ||= []).push({ metin: "", tur: "konus", hedef: "" }); })}><Plus size={13} /> Adım ekle</button>
             </div>
           </div>
         </div>

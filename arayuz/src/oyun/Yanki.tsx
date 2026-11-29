@@ -5,7 +5,7 @@
 // Mağara ve geçit hesapları Yankı'nın kendi kodundan gelir (yankiIcerik.ts): burada görünen oyundakiyle aynıdır.
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
-  ArrowDown, ArrowUp, Copy, Hand, Maximize2, Minus, MousePointer2, Plus, Trash2, Triangle, Bug, Droplet, Spline, AlertTriangle, Play, Settings2, Layers,
+  ArrowDown, ArrowUp, Copy, Hand, Route, PlayCircle, Maximize2, Minus, MousePointer2, Plus, Trash2, Triangle, Bug, Droplet, Spline, AlertTriangle, Play, Settings2, Layers,
 } from "lucide-react";
 import { useOyun } from "./durum";
 import { GrupKarti } from "./GrupKarti";
@@ -14,7 +14,7 @@ import { YANKI_GRUPLARI, tanimliYollar } from "./sema";
 import { kimlikGecerli } from "./icerik";
 import { yankiOyna } from "./ac";
 import {
-  bolumCogalt, bolumDenetimi, bolumEkle, bolumOyunu, H, nesneY, noktaEkle, noktalaraCevir, sivriIcinYer, type HamBolum,
+  bolumCogalt, bolumDenetimi, bolumEkle, bolumOyunu, H, nesneY, noktaEkle, noktalaraCevir, sivriIcinYer, ucusOnizlemesi, type HamBolum,
 } from "./yankiIcerik";
 
 type Arac = "sec" | "sarkit" | "dikit" | "ag" | "damla" | "bocek" | "nokta";
@@ -110,6 +110,7 @@ function BolumDuzenleyici({ dosya, ayarlar, b, bd, idDegisti, digerIdler }: {
   const [genislik, setGenislik] = useState(0);   // 0 = henüz ayarlanmadı (ilk ölçümde 1:1)
   const [arac, setArac] = useState<Arac>("sec");
   const [secili, setSecili] = useState<SeciliNesne>(null);
+  const [onizleme, setOnizleme] = useState(false);
   const surukle = useRef<{ tur: "kaydir"; cx: number; x0: number } | { tur: "nesne"; s: SeciliNesne; uc?: boolean } | null>(null);
 
   useEffect(() => {
@@ -124,6 +125,7 @@ function BolumDuzenleyici({ dosya, ayarlar, b, bd, idDegisti, digerIdler }: {
 
   const o = useMemo(() => bolumOyunu(ayarlar, b), [ayarlar, b]);
   const den = useMemo(() => bolumDenetimi(ayarlar, b), [ayarlar, b]);
+  const ucus = useMemo(() => (onizleme ? ucusOnizlemesi(ayarlar, b) : null), [onizleme, ayarlar, b]);
 
   // görünen aralıkta duvarı örnekle (taş dolgusu)
   const { ustYol, altYol } = useMemo(() => {
@@ -232,6 +234,20 @@ function BolumDuzenleyici({ dosya, ayarlar, b, bd, idDegisti, digerIdler }: {
     setSecili(null);
   };
 
+  // Delete / Backspace: seçili nesneyi sil (yazı kutusundayken değil)
+  useEffect(() => {
+    const dinle = (e: KeyboardEvent) => {
+      if (e.key !== "Delete" && e.key !== "Backspace") return;
+      const hedef = e.target as HTMLElement;
+      if (["INPUT", "TEXTAREA", "SELECT"].includes(hedef?.tagName)) return;
+      if (!secili || secili.tur === "cikis") return;
+      e.preventDefault();
+      sil();
+    };
+    window.addEventListener("keydown", dinle);
+    return () => window.removeEventListener("keydown", dinle);
+  });
+
   // ekran pikseline göre sabit boyutlu işaretler (görünüm yatayda sıkışsa da)
   const isaret = (x: number, y: number, r: number) => ({ cx: x, cy: y, rx: r * sx, ry: r * sy });
   const sk = anahtarYap(secili);
@@ -252,7 +268,13 @@ function BolumDuzenleyici({ dosya, ayarlar, b, bd, idDegisti, digerIdler }: {
         <button className="ikon-dugme" title="Gerçek oran (ekrandaki gibi)" onClick={() => setGenislik(0)}><Hand size={14} /></button>
         <span className="soluk" style={{ fontSize: 12, marginLeft: 6 }}>
           {arac === "sec" ? "Sürükle: taşı · boş yer: kaydır · tekerlek: yakınlaş" : "Mağaraya tıkla: koy"}</span>
+        <span className="ayirici" />
+        <button className={"ikon-dugme" + (onizleme ? " aktif" : "")} title="Uçuş önizlemesi: otomatik pilotun yolu (bölüm uçulabilir mi?)"
+          data-testid="yanki-onizleme" onClick={() => setOnizleme(!onizleme)}><Route size={14} /></button>
+        <button className="ikon-dugme" title="Bu bölümü oyna (kaydedilmiş hâli)" data-testid="yanki-bolumu-oyna" onClick={() => void yankiOyna(b.id)}><PlayCircle size={14} /></button>
         <span style={{ marginLeft: "auto" }} />
+        {ucus && <span className={ucus.sonuc === "tamam" ? "soluk" : "alan-uyari"} style={{ fontSize: 12, marginRight: 8 }} data-testid="yanki-onizleme-sonuc">
+          {ucus.sonuc === "tamam" ? `Pilot bitirdi (${ucus.sure.toFixed(1)} sn)` : ucus.sonuc === "carpti" ? `Pilot ${Math.round(ucus.x)}'de çarptı: ${ucus.neden}` : "Pilot süre içinde bitiremedi"}</span>}
         {den.darAraliklar.length > 0
           ? <span className="alan-uyari" data-testid="yanki-dar-uyari"><AlertTriangle size={12} /> {den.darAraliklar.length} dar yer (en dar {Math.round(den.enDar)})</span>
           : <span className="soluk" style={{ fontSize: 12 }} data-testid="yanki-gecit-tamam">Her yerden geçilebilir (en dar {Math.round(den.enDar)})</span>}
@@ -268,6 +290,10 @@ function BolumDuzenleyici({ dosya, ayarlar, b, bd, idDegisti, digerIdler }: {
           <rect key={k} x={a - 8} y={0} width={Math.max(z - a + 16, 14 * sx)} height={H} fill="rgba(240,70,70,.28)" stroke="#f04646"
             strokeDasharray="4 4" {...cizgi} pointerEvents="none" data-testid="yanki-dar" />
         ))}
+        {/* uçuş önizlemesi: otomatik pilotun yolu */}
+        {ucus && <polyline points={ucus.yol.map(([x, y]) => `${x},${y}`).join(" ")} fill="none" stroke={ucus.sonuc === "tamam" ? "#7fd3ff" : "#ff9a7a"}
+          strokeWidth={2} strokeDasharray="5 4" {...cizgi} pointerEvents="none" data-testid="yanki-onizleme-yol" />}
+        {ucus && ucus.sonuc === "carpti" && <ellipse {...isaret(ucus.x, ucus.yol[ucus.yol.length - 1][1], 9)} fill="none" stroke="#ff6a4a" strokeWidth={2} {...cizgi} pointerEvents="none" />}
         {/* başlangıç ve çıkış */}
         <line x1={0} y1={0} x2={0} y2={H} stroke="#8aa0c8" strokeDasharray="6 6" {...cizgi} pointerEvents="none" />
         <g onPointerDown={nesneBas({ tur: "cikis" })} style={{ cursor: "ew-resize" }} data-testid="yanki-cikis">

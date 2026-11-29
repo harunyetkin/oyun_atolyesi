@@ -32,8 +32,8 @@ export interface Depo {
   yanki_oku(): Promise<any>;
   /** Yazar; Yanki.html ve oyun/icerik.json da yenilenir. Dönüş: true ya da "!açıklama" (içerik yine kaydedilir). */
   yanki_yaz(veri: any): Promise<true | string>;
-  /** Tek dosyalık Yanki.html'i tarayıcıda açar. Dönüş: true ya da "!açıklama". */
-  yanki_oyna(): Promise<true | string>;
+  /** Tek dosyalık Yanki.html'i tarayıcıda açar (`bolum` verilirse o bölüm doğrudan başlar). Dönüş: true ya da "!açıklama". */
+  yanki_oyna(bolum?: string): Promise<true | string>;
 }
 
 function bellekDepo(): Depo {
@@ -71,7 +71,7 @@ function bellekDepo(): Depo {
     async yanki_klasoru_sec() { return "(test) oyun_atolyesi/yanki"; },
     async yanki_oku() { return JSON.parse(yanki); },
     async yanki_yaz(veri) { yanki = JSON.stringify(veri); return true; },
-    async yanki_oyna() { (window as any).__yankiOynandi = ((window as any).__yankiOynandi || 0) + 1; return true; },
+    async yanki_oyna(bolum) { (window as any).__yankiOynandi = ((window as any).__yankiOynandi || 0) + 1; (window as any).__yankiBolum = bolum || ""; return true; },
   };
 }
 

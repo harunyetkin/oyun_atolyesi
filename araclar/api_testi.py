@@ -98,5 +98,12 @@ with tempfile.TemporaryDirectory() as tmp:
     assert a.yanki_klasoru() == ""
     atolye.ayar_yaz("yanki_klasoru", yk)
     assert a.yanki_klasoru() == yk
+    acilan = []
+    import webbrowser
+    webbrowser.open = lambda u: acilan.append(u)
+    assert a.yanki_oyna("ilk_ucus") is True and len(acilan) == 1
+    yon = open(os.path.join(tmp, "yanki_ac.html"), encoding="utf-8").read()
+    assert "Yanki.html?bolum=ilk_ucus" in yon, yon
+    assert str(a.yanki_oyna("../kotu")).startswith("!")
     print("yankı:", len(v["bolumler"]), "bölüm, Yanki.html", len(html) // 1024, "KB")
 print("API TESTI TAMAM")

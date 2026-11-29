@@ -613,7 +613,25 @@ Açılabilir sandıklar. Açınca içindeki eşya çantaya girer.
 | Alan | Ne işe yarar |
 |---|---|
 | **Kimlik**, **Ad**, **Açıklama** | Değişmeyen ad; görev listesinde görünen ad ve kısa açıklama. |
-| **Adımlar** | Sırayla yapılacak işler. Her adımın **türü** (Biriyle konuş, Eşya al, Sandık aç, Kapı seç, Yolun sonuna var), **hedefi** (hangi kişi/eşya/sandık/kapı; boşsa o türden herhangi biri) ve oyuncunun gördüğü **yazısı** vardır. Oklarla sırası değişir. Oyuncu işi yapınca adım tamamlanır, sıradaki görünür. |
+| **Başlangıç** | **Oyun başında (otomatik)**: görev en baştan görev günlüğündedir. **Bir kişi verince (diyalogla)**: bir kişi konuşmada görevi verene kadar gizli kalır. |
+| **Sıralı** | Açıksa adımlar sırayla ilerler; günlükte sıradaki adımdan sonrakiler gizlidir. |
+| **Ödül** | Görev bitince verilen **altın** ve **eşyalar** (eşya kataloğundan, esyalar.json). Ekranda "Görev tamamlandı: … (+8 altın, Somun ekmek)" yazar. |
+| **Adımlar** | Her adımın oyuncunun gördüğü **yazısı**, **türü**, **hedefi** ve **adedi** vardır; oklarla sıralanır. |
+
+Adım türleri:
+
+| Tür | Hedef | Ne zaman tamamlanır |
+|---|---|---|
+| **Biriyle konuş** | kişi | Oyuncu o kişiyle konuşunca. |
+| **Birine eşya ver** | kişi + eşya | O kişiye o eşyayı (adet kadar) verince; eşya çantadan çıkar. |
+| **Çantada eşya biriktir** | eşya | Çantada o eşyadan adet kadar olunca (topladıkça sayılır). |
+| **Birini yen** | kişi | O kişiyi dövüşte yenince. |
+| **Bir konuşmayı yap (diyalog)** | diyalog | O konuşma (diyalog dosyası) yapılınca. |
+| **Yerden eşya al** | haritadaki eşya | O eşya yerden alınınca. |
+| **Sandık aç** / **Kapı seç** | sandık / kapı | O sandık açılınca / o kapı seçilince. |
+| **Yolun sonuna var** | — | Bitiş kemerine varınca. |
+
+**Adet** (varsayılan 1): o işin kaç kez olacağı (örneğin "3 odun topla"). Hedef "herhangi biri" ise o türden herhangi bir şey yeter.
 
 ## 6. Harita → Mekânlar
 
@@ -663,7 +681,11 @@ x yol boyunca, 0 başlangıç.
 | **Ateş böceği** | Toplanınca puan. **Yer (x)**, **Yükseklik (y)** (boşsa geçidin ortası). |
 | **Kırmızı bölge** | Sivriler dahil geçidin 150 birimden dar olduğu yer: yarasa buradan geçemez. Üstte "Her yerden geçilebilir" yazmalı. |
 
-Bölüm listesinde oklarla sıralanır (oyunun menüsündeki sıra), çoğaltılır, silinir. **Oyna** kaydedilmiş Yanki.html'i tarayıcıda açar.
+Bölüm listesinde oklarla sıralanır (oyunun menüsündeki sıra), çoğaltılır, silinir. **Oyna** kaydedilmiş Yanki.html'i tarayıcıda açar;
+düzenleyicideki ▷ düğmesi **seçili bölümü doğrudan** açar. Seçili nesne **Delete** tuşuyla da silinir.
+
+**Uçuş önizlemesi** (yol simgesi): oyundaki otomatik pilot bölümü uçar ve yolunu kesik çizgiyle çizer; sağ üstte "Pilot bitirdi (16,5 sn)"
+ya da "Pilot …'de çarptı" yazar. Pilot geçidin ortasından gider: bitiremiyorsa bölüm büyük olasılıkla çok zordur ya da geçilmezdir.
 
 ## 10. Kroki (haritanın kuşbakışı çizimi)
 

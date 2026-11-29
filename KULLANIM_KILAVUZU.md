@@ -458,7 +458,12 @@ kişileri görmek için “hepsini sığdır”a bas.
   boş bırakılırsa oyunun hazır sandığı kullanılır).
 - Sandığın kimliğini değiştirirsen o sandığı hedef alan görev adımları da yeni kimliğe geçer. Çoğalt, Sil ve **+ Sandık ekle** düğmeleri var.
 
-**Harita → Görevler sekmesi.** Görevler ve adımları.
+**Harita → Görevler sekmesi.** Görevler ve adımları (oyunun görev biçimi sürüm 2).
+- Her görevde **Başlangıç** (oyun başında ya da bir kişi konuşmada verince), **Sıralı** (adımlar sırayla), **Ödül** (altın ve eşya kataloğundan eşyalar).
+- Adım türleri: **Biriyle konuş**, **Birine eşya ver** (iki seçim: kime ve ne), **Çantada eşya biriktir**, **Birini yen**, **Bir konuşmayı yap**,
+  **Yerden eşya al**, **Sandık aç**, **Kapı seç**, **Yolun sonuna var**. Her adımın **adet** kutusu var (ör. 3 odun). Türün üstüne gelince ne zaman
+  tamamlandığı yazar. Ayrıntı: ALAN_REHBERI.md, bölüm 5.
+- Bir kişinin ya da eşyanın kimliği değişince görev adımları (verme adımının iki parçası dahil) yeni kimliği izler.
 
 ![Oyun içeriği: görevler](kilavuz/oyun_gorevler.png)
 
@@ -506,6 +511,8 @@ Ekran Oyun içeriğiyle aynıdır: solda tek dosya (**Yankı: ayarlar ve bölüm
     **Ateş böceği**, **Duvar noktası** (+). Bir araç seçip mağaraya tıklayınca o şey oraya konur ve seçili olur.
   - Duvarın kareleri tavanı ve tabanı taşır; sarkıt/dikitin ucundaki beyaz nokta boyunu değiştirir; yeşil kesik çizgi bölümün sonudur.
   - **Kırmızı bölge**: yarasanın geçemeyeceği kadar dar yer (sağ üstte sayısı yazar). Her yer geçilebilirse "Her yerden geçilebilir".
+  - Araç çubuğunun sağında **uçuş önizlemesi** (otomatik pilotun yolu; "Pilot bitirdi" ya da "…'de çarptı") ve ▷ **bu bölümü oyna**
+    (kaydedilmiş oyunu bu bölümle açar). Seçili nesne **Delete** tuşuyla silinir.
   - Altta **Bölüm** kartı (ad, kimlik, açıklama, uzunluk, duvar türü; tohumlu duvarı "Noktalara çevir") ve **Seçili** kartı (seçili
     nesnenin sayıları, çöp kutusuyla silme). Kaydırıcı bölüm boyunca gezdirir; ⤢ bütün bölümü, ✋ gerçek oranı gösterir.
 - **Ayarlar sekmesi:** uçuş, yankı, ateş böcekleri, ağ ve damla, sonsuz mağara kartları; her kutunun altında ne işe yaradığı yazar.
@@ -533,6 +540,7 @@ Her satır bir çalışma oturumudur; ayrıntılar GUNLUK.md'de.
 | 2026-11-25 | Alan rehberi | **ALAN_REHBERI.md**: Oyun içeriğindeki her kutunun ne işe yaradığı; açıklaması eksik 129 alana açıklama yazıldı (araçta kutunun altında görünür). Rehberin form tabloları araçtan otomatik üretilir, testi eskiyince uyarır. |
 | 2026-11-26 gece | **v0.9** — Arayüz ve oyuncunun yeni ayarları | **Genel → Arayüz** (`arayuz.json`): menü renkleri (boş = oyunun rengi, saydamlık kaydırıcısı), yazı tipleri, logo, menü müziği, ana menü ışığı, **Yapımcılar ekranı** düzenleyicisi. Oyuncuya **Bankta oturma** kartı (bekleme hareketleri listesi), omuz kamerası, tekme mesafeleri/anları, vuruşların en uzak anları, sandık açma ve yerden alma ayarları, 16 yeni animasyon yolu; 59 yeni alan adlı ve açıklamalı. Oyunun notları kartın üstünde. |
 | 2026-11-28 gece | **v0.10** — Yankı düzenleyicisi | Başlangıçta **Yankı'yı düzenle**: Yankı'nın ayarları (5 kart) ve **bölümler**: liste + yandan görünüşlü düzenleyici (duvar noktaları, sarkıt/dikit, ağ, damla, ateş böceği; tıkla-koy, sürükle, uçtan boy), **dar yer** uyarısı, tohumlu duvarı noktalara çevirme; kayıtta Yanki.html yenilenir, **Oyna** ile açılır. |
+| 2026-11-30 gece | **v0.11** — Görevler sürüm 2, Yankı önizlemesi | Görevlerde oyunun yeni biçimi: başlangıç, sıralı, ödül (altın + eşyalar), yeni adım türleri (konuş, ver, biriktir, yen, diyalog) ve adet; eşya kataloğu sol listede. Yankı düzenleyicisinde **uçuş önizlemesi**, **bu bölümü oyna** ve Delete ile silme. |
 
 **Sıradaki adımlar:** Aşama 2 — 3D görünüm (3D Harita sekmesi, yörünge kamerası, glTF modeller,
 taşı/döndür/ölçekle tutamaçları, ışık ve gökyüzü önizlemesi).
