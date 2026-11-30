@@ -3,7 +3,7 @@ import "./stil.css";
 import { AYAR, H, Oyun, type Bolum } from "./oyun/dunya";
 import { icerigiUygula, type Icerik } from "./oyun/icerik";
 import { ciz } from "./ciz";
-import { olayiCal, sesDuzeyi, sesiAc, sessizMi, sessizYap } from "./ses";
+import { arkaPlan, muzikDuzeyiAyarla, muzikDurumu, muzikNesnesi, olayiCal, sesDuzeyi, sesiAc, sessizMi, sessizYap } from "./ses";
 import { HASSASIYET_CARPANI, tercihleriOku, tercihleriYaz, type Tercihler } from "./tercihler";
 import { ogreticiBaslat, ogreticiIlerle, OGRETICI_BITTI, type Ogretici } from "./ogretici";
 
@@ -28,6 +28,7 @@ const tercih: Tercihler = tercihleriOku();
 function tercihleriUygula() {
   sessizYap(tercih.sessiz);
   sesDuzeyi(tercih.ses);
+  muzikDuzeyiAyarla(tercih.muzik);
   oyun.esikCarpani = HASSASIYET_CARPANI[tercih.hassasiyet];
   document.body.classList.toggle("sol-el", tercih.el === "sol");
 }
@@ -150,12 +151,16 @@ function menuyuKur() {
 const ayarlarDugmesi = document.getElementById("ayarlar-dugmesi") as HTMLButtonElement;
 const ayarlarPaneli = document.getElementById("ayarlar-paneli") as HTMLDivElement;
 const sesKaydirici = document.getElementById("ses-duzeyi") as HTMLInputElement;
+const muzikKaydirici = document.getElementById("muzik-duzeyi") as HTMLInputElement;
+const muzikDegeri = document.getElementById("muzik-degeri") as HTMLSpanElement;
 const sesDegeri = document.getElementById("ses-degeri") as HTMLSpanElement;
 const titresimKutusu = document.getElementById("titresim") as HTMLInputElement;
 for (const el of [ayarlarDugmesi, ayarlarPaneli]) el.addEventListener("pointerdown", e => e.stopPropagation());
 function ayarlariGoster() {
   sesKaydirici.value = String(Math.round(tercih.ses * 100));
   sesDegeri.textContent = `%${sesKaydirici.value}`;
+  muzikKaydirici.value = String(Math.round(tercih.muzik * 100));
+  muzikDegeri.textContent = `%${muzikKaydirici.value}`;
   titresimKutusu.checked = tercih.titresim;
   for (const [kap, deger] of [["hassasiyet", tercih.hassasiyet], ["el", tercih.el]] as const)
     document.querySelectorAll<HTMLButtonElement>(`#${kap} button`).forEach(b => b.classList.toggle("secili", b.dataset.deger === deger));
@@ -168,6 +173,12 @@ ayarlarDugmesi.addEventListener("click", ayarlariAc);
 sesKaydirici.addEventListener("input", () => {
   tercih.ses = Number(sesKaydirici.value) / 100;
   if (tercih.ses > 0 && tercih.sessiz) tercih.sessiz = false;   // düzeyi açan sesi duymak ister
+  degisti();
+});
+muzikKaydirici.addEventListener("input", () => {
+  tercih.muzik = Number(muzikKaydirici.value) / 100;
+  if (tercih.muzik > 0 && tercih.sessiz) tercih.sessiz = false;
+  sesiAc();
   degisti();
 });
 sesKaydirici.addEventListener("change", () => { sesiAc(); olayiCal("bocek"); });   // örnek ses
@@ -241,6 +252,7 @@ function kare(simdi: number) {
     while (birikim >= ADIM) { oyun.adim(ADIM); birikim -= ADIM; }
     olaylariIsle(dt);
   }
+  muzikDurumu(oyun.durum === "oyun" && !oyun.duraklatildi ? "oyun" : oyun.duraklatildi ? "durakli" : "menu");
   ciz(c, oyun, olcek, ox, oy, durum);
   dugmeleriGuncelle();
   requestAnimationFrame(kare);
@@ -250,6 +262,7 @@ requestAnimationFrame(kare);
 document.addEventListener("visibilitychange", () => {
   duraklatildi = document.hidden;
   onceki = performance.now();
+  arkaPlan(document.hidden);   // müzik arka planda çalmaya devam etmesin
   if (document.hidden) { oyun.birak(); oyun.duraklat(); }   // dönünce "devam etmek için dokun" ekranı
 });
 
@@ -258,6 +271,7 @@ document.addEventListener("visibilitychange", () => {
 (window as any).__bolumler = () => bolumler;
 (window as any).__durum = durum;
 (window as any).__tercih = tercih;
+(window as any).__muzik = muzikNesnesi;
 void icerigiYukle();
 (window as any).__cizim = () => ({ olcek, ox, oy, W: oyun.W, tw: tuval.width, th: tuval.height });
 

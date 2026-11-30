@@ -26,7 +26,7 @@ body.sol-el #duraklat, body.sol-el #ayarlar-dugmesi { left: auto; right: calc(en
 #ayarlar-paneli .satir.anahtar { flex-direction: row; justify-content: space-between; align-items: center; }
 #ayarlar-paneli input[type=range] { width: 100%; accent-color: #9a86e8; }
 #ayarlar-paneli input[type=checkbox] { width: 24px; height: 24px; accent-color: #9a86e8; }
-#ayarlar-paneli #ses-degeri { color: #b7aed0; font-size: 14px; }
+#ayarlar-paneli #ses-degeri, #ayarlar-paneli #muzik-degeri { color: #b7aed0; font-size: 14px; }
 #ayarlar-paneli .secenekler { display: flex; gap: 6px; }
 #ayarlar-paneli .secenekler button { flex: 1; padding: 9px 6px; border-radius: 10px; border: 1px solid rgba(200,185,255,.3);
   background: rgba(30,24,48,.9); color: #ece8f7; font: 600 15px system-ui, sans-serif; cursor: pointer; }

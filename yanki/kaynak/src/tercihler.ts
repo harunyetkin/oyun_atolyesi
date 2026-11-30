@@ -5,6 +5,8 @@ export type Hassasiyet = "kisa" | "normal" | "uzun";
 export interface Tercihler {
   /** Ses efektlerinin düzeyi (0–1). */
   ses: number;
+  /** Mağara müziğinin düzeyi (0–1). */
+  muzik: number;
   /** Sesi tamamamen kapat (sağ üstteki düğme). */
   sessiz: boolean;
   titresim: boolean;
@@ -15,7 +17,7 @@ export interface Tercihler {
   ogreticiGoruldu: boolean;
 }
 
-export const VARSAYILAN_TERCIH: Tercihler = { ses: 0.8, sessiz: false, titresim: true, hassasiyet: "normal", el: "sag", ogreticiGoruldu: false };
+export const VARSAYILAN_TERCIH: Tercihler = { ses: 0.8, muzik: 0.5, sessiz: false, titresim: true, hassasiyet: "normal", el: "sag", ogreticiGoruldu: false };
 
 /** Basılı tutma süresinin çarpanı (oyunun büyük yankı eşiğiyle çarpılır). */
 export const HASSASIYET_CARPANI: Record<Hassasiyet, number> = { kisa: 0.65, normal: 1, uzun: 1.6 };
@@ -29,6 +31,7 @@ export function tercihleriCoz(metin: string | null, eskiSessiz: string | null = 
   try { h = metin ? JSON.parse(metin) : null; } catch { h = null; }
   if (!h || typeof h !== "object") return t;
   if (typeof h.ses === "number" && h.ses >= 0 && h.ses <= 1) t.ses = h.ses;
+  if (typeof h.muzik === "number" && h.muzik >= 0 && h.muzik <= 1) t.muzik = h.muzik;
   if (typeof h.sessiz === "boolean") t.sessiz = h.sessiz;
   if (typeof h.titresim === "boolean") t.titresim = h.titresim;
   if (h.hassasiyet in HASSASIYET_CARPANI) t.hassasiyet = h.hassasiyet;

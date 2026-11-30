@@ -22,7 +22,7 @@ Google Play / App Store'a gönderilmez (hesaplar henüz açılmadı; açmak ve �
 - [ ] **Gizlilik politikası sayfası** (oyun veri toplamaz; GitHub Pages'te tek sayfa) ve mağaza açıklama metinleri (TR + EN).
 - [ ] **İlerleme kaydı:** açılan bölümler, en iyi süre/skor, toplam ateş böceği; uygulama silinmedikçe kalır.
 - [ ] **Başarımlar** (ör. "ilk 1000 birim", "hiç büyük yankı kullanmadan 2000") ve istatistik ekranı.
-- [ ] **Müzik:** kodla üretilen sakin mağara ambiyansı, bölüme göre değişen; ayarlar ekranına ayrı müzik düzeyi.
+- [ ] Müzik, ikinci adım: bölüme / dünyaya göre değişen müzik (Mor/Buz/Lav kararıyla birlikte), bölüm sonunda kısa melodi geçişi.
 - [ ] **Dil seçeneği:** Türkçe + İngilizce (yazılar tek dosyada).
 - [ ] **Erişilebilirlik:** renk körlüğüne uygun renkler, büyük yazı seçeneği, titreşimle yankı ipucu.
 - [ ] **Pil ve hız:** düşük güç kipi (30 kare/sn), eski telefonlarda otomatik düşük kalite; kare süresi ölçümü testte.
@@ -36,6 +36,9 @@ Google Play / App Store'a gönderilmez (hesaplar henüz açılmadı; açmak ve �
 - [ ] Yatay ekranda menü yazılarının yerleşimi
 
 ## Tamamlandı
+- [x] 2026-12-01 (gece) — **Mağara müziği:** kodla üretilen (dosyasız) sakin müzik: derinden uğultu, la minör çevresinde yavaş akorlar,
+      yankılı su damlası notaları; oyunda biraz daha canlı, menüde ve duraklatınca kısık; uygulama arka plana geçince susar.
+      Ayarlara ayrı **Müzik** düzeyi (efektlerden bağımsız; saklanır). Testler: 37 birim + 89 oynanış.
 - [x] 2026-11-29 (gece) — **Ayarlar ekranı ve ilk açılış öğreticisi:** menüde ⚙ ve duraklatmada "⚙ Ayarlar": ses düzeyi, titreşim,
       büyük yankı için basılı tutma (kısa/normal/uzun), düğmelerin yeri (sağ/sol el), "öğreticiyi yeniden göster"; tercihler saklanır.
       İlk oyunda 3 adımlı ipucu (dokun ×3 → basılı tut → ateş böceği; takılırsa süreyle geçer). `?bolum=<kimlik>` bölümü doğrudan açar

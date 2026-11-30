@@ -1,10 +1,20 @@
 // Kodla üretilen kısa sesler (Web Audio). Dosya gerekmez; tarayıcılar sesi ancak ilk dokunuştan sonra açar.
 import type { Olay } from "./oyun/dunya";
+import { Muzik } from "./muzik";
 
 let ctx: AudioContext | null = null;
 let ana: GainNode | null = null;   // bütün seslerin geçtiği ses düzeyi düğümü
 let sessiz = false;
 let duzey = 0.8;
+let muzikDuzeyi = 0.5;
+let muzik: Muzik | null = null;
+
+/** Mağara müziği (ilk dokunuşta başlar; testler için dışarı açık). */
+export const muzikNesnesi = () => muzik;
+/** Müziğin düzeyi (0–1; ayarlar ekranı). */
+export function muzikDuzeyiAyarla(v: number): void { muzikDuzeyi = Math.max(0, Math.min(1, v)); muzik?.duzeyAyarla(muzikDuzeyi); }
+/** Oyunun durumu müziğe söylenir: oyunda daha canlı, menüde ve duraklatınca kısık. */
+export function muzikDurumu(d: "menu" | "oyun" | "durakli"): void { muzik?.durumAyarla(d); }
 
 /** Ses efektlerinin düzeyi (0–1; ayarlar ekranı). */
 export function sesDuzeyi(v: number): void {
@@ -15,12 +25,21 @@ export function sesDuzeyi(v: number): void {
 export function sesiAc(): void {
   if (sessiz) return;
   try {
-    if (!ctx) { ctx = new AudioContext(); ana = ctx.createGain(); ana.gain.value = duzey; ana.connect(ctx.destination); }
+    if (!ctx) {
+      ctx = new AudioContext(); ana = ctx.createGain(); ana.gain.value = duzey; ana.connect(ctx.destination);
+      try { muzik = new Muzik(ctx); muzik.duzeyAyarla(muzikDuzeyi); } catch { muzik = null; }   // müzik kurulamasa da efektler çalışır
+    }
     if (ctx.state === "suspended") void ctx.resume();
   } catch { ctx = null; }
 }
 
 export function sessizMi(): boolean { return sessiz; }
+/** Uygulama arka plana geçince bütün sesi durdur (müzik telefonda çalmaya devam etmesin); dönünce sürdür. */
+export function arkaPlan(gizli: boolean): void {
+  if (!ctx) return;
+  if (gizli) void ctx.suspend(); else if (!sessiz) void ctx.resume();
+}
+
 export function sessizYap(v: boolean): void {
   sessiz = v;
   if (v && ctx) void ctx.suspend();

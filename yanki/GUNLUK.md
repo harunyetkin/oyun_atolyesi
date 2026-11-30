@@ -2,6 +2,34 @@
 
 En yeni girdi en üsttedir.
 
+## 2026-12-01 (gece) — Mağara müziği
+**Bu gece yapılanlar**
+- Yankı'nın artık **müziği** var. Hiçbir ses dosyası kullanmadan, tamamen kodla üretiliyor (lisans derdi yok, oyun büyümüyor):
+  - derinden gelen, yavaşça "nefes alan" bir **uğultu**,
+  - la minör çevresinde, her biri ~8 saniye süren, yavaşça belirip sönen **yumuşak akorlar**,
+  - ara ara yüksek, kısa **su damlası** notaları; mağaradaymış gibi yankılanıyorlar.
+- Oyun sırasında damlalar sıklaşıyor ve müzik biraz açılıyor; menüde ve duraklatınca kısılıyor. Telefonda başka uygulamaya geçince
+  müzik **susuyor**, dönünce devam ediyor. Sağ üstteki ses düğmesi müziği de kapatıyor.
+- **Ayarlar**'da artık iki ayrı kaydırıcı var: **Ses efektleri** ve **Müzik** (müzik %0 yapılınca yalnız efektler kalır). Telefonda saklanıyor.
+- Testler: 37 birim testi (nota frekansları, akor sırası, menü/oyun/duraklat ses düzeyi, müzik tercihinin saklanması) + 89 oynanış kontrolü
+  (müziğin ilk dokunuşta başlaması, akor ve damlaların çalması, müzik %0'da susması) — hepsi geçiyor.
+- Not: Müziği bu sanal bilgisayarda kulakla dinleyemiyorum; testler çaldığını ölçüyor ama **kulağa nasıl geldiğini sen söylemelisin**.
+
+**Ekran görüntüsü:** `gunluk/2026-12-01/ayarlar_muzik.png`
+
+**Nasıl denenir**
+- Bilgisayarda: GitHub Desktop'ta Fetch/Pull, sonra `yanki/Yanki.html`'e çift tıkla, ekrana bir kez dokun (tarayıcı sesi ilk dokunuşta açar).
+  Kulaklıkla dinlemeni öneririm: uğultu alçaktan geliyor.
+- ⚙ → **Müzik** kaydırıcısıyla düzeyi değiştir; %0'da müzik susmalı, efektler kalmalı.
+- Telefonda: `https://harunyetkin.github.io/oyun_atolyesi/yanki/oyun/` (GitHub Pages açıksa).
+
+**Senin kararın gereken konular**
+- Müziğin havası nasıl? (a) böyle sakin ve gizemli kalsın, (b) daha ritmik/gerilimli olsun (oyun hızlandıkça hızlansın),
+  (c) daha az belirgin, neredeyse yalnız uğultu ve damlalar.
+- Pazar e-postasındaki sorular hâlâ açık (bölüm ödülü, sıradaki büyük özellik).
+
+**Sıradaki adım:** Senin seçimine göre; cevap gelmezse **yankıyı yutan yosun bölgeleri** (listede sıradaki iş) ve Android deneme paketi hazırlığı.
+
 ## 2026-11-29 (gece) — Ayarlar ekranı ve ilk açılış öğreticisi
 **Bu gece yapılanlar**
 - **Ayarlar ekranı:** menüde sol üstteki **⚙** düğmesi; oyun sırasında da duraklatınca **⚙ Ayarlar**. İçinde:

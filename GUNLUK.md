@@ -71,6 +71,8 @@ En yeni girdi en üsttedir.
 **Sıradaki adım:** Pazar e-postasındaki üç sorunun ve bu sorunun cevabına göre; cevap gelmezse eşya kataloğu düzenleyicisi ve oyuncunun
 "bekleme hareketleri" alanı.
 
+> **2026-12-01 (gece) — Yankı gecesi:** kodla üretilen mağara müziği ve ayarlarda ayrı müzik düzeyi (ayrıntı: [yanki/GUNLUK.md](yanki/GUNLUK.md)).
+
 > **2026-11-29 (gece) — Yankı gecesi:** ayarlar ekranı (ses, titreşim, basılı tutma, sol el) ve ilk açılış öğreticisi; ayrıca iki projenin **haftalık incelemesi** (ayrıntı: [yanki/GUNLUK.md](yanki/GUNLUK.md)).
 
 > **2026-11-27 (gece) — Yankı gecesi:** bölümler geldi (menüde bölüm listesi, bölüm sonu ve en iyi süre); ayarlar ve bölümler artık `yanki/icerik/yanki.json`'da, Atölye'den düzenlenmeye hazır (ayrıntı: [yanki/GUNLUK.md](yanki/GUNLUK.md)).
