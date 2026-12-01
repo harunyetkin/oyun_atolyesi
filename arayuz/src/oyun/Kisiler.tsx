@@ -48,7 +48,7 @@ export function KisilerListesi({ dosya, harita }: { dosya: string; harita: any }
   const kimlikDegistir = (eski: string, yeni: string) => {
     degistir(dosya, d => {
       const n = (d.npcler || []).find((x: Npc) => x.id === eski); if (n) n.id = yeni;
-      gorevHedefiniYenile(d, "diyalog", eski, yeni);
+      gorevHedefiniYenile(d, "kisi", eski, yeni);
     });
     if (karakterler?.kisiler && eski in karakterler.kisiler && !(yeni in karakterler.kisiler))
       degistir("karakterler.json", d => {

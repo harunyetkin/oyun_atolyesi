@@ -24,6 +24,11 @@ birebir** yapılabilmeli. Aşamalar ve kabul testleri `PLAN.md`'de. Arayüz gü�
     davranışlar, olay kuralları). Dışa aktarılan oyunlar da bunu kullanır. DOM'a bağımlı olmayan
     mantığı birim testleriyle (vitest) doğrula.
   - `arayuz/src/editor/` — editör arayüzü (paneller, sahne, özellikler, kurallar).
+  - `arayuz/src/oyun/Yanki.tsx`, `yankiIcerik.ts` — **Yankı düzenleyicisi** (`yanki/icerik/yanki.json`). Mağara/geçit hesapları
+    Yankı'nın kendi kodundan (`yanki/kaynak/src/oyun/dunya.ts`, `icerik.ts`) **içe aktarılır**: Atölye o dosyaları değiştirmez, ama
+    Yankı'daki bir değişiklik Atölye'nin derlemesini etkileyebilir (Atölye gecesinde `npm run build` + testler bunu yakalar).
+    Yankı'ya yeni ayar eklenince `sema.ts` → `YANKI_GRUPLARI`'na ekle (test eksik alanı yakalar). Kayıt `atolye.py` → `yanki_yaz`
+    (yedek + `oyun/icerik.json` + `Yanki.html`).
   - Derleme: `cd arayuz && npm ci && npm run build` → çıktı **`app/`** klasörüne yazılır ve
     **commit edilir** (Harun'un bilgisayarında Node gerekmez; `exe_yap.bat` `app/`'i paketler).
 - `atolye.py` — masaüstü kabuğu (pywebview); pencere + dosya işleri. Arayüz yeni dosya işi
@@ -62,6 +67,9 @@ Test için: `pip install playwright --break-system-packages` (yoksa); Chrome `/u
    rozeti kalkan özellikleri düzelt; "Geliştirme adımları" tablosuna o günün satırını ekle; görseller
    eskidiyse `kilavuz/` altındaki ekran görüntülerini yenile. Kılavuzu her seferinde Harun'a ayrıca
    gönderme ve günlükte/özet mesajda öne çıkarma; Harun en sonunda isteyince teslim edilecek.
+   **`ALAN_REHBERI.md`'yi de güncel tut** (Harun'un isteği 2026-11-25): forma eklenen her alana `sema.ts`'de açıklama yaz
+   (test eksik açıklamayı yakalar) ve `cd arayuz && REHBER_YAZ=1 npx vitest run rehber` ile tabloları yenile; liste düzenleyicilere
+   (kişi, eşya, sandık, görev, mekân…) eklenen alanları rehberin elle yazılan bölümlerine işle.
 8. **Commit ve push:** `main` dalına, Türkçe mesajla: `git -c push.negotiate=true push origin main`
 
 ## Kurallar

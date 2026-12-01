@@ -2,6 +2,81 @@
 
 En yeni girdi en üsttedir.
 
+## 2026-11-28 (gece) — Yankı düzenleyicisi: bölümleri Atölye'de çiz
+**Bu gece yapılanlar**
+- Başlangıç ekranında yeni düğme: **Yankı'yı düzenle**. Atölye, yanındaki `yanki` klasörünü kendisi buluyor.
+- **Bölümler** sekmesi: bölüm listesi (sırala, çoğalt, sil, **Bölüm ekle**) ve seçili bölümün **yandan görünüşü**:
+  - Üstteki araçlardan **sarkıt, dikit, örümcek ağı, su damlası, ateş böceği** ya da **duvar noktası** seçip mağaraya tıklayınca oraya konuyor.
+  - Var olanları sürükleyerek taşıyorsun; sarkıtın ucundaki beyaz noktayı çekince boyu değişiyor; duvarın küçük kareleri tavanı ve
+    tabanı aşağı-yukarı taşıyor; yeşil kesik çizgi bölümün sonu (sürüklenir).
+  - **Yarasanın geçemeyeceği kadar dar** bir yer oluşursa orası **kırmızı** oluyor ve üstte uyarı çıkıyor; her yer geçilebilirse
+    "Her yerden geçilebilir" yazıyor. Mağara, oyunun kendi hesabıyla çiziliyor: burada gördüğün, oyunda olanın aynısı.
+  - Altta **Bölüm** kartı (ad, kimlik, açıklama, uzunluk, duvar türü) ve **Seçili** kartı (seçtiğin şeyin sayıları, silme).
+    "Uzun mağara" gibi tohumdan çizilen bir duvarı **Noktalara çevir** ile elle düzenlenebilir yapabilirsin.
+- **Ayarlar** sekmesi: uçuş, yankı, ateş böcekleri, ağ ve damla, sonsuz mağara; her kutunun altında ne işe yaradığı yazıyor.
+- **Kaydet** dosyayı yazıyor (eskisini yedekliyor) ve bilgisayarda çift tıkladığın **Yanki.html**'i de yeniliyor. **Oyna** düğmesi
+  onu hemen tarayıcıda açıyor; menüden bölümünü seçip deneyebilirsin.
+- Alan rehberine (ALAN_REHBERI.md) Yankı'nın ayarları ve bölüm düzenleyicisi eklendi.
+- Testler: 53 birim testi + Chrome'da 160 otomatik kontrol (17'si yeni: sarkıt koyma, ucunu çekip geçidi kapatma → kırmızı uyarı,
+  sürükleme, duvar noktası, ağ/böcek koyma, silme, yeni bölüm, ayarlar, kaydetme, Oyna, geri al) ve dosya işleri testi
+  (Yanki.html'in gerçekten yenilendiği dahil); hepsi geçiyor.
+
+**Ekran görüntüleri:** `gunluk/2026-11-28/yanki_bolum_duzenleyici.png`, `yanki_dar_yer.png`, `yanki_ayarlar.png`
+
+**Nasıl denenir**
+1. GitHub Desktop: **Fetch origin → Pull origin** (`oyun_atolyesi`), sonra `exe_yap.bat`, sonra `OyunAtolyesi.exe`.
+2. **Yankı'yı düzenle → Bölümler → İlk uçuş.** Sarkıt aracını seç, mağaranın tavanına yakın bir yere tıkla; ucundaki beyaz noktayı
+   tabana kadar çek: kırmızı uyarı çıkmalı. Biraz geri çek: uyarı kalkmalı.
+3. Bir ateş böceği koy, **Kaydet**, **Oyna**: tarayıcıda Yankı açılır; menüden **İlk uçuş**'u seç, yeni sarkıtın ve böceğin yerinde
+   olmalı (yankıyla görünür).
+4. Telefonda görmek için GitHub Desktop'ta Commit + Push yap.
+
+**Senin kararın gereken konular**
+- Yok. (Yankı'daki "ateş böceği yıldızları" sorusu hâlâ açık; Yankı gecesinin e-postasında.)
+
+**Sıradaki adım:** Atölye: seçilebilir bedenler (ana menüdeki karakter seçimi) ve modeller.json; sonra Yankı düzenleyicisine
+"bu bölümden oyna" ve uçuş önizlemesi.
+
+## 2026-11-30 (gece) — Görevler oyunun yeni biçimine geçti; Yankı'da uçuş önizlemesi
+**Bu gece yapılanlar**
+- **Önce bir onarım:** oyun 26 Kasım'da görevlerin biçimini yeniledi (yeni adım türleri, ödül, başlangıç). Atölye bunları tanımadığı için
+  Köy meydanının görevlerinde "Bilinmeyen tür: konus" gibi uyarılar çıkıyor ve bu adımlar düzenlenemiyordu. Artık tamamı destekleniyor:
+  - Her görevde **Başlangıç** (oyun başında ya da bir kişi konuşmada verince), **Sıralı** (adımlar sırayla) ve **Ödül** (altın + eşyalar).
+  - Yeni adım türleri: **Biriyle konuş**, **Birine eşya ver** (kime ve ne: iki ayrı seçim), **Çantada eşya biriktir**, **Birini yen**,
+    **Bir konuşmayı yap**; eskiler de duruyor. Her adımda **adet** (ör. "3 odun topla").
+  - Eşyalar oyunun **eşya kataloğundan** (esyalar.json) seçiliyor; katalog sol listede de görünüyor (şimdilik yalnız okunur).
+  - Bir kişinin ya da eşyanın kimliğini değiştirince görev adımları da (verme adımının iki parçası dahil) yeni kimliği izliyor.
+- **Yankı düzenleyicisi:**
+  - **Uçuş önizlemesi** (yol simgesi): oyundaki otomatik pilot bölümünü uçup yolunu mavi kesik çizgiyle çiziyor; sağ üstte
+    "Pilot bitirdi (16,5 sn)" ya da "Pilot 1500'de çarptı" yazıyor. Böylece bölümün geçilebilir olup olmadığını oynamadan görüyorsun.
+  - **▷ Bu bölümü oyna:** kaydedilmiş oyunu tarayıcıda doğrudan o bölümle açıyor (menüden seçmen gerekmiyor).
+  - Seçili sarkıt/ağ/böcek **Delete** tuşuyla da siliniyor.
+- Alan rehberi (görev türleri tablosu, önizleme) ve kılavuz güncellendi. Oyunun bu hafta eklediği diğer yeni içerik (beceriler, satıcılar,
+  diyalogların yeni alanları, strateji haritası) yapılacaklar listesine yazıldı.
+- Testler: 55 birim testi + Chrome'da 165 otomatik kontrol + dosya işleri testi; hepsi geçiyor.
+
+**Ekran görüntüleri:** `gunluk/2026-11-30/gorevler_v2.png`, `yanki_ucus_onizlemesi.png`
+
+**Nasıl denenir**
+1. GitHub Desktop: **Fetch origin → Pull origin** (`oyun_atolyesi` ve `hikaye_oyun`), sonra `exe_yap.bat`, sonra `OyunAtolyesi.exe`.
+2. **Oyun içeriğini aç → Köy meydanı → Görevler:** "Fırının odunu" görevinde "Çantada eşya biriktir: Odun, 3 adet" ve "Birine eşya ver:
+   Fırıncı / Odun" görünmeli; üstte uyarı olmamalı. Ödüle bir eşya ekle, Kaydet; oyunda görevi bitirince o eşya verilmeli.
+3. **Yankı'yı düzenle → Bölümler → İlk uçuş:** yol simgesine bas (pilotun yolu çizilir). Bir sarkıtın ucunu tabana kadar çek: önizleme
+   "çarptı" demeli. Geri al (Ctrl+Z), Kaydet, ▷ ile bölümü doğrudan oyna.
+
+**Senin kararın gereken konular**
+- Oyunun yeni **strateji haritası** içeriği (kurallar, kültürler, olaylar, senaryo) için Atölye'de önce hangisini düzenlemek istersin?
+  (a) eşya kataloğu ve satıcılar, (b) beceriler, (c) strateji kuralları/olaylar, (d) konuşma (diyalog) düzenleyicisi.
+
+**Sıradaki adım:** Pazar e-postasındaki üç sorunun ve bu sorunun cevabına göre; cevap gelmezse eşya kataloğu düzenleyicisi ve oyuncunun
+"bekleme hareketleri" alanı.
+
+> **2026-12-01 (gece) — Yankı gecesi:** kodla üretilen mağara müziği ve ayarlarda ayrı müzik düzeyi (ayrıntı: [yanki/GUNLUK.md](yanki/GUNLUK.md)).
+
+> **2026-11-29 (gece) — Yankı gecesi:** ayarlar ekranı (ses, titreşim, basılı tutma, sol el) ve ilk açılış öğreticisi; ayrıca iki projenin **haftalık incelemesi** (ayrıntı: [yanki/GUNLUK.md](yanki/GUNLUK.md)).
+
+> **2026-11-27 (gece) — Yankı gecesi:** bölümler geldi (menüde bölüm listesi, bölüm sonu ve en iyi süre); ayarlar ve bölümler artık `yanki/icerik/yanki.json`'da, Atölye'den düzenlenmeye hazır (ayrıntı: [yanki/GUNLUK.md](yanki/GUNLUK.md)).
+
 > **2026-11-25 (gece) — Yankı gecesi:** örümcek ağları ve su damlaları (öldürmeyen tehlikeler) (ayrıntı: [yanki/GUNLUK.md](yanki/GUNLUK.md)).
 
 > **2026-11-23 (gece) — Yankı gecesi:** sarkıt ve dikitler, duraklat düğmesi, yumuşak başlangıç (ayrıntı: [yanki/GUNLUK.md](yanki/GUNLUK.md)).
@@ -9,6 +84,41 @@ En yeni girdi en üsttedir.
 > **2026-11-21 (gece) — Yankı gecesi:** geniş ekrana tam sığma ve mağaranın akarak belirmesi düzeltildi (ayrıntı: [yanki/GUNLUK.md](yanki/GUNLUK.md)).
 
 > **2026-11-19 (gece) — Yankı gecesi:** mobil yarasa oyunu Yankı'nın telefonda oynanabilen ilk sürümü kuruldu (ayrıntı ve telefonda deneme adımları: [yanki/GUNLUK.md](yanki/GUNLUK.md)).
+
+## 2026-11-26 (gece) — Oyunun menü görünüşü ve oyuncunun yeni ayarları Atölye'de
+**Bu gece yapılanlar**
+- Sıradaki ilk iş (Yankı düzenleyicisi), Yankı'nın bölüm dosyası henüz hazır olmadığı için bekliyor; o dosya Yankı gecesinde
+  hazırlanacak. Bu gece listedeki ikinci işi yaptım.
+- Sol listede yeni bir dosya: **Genel → Arayüz (menü ve ekran)**. Oyunun menülerinin görünüşü artık buradan değişiyor:
+  - **Renkler** (yazı, vurgu, panel, menü şeridi, karartma…): kutu boşsa oyunun kendi rengi kullanılır. Renk seçince yanında bir
+    **saydamlık kaydırıcısı** çıkıyor (ör. menü açıkken arkadaki yarı saydam perde). **Varsayılana dön** rengi boşaltır.
+  - **Yazı tipleri, logo, menü müziği** ve **ana menüdeki karakterin ışığı**.
+  - **Yapımcılar ekranı:** bölümler ve iki sütunlu satırlar ("iş — kişi"); ekle, sil, oklarla sırala.
+- Oyuncu ayarlarında oyuna sonradan eklenmiş, adı ve açıklaması olmayan **59 alan** artık adlı ve açıklamalı (kalan 3 "engel izi" oyunun ölçtüğü
+  hareket verisi; elle düzenlenmez, gösterilmiyor):
+  **Bankta oturma** kartı (oturuş/kalkış saniyeleri, otururken sırayla oynayan bekleme hareketleri listesi, oturuş yeri ayarları),
+  **omuz kamerası**, koşarken kamera, **tekme mesafeleri** ve değdiği anlar, vuruşların "en uzak an"ları, sandık açma ve yerden alma
+  ayarları, **16 yeni animasyon** (tekme, tırmanma, engel atlama, kişilerin darbe tepkileri…).
+- Oyun dosyasındaki açıklama notları ayrı bir kutu olarak değil, kartın üstünde soluk yazıyla "Oyunun notu" olarak görünüyor.
+- Atölye ilk açılışta yine **Karakterler**'i açıyor (yeni dosya alfabede öne geçmesin diye).
+- Alan rehberi (ALAN_REHBERI.md) bu yeni alanlarla güncellendi.
+- Testler: 45 birim testi + Chrome'da 143 otomatik kontrol (14'ü yeni) ve dosya işleri testi; hepsi geçiyor.
+
+**Ekran görüntüleri:** `gunluk/2026-11-26/arayuz_renkler.png`, `arayuz_yapimcilar.png`, `oyuncu_oturma.png`
+
+**Nasıl denenir**
+1. GitHub Desktop: **Fetch origin → Pull origin** (`oyun_atolyesi`), sonra `exe_yap.bat`, sonra `OyunAtolyesi.exe`.
+2. **Oyun içeriğini aç → Genel → Arayüz.** "Vurgu" rengini değiştir, **Kaydet**, Unreal'de Play: menüde seçili satır yeni renkte olmalı.
+   "Varsayılana dön" deyip kaydedince eski renge döner.
+3. **Yapımcılar** kartında bir satır ekle (solda iş, sağda adın), Kaydet: oyunun Yapımcılar ekranında görünmeli.
+4. **Karakterler → Oyuncu → Bankta oturma:** "Kalça yüzeyin üstünde" değerini değiştir: karakter oturağa gömülüyorsa artır, havada
+   duruyorsa azalt.
+
+**Senin kararın gereken konular**
+- Yok.
+
+**Sıradaki adım:** Yankı'nın bölüm dosyası hazır olunca Yankı düzenleyicisi; o zamana kadar seçilebilir bedenler (ana menüdeki
+karakter seçimi) ve modeller.json.
 
 ## 2026-11-24 (gece) — Köyün kapıları, iç mekânları ve meşaleleri Atölye'de
 **Bu gece yapılanlar**

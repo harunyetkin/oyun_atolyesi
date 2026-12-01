@@ -13,13 +13,42 @@
   <link rel="icon" href="./simge-192.png" />
   <link rel="apple-touch-icon" href="./simge-180.png" />
   <title>Yankı</title>
-  <script type="module" crossorigin src="./assets/index-B05CexXX.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-B6CvEaAC.css">
+  <script type="module" crossorigin src="./assets/index-CyB1rtjf.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DcEerCSY.css">
 </head>
 <body>
   <canvas id="oyun" aria-label="Yankı oyunu"></canvas>
   <button id="ses" type="button">🔊</button>
   <button id="duraklat" type="button" aria-label="Duraklat" hidden>❚❚</button>
-  <div id="duraklat-paneli" hidden><button id="yeniden" type="button">↻ Yeniden başla</button></div>
+  <div id="duraklat-paneli" hidden><button id="yeniden" type="button">↻ Yeniden başla</button><button id="menuye" type="button">☰ Menü</button><button id="duraklat-ayarlar" type="button">⚙ Ayarlar</button></div>
+  <button id="ayarlar-dugmesi" type="button" aria-label="Ayarlar" hidden>⚙</button>
+  <!-- ayarlar ekranı: oyuncunun tercihleri (tarayıcıda saklanır) -->
+  <div id="ayarlar-paneli" role="dialog" aria-label="Ayarlar" hidden>
+    <div class="kutu">
+      <h2>Ayarlar</h2>
+      <label class="satir">Ses efektleri <span id="ses-degeri"></span>
+        <input id="ses-duzeyi" type="range" min="0" max="100" step="5" /></label>
+      <label class="satir">Müzik <span id="muzik-degeri"></span>
+        <input id="muzik-duzeyi" type="range" min="0" max="100" step="5" /></label>
+      <label class="satir anahtar">Titreşim <input id="titresim" type="checkbox" /></label>
+      <div class="satir">Büyük yankı için basılı tutma
+        <div class="secenekler" id="hassasiyet">
+          <button type="button" data-deger="kisa">Kısa</button><button type="button" data-deger="normal">Normal</button><button type="button" data-deger="uzun">Uzun</button>
+        </div></div>
+      <div class="satir">Düğmelerin yeri
+        <div class="secenekler" id="el">
+          <button type="button" data-deger="sag">Sağ el</button><button type="button" data-deger="sol">Sol el</button>
+        </div></div>
+      <button id="ogretici-tekrar" type="button" class="ikincil">Öğreticiyi yeniden göster</button>
+      <button id="ayarlar-kapat" type="button" class="birincil">Tamam</button>
+    </div>
+  </div>
+  <!-- başlangıç ekranı: sonsuz mağara ve el yapımı bölümler (yanki/icerik/yanki.json) -->
+  <div id="menu-paneli" hidden>
+    <button id="sonsuz" type="button" class="birincil">∞ Sonsuz mağara</button>
+    <div id="bolum-listesi"></div>
+  </div>
+  <!-- bölüm bitince -->
+  <div id="son-paneli" hidden><button id="tekrar" type="button">↻ Tekrar oyna</button><button id="son-menu" type="button">☰ Menü</button></div>
 </body>
 </html>

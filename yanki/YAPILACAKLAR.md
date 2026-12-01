@@ -9,13 +9,45 @@ Her madde yaklaşık bir gecelik çalışmadır. Sıra önemlidir; üstten başl
 - [ ] Bölüm sistemi: Mor → Buz → Lav (renk, ses, fizik farkı) — Harun'un onayından sonra.
 - [ ] Yol ayrımları — Harun'un onayından sonra.
 
+## Mobil oyunda olması gerekenler (Harun'un sürekli görevi, 2026-11-25)
+Harun'un isteği: "mobil bir oyunda olması gereken her şeyi zamanla buraya ekleyerek geliştirmeye devam et". Sıradaki işler bittikçe
+bu listeden en üste alınır; yeni fikirler buraya eklenir. **Mağazaya yükleme yok:** oyun bütün testlerden geçip Harun onaylamadan
+Google Play / App Store'a gönderilmez (hesaplar henüz açılmadı; açmak ve ödemek Harun'un kararı).
+- [ ] **Uygulama kabuğu ve otomatik paket (Harun'un onayı 2026-11-25):** Capacitor ile Android ve iOS kabuğu (`yanki/uygulama/`);
+      GitHub Actions her sürümde Android `.apk` (telefona doğrudan kurulur) + `.aab` (Play Store) ve iOS derlemesi (macOS makinesi) üretir,
+      Release'e koyar. İmza anahtarları Harun'un: GitHub sitesinde "Secrets"e nasıl ekleneceği adım adım yazılır; anahtar yokken imzasız deneme paketi.
+- [ ] **Uygulama içine özgü özellikler** (Apple'ın "yalnız web sitesi" reddine karşı): yerel titreşim (Haptics), çentik/güvenli alan
+      kenar boşlukları, durum çubuğunu gizleme, ekran yönünü kilitleme, geri tuşu (Android) → duraklat/menü.
+- [ ] **Açılış ekranı (splash) ve uygulama simgeleri** bütün boyutlarda; mağaza görselleri (ekran görüntüleri, öne çıkan görsel) — yüklemeden önce.
+- [ ] **Gizlilik politikası sayfası** (oyun veri toplamaz; GitHub Pages'te tek sayfa) ve mağaza açıklama metinleri (TR + EN).
+- [ ] **İlerleme kaydı:** açılan bölümler, en iyi süre/skor, toplam ateş böceği; uygulama silinmedikçe kalır.
+- [ ] **Başarımlar** (ör. "ilk 1000 birim", "hiç büyük yankı kullanmadan 2000") ve istatistik ekranı.
+- [ ] Müzik, ikinci adım: bölüme / dünyaya göre değişen müzik (Mor/Buz/Lav kararıyla birlikte), bölüm sonunda kısa melodi geçişi.
+- [ ] **Dil seçeneği:** Türkçe + İngilizce (yazılar tek dosyada).
+- [ ] **Erişilebilirlik:** renk körlüğüne uygun renkler, büyük yazı seçeneği, titreşimle yankı ipucu.
+- [ ] **Pil ve hız:** düşük güç kipi (30 kare/sn), eski telefonlarda otomatik düşük kalite; kare süresi ölçümü testte.
+- [ ] **Kesintiler:** telefon çağrısı / bildirim / ekran kilidinde otomatik duraklat ve kaldığı yerden devam (bugünkü arka plan duraklatmasının uygulamadaki karşılığı).
+- [ ] **Tam test listesi (yüklemeden önce şart):** gerçek Android ve iPhone'da deneme listesi, farklı ekran boyutları, çevrimdışı, ses kapalı/açık,
+      uzun oyun (bellek), Harun'un onayı. Play'in kapalı test kuralı (12 test kullanıcısı, 14 gün) planlanır.
+
 ## Küçük iyileştirmeler
 - [ ] Çarpınca kısa ekran sarsıntısı ve yarasanın dönerek düşmesi
 - [ ] Ateş böceği alınca küçük ışık patlaması ve "+5" yazısı
 - [ ] Yatay ekranda menü yazılarının yerleşimi
-- [ ] Ayarlar: titreşimi kapatma
 
 ## Tamamlandı
+- [x] 2026-12-01 (gece) — **Mağara müziği:** kodla üretilen (dosyasız) sakin müzik: derinden uğultu, la minör çevresinde yavaş akorlar,
+      yankılı su damlası notaları; oyunda biraz daha canlı, menüde ve duraklatınca kısık; uygulama arka plana geçince susar.
+      Ayarlara ayrı **Müzik** düzeyi (efektlerden bağımsız; saklanır). Testler: 37 birim + 89 oynanış.
+- [x] 2026-11-29 (gece) — **Ayarlar ekranı ve ilk açılış öğreticisi:** menüde ⚙ ve duraklatmada "⚙ Ayarlar": ses düzeyi, titreşim,
+      büyük yankı için basılı tutma (kısa/normal/uzun), düğmelerin yeri (sağ/sol el), "öğreticiyi yeniden göster"; tercihler saklanır.
+      İlk oyunda 3 adımlı ipucu (dokun ×3 → basılı tut → ateş böceği; takılırsa süreyle geçer). `?bolum=<kimlik>` bölümü doğrudan açar
+      (Atölye için). Müzik henüz yok; müzik düzeyi müzikle birlikte gelecek. Testler: 33 birim + 84 oynanış.
+- [x] 2026-11-27 (gece) — **Atölye'den düzenlenebilir içerik ve el yapımı bölümler (Harun'un kararı 25.11):** `icerik/yanki.json` (sürüm 1:
+      bütün ayarlar + bölümler) ve `icerik/BICIM.md`; oyun içeriği gömülü → `icerik.json` → varsayılan sırasıyla okur, hatalı alanı atlar.
+      Menüde **Sonsuz mağara** ve bölüm listesi (en iyi süre); bölümde noktalı ya da tohumlu duvar, yalnız listedeki sivri/tehlike/böcek,
+      yankıyla görünen çıkış, ilerleme çubuğu, "Bölüm bitti" ekranı (süre, böcek, puan, en iyi süre), Tekrar/Menü; duraklatmada Menü.
+      3 ÖRNEK bölüm. Geçit denetimi (Atölye için). Testler: 29 birim (pilot her bölümü bitiriyor) + 69 oynanış kontrolü (Yanki.html dahil).
 - [x] 2026-11-25 (gece) — **Ölümcül olmayan tehlikeler:** örümcek ağı (kanat gücü ×0,72 ve ilerleme ×0,8, 2,2 sn) ve su damlası
       (yarasa 330 birim yaklaşınca tavandan kopar; değerse yerçekimi ×1,3, 4 sn). 3600'den sonra, sivrilerin dibine konmaz; yalnız yankı
       ya da yarasa ışığıyla görünür (`Tehlike.isik`). Uçan yazı ("Ağa takıldın!", "Islandın!"), yarasanın üstünde ağ telleri/damlacıklar,

@@ -7,8 +7,9 @@ export type Alan =
   | { tur: "anahtar"; ad: string; aciklama?: string; acik?: string; kapali?: string; mantik?: boolean }   // 1 / 0 (mantik: true/false)
   | { tur: "yazi"; ad: string; aciklama?: string; ipucu?: string; cokSatir?: boolean }
   | { tur: "unreal"; ad: string; aciklama?: string; ipucu?: string }                      // /Game/... yolu
-  | { tur: "renk"; ad: string; aciklama?: string }
-  | { tur: "vektor"; ad: string; birim?: string; eksenler?: [string, string, string]; aciklama?: string };
+  | { tur: "renk"; ad: string; aciklama?: string; bosOlabilir?: boolean; saydam?: boolean }   // bosOlabilir: "" = varsayılan; saydam: #rrggbbaa
+  | { tur: "vektor"; ad: string; birim?: string; eksenler?: string[]; aciklama?: string }     // eksen sayısı kadar sayı (varsayılan 3)
+  | { tur: "yollar"; ad: string; aciklama?: string; ipucu?: string };                        // Unreal yolu listesi
 
 export interface Grup {
   baslik: string;
@@ -108,6 +109,10 @@ export const OYUNCU_GRUPLARI: Grup[] = [
       ["kamera.otomatik_takip", { tur: "anahtar", ad: "Otomatik arkaya geçme", aciklama: "Fare durunca kamera yavaşça karakterin arkasına döner." }],
       ["kamera.otomatik_takip_gecikmesi", sayi("…başlama gecikmesi", "sn", { min: 0, adim: 0.1 })],
       ["kamera.otomatik_takip_hizi", sayi("…hızı", "×", { min: 0, adim: 0.1 })],
+      ["kamera.omuz_kaydirma", { tur: "vektor", ad: "Omuz kaydırma", birim: "cm", eksenler: ["Sağa", "Yukarı"], aciklama: "Kamera karakterin omzunun üstünden bakar: sağa ve yukarı kayma. Eksi sağa = sol omuz." }],
+      ["kamera.takip_en_fazla_geri", sayi("Koşarken en fazla geride kalma", "cm", { min: 0, adim: 10, aciklama: "Koşarken kamera karakterin en fazla bu kadar gerisinde kalır (0 = sınırsız)." })],
+      ["kamera.kosu_gorus_artisi", sayi("Koşarken görüş genişlemesi", "°", { min: 0, aciklama: "Koşarken görüş açısı bu kadar genişler; hız hissi verir." })],
+      ["kamera.asagidan_bakista_yaklasma", sayi("Aşağıdan bakışta yaklaşma", "", { min: 0, max: 0.8, adim: 0.05, aciklama: "Aşağıdan yukarı bakarken kamera bu oranda karaktere yaklaşır (yere gömülmesin)." })],
     ],
     digerleri: { yol: "kamera", tur: "sayi" } },
   { baslik: "Animasyon geçişi",
@@ -122,6 +127,15 @@ export const OYUNCU_GRUPLARI: Grup[] = [
       ["dovus.kombo_acilisi", oran("Kombo açılışı", "Vuruşun hangi noktasından sonra sıradaki başlayabilir (0–1).")],
       ["dovus.vurus_ani", oran("Yumruğun değdiği an", "Animasyonun hangi noktasında yumruk hedefe değer (0–1).")],
       ["dovus.guclu_vurus_ani", oran("Güçlü yumruğun değdiği an")],
+      ["dovus.tekme_vurus_ani", oran("Tekmenin değdiği an", "Tekme animasyonunun hangi noktasında ayak hedefe değer (0–1).")],
+      ["dovus.guclu_tekme_vurus_ani", oran("Güçlü tekmenin değdiği an", "Güçlü tekmede ayağın değdiği an (0–1).")],
+      ["dovus.yerde_vurus_ani", oran("Yerdekine vuruşun değdiği an", "Yerde yatana vuruşta darbenin değdiği an (0–1).")],
+      ["dovus.vurus_mesafesi", sayi("Yumruk mesafesi", "cm", { min: 0, aciklama: "Yumruklaşırken iki gövdenin ortası arası ideal uzaklık; oyuncu ve kişiler bu mesafeye gelir." })],
+      ["dovus.tekme_mesafesi", sayi("Tekme mesafesi", "cm", { min: 0, aciklama: "Tekmede ideal uzaklık (bacak koldan uzun). Boşsa yumruk mesafesi." })],
+      ["dovus.guclu_tekme_mesafesi", sayi("Güçlü tekme mesafesi", "cm", { min: 0, aciklama: "Güçlü tekmede ideal uzaklık. Boşsa yumruk mesafesi." })],
+      ...([["yumruk_1", "Yumruk 1"], ["yumruk_2", "Yumruk 2"], ["yumruk_3", "Yumruk 3"], ["guclu_yumruk", "Güçlü yumruk"], ["tekme", "Tekme"], ["guclu_tekme", "Güçlü tekme"]] as [string, string][])
+        .map(([k, ad]): [string, Alan] => ["dovus.tepe_anlari." + k, sayi(`En uzak an: ${ad}`, "sn", { min: 0, adim: 0.01,
+          aciklama: "Animasyonda el ya da ayağın en ileri uzandığı saniye. Erken değen vuruş buradan geri döner (uzuv hedefin içine girmez). Animasyon değişince yeniden ölçülmeli." })]),
     ],
     digerleri: { yol: "dovus", tur: "sayi" } },
   { baslik: "Doğallık (beden dili)",
@@ -146,8 +160,37 @@ export const OYUNCU_GRUPLARI: Grup[] = [
       ["etkilesim.cantaya_birakma_ani", oran("Çantaya bırakma")],
       ["etkilesim.kapi_itme_ani", oran("Kapıyı itme")],
       ["etkilesim.kapi_kapama_ani", oran("Kapıyı kapama")],
+      ["etkilesim.sandik_acma_ani", oran("Sandık kapağını kaldırma")],
+      ["etkilesim.yerden_alma_ani", oran("Yerden eşya alma")],
+      ["etkilesim.esya_alma_el_alti", sayi("Eşya alırken elin en alçak yeri", "cm", { min: 0, aciklama: "Animasyonda elin inebildiği en alçak yer (ayak tabanından). Eşya daha alçaktaysa karakter belden biraz daha eğilir." })],
+      ["etkilesim.sandik_acma_el_alti", sayi("Sandık açarken elin en alçak yeri", "cm", { min: 0, aciklama: "Sandık açma animasyonunda elin en alçak yeri; sandık daha alçaksa karakter eğilir." })],
+      ...([["esya_alma", "Eşya alma"], ["sandik_acma", "Sandık açma"], ["kapi_acma", "Kapı açma"], ["kapi_kapama", "Kapı kapama"], ["cantaya_koyma", "Çantaya koyma"]] as [string, string][])
+        .flatMap(([k, ad]): [string, Alan][] => [
+          ["etkilesim." + k + "_bas", sayi(`${ad}: başlangıç`, "sn", { min: 0, adim: 0.1, aciklama: `${ad} animasyonunun yalnız bir bölümü oynasın diye başladığı saniye. Boşsa en baştan.` })],
+          ["etkilesim." + k + "_son", sayi(`${ad}: bitiş`, "sn", { min: 0, adim: 0.1, aciklama: `${ad} animasyonunun bittiği saniye. Boşsa sonuna kadar. Yukarıdaki "an"lar bu aralığa göredir.` })],
+        ]),
     ],
     digerleri: { yol: "etkilesim", tur: "sayi" } },
+  { baslik: "Bankta oturma",
+    aciklama: "Oyuncu (ve kişiler) banka yürür, arkasını döner, otur-kalk animasyonunun oturuş bölümüyle oturur; otururken bekleme hareketleri sırayla değişir. Mesafeler cm, süreler saniye.",
+    alanlar: [
+      ["oturma.gecis_animasyonu", { tur: "unreal", ad: "Otur-kalk animasyonu", ipucu: "/Game/Animasyonlar/...", aciklama: "Oturma ve kalkma bölümlerini içeren tek animasyon." }],
+      ["oturma.oturus_baslangici", sayi("Oturuş: başlangıç", "sn", { min: 0, adim: 0.1, aciklama: "Otur-kalk animasyonunda oturmanın başladığı saniye." })],
+      ["oturma.oturus_sonu", sayi("Oturuş: bitiş", "sn", { min: 0, adim: 0.1, aciklama: "Oturmanın bittiği saniye." })],
+      ["oturma.kalkis_baslangici", sayi("Kalkış: başlangıç", "sn", { min: 0, adim: 0.1, aciklama: "Kalkmanın başladığı saniye." })],
+      ["oturma.kalkis_sonu", sayi("Kalkış: bitiş", "sn", { min: 0, adim: 0.1, aciklama: "Kalkmanın bittiği saniye." })],
+      ["oturma.yaklasma_hizi", sayi("Banka yürüme hızı", "×", { min: 0, adim: 0.05, aciklama: "Banka giderken yürüme hızının katı (0,75 = biraz yavaş)." })],
+      ["oturma.beklemeler", { tur: "yollar", ad: "Otururken bekleme hareketleri", ipucu: "/Game/Animasyonlar/...", aciklama: "Otururken sırayla (rastgele) oynayan animasyonlar. Boşsa Animasyonlar kartındaki \"Bankta oturma\"." }],
+      ["oturma.konusma", { tur: "unreal", ad: "Otururken konuşma", ipucu: "/Game/Animasyonlar/...", aciklama: "Oyuncu oturan biriyle konuşunca onun oynadığı animasyon." }],
+      ["oturma.animasyon_oturak_yuksekligi", sayi("Animasyonun oturak yüksekliği", "cm", { min: 0, aciklama: "Oturma animasyonlarının yapıldığı oturak yüksekliği (42). Daha yüksek sandalyede oturan o kadar kaldırılır." })],
+      ["oturma.kalca_geride", sayi("Kalça ayakların gerisinde", "cm", { min: 0, aciklama: "Animasyonda kalçanın ayakların ne kadar gerisinde olduğu (ölçüm yokken kullanılır)." })],
+      ["oturma.arkaliktan", sayi("Arkalıktan uzaklık", "cm", { min: 0, aciklama: "Kalça arkalıktan en az bu kadar önde durur." })],
+      ["oturma.kalca_yuksekligi", sayi("Kalça yüzeyin üstünde", "cm", { aciklama: "Kalça kemiği oturma yüzeyinin bu kadar üstünde durur; karakter oturağa gömülüyorsa artır, havada duruyorsa azalt." })],
+      ["oturma.diz_payi", sayi("Dizlerin ön kenardan payı", "cm", { min: 0, aciklama: "Dizler oturağın ön kenarından en az bu kadar önde (baldır kenarın içinden geçmesin)." })],
+      ["oturma.diz_onde", sayi("Diz kalçanın önünde", "cm", { min: 0, aciklama: "Ölçüm yokken dizin kalçanın önündeki uzaklığı." })],
+      ["oturma.el_onde", sayi("Ellerin uzandığı mesafe", "cm", { min: 0, aciklama: "Otururken ellerin kalçanın önüne uzandığı en büyük mesafe; önde masa varsa kalça masa kenarından en az bu kadar geride durur." })],
+    ],
+    digerleri: { yol: "oturma", tur: "sayi" } },
   { baslik: "Çanta",
     alanlar: [
       ["canta.goster", { tur: "anahtar", ad: "Çantayı göster" }],
@@ -166,6 +209,12 @@ export const OYUNCU_GRUPLARI: Grup[] = [
       ["konusma", "Konuşma (kişiler)"], ["konusma_jest", "Cevap verirken jest"],
       ["oturma", "Bankta oturma (döngü)"], ["itme", "İtme (G)"], ["darbe_alma", "Darbe alma (vurulunca)"],
       ["yere_dusme", "Yere düşme"], ["yerden_kalkma", "Yerden kalkma"],
+      ["tekme", "Tekme (R)"], ["guclu_tekme", "Güçlü tekme"], ["yerdekine_vurus", "Yerdekine vuruş"], ["gard_darbe", "Gardda darbe karşılama"],
+      ["kisi_gard", "Kişilerin gard duruşu"], ["sendeleme", "Sendeleme (itilince)"],
+      ["kisi_darbe_on_bas", "Kişi: önden başa darbe"], ["kisi_darbe_on_govde", "Kişi: önden gövdeye darbe"],
+      ["kisi_darbe_sol", "Kişi: soldan darbe"], ["kisi_darbe_sag", "Kişi: sağdan darbe"],
+      ["yerden_alma", "Yerden alma (eğilme)"], ["yerden_alma_devam", "Yerden alma (doğrulma)"], ["sandik_acma", "Sandık açma"],
+      ["engel_atlama", "Engelin üstünden atlama"], ["tirmanma_alcak", "Alçak yere tırmanma"], ["tirmanma", "Yüksek yere tırmanma"],
     ] as [string, string][]).map(([k, ad]): [string, Alan] => ["animasyonlar." + k, { tur: "unreal", ad, ipucu: "/Game/Animasyonlar/..." }]),
     digerleri: { yol: "animasyonlar", tur: "unreal" } },
   { baslik: "Animasyon yuvaları",
@@ -273,5 +322,250 @@ export const KISI_NITELIK_GRUBU: Grup = { baslik: "Kişilerin canı (ortak)", ac
   ],
   digerleri: { yol: "", tur: "sayi" } };
 
+// ------------------------------------------------------------------ arayuz.json (menülerin ve ekranın görünüşü)
+const arayuzRengi = (ad: string, aciklama: string): Alan => ({ tur: "renk", ad, aciklama, bosOlabilir: true, saydam: true });
+export const ARAYUZ_GRUPLARI: Grup[] = [
+  { baslik: "Renkler", acikBaslar: true,
+    aciklama: "Menülerin ve oyun içi yazıların renkleri. Boş bırakılan renk oyunun kendi rengini kullanır. Kaydırıcı saydamlığı ayarlar.",
+    alanlar: [
+      ["renkler.yazi", arayuzRengi("Yazı", "Menü ve ekrandaki genel yazı rengi.")],
+      ["renkler.vurgu", arayuzRengi("Vurgu", "Seçili menü satırı, başlıklar ve önemli yazılar.")],
+      ["renkler.panel", arayuzRengi("Panel", "Menü kutularının ve pencerelerin arka planı (yarı saydam olabilir).")],
+      ["renkler.soluk", arayuzRengi("Soluk yazı", "İpuçları ve ikinci derecede yazılar.")],
+      ["renkler.olumlu", arayuzRengi("Olumlu", "Başarı ve onay yazıları (ör. görev tamamlandı).")],
+      ["renkler.menu_seridi", arayuzRengi("Menü şeridi", "Ana menüde seçeneklerin durduğu şeridin rengi.")],
+      ["renkler.karartma", arayuzRengi("Karartma", "Menü açıkken oyunun üstüne çekilen perde (genelde yarı saydam siyah).")],
+      ["renkler.pasif", arayuzRengi("Pasif", "Seçilemeyen (henüz açılmamış) menü satırları.")],
+    ] },
+  { baslik: "Yazı tipleri, logo ve müzik", acikBaslar: true,
+    alanlar: [
+      ["yazi_tipleri.buyuk", { tur: "unreal", ad: "Büyük yazı tipi", ipucu: "/Game/Arayuz/Yazitipi/...", aciklama: "Başlıklar ve menü seçenekleri. Boşsa motorun yazı tipi." }],
+      ["yazi_tipleri.orta", { tur: "unreal", ad: "Orta yazı tipi", ipucu: "/Game/Arayuz/Yazitipi/...", aciklama: "Açıklamalar ve ekrandaki küçük yazılar. Boşsa motorun yazı tipi." }],
+      ["logo", { tur: "unreal", ad: "Logo", ipucu: "/Game/Arayuz/T_Logo", aciklama: "Ana menüde oyunun adının yerine görünen resim (doku). Boşsa ad yazıyla çıkar." }],
+      ["menu_muzigi", { tur: "unreal", ad: "Menü müziği", ipucu: "/Game/Sesler/Menu", aciklama: "Ana menüde dönen müzik. Boşsa menü sessiz." }],
+    ] },
+  { baslik: "Ana menü sahnesi", acikBaslar: true,
+    aciklama: "Ana menüde arkada duran karakterin ışığı.",
+    alanlar: [
+      ["menu_sahnesi.gunese_aci", sayi("Işığa göre duruş açısı", "°", { aciklama: "Karakter güneşe (gece aya) dönük durur; yüzü ile ışık arasındaki açı. 0 = ışık tam karşıdan, düz; büyüdükçe yüzde gölge artar." })],
+      ["menu_sahnesi.dolgu_isigi", sayi("Dolgu ışığı", "kandela", { min: 0, aciklama: "Kameranın yanındaki gölgesiz yumuşak ışık; yüzdeki koyu gölgeleri açar. 0 = kapalı." })],
+    ] },
+];
+
+// ------------------------------------------------------------------ yanki/icerik/yanki.json → ayarlar (Yankı'nın his ayarları)
+// Biçimin tek kaynağı: yanki/icerik/BICIM.md. Dünya birimi: ekran yüksekliği 1000.
+const aralik = (ad: string, aciklama: string, birim = ""): Alan => ({ tur: "vektor", ad, birim, eksenler: ["En az", "En çok"], aciklama });
+const ys = (ad: string, birim: string, aciklama: string, ek: Partial<Extract<Alan, { tur: "sayi" }>> = {}): Alan => ({ tur: "sayi", ad, birim, aciklama, min: 0, ...ek });
+export const YANKI_GRUPLARI: Grup[] = [
+  { baslik: "Uçuş", acikBaslar: true,
+    aciklama: "Yarasanın hissi: ne kadar çabuk düştüğü, kanat çırpınca ne kadar yükseldiği, ne kadar hızlı ilerlediği.",
+    alanlar: [
+      ["ayarlar.yercekimi", ys("Yerçekimi", "birim/sn²", "Yarasayı aşağı çeken güç. Büyük = daha çabuk düşer, daha sık kanat çırpmak gerekir.", { adim: 50 })],
+      ["ayarlar.kanatGucu", ys("Kanat gücü", "birim/sn", "Kanat çırpınca yukarı fırlama hızı. Büyük = bir çırpışta daha çok yükselir.", { adim: 10 })],
+      ["ayarlar.enFazlaDusus", ys("En hızlı düşüş", "birim/sn", "Düşme hızının üst sınırı.", { adim: 50 })],
+      ["ayarlar.yarasaYaricap", ys("Yarasanın boyu", "birim", "Çarpışma yarıçapı. Büyük = duvarlara daha kolay çarpar.")],
+      ["ayarlar.yarasaKonumu", ys("Ekrandaki yeri", "", "Yarasanın ekranda soldan ne kadar içeride durduğu (0,3 = genişliğin üçte biri). Büyük = önünü daha az görür.", { max: 0.8, adim: 0.01 })],
+      ["ayarlar.hiz", ys("Başlangıç hızı", "birim/sn", "İleri uçuş hızı.", { adim: 10 })],
+      ["ayarlar.hizArtisi", ys("Hız artışı", "/1000 birim", "Her 1000 birim yolda hızın ne kadar arttığı.")],
+      ["ayarlar.enFazlaHiz", ys("En yüksek hız", "birim/sn", "Hızın üst sınırı.", { adim: 10 })],
+      ["ayarlar.yenidenBaslamaBeklemesi", ys("Yeniden başlama beklemesi", "sn", "Çarpınca ya da bölüm bitince dokunuşun kabul edilmesine kadar geçen süre (yanlışlıkla hemen başlamasın).", { adim: 0.1 })],
+    ] },
+  { baslik: "Yankı (sonar)", acikBaslar: true,
+    aciklama: "Dokununca küçük, basılı tutunca büyük yankı çıkar; yankı değen duvar bir süre parlar ve söner. Önü kör: yankı değmeyen hiçbir şey görünmez.",
+    alanlar: [
+      ["ayarlar.kucukSonar.hiz", ys("Küçük yankı: hız", "birim/sn", "Dalganın yayılma hızı.", { adim: 50 })],
+      ["ayarlar.kucukSonar.menzil", ys("Küçük yankı: menzil", "birim", "Dalganın ulaştığı en uzak mesafe.", { adim: 10 })],
+      ["ayarlar.kucukSonar.guc", ys("Küçük yankı: parlaklık", "", "Değdiği yeri ne kadar parlattığı (0–1).", { max: 1, adim: 0.05 })],
+      ["ayarlar.buyukSonar.hiz", ys("Büyük yankı: hız", "birim/sn", "Büyük dalganın yayılma hızı.", { adim: 50 })],
+      ["ayarlar.buyukSonar.menzil", ys("Büyük yankı: menzil", "birim", "Büyük dalganın ulaştığı en uzak mesafe.", { adim: 50 })],
+      ["ayarlar.buyukSonar.guc", ys("Büyük yankı: parlaklık", "", "Büyük dalganın parlaklığı (0–1).", { max: 1, adim: 0.05 })],
+      ["ayarlar.buyukSonarEsigi", ys("Basılı tutma süresi", "sn", "Bu kadar basılı tutunca büyük yankı çıkar.", { adim: 0.05 })],
+      ["ayarlar.enerjiDolumu", ys("Büyük yankı dolum hızı", "/sn", "Enerjinin saniyede dolan payı (1 = dolu). 0,2 → 5 saniyede bir büyük yankı.", { adim: 0.01 })],
+      ["ayarlar.sonmeSuresi", ys("Görünme süresi", "sn", "Yankı değen duvarın ne kadar sürede söndüğü. Büyük = daha uzun görünür, oyun kolaylaşır.", { adim: 0.1 })],
+      ["ayarlar.belirmeSuresi", ys("Belirme süresi", "sn", "Duvarın parlamaya geçişi (küçük = anında, büyük = yumuşak).", { adim: 0.01 })],
+      ["ayarlar.dalgaKalinligi", ys("Dalga kalınlığı", "birim", "Yankı halkasının duvara değme kalınlığı.")],
+      ["ayarlar.ornekAraligi", ys("Duvar ışığı aralığı", "birim", "Duvar ışığının hesaplandığı aralık. Küçük = daha akıcı ama telefonu daha çok yorar (10 önerilir).", { min: 4 })],
+    ] },
+  { baslik: "Ateş böcekleri",
+    alanlar: [
+      ["ayarlar.bocekPuani", ys("Puanı", "", "Bir ateş böceğinin puanı.")],
+      ["ayarlar.bocekYaricap", ys("Toplama yakınlığı", "birim", "Yarasa bu kadar yaklaşınca böcek toplanır.")],
+      ["ayarlar.bocekAraligi", aralik("Aralık (sonsuz mağara)", "Sonsuz mağarada iki ateş böceği arasındaki yol. Bölümlerde böcekler elle konur.", "birim")],
+    ] },
+  { baslik: "Örümcek ağı ve su damlası",
+    aciklama: "Öldürmeyen tehlikeler. Bölümlerde elle konur; sonsuz mağarada aşağıdaki aralıkla üretilir.",
+    alanlar: [
+      ["ayarlar.agYaricap", ys("Ağın büyüklüğü", "birim", "Örümcek ağının yarıçapı.")],
+      ["ayarlar.agSuresi", ys("Ağ: etki süresi", "sn", "Ağa takılınca etkinin sürmesi.", { adim: 0.1 })],
+      ["ayarlar.agKanatCarpani", ys("Ağ: kanat gücü", "×", "Ağdayken kanat gücü bu oranla çarpılır (0,72 = %28 zayıf).", { max: 1, adim: 0.01 })],
+      ["ayarlar.agHizCarpani", ys("Ağ: ilerleme", "×", "Ağdayken ilerleme hızı bu oranla çarpılır.", { max: 1, adim: 0.01 })],
+      ["ayarlar.damlaYaricap", ys("Damlanın büyüklüğü", "birim", "Su damlasının yarıçapı.")],
+      ["ayarlar.damlaDusmeMesafesi", ys("Damla: kopma mesafesi", "birim", "Yarasa bu kadar yaklaşınca damla tavandan kopar.", { adim: 10 })],
+      ["ayarlar.damlaSuresi", ys("Damla: ıslaklık süresi", "sn", "Islanınca ağırlaşmanın sürmesi.", { adim: 0.1 })],
+      ["ayarlar.damlaYercekimiCarpani", ys("Damla: ağırlaşma", "×", "Islakken yerçekimi bu oranla çarpılır (1,3 = %30 ağır).", { adim: 0.05 })],
+      ["ayarlar.tehlikeBaslangic", ys("Başladığı yer (sonsuz mağara)", "birim", "Sonsuz mağarada ağ ve damlaların başladığı yol.", { adim: 100 })],
+      ["ayarlar.tehlikeAraligi", aralik("Aralık (sonsuz mağara)", "İki tehlike arasındaki yol.", "birim")],
+    ] },
+  { baslik: "Sonsuz mağara",
+    aciklama: "Yalnız rastgele (sonsuz) mağarayı etkiler: genişlik, daralma ve sarkıt/dikit üretimi. El yapımı bölümlerin duvarı ve sivrileri elle çizilir.",
+    alanlar: [
+      ["ayarlar.bosluk", ys("Başlangıç genişliği", "birim", "Mağaranın ilk geçit yüksekliği (ekran 1000).", { adim: 10 })],
+      ["ayarlar.enDarBosluk", ys("En dar hâli", "birim", "Mağara bundan daha fazla daralmaz.", { adim: 10 })],
+      ["ayarlar.daralma", ys("Daralma", "/1000 birim", "Her 1000 birim yolda ne kadar daraldığı.")],
+      ["ayarlar.guvenliBaslangic", ys("Güvenli başlangıç", "birim", "İlk bu kadar yol düz ve geniş.", { adim: 100 })],
+      ["ayarlar.isinma", ys("Isınma", "birim", "Zorluğun yavaş yavaş arttığı ilk yol (yumuşak başlangıç).", { adim: 500 })],
+      ["ayarlar.sivriBaslangic", ys("Sivriler: başladığı yer", "birim", "Sarkıt ve dikitlerin başladığı yol.", { adim: 100 })],
+      ["ayarlar.sivriAraligi", aralik("Sivriler: aralık", "İki sivri arası (ilerledikçe %40'a kadar sıklaşır).", "birim")],
+      ["ayarlar.sivriBoyu", aralik("Sivriler: boy", "Duvardan uca uzunluk.", "birim")],
+      ["ayarlar.sivriTaban", aralik("Sivriler: taban", "Taban genişliği.", "birim")],
+      ["ayarlar.sivriGecit", ys("Sivriler: en dar geçit", "birim", "Sivrinin yanında her zaman kalan boşluk.", { adim: 10 })],
+    ] },
+];
+
 /** Bir grup listesinde tanımlı bütün yollar (digerleri hesabı için). */
 export const tanimliYollar = (gruplar: Grup[]) => new Set(gruplar.flatMap(g => g.alanlar.map(([y]) => y)));
+
+// ------------------------------------------------------------------ alan açıklamaları
+// Her alanın "ne işe yarar" açıklaması. Formda alanın altında görünür ve ALAN_REHBERI.md bunlardan üretilir.
+// Tanımda zaten açıklaması olan alana dokunulmaz. Yeni alan eklerken açıklamasını buraya (ya da tanımın içine) yaz.
+const OYUNCU_ACIKLAMA: Record<string, string> = {
+  "hareket.kamera_gore_kontrol": "Açık: W kameranın baktığı yöne yürütür, karakter gittiği yöne döner. Kapalı: eski kip, A/D karakteri döndürür.",
+  "hareket.serbest_donus_ivmesi": "Dönüşe ne kadar çabuk girip çıktığı. Küçük = dönüş yumuşak başlar ve biter.",
+  "hareket.yurume_hizi": "Normal yürüyüş hızı (100 cm/sn ≈ yavaş adım, 150 ≈ olağan yürüyüş).",
+  "hareket.kosma_hizi": "Shift basılıyken koşu hızı. Dayanıklılık harcar.",
+  "hareket.yavas_yurume_hizi": "Yavaş/sessiz yürüyüş hızı.",
+  "hareket.hizlanma": "Durgunken istenen hıza ne kadar çabuk ulaştığı. Büyük = ani kalkış.",
+  "hareket.yavaslama": "Tuş bırakılınca ne kadar çabuk durduğu. Büyük = kayma olmadan durur.",
+  "hareket.donus_ivmesi": "Eski kipte A/D dönüşünün hızlanıp yavaşlaması.",
+  "hareket.comelme_hizi": "Çömelmişken yürüme hızı.",
+  "hareket.gard_hizi": "Gard (savunma) alınmışken yürüme hızı.",
+  "hareket.saldiri_hizi": "Vuruş yaparken karakterin yerinden kayma hızı (0 = vururken durur).",
+  "hareket.ziplama_hizi": "Zıplarken yukarı doğru ilk hız; büyük = daha yüksek zıplar.",
+  "nitelikler.can": "Oyuncunun en yüksek canı. Darbeler bundan düşer; biterse oyuncu bayılır.",
+  "nitelikler.dayaniklilik": "En yüksek dayanıklılık (koşu, kaçınma, vuruş, zıplama bundan harcar).",
+  "nitelikler.can_yenilenme": "Saniyede geri dolan can.",
+  "nitelikler.can_yenilenme_gecikmesi": "Son darbeden kaç saniye sonra can dolmaya başlar.",
+  "nitelikler.dayaniklilik_yenilenme": "Saniyede geri dolan dayanıklılık.",
+  "nitelikler.dayaniklilik_gecikmesi": "Son harcamadan kaç saniye sonra dayanıklılık dolmaya başlar.",
+  "nitelikler.kosu_tuketimi": "Koşarken saniyede harcanan dayanıklılık.",
+  "nitelikler.kacinma_bedeli": "Bir kaçınma (sıçrama) hareketinin bedeli. Dayanıklılık yetmezse yapılmaz.",
+  "nitelikler.yumruk_bedeli": "Bir yumruğun dayanıklılık bedeli.",
+  "nitelikler.guclu_vurus_bedeli": "Güçlü yumruğun dayanıklılık bedeli.",
+  "nitelikler.tekme_bedeli": "Bir tekmenin dayanıklılık bedeli.",
+  "nitelikler.ziplama_bedeli": "Bir zıplamanın dayanıklılık bedeli.",
+  "nitelikler.engel_bedeli": "Bir engelin üstünden aşmanın dayanıklılık bedeli.",
+  "nitelikler.hafif_darbe": "Hafif bir vuruş alınca kaybedilen can.",
+  "nitelikler.guclu_darbe": "Güçlü bir vuruş alınca kaybedilen can.",
+  "nitelikler.blok_hasar_carpani": "Gard alınmışken darbenin canın ne kadarını götürdüğü (0 = hiç, 1 = gardsız gibi).",
+  "nitelikler.bayilma_suresi": "Can bitince yerde kalma süresi.",
+  "nitelikler.kalkis_can_orani": "Bayılıp kalkınca canın ne kadarı dolu olur (0,5 = yarısı).",
+  "hareket.kacinma_mesafesi_ileri": "İleri kaçınmada alınan yol.",
+  "hareket.kacinma_mesafesi_geri": "Geri kaçınmada (geri sıçrama) alınan yol.",
+  "hareket.kacinma_mesafesi_yan": "Sağa/sola kaçınmada alınan yol.",
+  "hareket.kacinma_suresi_ileri": "İleri kaçınmanın sürmesi; kısa = daha ani.",
+  "hareket.kacinma_suresi_geri": "Geri kaçınmanın sürmesi.",
+  "hareket.kacinma_suresi_yan": "Yana kaçınmanın sürmesi.",
+  "kamera.fare_hassasiyeti": "Fare bir birim kayınca kameranın döndüğü açı. Büyük = hızlı bakış.",
+  "kamera.bakis_siniri": "Yukarı ve aşağı en fazla ne kadar bakılabildiği.",
+  "kamera.gorus_acisi": "Ekranın yatay görüş genişliği. Büyük = geniş açı (balık gözüne yaklaşır), küçük = yakınlaştırılmış.",
+  "kamera.ucuncu_kisi_mesafe": "Üçüncü kişi görünümde kameranın karaktere başlangıç uzaklığı.",
+  "kamera.en_yakin": "Fare tekerleğiyle yaklaşılabilecek en kısa uzaklık.",
+  "kamera.en_uzak": "Fare tekerleğiyle uzaklaşılabilecek en uzun mesafe.",
+  "kamera.yukseklik": "Kameranın karakterin ortasına göre yüksekliği (omuz üstü bakış).",
+  "kamera.donus_yumusakligi": "Üçüncü kişide kameranın dönüşü ne kadar yumuşak izlediği. Büyük = daha sıkı.",
+  "kamera.tus_ile_donus_hizi": "Q/E tuşlarıyla kamerayı döndürme hızı.",
+  "kamera.otomatik_takip_gecikmesi": "Fare durduktan kaç saniye sonra kamera arkaya dönmeye başlar.",
+  "kamera.otomatik_takip_hizi": "Arkaya dönüşün hızı.",
+  "animasyon.donerken_adim": "Karakter yerinde dönerken ayakların ne kadar adım attığı (0 = kaymadan döner).",
+  "dovus.guclu_yumruk_basili_sure": "Sol tık bu kadar basılı tutulursa güçlü yumruk atılır; daha kısa basış normal yumruktur.",
+  "dovus.guclu_vurus_ani": "Güçlü yumruk animasyonunun hangi noktasında (0–1) hedefe değer.",
+  "dogallik.en_fazla_burulma": "Dönerken gövdenin bacaklara göre en fazla burulma açısı.",
+  "dogallik.gogus_payi": "Burulmanın göğse düşen payı.",
+  "dogallik.bas_payi": "Burulmanın başa düşen payı.",
+  "dogallik.yana_yatma": "Koşarken dönüşte gövdenin içe doğru yatması (bisikletçi gibi). 0 = hiç.",
+  "dogallik.en_fazla_yatma": "Yana yatmanın üst sınırı.",
+  "dogallik.kacinma_yatma": "Yana kaçınırken gövdenin o yöne yatma açısı.",
+  "dogallik.ivme_egilmesi": "Hızlanırken öne, yavaşlarken geriye eğilme miktarı.",
+  "dogallik.uzanma_egilmesi": "Aşağıdaki bir eşyaya uzanırken her cm alçaklık için belden eğilme açısı.",
+  "etkilesim.tutma_ani": "Eşya alma animasyonunda elin eşyayı kavradığı an; eşya bu anda ele geçer.",
+  "etkilesim.cantaya_birakma_ani": "Çantaya koyma animasyonunda eşyanın elden kaybolduğu an.",
+  "etkilesim.kapi_itme_ani": "Kapı açma animasyonunda kapının dönmeye başladığı an.",
+  "etkilesim.kapi_kapama_ani": "Kapı kapama animasyonunda kapının kapanmaya başladığı an.",
+  "etkilesim.sandik_acma_ani": "Sandık açma animasyonunda kapağın kalkmaya başladığı an.",
+  "etkilesim.yerden_alma_ani": "Yerden alma animasyonunda elin eşyayı kavradığı an.",
+  "canta.goster": "Oyuncunun sırtında çanta görünsün mü?",
+  "canta.boyut": "Çanta kutusunun eni, boyu, yüksekliği.",
+  "canta.renk": "Çantanın rengi.",
+  "animasyon_yuvalari.tam_govde": "Bütün bedeni oynatan animasyonların gittiği Animasyon Blueprint yuvasının adı. Blueprint'teki adla aynı olmalı.",
+  "animasyon_yuvalari.ust_govde": "Yalnız belden yukarıyı oynatan (yürürken yumruk gibi) yuvanın adı.",
+};
+const ANIM_ACIKLAMA: Record<string, string> = {
+  ziplama: "zıplamaya kalkarken", havada: "havadayken (döngü)", inis: "yere inerken",
+  yumruk_1: "kombonun ilk yumruğunda", yumruk_2: "kombonun ikinci yumruğunda", yumruk_3: "kombonun üçüncü yumruğunda",
+  guclu_yumruk: "güçlü yumrukta", gard: "gard (savunma) alınmışken",
+  kacinma_ileri: "ileri kaçınmada", kacinma_geri: "geri kaçınmada", kacinma_sol: "sola kaçınmada", kacinma_sag: "sağa kaçınmada",
+  donus_sol: "yerinde sola dönerken", donus_sag: "yerinde sağa dönerken",
+  esya_alma: "yerden eşya alırken", cantaya_koyma: "eşyayı çantaya koyarken", kapi_acma: "kapı açarken", kapi_kapama: "kapı kapatırken",
+  konusma: "kişiler konuşurken", konusma_jest: "oyuncu cevap verirken (el-kol hareketi)",
+  oturma: "bankta otururken (döngü)", itme: "G ile birini iterken", darbe_alma: "vurulunca",
+  yere_dusme: "can bitip yere düşerken", yerden_kalkma: "bayıldıktan sonra kalkarken",
+  tekme: "R ile tekme atarken", guclu_tekme: "güçlü tekmede", yerdekine_vurus: "yerde yatan birine vururken",
+  gard_darbe: "gard alınmışken gelen darbeyi karşılarken", kisi_gard: "kişiler kavgada gard aldığında (boşsa oyuncunun gard animasyonu)",
+  sendeleme: "bir kişi önden itilince geriye sendelerken",
+  kisi_darbe_on_bas: "kişi önden başına vurulunca", kisi_darbe_on_govde: "kişi önden gövdesine vurulunca",
+  kisi_darbe_sol: "kişi soldan vurulunca", kisi_darbe_sag: "kişi sağdan vurulunca",
+  yerden_alma: "yerdeki bir eşyayı almak için eğilirken (ilk parça)", yerden_alma_devam: "eşyayı alıp doğrulurken (ikinci parça)",
+  sandik_acma: "sandık açarken", engel_atlama: "alçak bir engelin üstünden atlarken (boşsa zıplama)",
+  tirmanma_alcak: "bel hizasında bir yere tırmanırken", tirmanma: "omuz hizasında bir yere tırmanırken",
+};
+for (const [k, ne] of Object.entries(ANIM_ACIKLAMA)) OYUNCU_ACIKLAMA["animasyonlar." + k] = `Bu animasyon ${ne} oynar. Boşsa o an animasyonsuz geçer.`;
+
+const HARITA_ACIKLAMA: Record<string, string> = {
+  "ad": "Haritanın oyunda ve kayıt ekranında görünen adı.",
+  "tema": "Haritanın havası için kısa not (ör. \"akşamüstü köy\"). Oyun şimdilik yalnız gösterir.",
+  "ortam.unreal_zemin_klasoru": "Zemin malzemelerinin aranacağı Unreal klasörü.",
+  "yol.unreal_klasor": "Yol yüzeyi malzemelerinin aranacağı Unreal klasörü.",
+  "seviye_zemini": "Açık: zemin, yollar ve sınırlar Unreal seviyesinden gelir. Kapalı: oyun kendi düz zeminini ve yolunu kurar.",
+  "ortam.zaman.baslangic_saati": "Yeni oyunda saatin kaçta başladığı (ör. 17,5 = 17.30).",
+  "ortam.zaman.en_yuksek_gunes": "Öğlen güneşin ufuktan yüksekliği. 90 = tam tepede.",
+  "ortam.zaman.ogle_yonu": "Öğlen güneşin geldiği pusula yönü; gölgelerin yönünü belirler.",
+  "yol.uzunluk": "Oyunun kurduğu düz yolun boyu (seviye zemini kapalıyken).",
+  "yol.genislik": "Yolun eni.",
+  "yol.renk": "Yol malzemesi yoksa yolun düz rengi.",
+  "yol.kenar_rengi": "Yol kenar şeritlerinin rengi.",
+  "yol.serit": "Yolun ortasında kesik çizgi olsun mu?",
+  "ortam.gokyuzu_ust": "Gökyüzü fotoğrafı yokken gökyüzünün tepe rengi.",
+  "ortam.ufuk": "Ufuk çizgisindeki gökyüzü rengi.",
+  "ortam.zemin_rengi": "Zemin malzemesi yoksa zeminin düz rengi.",
+  "ortam.gunes_gucu": "Güneş ışığının şiddeti (1 = olağan).",
+  "ortam.ortam_isigi": "Gölgelerin içine düşen genel ışık. Büyük = gölgeler daha aydınlık.",
+  "ortam.doygunluk": "Renklerin canlılığı (1 = olağan, 0 = siyah-beyaz).",
+  "sesler.adim_cim": "Çim ya da toprakta yürürken adım sesleri.",
+  "sesler.adim_yol": "Taş ya da asfalt yolda adım sesleri.",
+  "sesler.ruzgar": "Arka planda sürekli çalan rüzgâr sesi.",
+  "sesler.kuslar": "Arada bir çalan kuş sesleri.",
+  "sesler.darbe": "Vuruş değdiğinde çalan ses.",
+  "sesler.ruzgar_siddeti": "Rüzgâr sesinin yüksekliği (0 = kapalı, 1 = tam).",
+  "sesler.kus_siddeti": "Kuş seslerinin yüksekliği (0 = kapalı, 1 = tam).",
+  "baslangic.konum": "Yeni oyunda oyuncunun belirdiği nokta (x sağ, y yukarı, z ileri; metre). Krokide sürüklenebilir.",
+  "baslangic.aci": "Oyuncunun başlangıçta baktığı yön.",
+  "bitis.z": "Bitiş kemerinin yol üstündeki yeri. Oyuncu buradan geçince bölüm biter (seviye zemini kapalıyken).",
+  "bitis.metin": "Bitişe varınca ekranda çıkan yazı.",
+};
+const KISI_ACIKLAMA: Record<string, string> = {
+  "can": "Her kişinin en yüksek canı.",
+  "hafif_darbe": "Hafif vuruş alınca kaybedilen can (başa gelirse 1,25 katı).",
+  "guclu_darbe": "Güçlü vuruşta kaybedilen can; güçlü vuruş kişiyi her zaman yere düşürür.",
+  "blok_hasar_carpani": "Kişi gard almışken darbenin canın ne kadarını götürdüğü (0 = hiç, 1 = gardsız gibi).",
+  "can_yenilenme": "Saniyede geri dolan can.",
+  "can_yenilenme_gecikmesi": "Son darbeden kaç saniye sonra can dolmaya başlar.",
+  "kalkis_can_orani": "Yere düşüp kalkınca canın ne kadarı dolu olur.",
+};
+
+/** Tanımında açıklaması olmayan alanlara yukarıdaki açıklamayı koyar. */
+function aciklamaDoldur(gruplar: Grup[], aciklamalar: Record<string, string>) {
+  for (const g of gruplar) for (const [yol, alan] of g.alanlar) if (!alan.aciklama && aciklamalar[yol]) alan.aciklama = aciklamalar[yol];
+}
+aciklamaDoldur(OYUNCU_GRUPLARI, OYUNCU_ACIKLAMA);
+aciklamaDoldur(HARITA_GRUPLARI, HARITA_ACIKLAMA);
+aciklamaDoldur([KISI_NITELIK_GRUBU], KISI_ACIKLAMA);

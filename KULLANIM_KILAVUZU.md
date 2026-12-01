@@ -23,6 +23,7 @@ Yeni bir düğme eklenince, değişince ya da bir özellik "yakında" olmaktan �
 14. [Klavye kısayolları](#14-klavye-kısayolları)
 15. [Adım adım: ilk oyununu kur](#15-adım-adım-ilk-oyununu-kur)
 16. [Oyun içeriği (3D hikâye oyunu)](#16-oyun-içeriği-3d-hikâye-oyunu)
+    - [Yankı düzenleyicisi](#16b-yankı-düzenleyicisi)
 17. [Geliştirme adımları (sürüm geçmişi)](#17-geliştirme-adımları-sürüm-geçmişi)
 
 Rozetler: <kbd>Aşama N</kbd> yazan, soluk görünen bir düğme henüz çalışmaz; o aşamada gelecektir.
@@ -344,6 +345,9 @@ Oyun Atölyesi, 3D hikâye oyununun (`hikaye_oyun`) **içerik dosyalarını** ko
 Oyun bu dosyaları her açılışta okur; yani burada değiştirip **kaydedince**, oyunu yeniden başlatman yeter
 (Unreal'de derleme gerekmez).
 
+> **Her kutunun ne işe yaradığı** ayrı bir belgede: **ALAN_REHBERI.md** (alan alan açıklama, birim ve örnekler).
+> Araçta da her kutunun altında aynı kısa açıklama yazar.
+
 **Nasıl açılır:** Başlangıç ekranında **Oyun içeriğini aç** (ya da Oyun menüsü → Oyun içeriğini aç…, **Ctrl+Shift+O**).
 İlk seferde bir klasör seçme penceresi açılır: oyunun ana klasörünü seç (GitHub Desktop'un indirdiği
 `hikaye_oyun` klasörü; içinde `icerik` klasörü olan). Seçim hatırlanır.
@@ -354,7 +358,7 @@ Oyun bu dosyaları her açılışta okur; yani burada değiştirip **kaydedince*
 | Yer | Ne var |
 |---|---|
 | Üst çubuk | Geri al / Yinele, **Kaydet (n)** (n = kaydedilmemiş dosya sayısı), **Değişiklikleri at**, **Klasörü değiştir**, **Başlangıç** |
-| Sol | **İçerik dosyaları**: Karakterler, Haritalar, Diyaloglar, Diğer. Sarı nokta = kaydedilmemiş değişiklik var |
+| Sol | **İçerik dosyaları**: Karakterler, Haritalar, Diyaloglar, Genel (Arayüz), Diğer. Sarı nokta = kaydedilmemiş değişiklik var |
 | Orta | Seçili dosyanın düzenleyicisi |
 | Alt | Oyun klasörü ve açık dosya |
 
@@ -365,7 +369,12 @@ Oyun bu dosyaları her açılışta okur; yani burada değiştirip **kaydedince*
 - **Can ve dayanıklılık:** can, dayanıklılık, yenilenmeler, tükenme eşiği, koşu/kaçınma/yumruk/tekme/zıplama bedelleri, darbelerde can kaybı, gard, bayılma süresi.
 - **Hareket**, **Kaçınma**, **Kamera**, **Animasyon geçişi**, **Dövüş**, **Doğallık**, **Etkileşim anları** (0–1 arası; kaydırıcı da var),
   **Çanta** (göster, konum, boyut, renk), **Animasyonlar** (her hareketin Unreal yolu; oturma, itme, darbe alma, yere düşme, yerden kalkma dahil),
-  **Animasyon yuvaları**. Dövüş kartında yumruğun değdiği an (0–1) da var.
+  **Animasyon yuvaları**. Dövüş kartında yumruğun ve tekmenin değdiği an (0–1), yumruk/tekme mesafeleri ve "en uzak an"lar da var.
+- **Bankta oturma:** otur-kalk animasyonunun oturuş/kalkış saniyeleri, banka yürüme hızı, otururken sırayla oynayan **bekleme
+  hareketleri** (Unreal yolu listesi: **Yol ekle** ile eklenir, çöp kutusuyla kaldırılır), otururken konuşma ve oturuş yerinin cm ayarları.
+- **Kamera** kartında omuz kamerası (sağa/yukarı kaydırma), koşarken geride kalma ve görüş genişlemesi; **Etkileşim anları** kartında
+  sandık açma ve yerden alma anları, animasyonun yalnız bir bölümünü oynatmak için başlangıç/bitiş saniyeleri.
+- Oyun dosyasındaki açıklama notları (ör. "Bankta oturma (Park Life)…") kartın üstünde soluk yazıyla **Oyunun notu** olarak görünür.
 - Her sayının yanında birimi yazar (cm/sn, °, sn…). Kutuyu **boş bırakırsan** oyun kendi varsayılanını kullanır.
   Virgül de nokta da olur. Kutudayken **↑/↓** tuşları değeri bir adım artırıp azaltır (Shift ile 10 adım).
 - Oyuna sonradan eklenen ve henüz açıklaması yazılmamış bir ayar da ilgili kartta **yeni** rozetiyle görünür ve düzenlenebilir.
@@ -449,7 +458,12 @@ kişileri görmek için “hepsini sığdır”a bas.
   boş bırakılırsa oyunun hazır sandığı kullanılır).
 - Sandığın kimliğini değiştirirsen o sandığı hedef alan görev adımları da yeni kimliğe geçer. Çoğalt, Sil ve **+ Sandık ekle** düğmeleri var.
 
-**Harita → Görevler sekmesi.** Görevler ve adımları.
+**Harita → Görevler sekmesi.** Görevler ve adımları (oyunun görev biçimi sürüm 2).
+- Her görevde **Başlangıç** (oyun başında ya da bir kişi konuşmada verince), **Sıralı** (adımlar sırayla), **Ödül** (altın ve eşya kataloğundan eşyalar).
+- Adım türleri: **Biriyle konuş**, **Birine eşya ver** (iki seçim: kime ve ne), **Çantada eşya biriktir**, **Birini yen**, **Bir konuşmayı yap**,
+  **Yerden eşya al**, **Sandık aç**, **Kapı seç**, **Yolun sonuna var**. Her adımın **adet** kutusu var (ör. 3 odun). Türün üstüne gelince ne zaman
+  tamamlandığı yazar. Ayrıntı: ALAN_REHBERI.md, bölüm 5.
+- Bir kişinin ya da eşyanın kimliği değişince görev adımları (verme adımının iki parçası dahil) yeni kimliği izler.
 
 ![Oyun içeriği: görevler](kilavuz/oyun_gorevler.png)
 
@@ -466,6 +480,15 @@ kişileri görmek için “hepsini sığdır”a bas.
 **Harita → Harita ayarları sekmesi.** Genel (ad, tema, not), **Unreal seviyesi** (zemin ve yollar Unreal'deki elle kurulmuş seviyedeyse anahtar açık; seviyenin yolu), **Gün ve gece** (başlangıç saati, bir oyun gününün gerçek dakika olarak süresi, öğlen güneşin yüksekliği ve yönü, ay ışığı, gece pozlaması ve gece gök ışığı), **Pozlama ve ışık gölgeleri** (gölge ve parlak kontrastı, lamba ışıklarının gölgesi), **Unreal: dekor, zemin ve yol yüzeyi** (model açı düzeltmesi,
 zemin/yol malzeme klasörleri ve karo boyları), Yol (uzunluk, genişlik, renkler, orta şerit), Işık ve gökyüzü, Başlangıç ve bitiş.
 
+**Genel → Arayüz (menü ve ekran)** (`arayuz.json`). Oyunun menülerinin ve ekran yazılarının görünüşü:
+- **Renkler:** yazı, vurgu, panel, soluk yazı, olumlu, menü şeridi, karartma, pasif. Kutu boşsa oyunun kendi rengi kullanılır
+  ("oyunun varsayılanı" yazar). Renk kutusuna tıklayıp seçebilir ya da `#rrggbb` yazabilirsin; renk verilince yanında **saydamlık
+  kaydırıcısı** çıkar (sağ = tam opak; `#rrggbbaa` olarak kaydedilir). **Varsayılana dön** rengi boşaltır. Geçersiz yazı kabul edilmez.
+- **Yazı tipleri, logo ve müzik:** büyük ve orta yazı tipinin, logonun ve menü müziğinin Unreal yolları.
+- **Ana menü sahnesi:** arkadaki karakterin ışığa göre duruş açısı ve dolgu ışığının gücü.
+- **Yapımcılar ekranı:** bölümler (başlık + satırlar). Her satır iki sütun: solda iş ya da eser, sağda kişi ya da kaynak. Oklarla
+  sıralanır, çöp kutusuyla silinir; **Satır ekle**, **Bölüm ekle**.
+
 **Diyaloglar ve diğer dosyalar** şimdilik yalnızca okunur gösterilir <kbd>Aşama 4</kbd>.
 
 **Kaydetme ve güvenlik**
@@ -475,6 +498,27 @@ zemin/yol malzeme klasörleri ve karo boyları), Yol (uzunluk, genişlik, renkle
 - **Ctrl+Z / Ctrl+Y** bu ekranda da çalışır (krokide bir sürükleme tek adım). **Değişiklikleri at** son kayda döner.
 - Kaydetmeden **Başlangıç**'a basarsan düğme "Kaydetmeden çık?" olur; ikinci basışta çıkar.
 - Kaydettikten sonra değişiklikler oyun klasöründedir; GitHub Desktop'ta görünür, oradan commit edebilirsin.
+
+## 16b. Yankı düzenleyicisi
+
+Yarasa oyunu **Yankı**'nın his ayarları ve el yapımı bölümleri (`yanki/icerik/yanki.json`). Başlangıç ekranında **Yankı'yı düzenle**
+(ya da komut paletinde "Yankı'yı düzenle"). Atölye'nin yanındaki `yanki` klasörünü kendisi bulur; bulamazsa bir kez klasör sorar.
+Ekran Oyun içeriğiyle aynıdır: solda tek dosya (**Yankı: ayarlar ve bölümler**), üstte Kaydet, Geri al / Yinele, Değişiklikleri at.
+
+- **Bölümler sekmesi:** bölüm listesi (oyunun menüsündeki sıra; oklarla sıralanır, çoğaltılır, silinir, **Bölüm ekle**) ve seçili bölümün
+  **yandan görünüşü**:
+  - Araç çubuğu: **Seç** (sürükle: taşı; boş yeri sürükle: kaydır; tekerlek: yakınlaş), **Sarkıt**, **Dikit**, **Ağ**, **Damla**,
+    **Ateş böceği**, **Duvar noktası** (+). Bir araç seçip mağaraya tıklayınca o şey oraya konur ve seçili olur.
+  - Duvarın kareleri tavanı ve tabanı taşır; sarkıt/dikitin ucundaki beyaz nokta boyunu değiştirir; yeşil kesik çizgi bölümün sonudur.
+  - **Kırmızı bölge**: yarasanın geçemeyeceği kadar dar yer (sağ üstte sayısı yazar). Her yer geçilebilirse "Her yerden geçilebilir".
+  - Araç çubuğunun sağında **uçuş önizlemesi** (otomatik pilotun yolu; "Pilot bitirdi" ya da "…'de çarptı") ve ▷ **bu bölümü oyna**
+    (kaydedilmiş oyunu bu bölümle açar). Seçili nesne **Delete** tuşuyla silinir.
+  - Altta **Bölüm** kartı (ad, kimlik, açıklama, uzunluk, duvar türü; tohumlu duvarı "Noktalara çevir") ve **Seçili** kartı (seçili
+    nesnenin sayıları, çöp kutusuyla silme). Kaydırıcı bölüm boyunca gezdirir; ⤢ bütün bölümü, ✋ gerçek oranı gösterir.
+- **Ayarlar sekmesi:** uçuş, yankı, ateş böcekleri, ağ ve damla, sonsuz mağara kartları; her kutunun altında ne işe yaradığı yazar.
+- **Kaydet (Ctrl+S)**: dosya yazılır, eski hâli yedeklenir ve bilgisayarda çift tıklanan **Yanki.html** de yenilenir.
+  **Oyna (Yanki.html)** kaydedilmiş oyunu tarayıcıda açar (kaydedilmemiş değişiklik varsa önce kaydetmeni ister).
+- Telefonda görmek için değişikliği GitHub Desktop'ta Commit + Push yap; GitHub Pages bağlantısı birkaç dakikada güncellenir.
 
 ## 17. Geliştirme adımları (sürüm geçmişi)
 
@@ -493,6 +537,10 @@ Her satır bir çalışma oturumudur; ayrıntılar GUNLUK.md'de.
 | 2026-11-20 gece | **v0.6** — Sandıklar ve görevler | Harita → **Sandıklar** (krokide sürükleme, içindeki eşya, puanlar, Unreal model/kapak ayarları) ve **Görevler** (adımlar: yazı, tür, haritadan seçilen hedef; sıralama; uyarılar). Kişi/eşya/sandık kimliği değişince görev adımları da güncellenir. Kroki boyutu içeriğe göre (uzak bitiş okla gösterilir); yeni ana harita Köy meydanı ile denendi. |
 | 2026-11-22 gece | **v0.7** — Günlük program, gün-gece, can | Kişi kartında **günlük program** (duraklar, krokide sürüklenir), bakış yönü, kişiye özel can; oyuncunun **can ve dayanıklılık** kartı ve kişilerin **ortak canı**; Harita ayarlarında **Unreal seviyesi**, **Gün ve gece**, **Pozlama**. Krokide **yakınlaştırma/kaydırma**, yakın görünüm ve hepsini sığdır (Köy meydanı gibi büyük haritalar için). |
 | 2026-11-24 gece | **v0.8** — Mekânlar | Harita → **Mekânlar**: kapılar ve geçişler (dönüş kapısına atlama, kapı çifti ekleme), iç mekânlar, meşaleler (ortak ışık gücü/erim), zeminler, görünmez duvarlar, ot serpilmeyen alanlar; hepsi krokide sürüklenir; dönüşü olmayan kapı uyarısı. |
+| 2026-11-25 | Alan rehberi | **ALAN_REHBERI.md**: Oyun içeriğindeki her kutunun ne işe yaradığı; açıklaması eksik 129 alana açıklama yazıldı (araçta kutunun altında görünür). Rehberin form tabloları araçtan otomatik üretilir, testi eskiyince uyarır. |
+| 2026-11-26 gece | **v0.9** — Arayüz ve oyuncunun yeni ayarları | **Genel → Arayüz** (`arayuz.json`): menü renkleri (boş = oyunun rengi, saydamlık kaydırıcısı), yazı tipleri, logo, menü müziği, ana menü ışığı, **Yapımcılar ekranı** düzenleyicisi. Oyuncuya **Bankta oturma** kartı (bekleme hareketleri listesi), omuz kamerası, tekme mesafeleri/anları, vuruşların en uzak anları, sandık açma ve yerden alma ayarları, 16 yeni animasyon yolu; 59 yeni alan adlı ve açıklamalı. Oyunun notları kartın üstünde. |
+| 2026-11-28 gece | **v0.10** — Yankı düzenleyicisi | Başlangıçta **Yankı'yı düzenle**: Yankı'nın ayarları (5 kart) ve **bölümler**: liste + yandan görünüşlü düzenleyici (duvar noktaları, sarkıt/dikit, ağ, damla, ateş böceği; tıkla-koy, sürükle, uçtan boy), **dar yer** uyarısı, tohumlu duvarı noktalara çevirme; kayıtta Yanki.html yenilenir, **Oyna** ile açılır. |
+| 2026-11-30 gece | **v0.11** — Görevler sürüm 2, Yankı önizlemesi | Görevlerde oyunun yeni biçimi: başlangıç, sıralı, ödül (altın + eşyalar), yeni adım türleri (konuş, ver, biriktir, yen, diyalog) ve adet; eşya kataloğu sol listede. Yankı düzenleyicisinde **uçuş önizlemesi**, **bu bölümü oyna** ve Delete ile silme. |
 
 **Sıradaki adımlar:** Aşama 2 — 3D görünüm (3D Harita sekmesi, yörünge kamerası, glTF modeller,
 taşı/döndür/ölçekle tutamaçları, ışık ve gökyüzü önizlemesi).

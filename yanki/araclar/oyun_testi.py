@@ -53,10 +53,15 @@ with sync_playwright() as p:
         s.screenshot(path=f"{CIKTI}/{on}_1_menu.png")
         # dokun: oyun başlar, yarasa yükselir, yankı çıkar
         y0 = oyun(s, "o.y")
-        s.touchscreen.tap(g["width"] / 2, g["height"] / 2)
+        kontrol("menüde sonsuz mağara düğmesi ve 3 örnek bölüm var", s.is_visible("#sonsuz") and s.locator("#bolum-listesi button").count() == 3)
+        # menü düğmelerinin dışında (altta) ekrana dokununca sonsuz mağara başlar
+        s.touchscreen.tap(g["width"] / 2, g["height"] * 0.86)
         time.sleep(0.12)
+        kontrol("menü paneli oyun başlayınca gizlendi", not s.is_visible("#menu-paneli"))
         kontrol("dokununca oyun başladı", oyun(s, "o.durum") == "oyun")
         kontrol("dokununca yarasa yükseldi", oyun(s, "o.y") < y0 - 30, f"{y0} -> {oyun(s, 'o.y')}")
+        kontrol("ilk dokunuşta mağara müziği başladı", s.evaluate("!!window.__muzik()"))
+        kontrol("ilk oyunda öğretici başladı (1. adım: dokun)", s.evaluate("window.__durum.ogretici && window.__durum.ogretici.adim") == 0)
         time.sleep(0.25)
         kontrol("yankı duvarları aydınlattı", oyun(s, "[...o.isik.values()].filter(v => v[0] > 0.3 || v[1] > 0.3).length") > 10)
         # basılı tut: büyük yankı
@@ -77,6 +82,10 @@ with sync_playwright() as p:
         time.sleep(7)
         kontrol("7 sn uçuş: hâlâ oyunda, skor arttı", oyun(s, "o.durum") == "oyun" and oyun(s, "o.skor") > 15, f"{oyun(s, 'o.durum')} skor {oyun(s, 'o.skor')}")
         kontrol("ateş böcekleri var", oyun(s, "o.bocekler.length") > 0)
+        kontrol("öğretici çırpışlarla ilerledi", (s.evaluate("window.__durum.ogretici ? window.__durum.ogretici.adim : 3") or 0) >= 1)
+        if cihaz == "Pixel 7":
+            s.screenshot(path=f"{CIKTI}/{on}_7_ogretici.png")
+        s.evaluate("window.__durum.ogretici = null")   # karanlık denetimini kutu etkilemesin
         # önü kör: yankı olmadan ekranın ön tarafında hiçbir şey (duvar, böcek, sivri, tehlike) görünmemeli
         parlak = s.evaluate("""() => new Promise(r => {
             const o = window.__yanki, eski = o.sonar;
@@ -119,6 +128,64 @@ with sync_playwright() as p:
         fps = s.evaluate("""new Promise(r => { let n = 0; const t0 = performance.now();
             const f = () => { n++; if (performance.now() - t0 < 1000) requestAnimationFrame(f); else r(n); }; requestAnimationFrame(f); })""")
         print(f"     (çizim hızı bu sanal makinede ~{fps} kare/sn; ekran kartı yok)")
+        if cihaz == "Pixel 7":
+            # el yapımı bölüm: menüden seç, otomatik pilotla sonuna kadar uç, "Bölüm bitti", en iyi süre saklanır
+            s.evaluate("window.__yanki.menuyeDon()")
+            time.sleep(0.2)
+            s.click("#bolum-listesi button[data-bolum=ilk_ucus]")
+            time.sleep(0.1)
+            kontrol("bölüm seçilince başladı", oyun(s, "o.durum") == "oyun" and oyun(s, "o.bolum.id") == "ilk_ucus")
+            kontrol("bölümde rastgele sivri yok, listedekiler var", oyun(s, "o.sivriler.length") == 3)
+            s.evaluate(PILOT)
+            time.sleep(4)
+            oyun(s, "(o.enerji = 1, o.sonar(true))")
+            time.sleep(0.5)
+            s.screenshot(path=f"{CIKTI}/{on}_4_bolum.png")
+            s.wait_for_function("window.__yanki.durum !== 'oyun'", timeout=40000)
+            kontrol("pilot bölümü bitirdi", oyun(s, "o.durum") == "tamam", oyun(s, "o.carpmaNedeni"))
+            time.sleep(1.0)
+            kontrol("bölüm sonu düğmeleri göründü", s.is_visible("#tekrar") and s.is_visible("#son-menu"))
+            kontrol("en iyi süre kaydedildi", float(s.evaluate("localStorage.getItem('yanki.bolum.ilk_ucus')") or 0) > 5)
+            s.screenshot(path=f"{CIKTI}/{on}_5_bolum_bitti.png")
+            s.evaluate("clearInterval(window.__pilot)")
+            s.click("#son-menu")
+            time.sleep(0.2)
+            kontrol("menüye dönüldü, bölümün en iyi süresi listede", oyun(s, "o.durum") == "menu"
+                    and "sn" in s.inner_text("#bolum-listesi button[data-bolum=ilk_ucus]"))
+            s.screenshot(path=f"{CIKTI}/{on}_6_menu_bolumler.png")
+        if cihaz == "Pixel 7":
+            # ayarlar ekranı: menüdeki ⚙; ses düzeyi, titreşim, basılı tutma, el yerleşimi; saklanır
+            kontrol("menüde ayarlar düğmesi görünüyor", s.is_visible("#ayarlar-dugmesi"))
+            s.click("#ayarlar-dugmesi")
+            kontrol("ayarlar ekranı açıldı", s.is_visible("#ayarlar-paneli"))
+            s.evaluate("(() => { const k = document.getElementById('ses-duzeyi'); k.value = '35'; k.dispatchEvent(new Event('input')); })()")
+            kontrol("müzik çalıyor: akor ve damlalar zamanlandı", s.evaluate("(() => { const m = window.__muzik(); return m && m.sayac.akor >= 1 && m.sayac.damla >= 1; })()"))
+            kontrol("menüde müzik kısık ama açık", 0 < s.evaluate("window.__muzik().kazanc") < 0.3)
+            s.evaluate("(() => { const k = document.getElementById('muzik-duzeyi'); k.value = '0'; k.dispatchEvent(new Event('input')); })()")
+            kontrol("müzik düzeyi 0 → müzik sessiz, efekt sesi açık", s.evaluate("[window.__tercih.muzik, window.__muzik().kazanc, window.__tercih.ses]") == [0, 0, 0.35])
+            s.evaluate("(() => { const k = document.getElementById('muzik-duzeyi'); k.value = '60'; k.dispatchEvent(new Event('input')); })()")
+            s.click("#titresim")
+            s.click("#hassasiyet button[data-deger=uzun]")
+            s.click("#el button[data-deger=sol]")
+            s.screenshot(path=f"{CIKTI}/{on}_8_ayarlar.png")
+            kontrol("ayarlar uygulandı: ses %35, titreşim kapalı, basılı tutma uzun, sol el",
+                    s.evaluate("[window.__tercih.ses, window.__tercih.titresim, window.__yanki.esikCarpani, document.body.classList.contains('sol-el')]") == [0.35, False, 1.6, True])
+            s.click("#ayarlar-kapat")
+            kontrol("ayarlar kapandı", not s.is_visible("#ayarlar-paneli"))
+            s.reload(); s.wait_for_function("!!window.__yanki"); time.sleep(0.4)
+            kontrol("ayarlar yeniden açılışta korunuyor", s.evaluate("[window.__tercih.ses, window.__yanki.esikCarpani, document.body.classList.contains('sol-el'), window.__tercih.muzik]") == [0.35, 1.6, True, 0.6])
+            sb, db = s.locator("#ses").bounding_box(), s.locator("#ayarlar-dugmesi").bounding_box()
+            kontrol("sol el: ses solda, ayarlar sağda", sb["x"] < 100 and db["x"] > g["width"] - 100, f"{sb['x']} {db['x']}")
+            s.click("#ayarlar-dugmesi"); s.click("#ogretici-tekrar")
+            kontrol("'öğreticiyi yeniden göster' sonraki oyunda öğreticiyi açar", s.evaluate("window.__tercih.ogreticiGoruldu") is False)
+            s.click("#sonsuz"); time.sleep(0.1)
+            kontrol("öğretici yeniden başladı", s.evaluate("window.__durum.ogretici && window.__durum.ogretici.adim") == 0)
+            s.click("#duraklat"); time.sleep(0.15)
+            kontrol("duraklatınca ayarlar düğmesi de var", s.is_visible("#duraklat-ayarlar"))
+            s.click("#duraklat-ayarlar")
+            kontrol("oyun sırasında ayarlar açıldı (oyun duraklı)", s.is_visible("#ayarlar-paneli") and oyun(s, "o.duraklatildi"))
+            s.click("#ayarlar-kapat")
+            s.evaluate("window.__yanki.menuyeDon()")
         kontrol("sesi kapat düğmesi çalışıyor", (s.click("#ses"), s.evaluate("localStorage.getItem('yanki.sessiz')"))[1] == "1")
         kontrol("konsol hatası yok", not konsol, "; ".join(konsol[:3]))
         ctx.close()
@@ -161,6 +228,25 @@ with sync_playwright() as p:
         s.screenshot(path=f"{CIKTI}/ekran_{gen}x{yuk}.png")
         s.evaluate("clearInterval(window.__pilot)")
         ctx.close()
+
+    # tek dosyalık paket (Yanki.html): içerik gömülü, dosya olarak açılınca da bölümler gelir
+    print("\n== Yanki.html ==")
+    ctx = tarayici.new_context(**{k: v for k, v in p.devices["Pixel 7"].items() if k != "default_browser_type"})
+    s = ctx.new_page()
+    konsol = []
+    s.on("pageerror", lambda e: konsol.append(str(e)))
+    s.goto("file://" + os.path.abspath(os.path.join(KOK, "..", "Yanki.html")) + "?test=1")
+    s.wait_for_function("!!window.__yanki")
+    time.sleep(0.5)
+    s.goto("file://" + os.path.abspath(os.path.join(KOK, "..", "Yanki.html")) + "?test=1&bolum=dar_gecit")
+    s.wait_for_function("!!window.__yanki")
+    time.sleep(0.4)
+    kontrol("?bolum=dar_gecit o bölümü doğrudan açtı", s.evaluate("window.__yanki.durum === 'oyun' && window.__yanki.bolum && window.__yanki.bolum.id") == "dar_gecit")
+    s.goto("file://" + os.path.abspath(os.path.join(KOK, "..", "Yanki.html")) + "?test=1")
+    s.wait_for_function("!!window.__yanki")
+    time.sleep(0.4)
+    kontrol("Yanki.html gömülü içerikle açıldı (3 bölüm)", s.evaluate("window.__bolumler().length") == 3 and s.locator("#bolum-listesi button").count() == 3 and not konsol, "; ".join(konsol[:2]))
+    ctx.close()
 
     # çevrimdışı: test kipi olmadan açılınca çevrimdışı çalışma kurulur; internet kesilince de açılır
     print("\n== çevrimdışı ==")

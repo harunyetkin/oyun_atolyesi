@@ -5,6 +5,7 @@ Her madde yaklaşık bir günlük çalışmadır. Sıra önemlidir; üstten baş
 > Not (2026-11-15): Oyun Unreal Engine 5.8'e geçti (`hikaye_oyun/unreal`). İçerik biçimi aynı (`icerik/*.json`, BICIM.md); araç yine bu dosyaları düzenler. Godot'ya özel alanları (ör. `tur: mh` görünüm parçaları) yeni iş olarak ekleme; MetaHuman görünüm alanları BICIM.md'ye eklenince araca taşı.
 
 ## Sırada
+<<<<<<< HEAD
 - [ ] **Strateji içeriği (hikaye_oyun 2026-11-29, oyunun yeni ana yönü):** yeni klasör `icerik/strateji/` — `kurallar.json`
       (harita üretim ayarları, arazi türleri ve renkleri, takvim, görünüm, kamera) ve `isimler.json` (ad heceleri, ülke ad kalıpları)
       için form düzenleyicisi; renkler renk seçiciyle, `[en az, en çok]` alanları iki kutuyla. Biçim: hikaye_oyun/icerik/BICIM.md
@@ -79,8 +80,21 @@ Her madde yaklaşık bir günlük çalışmadır. Sıra önemlidir; üstten baş
 - [ ] Yeni dosyalar: **`arayuz.json`** (renkler, yazı tipleri, logo, menü müziği, yapımcılar, `menu_sahnesi`) düzenleyicisi;
       karakterler.json'daki yeni oyuncu alanları (`oturma.*`, `dovus.tekme_*`, `kamera.omuz_kaydirma` vb.) için şema açıklamaları
       (şimdilik "yeni" rozetiyle görünüyorlar); `tasarim/` klasörü (malzemeler.json, karakterler.json) okunur liste.
+=======
+- [ ] **Oyunun 26–30 Kasım'daki yeni içeriği** (BICIM.md "Değişiklikler"): `esyalar.json` eşya kataloğu düzenleyicisi (ad, açıklama, fiyat, tür,
+      etki, yuva, özellikler; `ekonomi`), `beceriler.json`, kişide `satici.urunler`, diyalogda `baslangiclar`/`kosul`/`gorev_baslat`/`esya_ver`+`adet`/
+      `olay`/`odul_altin` (konuşma ağacı düzenleyicisiyle), karakterler.json `oyuncu.bekleme_hareketleri` (aralık + animasyon listesi; şu an
+      formda görünmüyor), arayuz.json `dokular`, `yazi_tipleri.baslik`, `boyutlar`; haritada `su_yuzeyleri`, `kaynaklar`, `dunya_haritasi`.
+- [ ] **Strateji haritası içeriği** (`icerik/strateji/`: kurallar, isimler, kültürler, olaylar, senaryo, Anadolu haritası) — önce okunur
+      liste ve basit formlar; biçim oyunda hâlâ değişiyor (Aşama 1–7), Harun'a hangi kısmın önce düzenlenmesi gerektiğini sor.
+- [ ] **Harita `yer_duzeltmeleri`** (oyunda PLANLANDI): oyun desteği gelince krokide binaları sürükleme.
+- [ ] Yankı düzenleyicisi: birden çok nesneyi seçip birlikte taşıma; noktaları sürüklerken mıknatıs (ızgara).
+>>>>>>> 725ef9bd6c72a01a33d1f9c51ad0d71811c1ca3d
 - [ ] Oyunun yeni alanları, kalanlar: karakterler.json **`secilebilir_govdeler`** (ana menüdeki karakter seçimi: ad, beden, puanlar,
       `unreal_ekipman[]`: `karisim`, `sarkac`, `dusunce_birak`…), yeni dosya **`modeller.json`** (model çarpışma silindirleri; okunur liste + düzenleme).
+- [ ] **(Harun'un hedefi 2026-11-25: oynanış testinde her değişikliği Atölye'den yapmak)** Unreal seviyesine elle konmuş binaları ve
+      dekoru Atölye'den taşıyabilmek: oyunun bunlar için bir "yer düzeltmesi" listesi okuması gerekir (oyun tarafı işi; oyun sohbetinde
+      yapılacak, sonra Atölye'de krokide sürükleme). Ayrıca isteğe bağlı: oyun açıkken kaydedileni beklemeden yansıtma (canlı yenileme).
 - [ ] Dekor nesneleri (`nesneler`) düzenleyicisi: liste + krokide sürükleme; nesnede `zemine_oturt`, `"carpisma": "yok"`, `grup`,
       `oturak` (yön, derinlik, `tasinir`), `aktor`. (Köy meydanında şimdilik 0 nesne; dekor Unreal seviyesinde.)
 - [ ] Diyalog seçeneğinde `esya_ver` — konuşma ağacı düzenleyicisiyle birlikte (Aşama 4).
@@ -130,6 +144,15 @@ Oyun 2026-11-15'te bu içerik türleriyle oynanabilir oldu; araçta her biri iç
 - [ ] Kabul testi: Kanat Çırp'ı araçta sıfırdan kur, `ornekler/kanat_cirp.json` olarak kaydet, otomatik testle oynat
 
 ## Tamamlandı
+- [x] 2026-11-30 (gece) — **Görevler sürüm 2** (oyunun 26.11 biçimi; eski dosyalar uyarı veriyordu): başlangıç, sıralı, ödül (altın + katalogdan eşya),
+      adım türleri konuş/ver/biriktir/yen/diyalog + adet, ver'in kişi/eşya iki seçimi, kimlik değişince izleme; eşya kataloğu sol listede.
+      **Yankı düzenleyicisi 2. adım:** uçuş önizlemesi (otomatik pilotun yolu ve sonucu), bu bölümü oyna (`yanki_oyna(bolum)`, yönlendirme sayfası),
+      Delete ile silme. Testler: 55 birim + 165 arayüz + API.
+- [x] 2026-11-28 (gece) — **Yankı düzenleyicisi (Harun'un kararı 25.11):** başlangıçta "Yankı'yı düzenle"; `atolye.py` yanki_klasoru/oku/yaz/oyna
+      (yedek, oyun/icerik.json, Yanki.html yenileme); Ayarlar sekmesi (5 kart, hepsi açıklamalı); Bölümler sekmesi: liste (sırala, çoğalt, sil, ekle)
+      ve yandan görünüşlü düzenleyici (duvar noktaları, sarkıt/dikit, ağ, damla, böcek; tıkla-koy, sürükle, uçtan boy; dar yer kırmızı;
+      tohumlu duvarı noktalara çevirme); Oyna. Testler: 53 birim + 160 arayüz + API.
+- [x] 2026-11-26 (gece) — **arayuz.json düzenleyicisi** (renkler boş/saydam, yazı tipleri, logo, müzik, ana menü ışığı, yapımcılar) ve oyuncunun 59 yeni alanının şeması (bankta oturma, omuz kamerası, tekme, en uzak anlar, etkileşim bölümleri, 16 animasyon). (`tasarim/` klasörü oyunda artık yok; madde düştü.)
 - [x] 2026-11-24 (gece) — **Mekânlar (v0.8):** Harita → **Mekânlar** sekmesi (`Mekanlar.tsx`): **kapılar ve geçişler** (yazı, kapının yeri,
       gidilen yer, bakış yönü; dönüş kapısına atlama; "kapı çifti ekle" giriş + dönüş, `gecisCiftiEkle`, `donusGecisi`), **iç mekânlar**
       (kimlik, ad, Unreal seviyesi, konum, açı, silme kutusu), **meşaleler** (direk/duvar, yer, yükseklik, yön; ortak ışık gücü ve erim),
