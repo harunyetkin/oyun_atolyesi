@@ -68,8 +68,28 @@ Her madde yaklaşık bir günlük çalışmadır. Sıra önemlidir; üstten baş
       + yarıçap; `olcek` ve `gercek_m` salt okunur, hikaye_oyun `araclar/yerlesim/tripo_olcek.py` ile aynı hesap). `yerlesim.json`
       sürüm 2: bina formunda kültüre göre model seçici (`modeller.<kultur|hepsi>`), mabetlerde dine göre (`modeller_din`), sur
       türüne göre parça seçici (`sur.modeller`). Seçicilerde modeller.json kimlikleri listelensin. (120) `agaclar`: ağaç türü
-      (yaprak, cam, hurma) → model listesi (kimlik ya da Unreal yolu).
+      (yaprak, cam, hurma) → model listesi (kimlik ya da Unreal yolu). (121) `zemin` (malzeme; kültür taban boyası 3 kaydırıcı:
+      çamur/kaldırım/yosun) ve `ortu` (kültür → ot/çiçek/taş katmanları: model listesi, yoğunluk, ölçek aralığı, uzaklık, küme
+      eşiği/boyu, yer açılır listesi acik/yol_kenari/tarla, en çok). En kullanışlısı: katmanı değiştirince 3B önizleme.
+      (2026-12-01, 128) modelde isteğe bağlı `arka_kaydir_m` (m) ve köprü modelleri için `guverte_cm`; kök düzeyde
+      `kopru { <kultur|hepsi>: [model kimliği] }` seçici (yoldaki su geçidine konacak köprü).
       Biçim: hikaye_oyun/icerik/BICIM.md "yerlesim/modeller.json".
+- [ ] **Yerleşim seçimi ve halkı (hikaye_oyun 2026-12-01, 122-123):** `yerlesim.json` → `secim` (nüfus eşikleri: 3 sayı kutusu).
+      Yeni dosya `icerik/yerlesim/halk.json`: türe göre kişi sayısı (tablo), beden klasörü/öneki/hariç listesi, `zaman_kaymasi`,
+      `ciftci_orani` (kaydırıcı), `roller` (kimlik, ad, bina türleri çoklu seçici — yerlesim.json bina kimlikleri, en çok, program
+      açılır listesi, tercih edilen bedenler — MetaHuman listesi), `programlar` (ad → adımlar: saat, iş açılır listesi ev/bekle/dolas,
+      yer açılır listesi ev/ev_onu/is/meydan/kuyu/tarla, yarıçap) ve `selamlar` (rol → ÖRNEK sözler). En kullanışlısı: bir programın
+      günlük çizelgesi (saat şeridi). Kişide yeni alan: program adımında `rota` (oyun üretir; araçta salt okunur).
+      (124) `modeller.json` modelinde `arka_kaydir_m` (sayı kutusu, m) ve `not`.
+      (125) Diyalog düzenleyicide: düğümde `metinler` (çeşit listesi), seçenekte `degisken_var` (açılır liste), metinde `{değişken}`
+      ekleme düğmesi (il, ulke, hukumdar, bey, din, kultur, yerlesim, yer_<grup>); `halk.json` → `diyalog_ortak`, `yol_tarifi`
+      (grup → bina türleri), `roller[].diyalog` ve `satici.urunler` (esyalar.json seçici). Klasör `icerik/diyaloglar/yerlesim/`.
+      (126) Yeni dosya `icerik/yerlesim/gorevler.json`: tür → görev sayısı tablosu; şablon formu (tür açılır listesi getir/topla/haber,
+      verenler rol çoklu seçici, eşyalar esyalar.json seçici, adet ve ödül aralıkları, topla için model yolu + ölçek + eylem, metin
+      listeleri {değişken} düğmeleriyle); `secenekler` ve `jurnal` metinleri. Kaynakta `model`/`olcek`/`aci`.
+      (129) tür listesine `gotur` (eşyalar seçici yalnız `tur: gorev` eşyalar; metinler `hedef_selam`, `hedef_tesekkur`,
+      `adim_gotur`), topla'da `yenilenme_saat`; diyalog seçeneğinde `esya_al` + `adet`; esyalar.json'da `tur: gorev`.
+      Biçim: hikaye_oyun/icerik/BICIM.md "yerlesim/halk.json".
 - [ ] **Seviyedeki nesneleri krokide taşıma (Harun'un kararı 2026-11-25):** köy meydanındaki binalar ve dekor Unreal seviyesine elle
       konmuş. Harita → yeni "Seviye nesneleri" katmanı: `icerik/haritalar/<harita>_seviye.json`'u (oyun aracının döktüğü ad, etiket,
       model, konum, açı, taban kutusu) okuyup krokide gri kutular olarak çiz; sürükleme ve döndürme tutamacıyla taşınan her nesne için
