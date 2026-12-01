@@ -3,6 +3,7 @@
 import { create } from "zustand";
 import type { Depo } from "../depo/api";
 import { dosyaTuru } from "./icerik";
+import { uretilmisMi } from "./genelForm";
 
 const GECMIS_SINIRI = 200;
 const BIRLESME_SURESI = 1200;
@@ -15,6 +16,8 @@ interface OyunDurum {
   kip: "oyun" | "yanki";
   klasor: string;
   dosyalar: string[];
+  /** Atölye'de açılmayan üretilmiş büyük veri dosyaları (harita ızgaraları, ölçülmüş ekipman): yalnız sayısı gösterilir. */
+  gizlenen: string[];
   /** Açılan dosyaların içeriği (göreli yol → JSON). */
   veri: Record<string, any>;
   /** Son kaydedilen hâlin metni: farkı "kaydedilmedi" diye göstermek için. */
@@ -49,10 +52,12 @@ const SIRA: Record<string, number> = { yanki: -1, karakterler: 0, harita: 1, diy
 const sirala = (liste: string[]) => [...liste].sort((a, b) => SIRA[dosyaTuru(a)] - SIRA[dosyaTuru(b)] || a.localeCompare(b));
 
 export const useOyun = create<OyunDurum>((set, get) => ({
-  depo: null, kip: "oyun", klasor: "", dosyalar: [], veri: {}, kayitli: {}, acik: null, secili: null, kaydediliyor: false, geri: [], ileri: [],
+  depo: null, kip: "oyun", klasor: "", dosyalar: [], gizlenen: [], veri: {}, kayitli: {}, acik: null, secili: null, kaydediliyor: false, geri: [], ileri: [],
 
   async yukle(depo, klasor, kip = get().kip) {
-    const dosyalar = sirala(await depo.icerik_listesi());
+    const hepsi = await depo.icerik_listesi();
+    const gizlenen = hepsi.filter(uretilmisMi);
+    const dosyalar = sirala(hepsi.filter(d => !uretilmisMi(d)));
     const veri: Record<string, any> = {}, kayitli: Record<string, string> = {};
     for (const yol of dosyalar) {
       try { veri[yol] = await depo.icerik_oku(yol); kayitli[yol] = JSON.stringify(veri[yol]); }
@@ -60,7 +65,7 @@ export const useOyun = create<OyunDurum>((set, get) => ({
     }
     const onceki = get().acik;
     const acik = onceki && onceki in veri ? onceki : ("karakterler.json" in veri ? "karakterler.json" : dosyalar.find(d => d in veri) || null);  // ilk açılışta Karakterler
-    set({ depo, kip, klasor, dosyalar, veri, kayitli, acik: acik ?? (dosyalar[0] in veri ? dosyalar[0] : null), secili: null, geri: [], ileri: [] });
+    set({ depo, kip, klasor, dosyalar, gizlenen, veri, kayitli, acik: acik ?? (dosyalar[0] in veri ? dosyalar[0] : null), secili: null, geri: [], ileri: [] });
   },
 
   dosyaAc(yol) { set({ acik: yol, secili: null }); },

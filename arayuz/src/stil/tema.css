@@ -263,3 +263,9 @@ svg.yanki-tuval { width: 100%; height: 380px; display: block; border-radius: 6px
 svg.yanki-tuval:active { cursor: grabbing; }
 svg.yanki-tuval.koyma { cursor: crosshair; }
 .yanki-kaydirici { width: 100%; }
+
+/* ---- genel form (oyun/GenelForm.tsx) */
+.genel-arac { display: flex; align-items: center; gap: 12px; margin: 6px 0 10px; }
+.genel-not { font-style: italic; color: var(--yazi3); white-space: pre-wrap; }
+.kart.genel-ic { background: var(--z0, rgba(0,0,0,.12)); }
+.kart.genel-ic .kart-icerik { grid-template-columns: 180px 1fr; }

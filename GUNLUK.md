@@ -71,6 +71,36 @@ En yeni girdi en üsttedir.
 **Sıradaki adım:** Pazar e-postasındaki üç sorunun ve bu sorunun cevabına göre; cevap gelmezse eşya kataloğu düzenleyicisi ve oyuncunun
 "bekleme hareketleri" alanı.
 
+## 2026-12-02 (gece) — Strateji ve yerleşim dosyaları Atölye'de düzenlenebilir
+**Bu gece yapılanlar**
+- **Önce bir onarım:** Atölye'nin yapılacaklar listesine oyun sohbetinden yazılan notlar ile benim notlarım çakışmış, dosyada
+  `<<<<<<<` / `>>>>>>>` gibi birleştirme işaretleri kalmıştı. Temizledim; iki taraftaki maddeleri birleştirdim, tekrarları çıkardım.
+- Oyun son günlerde çok yeni dosya kazandı: **strateji** (kurallar, isimler, kültürler, olaylar, 4 hazır harita, 3B harita) ve
+  **yerleşim** (yerleşim kuralları, halk, görevler, modeller). Bunların biçimi hâlâ her gün değişiyor; her birine ayrı ekran yazmak
+  yerine önce **genel bir form** yaptım: Atölye dosyada ne varsa ona bakarak formu kendisi kuruyor.
+  - Sayılar kutu, evet/hayır anahtar, renkler renk seçici, "en az / en çok" alanları iki kutu, ad listeleri satır listesi.
+  - Listeler (arazi türleri, konsey koltukları, yasalar, roller…) kart kart: sıralama, **çoğalt**, **sil**, **ekle**.
+  - Oyunun kendi açıklama notları ("ÖRNEK: vergi, asker ve yapı değerleri yer tutucu…") alanların üstünde soluk yazıyla görünüyor.
+  - Üstte **arama** (ör. "vergi" yazınca yalnız ilgili alanlar kalır) ve istersen **ham JSON** görünümü.
+  - Beceriler, eşya kataloğu, ölçekler ve karakter oluşturma dosyaları da artık bu formla düzenlenebiliyor (önce yalnız okunurdu).
+- Sol listede yeni gruplar: **Strateji** ve **Yerleşim**. Harita ızgaraları ve ölçülmüş ekipman verisi gibi araçlarla üretilen çok büyük
+  dosyalar (her biri ~2 MB) listede gizli; böylece Atölye hızlı açılıyor (altta "6 üretilmiş veri dosyası gizlendi" yazar).
+- Gerçek oyun içeriğiyle (53 dosya) denedim: kurallar dosyası anında açılıyor, değişiklik hatasız yazılıyor.
+- Testler: 59 birim testi + Chrome'da 173 otomatik kontrol + dosya işleri testi; hepsi geçiyor.
+
+**Ekran görüntüleri:** `gunluk/2026-12-02/strateji_kurallar_formu.png`, `arama.png`
+
+**Nasıl denenir**
+1. GitHub Desktop: **Fetch origin → Pull origin** (`oyun_atolyesi` ve `hikaye_oyun`), sonra `exe_yap.bat`, sonra `OyunAtolyesi.exe`.
+2. **Oyun içeriğini aç → Strateji → Kurallar.** "Ekonomi" kartını aç, vergi oranını değiştir, Kaydet; oyunda strateji haritasını aç.
+3. Üstteki aramaya "konsey" yaz: yalnız yönetim kartı ve konsey koltukları kalır. Bir koltuğu çoğalt, adını değiştir.
+
+**Senin kararın gereken konular**
+- Strateji/yerleşim için ilk **özel görünüm** hangisi olsun? (a) olay düzenleyicisi, (b) yenilik ağacı, (c) hazır haritada illere
+  tıklayarak ülke/kültür/din değiştirme, (d) halkın günlük programı için saat şeridi.
+
+**Sıradaki adım:** Senin seçimine göre; cevap gelmezse olay düzenleyicisi.
+
 > **2026-12-01 (gece) — Yankı gecesi:** kodla üretilen mağara müziği ve ayarlarda ayrı müzik düzeyi (ayrıntı: [yanki/GUNLUK.md](yanki/GUNLUK.md)).
 
 > **2026-11-29 (gece) — Yankı gecesi:** ayarlar ekranı (ses, titreşim, basılı tutma, sol el) ve ilk açılış öğreticisi; ayrıca iki projenin **haftalık incelemesi** (ayrıntı: [yanki/GUNLUK.md](yanki/GUNLUK.md)).

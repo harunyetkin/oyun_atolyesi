@@ -358,7 +358,7 @@ Oyun bu dosyaları her açılışta okur; yani burada değiştirip **kaydedince*
 | Yer | Ne var |
 |---|---|
 | Üst çubuk | Geri al / Yinele, **Kaydet (n)** (n = kaydedilmemiş dosya sayısı), **Değişiklikleri at**, **Klasörü değiştir**, **Başlangıç** |
-| Sol | **İçerik dosyaları**: Karakterler, Haritalar, Diyaloglar, Genel (Arayüz), Diğer. Sarı nokta = kaydedilmemiş değişiklik var |
+| Sol | **İçerik dosyaları**: Karakterler, Haritalar, Diyaloglar, Genel (Arayüz), Strateji, Yerleşim, Diğer. Sarı nokta = kaydedilmemiş değişiklik var |
 | Orta | Seçili dosyanın düzenleyicisi |
 | Alt | Oyun klasörü ve açık dosya |
 
@@ -489,7 +489,13 @@ zemin/yol malzeme klasörleri ve karo boyları), Yol (uzunluk, genişlik, renkle
 - **Yapımcılar ekranı:** bölümler (başlık + satırlar). Her satır iki sütun: solda iş ya da eser, sağda kişi ya da kaynak. Oklarla
   sıralanır, çöp kutusuyla silinir; **Satır ekle**, **Bölüm ekle**.
 
-**Diyaloglar ve diğer dosyalar** şimdilik yalnızca okunur gösterilir <kbd>Aşama 4</kbd>.
+**Strateji, Yerleşim ve diğer dosyalar (genel form).** Özel ekranı olmayan her dosya (strateji kuralları, isimler, kültürler, olaylar,
+hazır haritaların senaryoları, yerleşim kuralları, halk, beceriler, eşya kataloğu…) alanlarının türüne göre form olarak açılır:
+sayılar kutu, evet/hayır anahtar, renkler renk seçici, `[en az, en çok]` iki kutu, ad listeleri satır listesi, nesne listeleri (ör. arazi türleri,
+konsey koltukları) sıralanabilir kartlar (oklar, **çoğalt**, **sil**, **Ekle** = son öğenin kopyası). İç içe bölümler başlığa tıklayınca açılır.
+Oyunun kendi açıklama notları soluk eğik yazıyla görünür. Üstte **arama** kutusu (alan adı ya da yazı içinde arar) ve **Ham JSON** görünümü.
+Harita ızgaraları ve ölçülmüş ekipman gibi araçlarla üretilen büyük veri dosyaları listede gizlidir (altta sayısı yazar).
+**Diyaloglar** şimdilik yalnızca okunur gösterilir
 
 **Kaydetme ve güvenlik**
 - Hiçbir şey kendiliğinden kaydedilmez: **Kaydet** (Ctrl+S) değişen bütün dosyaları birden yazar.
@@ -541,6 +547,7 @@ Her satır bir çalışma oturumudur; ayrıntılar GUNLUK.md'de.
 | 2026-11-26 gece | **v0.9** — Arayüz ve oyuncunun yeni ayarları | **Genel → Arayüz** (`arayuz.json`): menü renkleri (boş = oyunun rengi, saydamlık kaydırıcısı), yazı tipleri, logo, menü müziği, ana menü ışığı, **Yapımcılar ekranı** düzenleyicisi. Oyuncuya **Bankta oturma** kartı (bekleme hareketleri listesi), omuz kamerası, tekme mesafeleri/anları, vuruşların en uzak anları, sandık açma ve yerden alma ayarları, 16 yeni animasyon yolu; 59 yeni alan adlı ve açıklamalı. Oyunun notları kartın üstünde. |
 | 2026-11-28 gece | **v0.10** — Yankı düzenleyicisi | Başlangıçta **Yankı'yı düzenle**: Yankı'nın ayarları (5 kart) ve **bölümler**: liste + yandan görünüşlü düzenleyici (duvar noktaları, sarkıt/dikit, ağ, damla, ateş böceği; tıkla-koy, sürükle, uçtan boy), **dar yer** uyarısı, tohumlu duvarı noktalara çevirme; kayıtta Yanki.html yenilenir, **Oyna** ile açılır. |
 | 2026-11-30 gece | **v0.11** — Görevler sürüm 2, Yankı önizlemesi | Görevlerde oyunun yeni biçimi: başlangıç, sıralı, ödül (altın + eşyalar), yeni adım türleri (konuş, ver, biriktir, yen, diyalog) ve adet; eşya kataloğu sol listede. Yankı düzenleyicisinde **uçuş önizlemesi**, **bu bölümü oyna** ve Delete ile silme. |
+| 2026-12-02 gece | **v0.12** — Genel form | Strateji, yerleşim, beceriler, eşya kataloğu gibi özel ekranı olmayan bütün dosyalar form olarak düzenlenir (alan türüne göre giriş, sıralanabilir listeler, oyunun notları, arama, ham JSON); üretilmiş büyük veri dosyaları gizli. |
 
 **Sıradaki adımlar:** Aşama 2 — 3D görünüm (3D Harita sekmesi, yörünge kamerası, glTF modeller,
 taşı/döndür/ölçekle tutamaçları, ışık ve gökyüzü önizlemesi).
