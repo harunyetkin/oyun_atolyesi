@@ -5,6 +5,70 @@ Her madde yaklaşık bir günlük çalışmadır. Sıra önemlidir; üstten baş
 > Not (2026-11-15): Oyun Unreal Engine 5.8'e geçti (`hikaye_oyun/unreal`). İçerik biçimi aynı (`icerik/*.json`, BICIM.md); araç yine bu dosyaları düzenler. Godot'ya özel alanları (ör. `tur: mh` görünüm parçaları) yeni iş olarak ekleme; MetaHuman görünüm alanları BICIM.md'ye eklenince araca taşı.
 
 ## Sırada
+- [ ] **Strateji içeriği (hikaye_oyun 2026-11-29, oyunun yeni ana yönü):** yeni klasör `icerik/strateji/` — `kurallar.json`
+      (harita üretim ayarları, arazi türleri ve renkleri, takvim, görünüm, kamera) ve `isimler.json` (ad heceleri, ülke ad kalıpları)
+      için form düzenleyicisi; renkler renk seçiciyle, `[en az, en çok]` alanları iki kutuyla. Biçim: hikaye_oyun/icerik/BICIM.md
+      "strateji/". İleride: tohumla harita önizlemesi (oyunun üreticisinin aynısı gerekir; şimdilik yalnız form).
+      Ek (Aşama 2): `kurallar.json` "kisiler" (özellik listesi id/ad/zıt düzenleyicisi, ölüm olasılığı [yaş, olasılık] tablosu, veraset
+      seçimi) ve `isimler.json` erkek/kadın adları, hanedan kalıpları.
+      Ek (Aşama 3-6): "ekonomi" (vergi düzeyleri, yapılar listesi), "askeri", "diplomasi" (ilişki etkenleri, eşikler, teklif ayarları),
+      "yonetim" (konsey koltukları listesi id/ad/nitelik/açıklama; "sadakat" alt nesnesi) ve özelliklere `etkiler` anahtar-sayı
+      düzenleyicisi (yz_savas, yz_guc_orani, yz_hediye, sadakat, hukumdar_sadakat, iliski). Hepsi BICIM.md "strateji/".
+      Ek (Aşama 7): yeni dosya `strateji/olaylar.json` — olay düzenleyicisi (başlık, metin ve yer tutucular, koşullar formu, seçenekler
+      listesi, her seçeneğe sonuç satırları: tür açılır listesi + hedef + değer + olasılık; "ilk seçenek varsayılan" uyarısı).
+      Ek (2026-11-30, doğa): `kurallar.json` "kaynaklar" (14 kaynak; araziler, iklim, gelir, gereken yapı, etkiler), "afetler"
+      (aylar, süre, etkiler, yayılma), "doga" (hasat, mevsim etkileri; iklim kuşağı dizileri), arazi türlerine verimlilik/mevsim
+      renkleri/ağaç yoğunluğu; olaylarda `afet` koşulu ve `afet_kisalt` sonucu. İleride: harita önizlemesinde kaynak/afet katmanı.
+      Ek (2026-11-30, gerçek dünya): yeni dosyalar `strateji/kulturler.json` (dinler: id/ad/grup/renk; kültürler: ad listeleri ve
+      hanedan adları — liste düzenleyici) ve `strateji/senaryo_1000.json` (ülkeler + tarihî hükümdar formu; iller: ad, enlem/boylam,
+      ülke/kültür/din açılır listeleri, başkent, nüfus çarpanı; nehir girişleri; iklim kutuları). En kullanışlısı: `harita_anadolu.json`
+      yüksekliğini arka plan resmi olarak çizip illeri haritaya tıklayarak koymak, iklim kutularını sürükleyerek çizmek. `kurallar.json`
+      "inanc" formu ve `harita.senaryo` seçimi (boş = rastgele dünya). Biçim: BICIM.md "Gerçek dünya senaryosu".
+      Ek (2026-11-30, 105): senaryoya `ticaret_yollari` (durak listesi; haritada tıklayarak çizmek en kullanışlısı) ve
+      `tarihi_olaylar` (tür seçimine göre form: savaş / istila / ayrılık / haber); kurallar.json "ticaret", "birlikler" (üçlü
+      [piyade, okçu, süvari] alanları üç kutu), "yasalar" (yasa → seçenekler → etkiler anahtar-sayı), "yonetim".unvan formları.
+      Biçim: BICIM.md "Ticaret, birlikler, yasalar, unvanlar, tarih".
+      Ek (2026-11-30, 108): kurallar.json denge alanları: "ekonomi" idare_gideri / israf_esigi / israf_orani; "askeri" parali
+      (alt form) ve yz_genis_savas_carpani; "yonetim".sadakat hizip (onay kutusu), genis_toprak_*, uzaklik_*, zengin_*. Biçim: BICIM.md "Denge (108)".
+      Ek (2026-11-30, 109): kurallar.json "entrika" formu (sayı alanları), konsey koltuğu `casusbasi`, özellik etkisi `yz_entrika`.
+      Biçim: BICIM.md "Entrika (109)".
+      **Değişti (2026-11-30, 110): gerçek dünya senaryosu kaldırıldı** (`senaryo_1000.json`, `harita_anadolu.json` yok; yukarıdaki
+      "gerçek dünya" maddesi geçersiz). Yerine **hayali hazır haritalar**: `kurallar.json` `harita.haritalar` (liste) + `varsayilan`;
+      her harita `strateji/haritalar/<kimlik>/` (senaryo.json sürüm 2: ad, açıklama, zorluk, ülkeler, iller + sabit `kaynaklar`,
+      ticaret yolları, olaylar; harita.json ızgaraları: yükselti, il, arazi, sıcaklık, nem, nehir; `renk.jpg`, `kabartma.png`,
+      `onizleme.jpg`). Atölye için öneri: (1) harita listesi + her haritanın adı/açıklaması/olay ve devlet formları;
+      (2) `onizleme.jpg` üstünde illere tıklayıp ülke/kültür/din/kaynak değiştirme; (3) yeni harita için üreticinin tarif formu
+      (lekeler, dağ çizgileri, enlem, nem, il/devlet sayısı) ve "üret" düğmesi (`python araclar/hayali_harita_uret.py <kimlik>`).
+      `kulturler.json` sürüm 2 (hayali kültür/inanç; liste düzenleyici aynı). Biçim: BICIM.md "Hazır (hayali) haritalar".
+      Ek (2026-11-30, 111): yeni dosya **`strateji/harita3d.json`** (sürüm 1; 3B harita görünümü): arazi kabartması (alt_bolme,
+      kabartma_cm, dag_usu), su (malzeme, dalga, dis_renk), ağaç türleri (model, boy_cm, malzeme_degistir), yerleşim (ev listesi,
+      nüfus başına ev, kale `parcalar[] { model, olcu, boy_cm, konum [x,y], yaw }`, iskele, sandal), bayrak, gemi, kervan, asker.
+      Atölye: sayılar için form + model yolları için seçici; kale parçaları için küçük bir üstten görünüm (parçaları sürükleyip koymak).
+      Senaryoya `kapak` (menü arka planı, 1920×1080 JPG) eklendi; kurallar.json `kamera.yakin_egim/uzak_egim`, `gorunum.kar_cizgisi`.
+      Biçim: BICIM.md "harita3d.json" ve "kapak.jpg".
+      Ek (2026-11-30, 112): harita3d.json sürüm 2 — `temalar` (kültür grubu → ev listesi, ev boyu, kale parçaları; sürükle-bırak kale
+      kroki editörü işe yarar), `agaclar.turler` / `agaclar.arazi` (arazi × bitki türü yoğunluk tablosu: ızgara form), `nehir_kiyisi`.
+      Yeni dosya `strateji/kultur_temalari.json` (tema adı, tarifi, kıyafet renk eşlemesi: renk seçici, renkler terzi PALET adları).
+      Tarifte `iklim_lekeleri` (haritada elips çizerek nem +/−), `nem_cesit`, `nehir_esigi`. Biçim: BICIM.md "harita3d.json sürüm 2".
+      Ek (2026-11-30, 116): `kurallar.json` sürüm 2 — üç yeni form: **"gelisim"** (şöhret kademeleri tablosu: ad, eşik, etkiler
+      anahtar-sayı; "san" sayı alanları; yaşam odakları listesi: id/ad/nitelik açılır listesi/açıklama; hedefler listesi: tür açılır
+      listesi, değer, süre, ödül, roller çoklu seçim), **"devlet"** (çağ adları; yenilikler listesi: çağ, maliyet, "gerekli" çoklu seçim
+      — en kullanışlısı çağ sütunlarında okla bağlı bir yenilik ağacı görünümü; etkiler anahtar-sayı; "arastirma", "istikrar", "borc"
+      sayı alanları), **"esaret"** (sayı alanları + "erzak" alt formu). Yapılar formuna `yenilik` (yenilik açılır listesi) ve
+      `arastirma` alanları. Biçim: BICIM.md "Gelişim, devlet ve esaret (116)".
+- [ ] **Yerleşim kuralları (hikaye_oyun 2026-11-30, 117):** yeni dosya `icerik/yerlesim/yerlesim.json` — türler (mezra, köy, kale,
+      kasaba, şehir, başkent, açık arazi: ölçüler, yol genişlikleri, bina listesi: bina açılır listesi + adet aralığı + yer açılır
+      listesi + koşul), kültür düzenleri (düzen açılır listesi, aralık alanları), arazi, sur ve bina ölçüleri (bina formu: cephe/derinlik/
+      yükseklik, kültüre göre ölçü tablosu, ileride kültüre göre model seçici). En kullanışlısı: seçilen tür + kültür + tohum için
+      düzenin üstten önizlemesi (hikaye_oyun `araclar/yerlesim/onizle.py` ile aynı çizim; oyunun C++ üreticisi gelince ondan).
+      Biçim: hikaye_oyun/icerik/BICIM.md "yerlesim/yerlesim.json".
+- [ ] **Yerleşim modelleri (hikaye_oyun 2026-12-01, 119):** yeni dosya `icerik/yerlesim/modeller.json` — model kataloğu (yol,
+      grup, `on_yaw` açılır listesi 0/90/180/270, `hedef` cephe/derinlik/yükseklik, `esas` açılır listesi, `carpisma` kutu/silindir/yok
+      + yarıçap; `olcek` ve `gercek_m` salt okunur, hikaye_oyun `araclar/yerlesim/tripo_olcek.py` ile aynı hesap). `yerlesim.json`
+      sürüm 2: bina formunda kültüre göre model seçici (`modeller.<kultur|hepsi>`), mabetlerde dine göre (`modeller_din`), sur
+      türüne göre parça seçici (`sur.modeller`). Seçicilerde modeller.json kimlikleri listelensin. (120) `agaclar`: ağaç türü
+      (yaprak, cam, hurma) → model listesi (kimlik ya da Unreal yolu).
+      Biçim: hikaye_oyun/icerik/BICIM.md "yerlesim/modeller.json".
 - [ ] **Seviyedeki nesneleri krokide taşıma (Harun'un kararı 2026-11-25):** köy meydanındaki binalar ve dekor Unreal seviyesine elle
       konmuş. Harita → yeni "Seviye nesneleri" katmanı: `icerik/haritalar/<harita>_seviye.json`'u (oyun aracının döktüğü ad, etiket,
       model, konum, açı, taban kutusu) okuyup krokide gri kutular olarak çiz; sürükleme ve döndürme tutamacıyla taşınan her nesne için
