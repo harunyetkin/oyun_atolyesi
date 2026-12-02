@@ -5,7 +5,6 @@ Her madde yaklaşık bir gecelik çalışmadır. Sıra önemlidir; üstten başl
 ## Sırada
 - [ ] Harun'un telefonda deneme geri bildirimine göre his ayarı (kanat gücü, yerçekimi, mağara genişliği, yankının görünme süresi,
       sarkıt/dikit sıklığı). Geri bildirim gelene kadar bu madde bekler; sıradakine geç.
-- [ ] Yankıyı yutan yosun bölgeleri (o bölgede duvarlar görünmez).
 - [ ] Bölüm sistemi: Mor → Buz → Lav (renk, ses, fizik farkı) — Harun'un onayından sonra.
 - [ ] Yol ayrımları — Harun'un onayından sonra.
 
@@ -36,6 +35,9 @@ Google Play / App Store'a gönderilmez (hesaplar henüz açılmadı; açmak ve �
 - [ ] Yatay ekranda menü yazılarının yerleşimi
 
 ## Tamamlandı
+- [x] 2026-12-03 (gece) — **Yankıyı yutan yosun:** yosunlu duvar yankıyı yutar (normalin %15'i kadar parlar; `yosunYutma` 1 → hiç görünmez),
+      kenarı yeşil ve tüylü; sonsuz mağarada 5000'den sonra rastgele, bölümlerde `yosunlar[]` ile elle (Dar geçit ve Uzun mağaraya örnek).
+      Atölye'ye eklenecek: yosun ayarları ve bölüm düzenleyicide yosun aracı. Testler: 41 birim + 90 oynanış.
 - [x] 2026-12-01 (gece) — **Mağara müziği:** kodla üretilen (dosyasız) sakin müzik: derinden uğultu, la minör çevresinde yavaş akorlar,
       yankılı su damlası notaları; oyunda biraz daha canlı, menüde ve duraklatınca kısık; uygulama arka plana geçince susar.
       Ayarlara ayrı **Müzik** düzeyi (efektlerden bağımsız; saklanır). Testler: 37 birim + 89 oynanış.

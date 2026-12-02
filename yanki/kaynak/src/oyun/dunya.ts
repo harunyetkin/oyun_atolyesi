@@ -49,6 +49,11 @@ export const AYAR = {
   damlaDusmeMesafesi: 330,  // yarasa bu kadar yaklaşınca damla kopar
   damlaSuresi: 4,           // ıslanınca ağırlaşma süresi (sn)
   damlaYercekimiCarpani: 1.3,
+  // yankıyı yutan yosun (ÖRNEK): bu bölgelerde duvar yankıyı yutar, çok soluk görünür (1 = hiç görünmez)
+  yosunBaslangic: 5000,
+  yosunAraligi: [2600, 5200] as [number, number],
+  yosunUzunlugu: [320, 720] as [number, number],
+  yosunYutma: 0.85,
 };
 
 /** Isınma eğrisi: ilk `L` birimde artış yavaş başlar (karesel), sonra normal hızda sürer. Sonuç "etkili ilerleme"dir. */
@@ -79,6 +84,8 @@ export interface Dalga { x: number; y: number; r: number; hiz: number; menzil: n
 export interface Sivri { x: number; ust: boolean; boy: number; taban: number }
 /** Ölümcül olmayan tehlike: örümcek ağı (yerinde asılı) ya da su damlası (tavandan kopup düşer). `isik`: yankıyla görünürlük (0–1). */
 export interface Tehlike { tur: "ag" | "damla"; x: number; y: number; vy: number; dustu: boolean; alindi: boolean; isik: number }
+/** Yankıyı yutan yosun bölgesi: x'ten başlayıp `uzunluk` boyunca tavanda, tabanda ya da ikisinde. */
+export interface Yosun { x: number; uzunluk: number; kenar: "ust" | "alt" | "ikisi" }
 /** Ekranda kısa süre görünen yazı (ör. "Ağa takıldın!"). */
 export interface Yazi { metin: string; renk: string; x: number; y: number; omur: number }
 /** Ateş böceği. `isik`: yankıyla görünürlük (0–1); kendi kendine parlamaz, yalnız yankı değince görünür (Harun'un kararı 2026-11-25). */
@@ -96,6 +103,7 @@ export interface Bolum {
   sivriler: Sivri[];
   tehlikeler: { tur: "ag" | "damla"; x: number; y?: number }[];
   bocekler: { x: number; y?: number }[];
+  yosunlar?: Yosun[];
 }
 
 /** Tohumlu rastgele sayı üretici (mulberry32): aynı tohum, aynı mağara. */
@@ -130,6 +138,7 @@ export class Oyun {
   bocekler: Bocek[] = [];
   sivriler: Sivri[] = [];
   tehlikeler: Tehlike[] = [];
+  yosunlar: Yosun[] = [];
   yazilar: Yazi[] = [];
   /** Süren etkiler (kalan saniye): ağa takılma (kanat zayıf) ve ıslanma (ağırlaşma). */
   etkiler = { ag: 0, islak: 0 };
@@ -153,6 +162,7 @@ export class Oyun {
   private sonrakiBocek = 0;
   private sonrakiSivri = 0;
   private sonrakiTehlike = 0;
+  private sonrakiYosun = 0;
   private menuDalga = 0;
 
   constructor(public tohum = (Math.random() * 1e9) | 0) {
@@ -181,6 +191,8 @@ export class Oyun {
     this.dalgalar = []; this.bocekler = []; this.sivriler = []; this.isik.clear(); this.carpmaNedeni = "";
     this.tehlikeler = []; this.yazilar = []; this.etkiler = { ag: 0, islak: 0 };
     this.sonrakiTehlike = AYAR.tehlikeBaslangic;
+    this.sonrakiYosun = AYAR.yosunBaslangic;
+    this.yosunlar = [];
     this.duraklatildi = false;
     this.sonrakiBocek = AYAR.guvenliBaslangic * 0.6;
     this.sonrakiSivri = AYAR.sivriBaslangic;
@@ -190,7 +202,8 @@ export class Oyun {
     if (b) {
       // el yapımı bölüm: her şey listeden gelir, hiçbir şey rastgele üretilmez
       if (b.duvar.tohum !== undefined) { const r = rastgeleUretici(b.duvar.tohum); this.faz = [0, 0, 0, 0].map(() => r() * Math.PI * 2); }
-      this.sonrakiBocek = this.sonrakiSivri = this.sonrakiTehlike = Infinity;
+      this.sonrakiBocek = this.sonrakiSivri = this.sonrakiTehlike = this.sonrakiYosun = Infinity;
+      this.yosunlar = (b.yosunlar || []).map(y => ({ ...y }));
       this.sivriler = b.sivriler.map(sv => ({ ...sv }));
       this.tehlikeler = b.tehlikeler.map(t => {
         const [u, a] = this.serbestAralik(t.x);
@@ -371,6 +384,7 @@ export class Oyun {
 
     this.sivrileriUret();
     this.tehlikeleriGuncelle(dt);
+    this.yosunlariUret();
     this.bocekleriGuncelle(dt);
     this.carpismalar();
     if (this.bolum && this.durum === "oyun") {
@@ -411,7 +425,7 @@ export class Oyun {
           // dalganın bu adımda süpürdüğü halka (hızlı dalga örnek atlamasın diye r0..r arası)
           if (mesafe >= r0 - kalinlik && mesafe <= d.r + kalinlik) {
             if (!v) { v = [0, 0, 0, 0]; this.isik.set(i, v); }
-            v[k + 2] = Math.max(v[k + 2], guc);
+            v[k + 2] = Math.max(v[k + 2], guc * (this.yosundaMi(x, k) ? 1 - AYAR.yosunYutma : 1));
           }
         }
       }
@@ -435,6 +449,26 @@ export class Oyun {
       this.sonrakiSivri += (a0 + this.rnd() * (a1 - a0)) * sik;
     }
     this.sivriler = this.sivriler.filter(sv => sv.x > this.kam - 120);
+  }
+
+  /** x'te, tavanda (k = 0) ya da tabanda (k = 1) yosun var mı? */
+  yosundaMi(x: number, k: 0 | 1): boolean {
+    for (const y of this.yosunlar) {
+      if (x < y.x || x > y.x + y.uzunluk) continue;
+      if (y.kenar === "ikisi" || (y.kenar === "ust") === (k === 0)) return true;
+    }
+    return false;
+  }
+
+  /** Sonsuz mağarada yosun bölgelerini ekranın sağından önce üretir; geride kalanları siler. */
+  private yosunlariUret(): void {
+    while (this.sonrakiYosun < this.kam + this.W + 400) {
+      const [u0, u1] = AYAR.yosunUzunlugu, [a0, a1] = AYAR.yosunAraligi;
+      const r = this.rnd();
+      this.yosunlar.push({ x: this.sonrakiYosun, uzunluk: u0 + this.rnd() * (u1 - u0), kenar: r < 0.4 ? "ust" : r < 0.8 ? "alt" : "ikisi" });
+      this.sonrakiYosun += a0 + this.rnd() * (a1 - a0);
+    }
+    this.yosunlar = this.yosunlar.filter(y => y.x + y.uzunluk > this.kam - 100);
   }
 
   /** Örümcek ağı ve su damlalarını üretir, damlaları düşürür. Ağ geçidin içinde, sivrilerden uzakta asılı durur. */

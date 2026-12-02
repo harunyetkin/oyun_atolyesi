@@ -66,6 +66,10 @@ Aralıklar `[en az, en çok]` iki sayıdır.
 | `damlaDusmeMesafesi` | 330 | Yarasa bu kadar yaklaşınca damla tavandan kopar. |
 | `damlaSuresi` | 4 | Islanınca ağırlaşmanın süresi (sn). |
 | `damlaYercekimiCarpani` | 1.3 | Islakken yerçekimi bu oranla çarpılır. |
+| `yosunBaslangic` | 5000 | Sonsuz mağarada yankıyı yutan yosunun başladığı yer. |
+| `yosunAraligi` | [2600, 5200] | İki yosun bölgesi arası (sonsuz mağara). |
+| `yosunUzunlugu` | [320, 720] | Bir yosun bölgesinin uzunluğu (sonsuz mağara). |
+| `yosunYutma` | 0.85 | Yosunun yankıyı yutma oranı: 0,85 → duvar normalin %15'i kadar parlar; 1 → hiç görünmez. |
 
 Sonsuz mağaraya özgü ayarlar (`bosluk`, `sivri*`, `tehlikeAraligi`…) el yapımı bölümleri etkilemez; fizik, yankı, hız ve tehlike etkileri
 her ikisinde de geçerlidir.
@@ -91,6 +95,7 @@ her ikisinde de geçerlidir.
 | `sivriler[]` | liste | `x`, `ust` (true = tavandan sarkıt, false = tabandan dikit), `boy` (duvardan uca), `taban` (genişlik). |
 | `tehlikeler[]` | liste | `tur`: `"ag"` (örümcek ağı) ya da `"damla"` (su damlası), `x`, isteğe bağlı `y` (boşsa ağ geçidin ortasında, damla tavanda). |
 | `bocekler[]` | liste | Ateş böcekleri: `x`, isteğe bağlı `y` (boşsa geçidin ortası). |
+| `yosunlar[]` | liste | İsteğe bağlı. Yankıyı yutan yosun: `x` (başlangıç), `uzunluk`, `kenar`: `"ust"` (tavan), `"alt"` (taban) ya da `"ikisi"`. O duvar çok soluk görünür (kenarı yeşil, tüylü). |
 
 Bölümde sivri, tehlike ve böcek yalnız listedekilerdir; rastgele hiçbir şey eklenmez. Çarpınca aynı bölüm baştan başlar.
 Rekor (en yüksek puan) yalnız sonsuz mağaranındır; bölümlerde **en kısa süre** saklanır.
@@ -99,4 +104,6 @@ Rekor (en yüksek puan) yalnız sonsuz mağaranındır; bölümlerde **en kısa 
 (`gecitDenetimi`, `kaynak/src/oyun/icerik.ts`; testler örnek bölümlerde dar yer olmadığını denetler). Atölye bu yerleri kırmızı gösterecek.
 
 ## Değişiklikler
+- 2026-12-03 — Sürüm aynı (eklemeler): ayarlarda `yosunBaslangic`, `yosunAraligi`, `yosunUzunlugu`, `yosunYutma`; bölümde `yosunlar[]`.
+  Eski dosyalar aynen açılır (eksik alan varsayılana döner). Atölye'nin Yankı düzenleyicisine eklenecek.
 - 2026-11-27 — Sürüm 1: ilk biçim (ayarlar + bölümler). Örnek bölümler: İlk uçuş, Dar geçit, Uzun mağara (ÖRNEK; Harun'un değiştirmesi için).

@@ -2,6 +2,30 @@
 
 En yeni girdi en üsttedir.
 
+## 2026-12-03 (gece) — Yankıyı yutan yosun
+**Bu gece yapılanlar**
+- Mağaraya yeni bir zorluk geldi: **yosun**. Yosunla kaplı duvar yankıyı **yutuyor**: yankı değdiğinde normalin yalnız %15'i kadar parlıyor.
+  Önünü görmek zorlaşıyor; yosunlu bölgeleri ezberleyerek ya da öbür duvardan tahmin ederek geçmen gerekiyor.
+- Yosunlu duvarın kenarı soluk **yeşil ve tüylü** görünüyor; böylece "burada yosun var" diye anlayabiliyorsun.
+- Sonsuz mağarada yosun ilk ~20 saniyeden sonra (5000 birim) başlıyor; tavanda, tabanda ya da ikisinde birden olabiliyor.
+- Bölümlerde yosun elle konuyor (`yosunlar`); örnek olarak *Dar geçit*'e iki, *Uzun mağara*'ya bir yosun bölgesi koydum.
+- Yutma oranı ayarlanabilir (`yosunYutma`): 1 yaparsan yosunlu duvar hiç görünmez (önceki planda yazdığım gibi "tamamen görünmez");
+  bence o çok sert olduğu için şimdilik %15 görünür bıraktım. Bu bir **ÖRNEK** değer; sen denedikten sonra karar verelim.
+- Testler: 41 birim testi (yosunun yankıyı yutması, yutma 1'de hiç görünmemesi, sonsuz mağarada üretim, bölüm dosyasından okuma) +
+  90 oynanış kontrolü; hepsi geçiyor.
+
+**Ekran görüntüsü:** `gunluk/2026-12-03/yosun.png` (tavandaki yeşil tüylü çizgi yosun; taban normal parlıyor)
+
+**Nasıl denenir**
+- Bilgisayarda: GitHub Desktop'ta Fetch/Pull, sonra `yanki/Yanki.html` → **Dar geçit** bölümü (yolun ortalarında tavanda yosun var).
+- Sonsuz mağarada ~20 saniye uçunca yosunlar çıkmaya başlar.
+
+**Senin kararın gereken konular**
+- Yosun ne kadar "kör" etsin? (a) şimdiki gibi çok soluk (%15), (b) tamamen görünmez, (c) biraz daha görünür (%30).
+- Önceki sorular hâlâ açık: bölüm ödülü (süre / yıldız), müziğin havası, sıradaki büyük özellik (Mor→Buz→Lav dünyaları ya da Android paketi).
+
+**Sıradaki adım:** Cevap gelmezse Android deneme paketi için uygulama kabuğu hazırlığı (Capacitor) ya da his ayarı.
+
 ## 2026-12-01 (gece) — Mağara müziği
 **Bu gece yapılanlar**
 - Yankı'nın artık **müziği** var. Hiçbir ses dosyası kullanmadan, tamamen kodla üretiliyor (lisans derdi yok, oyun büyümüyor):

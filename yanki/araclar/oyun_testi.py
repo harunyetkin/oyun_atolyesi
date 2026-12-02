@@ -154,6 +154,20 @@ with sync_playwright() as p:
                     and "sn" in s.inner_text("#bolum-listesi button[data-bolum=ilk_ucus]"))
             s.screenshot(path=f"{CIKTI}/{on}_6_menu_bolumler.png")
         if cihaz == "Pixel 7":
+            # yankıyı yutan yosun: önüne tavanda yosun koy, büyük yankıyla aydınlat; yosunlu tavan soluk kalmalı
+            oyun(s, "(window.__durum.ogretici = null, o.durum !== 'oyun' && o.sonsuzBaslat())")
+            s.evaluate(PILOT)
+            time.sleep(1.5)
+            oyun(s, "(o.yosunlar.push({ x: o.yarasaX + 120, uzunluk: 320, kenar: 'ust' }), o.isik.clear(), o.enerji = 1, o.sonar(true))")
+            time.sleep(0.6)
+            s.screenshot(path=f"{CIKTI}/{on}_9_yosun.png")
+            olcum = oyun(s, """(() => { const y = o.yosunlar[o.yosunlar.length - 1]; let ust = 0, alt = 0;
+                for (let x = y.x + 20; x < y.x + y.uzunluk - 20; x += 10) { const v = o.isik.get(Math.round(x / 10)); if (v) { ust = Math.max(ust, v[0]); alt = Math.max(alt, v[1]); } }
+                return [ust, alt]; })()""")
+            kontrol("yosunlu tavan yankıyı yuttu (taban parlak, tavan soluk)", olcum[1] > 0.3 and olcum[0] < olcum[1] * 0.3, str(olcum))
+            s.evaluate("clearInterval(window.__pilot)")
+            oyun(s, "o.menuyeDon()"); time.sleep(0.2)
+        if cihaz == "Pixel 7":
             # ayarlar ekranı: menüdeki ⚙; ses düzeyi, titreşim, basılı tutma, el yerleşimi; saklanır
             kontrol("menüde ayarlar düğmesi görünüyor", s.is_visible("#ayarlar-dugmesi"))
             s.click("#ayarlar-dugmesi")

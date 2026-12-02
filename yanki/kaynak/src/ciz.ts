@@ -100,6 +100,7 @@ export function ciz(c: CanvasRenderingContext2D, o: Oyun, olcek: number, ox: num
   const KATLAR: [number, number][] = [[7, 0.42], [15, 0.28], [26, 0.2], [40, 0.14], [57, 0.1], [78, 0.07]];   // [derinlik, saydamlık]
   const yollar: Path2D[][] = KATLAR.map(() => Array.from({ length: BASAMAK + 1 }, () => new Path2D()));
   const kenarlar: Path2D[] = Array.from({ length: BASAMAK + 1 }, () => new Path2D());
+  const yosunKenar: Path2D[] = Array.from({ length: BASAMAK + 1 }, () => new Path2D());   // yosunlu duvar: yeşil, kalın, tüylü
   const dolu = new Set<number>();
   let onceki = o.sinir(ilk * ara);
   for (let i = ilk; i < son; i++) {
@@ -117,7 +118,13 @@ export function ciz(c: CanvasRenderingContext2D, o: Oyun, olcek: number, ox: num
         const yol = yollar[j][b];
         yol.moveTo(x0, y0); yol.lineTo(x1, y1); yol.lineTo(x1, y1 + yon * d); yol.lineTo(x0, y0 + yon * d); yol.closePath();
       });
-      kenarlar[b].moveTo(x0, y0); kenarlar[b].lineTo(x1, y1);
+      if (o.yosundaMi(i * ara, k)) {
+        // yosun yankıyı yutar: duvar çok soluk; kenarı yeşil ve tüylü (yosun olduğunu yine de seçebilesin diye)
+        const yk = yosunKenar[b], orta = (y0 + y1) / 2 - yon * 5 * (1 + Math.sin(i * 1.7));
+        yk.moveTo(x0, y0); yk.quadraticCurveTo((x0 + x1) / 2, orta, x1, y1);
+      } else {
+        kenarlar[b].moveTo(x0, y0); kenarlar[b].lineTo(x1, y1);
+      }
     }
     onceki = sonraki;
   }
@@ -128,6 +135,10 @@ export function ciz(c: CanvasRenderingContext2D, o: Oyun, olcek: number, ox: num
     KATLAR.forEach(([, a], j) => { c.fillStyle = `rgba(${RENK.kaya.join(",")},${a * p})`; c.fill(yollar[j][b]); });
     c.strokeStyle = `rgba(${RENK.kenar.join(",")},${p})`;
     c.stroke(kenarlar[b]);
+    c.strokeStyle = `rgba(120,190,110,${Math.min(1, p * 2.2)})`;   // yutulan ışık yüzünden soluk: yeşil biraz güçlendirilir
+    c.lineWidth = 4;
+    c.stroke(yosunKenar[b]);
+    c.lineWidth = 2.5;
   }
 
   // Sarkıt ve dikitler: duvardan uzayan kaya. Kökü duvarın içine gömülür ve genişler, kenarları hafif pürüzlü ve eğridir;

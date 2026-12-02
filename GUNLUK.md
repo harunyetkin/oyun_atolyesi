@@ -101,6 +101,8 @@ En yeni girdi en üsttedir.
 
 **Sıradaki adım:** Senin seçimine göre; cevap gelmezse olay düzenleyicisi.
 
+> **2026-12-03 (gece) — Yankı gecesi:** yankıyı yutan yosun bölgeleri. Atölye'ye eklenecek: Yankı ayarlarına `yosunBaslangic/Araligi/Uzunlugu/Yutma`, bölüm düzenleyiciye `yosunlar[]` (ayrıntı: [yanki/GUNLUK.md](yanki/GUNLUK.md), biçim: yanki/icerik/BICIM.md).
+
 > **2026-12-01 (gece) — Yankı gecesi:** kodla üretilen mağara müziği ve ayarlarda ayrı müzik düzeyi (ayrıntı: [yanki/GUNLUK.md](yanki/GUNLUK.md)).
 
 > **2026-11-29 (gece) — Yankı gecesi:** ayarlar ekranı (ses, titreşim, basılı tutma, sol el) ve ilk açılış öğreticisi; ayrıca iki projenin **haftalık incelemesi** (ayrıntı: [yanki/GUNLUK.md](yanki/GUNLUK.md)).
