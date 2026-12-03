@@ -2,6 +2,36 @@
 
 En yeni girdi en üsttedir.
 
+## 2026-12-04 (gece) — Yankı'nın yosunu Atölye'de
+**Önce onarılan:** Dün gece Yankı'ya "yankıyı yutan yosun" eklenmişti; Atölye'nin "oyunun her ayarı araçta var mı" testi bu yeni
+ayarları tanımadığı için kırılmıştı. Bu gece ilk iş onu düzelttim.
+
+**Bu gece yapılanlar**
+- **Bölümler** sekmesinde yeni araç: **Yosun** (küçük filiz simgesi). Mağaranın tavanına yakın tıklarsan tavana, tabanına yakın
+  tıklarsan tabana yeşil bir yosun şeridi konur. Şeridi sürükleyerek taşıyorsun, sağ ucundaki tutamaçla uzatıp kısaltıyorsun.
+- **Seçili** kartında yosunun başlangıcı, uzunluğu ve **Nerede** düğmeleri (Tavan / Taban / İkisi); çöp kutusu ya da Delete ile silinir.
+- Bölüm listesinde her bölümün kaç yosunu olduğu yazıyor ("Dar geçit · 2 yosun").
+- **Ayarlar** sekmesinde yeni kart: **Yankıyı yutan yosun** — yutma oranı (0,85 → yosunlu duvar normalin %15'i kadar parlar) ve
+  sonsuz mağarada yosunun nereden başladığı, ne sıklıkla ve ne uzunlukta çıktığı. Her kutunun altında açıklaması var.
+- Alan rehberine ve kullanım kılavuzuna yosun eklendi.
+- Testler: 59 birim testi + Chrome'da 177 otomatik kontrol (4'ü yeni: yosun koyma, çizilmesi, kenar/uzunluk değiştirme, silme) +
+  dosya işleri testi; hepsi geçiyor.
+
+**Ekran görüntüsü:** `gunluk/2026-12-04/yanki_yosun.png` (Dar geçit: tavanda ve tabanda birer yeşil yosun şeridi)
+
+**Nasıl denenir**
+1. GitHub Desktop: **Fetch origin → Pull origin** (`oyun_atolyesi`), sonra `exe_yap.bat`, sonra `OyunAtolyesi.exe`.
+2. **Yankı'yı düzenle → Bölümler → İlk uçuş.** Filiz simgeli aracı seç, tavana yakın bir yere tıkla: yeşil şerit çıkmalı.
+   Sağ ucunu çekip uzat; Seçili kartında **İkisi**'ne bas: şerit tabanda da görünmeli.
+3. **Kaydet**, sonra ▷ (bu bölümü oyna): oyunda o yerde duvar yankıda neredeyse görünmez olmalı, kenarında yeşil tüyler.
+4. **Ayarlar → Yankıyı yutan yosun → Yutma oranı**'nı 0,5 yap, kaydet ve oyna: yosunlu duvar daha görünür olmalı.
+
+**Senin kararın gereken konular** (öncekiler hâlâ açık)
+- Yosun ne kadar "kör" etsin: şimdiki %15 parlaklık mı, tamamen görünmez mi, yoksa %30 mu? Ayarlar'dan kendin de deneyebilirsin.
+- Atölye'de sıradaki büyük iş: strateji için ilk özel görünüm (önerim: olay düzenleyicisi) mi, başka bir şey mi?
+
+**Sıradaki adım:** Strateji olay düzenleyicisi (`strateji/olaylar.json`: koşullar, seçenekler ve sonuçlar açılır listelerle).
+
 ## 2026-11-28 (gece) — Yankı düzenleyicisi: bölümleri Atölye'de çiz
 **Bu gece yapılanlar**
 - Başlangıç ekranında yeni düğme: **Yankı'yı düzenle**. Atölye, yanındaki `yanki` klasörünü kendisi buluyor.

@@ -157,6 +157,9 @@ Oyun 2026-11-15'te bu içerik türleriyle oynanabilir oldu; araçta her biri iç
 - [ ] Kabul testi: Kanat Çırp'ı araçta sıfırdan kur, `ornekler/kanat_cirp.json` olarak kaydet, otomatik testle oynat
 
 ## Tamamlandı
+- [x] 2026-12-04 (gece) — **Yankı düzenleyicisinde yosun** (Yankı 03.12'de yankıyı yutan yosunu ekledi; Atölye'nin "dosyadaki her ayar
+      şemada" testi bu yüzden kırılmıştı → önce onarıldı): yosun aracı (tıkla-koy, sürükle, uçtan uzat, tavan/taban/ikisi, sil), bölüm
+      listesinde yosun sayısı, Ayarlar'da "Yankıyı yutan yosun" kartı (4 alan, açıklamalı), alan rehberi. Testler: 59 birim + 177 arayüz + API.
 - [x] 2026-12-02 (gece) — **Genel form düzenleyicisi:** özel ekranı olmayan her içerik dosyası (strateji kuralları, isimler, kültürler,
       olaylar, hazır haritaların senaryoları, harita3d, yerleşim/halk/görevler/modeller, beceriler, eşya kataloğu, ölçekler, karakter oluşturma)
       alan türüne göre form olarak düzenleniyor: sayı, evet/hayır, renk, yazı, [en az, en çok], sayı/yazı listeleri, tablo, sıralanabilir

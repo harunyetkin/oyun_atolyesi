@@ -14,6 +14,7 @@ export interface HamBolum {
   sivriler?: { x: number; ust: boolean; boy: number; taban: number }[];
   tehlikeler?: { tur: "ag" | "damla"; x: number; y?: number }[];
   bocekler?: { x: number; y?: number }[];
+  yosunlar?: { x: number; uzunluk: number; kenar: "ust" | "alt" | "ikisi" }[];
   [diger: string]: unknown;
 }
 
@@ -29,6 +30,7 @@ export function cizimBolumu(h: HamBolum): Bolum {
     sivriler: (h.sivriler || []).map(s => ({ x: s.x, ust: !!s.ust, boy: s.boy, taban: s.taban })),
     tehlikeler: (h.tehlikeler || []).map(t => ({ ...t })),
     bocekler: (h.bocekler || []).map(b => ({ ...b })),
+    yosunlar: (h.yosunlar || []).map(y => ({ ...y })),
   };
 }
 

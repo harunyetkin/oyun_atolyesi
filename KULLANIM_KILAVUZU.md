@@ -514,14 +514,17 @@ Ekran Oyun içeriğiyle aynıdır: solda tek dosya (**Yankı: ayarlar ve bölüm
 - **Bölümler sekmesi:** bölüm listesi (oyunun menüsündeki sıra; oklarla sıralanır, çoğaltılır, silinir, **Bölüm ekle**) ve seçili bölümün
   **yandan görünüşü**:
   - Araç çubuğu: **Seç** (sürükle: taşı; boş yeri sürükle: kaydır; tekerlek: yakınlaş), **Sarkıt**, **Dikit**, **Ağ**, **Damla**,
-    **Ateş böceği**, **Duvar noktası** (+). Bir araç seçip mağaraya tıklayınca o şey oraya konur ve seçili olur.
+    **Ateş böceği**, **Yosun**, **Duvar noktası** (+). Bir araç seçip mağaraya tıklayınca o şey oraya konur ve seçili olur.
+  - **Yosun** (filiz simgesi): tavana yakın tıklarsan tavana, tabana yakın tıklarsan tabana 400 birimlik yeşil bir şerit koyar. Yosunlu duvar
+    yankıyı yutar, oyunda çok soluk görünür. Şeridi sürükleyince yeri, sağ ucundaki tutamaçla uzunluğu değişir; **Seçili** kartında
+    başlangıç, uzunluk ve **Nerede** (Tavan / Taban / İkisi).
   - Duvarın kareleri tavanı ve tabanı taşır; sarkıt/dikitin ucundaki beyaz nokta boyunu değiştirir; yeşil kesik çizgi bölümün sonudur.
   - **Kırmızı bölge**: yarasanın geçemeyeceği kadar dar yer (sağ üstte sayısı yazar). Her yer geçilebilirse "Her yerden geçilebilir".
   - Araç çubuğunun sağında **uçuş önizlemesi** (otomatik pilotun yolu; "Pilot bitirdi" ya da "…'de çarptı") ve ▷ **bu bölümü oyna**
     (kaydedilmiş oyunu bu bölümle açar). Seçili nesne **Delete** tuşuyla silinir.
   - Altta **Bölüm** kartı (ad, kimlik, açıklama, uzunluk, duvar türü; tohumlu duvarı "Noktalara çevir") ve **Seçili** kartı (seçili
     nesnenin sayıları, çöp kutusuyla silme). Kaydırıcı bölüm boyunca gezdirir; ⤢ bütün bölümü, ✋ gerçek oranı gösterir.
-- **Ayarlar sekmesi:** uçuş, yankı, ateş böcekleri, ağ ve damla, sonsuz mağara kartları; her kutunun altında ne işe yaradığı yazar.
+- **Ayarlar sekmesi:** uçuş, yankı, ateş böcekleri, ağ ve damla, sonsuz mağara, **yankıyı yutan yosun** kartları; her kutunun altında ne işe yaradığı yazar.
 - **Kaydet (Ctrl+S)**: dosya yazılır, eski hâli yedeklenir ve bilgisayarda çift tıklanan **Yanki.html** de yenilenir.
   **Oyna (Yanki.html)** kaydedilmiş oyunu tarayıcıda açar (kaydedilmemiş değişiklik varsa önce kaydetmeni ister).
 - Telefonda görmek için değişikliği GitHub Desktop'ta Commit + Push yap; GitHub Pages bağlantısı birkaç dakikada güncellenir.
@@ -548,6 +551,7 @@ Her satır bir çalışma oturumudur; ayrıntılar GUNLUK.md'de.
 | 2026-11-28 gece | **v0.10** — Yankı düzenleyicisi | Başlangıçta **Yankı'yı düzenle**: Yankı'nın ayarları (5 kart) ve **bölümler**: liste + yandan görünüşlü düzenleyici (duvar noktaları, sarkıt/dikit, ağ, damla, ateş böceği; tıkla-koy, sürükle, uçtan boy), **dar yer** uyarısı, tohumlu duvarı noktalara çevirme; kayıtta Yanki.html yenilenir, **Oyna** ile açılır. |
 | 2026-11-30 gece | **v0.11** — Görevler sürüm 2, Yankı önizlemesi | Görevlerde oyunun yeni biçimi: başlangıç, sıralı, ödül (altın + eşyalar), yeni adım türleri (konuş, ver, biriktir, yen, diyalog) ve adet; eşya kataloğu sol listede. Yankı düzenleyicisinde **uçuş önizlemesi**, **bu bölümü oyna** ve Delete ile silme. |
 | 2026-12-02 gece | **v0.12** — Genel form | Strateji, yerleşim, beceriler, eşya kataloğu gibi özel ekranı olmayan bütün dosyalar form olarak düzenlenir (alan türüne göre giriş, sıralanabilir listeler, oyunun notları, arama, ham JSON); üretilmiş büyük veri dosyaları gizli. |
+| 2026-12-04 gece | **v0.13** — Yosun | Yankı'ya eklenen **yankıyı yutan yosun** Atölye'de: bölüm düzenleyicisinde yosun aracı (koy, sürükle, uçtan uzat, tavan/taban/ikisi) ve Ayarlar'da **Yankıyı yutan yosun** kartı (yutma oranı, sonsuz mağarada başlangıç/aralık/uzunluk). Yankı'nın yeni ayarları yüzünden kırılan test onarıldı. |
 
 **Sıradaki adımlar:** Aşama 2 — 3D görünüm (3D Harita sekmesi, yörünge kamerası, glTF modeller,
 taşı/döndür/ölçekle tutamaçları, ışık ve gökyüzü önizlemesi).
