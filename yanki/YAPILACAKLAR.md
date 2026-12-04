@@ -19,8 +19,9 @@ Google Play / App Store'a gönderilmez (hesaplar henüz açılmadı; açmak ve �
       kenar boşlukları, durum çubuğunu gizleme, ekran yönünü kilitleme, geri tuşu (Android) → duraklat/menü.
 - [ ] **Açılış ekranı (splash) ve uygulama simgeleri** bütün boyutlarda; mağaza görselleri (ekran görüntüleri, öne çıkan görsel) — yüklemeden önce.
 - [ ] **Gizlilik politikası sayfası** (oyun veri toplamaz; GitHub Pages'te tek sayfa) ve mağaza açıklama metinleri (TR + EN).
-- [ ] **İlerleme kaydı:** açılan bölümler, en iyi süre/skor, toplam ateş böceği; uygulama silinmedikçe kalır.
-- [ ] **Başarımlar** (ör. "ilk 1000 birim", "hiç büyük yankı kullanmadan 2000") ve istatistik ekranı.
+- [ ] **Başarımlar** (ör. "ilk 1000 birim", "hiç büyük yankı kullanmadan 2000"); ilerleme ekranında gösterilir (kayıt 05.12'de hazır).
+- [ ] **Bölüm kilitleri** (bir bölüm bitmeden sonrakini açmamak) — Harun'un kararına bağlı; ilerleme kaydı buna hazır.
+- [ ] Uygulama kabuğunda ilerleme kaydının yedeği (Capacitor Preferences; tarayıcı belleği temizlenince kaybolmasın).
 - [ ] Müzik, ikinci adım: bölüme / dünyaya göre değişen müzik (Mor/Buz/Lav kararıyla birlikte), bölüm sonunda kısa melodi geçişi.
 - [ ] **Dil seçeneği:** Türkçe + İngilizce (yazılar tek dosyada).
 - [ ] **Erişilebilirlik:** renk körlüğüne uygun renkler, büyük yazı seçeneği, titreşimle yankı ipucu.
@@ -35,6 +36,9 @@ Google Play / App Store'a gönderilmez (hesaplar henüz açılmadı; açmak ve �
 - [ ] Yatay ekranda menü yazılarının yerleşimi
 
 ## Tamamlandı
+- [x] 2026-12-05 (gece) — **İlerleme kaydı ve istatistik ekranı:** tek kayıt (`yanki.ilerleme`): sonsuz mağara rekoru, her bölümün en iyi süresi,
+      deneme ve bitirme sayısı, toplam uçuş/yol/ateş böceği/büyük yankı/süre/çarpma. Eski rekor ve süreler kendiliğinden taşınır.
+      Menüde ★ düğmesi → **İlerleme** ekranı (8 kutucuk + bölüm listesi, iki dokunuşla sıfırlama). Testler: 46 birim + 99 oynanış.
 - [x] 2026-12-03 (gece) — **Yankıyı yutan yosun:** yosunlu duvar yankıyı yutar (normalin %15'i kadar parlar; `yosunYutma` 1 → hiç görünmez),
       kenarı yeşil ve tüylü; sonsuz mağarada 5000'den sonra rastgele, bölümlerde `yosunlar[]` ile elle (Dar geçit ve Uzun mağaraya örnek).
       Atölye'ye eklenecek: yosun ayarları ve bölüm düzenleyicide yosun aracı. Testler: 41 birim + 90 oynanış.

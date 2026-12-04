@@ -2,6 +2,32 @@
 
 En yeni girdi en üsttedir.
 
+## 2026-12-05 (gece) — İlerleme kaydı ve istatistik ekranı
+**Bu gece yapılanlar** (sıradaki işler senin geri bildirimini/onayını beklediği için mobil listeden "ilerleme kaydı"nı aldım)
+- Oyun artık ilerlemeni **tek bir kayıtta** tutuyor: sonsuz mağara rekoru, her bölümün en iyi süresi, kaç kez denediğin ve bitirdiğin,
+  ayrıca toplam uçuş sayısı, uçtuğun yol, topladığın ateş böceği, büyük yankı sayısı, toplam süre ve çarpma sayısı.
+- Daha önce kaydedilmiş rekorun ve bölüm sürelerin **kaybolmuyor**: ilk açılışta yeni kayda kendiliğinden taşınıyor.
+- Menüde, ⚙ düğmesinin yanında yeni bir **★** düğmesi var → **İlerleme** ekranı: 8 kutucukta istatistikler, altında bölümlerin
+  listesi (bitirdiklerinde ✓, en iyi süre ve deneme sayısı; hiç girmediğin bölüm "denenmedi").
+- **İlerlemeyi sıfırla** düğmesi yanlışlıkla silmesin diye iki dokunuş istiyor ("Emin misin? Silmek için yine dokun").
+- Küçük seçim: yolu metre olarak gösteriyorum (100 oyun birimi = 1 puan = yaklaşık 1 m sayılıyor).
+- Testler: 46 birim testi (5'i yeni: rekor, en iyi süre, deneme/bitirme, bozuk kayıt, eski kayıttan taşıma) + 99 oynanış kontrolü
+  (9'u yeni: kayda yazma, ★ ekranı, 1/3 bölüm, bölüm satırları, ekrana sığma, iki dokunuşla sıfırlama, eski kayıttan taşıma); hepsi geçiyor.
+
+**Ekran görüntüleri:** `gunluk/2026-12-05/menu_yildiz.png` (sol üstte ★), `gunluk/2026-12-05/ilerleme.png` (İlerleme ekranı)
+
+**Telefonda nasıl denenir**
+- Oyunun bağlantısını aç (GitHub Pages güncellenince birkaç dakika sürer). Birkaç kez sonsuz mağarada uç, bir bölümü bitir.
+- Menüde ★'a dokun: uçuş sayısı, yol, ateş böceği ve bitirdiğin bölüm görünmeli. Rekorun daha önceki oyunlardan da gelmeli.
+- Bilgisayarda: GitHub Desktop'ta Fetch/Pull, sonra `yanki/Yanki.html`.
+
+**Senin kararın gereken konular**
+- **Bölüm kilitleri:** bir bölümü bitirmeden sonrakinin açılmaması istenir mi? (a) hepsi hep açık (şimdiki), (b) sırayla açılsın.
+- Önceki sorular hâlâ açık: yosunun körlüğü (%15 / görünmez / %30), bölüm ödülü (süre / yıldız), müziğin havası, sıradaki büyük özellik
+  (Mor→Buz→Lav dünyaları ya da Android paketi).
+
+**Sıradaki adım:** Başarımlar (ilerleme kaydının üstüne) ya da Android deneme paketi için uygulama kabuğu.
+
 ## 2026-12-03 (gece) — Yankıyı yutan yosun
 **Bu gece yapılanlar**
 - Mağaraya yeni bir zorluk geldi: **yosun**. Yosunla kaplı duvar yankıyı **yutuyor**: yankı değdiğinde normalin yalnız %15'i kadar parlıyor.

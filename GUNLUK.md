@@ -2,6 +2,8 @@
 
 En yeni girdi en üsttedir.
 
+- Yankı gecesi (05.12): ilerleme kaydı ve ★ İlerleme ekranı (ayrıntı yanki/GUNLUK.md)
+
 ## 2026-12-04 (gece) — Yankı'nın yosunu Atölye'de
 **Önce onarılan:** Dün gece Yankı'ya "yankıyı yutan yosun" eklenmişti; Atölye'nin "oyunun her ayarı araçta var mı" testi bu yeni
 ayarları tanımadığı için kırılmıştı. Bu gece ilk iş onu düzelttim.

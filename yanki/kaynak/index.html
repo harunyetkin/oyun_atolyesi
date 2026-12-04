@@ -21,7 +21,7 @@
   <div id="duraklat-paneli" hidden><button id="yeniden" type="button">↻ Yeniden başla</button><button id="menuye" type="button">☰ Menü</button><button id="duraklat-ayarlar" type="button">⚙ Ayarlar</button></div>
   <button id="ayarlar-dugmesi" type="button" aria-label="Ayarlar" hidden>⚙</button>
   <!-- ayarlar ekranı: oyuncunun tercihleri (tarayıcıda saklanır) -->
-  <div id="ayarlar-paneli" role="dialog" aria-label="Ayarlar" hidden>
+  <div id="ayarlar-paneli" class="pencere" role="dialog" aria-label="Ayarlar" hidden>
     <div class="kutu">
       <h2>Ayarlar</h2>
       <label class="satir">Ses efektleri <span id="ses-degeri"></span>
@@ -39,6 +39,17 @@
         </div></div>
       <button id="ogretici-tekrar" type="button" class="ikincil">Öğreticiyi yeniden göster</button>
       <button id="ayarlar-kapat" type="button" class="birincil">Tamam</button>
+    </div>
+  </div>
+  <button id="ilerleme-dugmesi" type="button" aria-label="İlerleme" hidden>★</button>
+  <!-- ilerleme ekranı: rekor, bölümler, toplam istatistikler (tarayıcıda saklanır) -->
+  <div id="ilerleme-paneli" class="pencere" role="dialog" aria-label="İlerleme" hidden>
+    <div class="kutu">
+      <h2>İlerleme</h2>
+      <div id="ilerleme-ozet" class="kutucuklar"></div>
+      <div id="ilerleme-bolumler"></div>
+      <button id="ilerleme-sifirla" type="button" class="ikincil">İlerlemeyi sıfırla</button>
+      <button id="ilerleme-kapat" type="button" class="birincil">Tamam</button>
     </div>
   </div>
   <!-- başlangıç ekranı: sonsuz mağara ve el yapımı bölümler (yanki/icerik/yanki.json) -->
