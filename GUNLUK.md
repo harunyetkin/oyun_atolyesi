@@ -2,6 +2,66 @@
 
 En yeni girdi en üsttedir.
 
+## 2026-12-06 (gece) — Strateji olayları Atölye'de; haftalık inceleme
+**Bu gece yapılanlar**
+- Oyunun **olaylar** dosyası (`strateji/olaylar.json`) artık genel form yerine **kendi ekranında** açılıyor (sol listede Strateji → **Olaylar**):
+  - Solda olaylar (başlık, ayda ne sıklıkla geldiği ya da "yolda", hangi rollere geldiği, kaç seçeneği olduğu), altta **Olay ekle**.
+  - Sağda seçili olay: kimlik, başlık, metin (altında `{ad}`, `{bolge}` gibi oyunun dolduracağı yer tutucular), aylık olasılık, bekleme, "bir kez".
+  - **Koşullar:** roller, yaş, olması / olmaması gereken özellikler, nitelik alt sınırları, altın, sadakat, savaşta / evli / yolda
+    (Evet · Hayır · Fark etmez), meslek, afet. Özellik, meslek ve afet kutuları **oyunun kendi listelerinden** seçiliyor; yazım hatası olmuyor.
+  - **Seçenekler ve sonuçlar:** ilk seçenekte "varsayılan" rozeti (oyuncu seçmezse o olur). Her sonuçta tür (altın, nitelik, özellik ekle,
+    şan, yara, afeti kısalt, 3D sahneye in…), gerekiyorsa hedef (açılır liste), değer ve olasılık.
+  - Sarı **Dikkat** kutusu: aynı kimlik, seçeneği olmayan olay, oyunun tanımadığı `{yer tutucu}`, hedefi seçilmemiş sonuç, yol olayının
+    olasılığının 0 olmaması gibi sorunları yazıyor; uyarıya tıklayınca o olay açılıyor. Oyunun gerçek 28 olayında hiç uyarı çıkmadı.
+- Yankı için dünkü kararların: Atölye'deki Yankı ayarlarında "büyük yankı" artık **sonik dalga**; Bölümler sekmesinde "oyunda şimdilik
+  yalnız sonsuz mağara var, bölümlerin saklanıyor" notu var. Asıl oyun değişiklikleri sonraki Yankı gecesinde (7→8 Aralık).
+- Testler: 63 birim testi + Chrome'da 189 otomatik kontrol (16'sı yeni: koşul seçme, etiket kaldırma, sonuç türü/hedef/değer/olasılık,
+  seçenek taşıma, yeni/çoğalt/sil olay, uyarılar, kaydetme) + dosya işleri testi; hepsi geçiyor.
+
+**Ekran görüntüleri:** `gunluk/2026-12-06/olaylar_kosullar.png`, `gunluk/2026-12-06/olaylar_secenekler.png`
+
+**Nasıl denenir**
+1. GitHub Desktop: **Fetch origin → Pull origin** (`oyun_atolyesi`), sonra `exe_yap.bat`, sonra `OyunAtolyesi.exe`.
+2. **Oyun içeriği** → sol listede **Strateji → Olaylar** → **Hasat bayramı**. "Özelliği olsun"a bir özellik ekle; bir seçeneğe **Sonuç ekle**
+   deyip türünü "Nitelik", hedefini "Diplomasi" yap. **Kaydet**: oyun bir sonraki açılışta olayı yeni hâliyle kullanır.
+
+**Senin kararın gereken konular**
+- Strateji için sıradaki özel ekran: (a) yenilik ağacı (çağ sütunlu), (b) hazır haritada illere tıklayıp ülke/kültür/din değiştirme,
+  (c) halk programlarının günlük saat şeridi. Önerim (b): en çok elle uğraştıran iş.
+
+**Sıradaki adım:** Senin seçimine göre strateji özel ekranı; cevap gelmezse (b) harita üstünde il düzenleme.
+
+### Haftalık inceleme (30 Kasım – 6 Aralık; Atölye + Yankı)
+**Bu hafta eklenenler**
+- *Atölye:* görevler oyunun yeni biçimine geçti (başlangıç, sıralı, ödül, konuş/ver/biriktir/yen/diyalog adımları) · Yankı bölümlerinde uçuş
+  önizlemesi ve "bu bölümü oyna" · strateji, yerleşim, beceriler, eşya kataloğu gibi bütün dosyalar **genel form**la düzenlenebilir ·
+  Yankı'nın yosunu (araç + ayarlar) · **olay düzenleyicisi**.
+- *Yankı:* kodla üretilen **mağara müziği** ve ayrı müzik düzeyi · **yankıyı yutan yosun** · **ilerleme kaydı** ve ★ İlerleme ekranı
+  (rekor, süreler, toplam istatistikler; eski rekor korunur).
+- *Senin kararların (05.12):* şimdilik yalnız sonsuz mağara; "sonik dalga" adı; 10 ateş böceği = 1 sonik dalga; engeller daha erken;
+  yeni engel **yarasa sürüsü**. Hepsi Yankı'nın yapılacaklar listesinin başında.
+
+**Denemen gereken 3–5 şey**
+1. *Yankı telefonda:* `https://harunyetkin.github.io/oyun_atolyesi/yanki/oyun/` (GitHub Pages açıksa) → birkaç uçuş, sonra menüde ★: istatistikler doğru mu?
+2. *Yankı müziği:* ⚙ Ayarlar → Müzik %50–80; mağaranın havasına uyuyor mu? (bunu ancak sen kulakla söyleyebilirsin)
+3. *Yankı yosunu:* sonsuz mağarada ~20 saniye uç; yeşil tüylü duvar fark ediliyor mu, %15 parlaklık çok mu kör ediyor?
+4. *Atölye olaylar:* Strateji → Olaylar → bir olayın koşullarını ve sonuçlarını değiştir, kaydet, oyunda o olayın gelmesini bekle.
+5. *Atölye genel form:* Strateji → Kurallar → arama kutusuna "vergi" yaz, bir değeri değiştir, kaydet.
+
+**Tasarım ve yön için sorular**
+- Yankı'da yarasa sürüsü: (a) ölümcül değil, savurur, sonik dalga dağıtır (önerim) · (b) çarpınca oyun biter · (c) başka bir fikrin.
+- Yankı'da yosunun körlüğü: (a) %15 (şimdiki) · (b) tamamen görünmez · (c) %30.
+- Yankı'nın sıradaki büyük işi: (a) Android deneme paketi (telefona uygulama olarak kurulur) · (b) Mor → Buz → Lav dünyaları · (c) başarımlar.
+- Atölye strateji ekranı: yukarıdaki (a) / (b) / (c).
+
+**Gelecek haftanın planı**
+- *Yankı (7→8 Aralık'tan başlayarak):* yalnız sonsuz mağara, sonik dalga adı ve ateş böceğiyle dolum, engellerin erken gelmesi; ardından yarasa sürüsü.
+- *Atölye:* Yankı'nın yeni ayarlarının (ateş böceği başına enerji, yarasa sürüsü) karşılıkları; strateji özel ekranı (senin seçimin).
+
+**Kısa ekran görüntüsü serisi:** `gunluk/2026-11-30/gorevler_v2.png` → `gunluk/2026-12-02/strateji_kurallar_formu.png` →
+`gunluk/2026-12-04/yanki_yosun.png` → `gunluk/2026-12-06/olaylar_secenekler.png`; Yankı: `yanki/gunluk/2026-12-01/ayarlar_muzik.png` →
+`yanki/gunluk/2026-12-03/yosun.png` → `yanki/gunluk/2026-12-05/ilerleme.png`.
+
 - Yankı gecesi (05.12): ilerleme kaydı ve ★ İlerleme ekranı (ayrıntı yanki/GUNLUK.md)
 
 ## 2026-12-04 (gece) — Yankı'nın yosunu Atölye'de

@@ -497,6 +497,17 @@ Oyunun kendi açıklama notları soluk eğik yazıyla görünür. Üstte **arama
 Harita ızgaraları ve ölçülmüş ekipman gibi araçlarla üretilen büyük veri dosyaları listede gizlidir (altta sayısı yazar).
 **Diyaloglar** şimdilik yalnızca okunur gösterilir
 
+**Strateji → Olaylar** (`strateji/olaylar.json`) kendi düzenleyicisinde açılır:
+- Üstte **Cevap süresi** (oyuncu bu kadar ayda seçmezse ilk seçenek uygulanır) ve sorun varsa sarı **Dikkat** kutusu (bir uyarıya tıklamak o olayı seçer).
+- Solda olay listesi (başlık, aylık olasılık ya da "yolda", roller, seçenek sayısı; sorunlu olay sarı çizgili) ve **Olay ekle**.
+- Sağda seçili olay: oklarla sırala, **çoğalt**, **sil**; kimlik, başlık, metin (yer tutucular altta: `{ad}`, `{hukumdar}`, `{ulke}`, `{bolge}`, `{es}`),
+  aylık olasılık, bekleme (yıl), "bir kez".
+- **Koşullar** (hepsi isteğe bağlı): roller, yaş, özelliği olsun / olmasın, nitelik en az, altın en az, sadakat en çok, savaşta / evli / yolda
+  (Evet · Hayır · Fark etmez), meslek, afet. Özellik, afet ve meslek kutuları oyunun kendi listelerinden (kurallar.json, meslekler.json) seçilir;
+  seçilenler küçük etiket olur, × ile kalkar.
+- **Seçenekler:** ilki **varsayılan** rozetlidir. Her seçeneğin altında **sonuçlar**: tür (altın, nitelik, özellik ekle/sil, sadakat, memnuniyet,
+  ilişki, şan, yara, meslek deneyimi, afeti kısalt, 3D sahneye in…), gerekiyorsa hedef (açılır liste), değer ve olasılık (boş = her zaman).
+
 **Kaydetme ve güvenlik**
 - Hiçbir şey kendiliğinden kaydedilmez: **Kaydet** (Ctrl+S) değişen bütün dosyaları birden yazar.
 - Her kayıttan önce dosyanın eski hâli `Belgeler\OyunAtolyesi\icerik_yedekleri\<tarih>\` altına kopyalanır.
@@ -552,6 +563,7 @@ Her satır bir çalışma oturumudur; ayrıntılar GUNLUK.md'de.
 | 2026-11-30 gece | **v0.11** — Görevler sürüm 2, Yankı önizlemesi | Görevlerde oyunun yeni biçimi: başlangıç, sıralı, ödül (altın + eşyalar), yeni adım türleri (konuş, ver, biriktir, yen, diyalog) ve adet; eşya kataloğu sol listede. Yankı düzenleyicisinde **uçuş önizlemesi**, **bu bölümü oyna** ve Delete ile silme. |
 | 2026-12-02 gece | **v0.12** — Genel form | Strateji, yerleşim, beceriler, eşya kataloğu gibi özel ekranı olmayan bütün dosyalar form olarak düzenlenir (alan türüne göre giriş, sıralanabilir listeler, oyunun notları, arama, ham JSON); üretilmiş büyük veri dosyaları gizli. |
 | 2026-12-04 gece | **v0.13** — Yosun | Yankı'ya eklenen **yankıyı yutan yosun** Atölye'de: bölüm düzenleyicisinde yosun aracı (koy, sürükle, uçtan uzat, tavan/taban/ikisi) ve Ayarlar'da **Yankıyı yutan yosun** kartı (yutma oranı, sonsuz mağarada başlangıç/aralık/uzunluk). Yankı'nın yeni ayarları yüzünden kırılan test onarıldı. |
+| 2026-12-06 gece | **v0.14** — Olay düzenleyicisi | **Strateji → Olaylar** kendi ekranında: olay listesi, koşullar (oyunun özellik/afet/meslek listelerinden seçim), seçenekler ve sonuçlar (tür, hedef, değer, olasılık), uyarılar (aynı kimlik, seçeneksiz olay, bilinmeyen yer tutucu ya da hedef, yol olayının olasılığı). Yankı ayarlarında "büyük yankı" artık "sonik dalga"; bölümler sekmesinde "oyunda şimdilik kapalı" notu. |
 
 **Sıradaki adımlar:** Aşama 2 — 3D görünüm (3D Harita sekmesi, yörünge kamerası, glTF modeller,
 taşı/döndür/ölçekle tutamaçları, ışık ve gökyüzü önizlemesi).

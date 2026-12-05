@@ -1146,3 +1146,27 @@ ORNEK_ICERIK["esyalar.json"] = { surum: 1, ekonomi: { baslangic_altin: 60, satis
 // üretilmiş bir harita ızgarası.
 ORNEK_ICERIK["strateji/kurallar.json"] = {"surum": 2, "not": "ÖRNEK DEĞERLER: Strateji katmanının ilk denemesi (Aşama 1). Oranlar, nüfuslar ve arazi çarpanları yer tutucudur; Harun'la birlikte ayarlanacak.", "harita": {"varsayilan": "yesil_vadiler", "tohum": 0, "genislik": 320, "yukseklik": 200, "bolge_sayisi": [24, 36], "kara_orani": 0.42}, "arazi_turleri": [{"id": "ova", "ad": "Ova", "renk": "#8fa65a", "guz_renk": "#b3a75c", "kis_renk": "#8e8a63", "nufus_carpani": 1.0, "hareket_gun": 8, "savunma": 0.0, "verimlilik": 1.2, "agac": 0.025, "agac_turu": 0}, {"id": "orman", "ad": "Orman", "renk": "#3d6a2c", "guz_renk": "#9a6b2c", "kis_renk": "#5b5243", "nufus_carpani": 0.7, "hareket_gun": 12, "savunma": 0.15, "verimlilik": 0.8, "agac": 0.85, "agac_turu": 0}], "nufus": {"en_az": 3000, "en_cok": 14000}, "yonetim": {"not": "ÖRNEK: konsey koltukları, etkileri ve vasal sadakati yer tutucu (Aşama 6).", "konsey": [{"id": "sansolye", "ad": "Şansölye", "nitelik": "diplomasi", "aciklama": "diplomasi puanı başka ülkelerin bize bakışını iyileştirir"}, {"id": "maresal", "ad": "Mareşal", "nitelik": "askerlik", "aciklama": "askerlik puanı ordularımızı güçlendirir"}], "konsey_yasi": 16}, "birlikler": {"guc": [1.0, 0.9, 1.6]}};
 ORNEK_ICERIK["strateji/haritalar/deneme/harita.json"] = { surum: 1, izgara: [[0, 1], [1, 0]] };
+// Strateji olayları (Olaylar düzenleyicisi) için örnekler: kataloglar (özellik, afet, karşılaşma, meslek) ve iki olay. ÖRNEK.
+Object.assign(ORNEK_ICERIK["strateji/kurallar.json"], {
+  kisiler: { ozellikler: [{ id: "cesur", ad: "Cesur", zit: "temkinli" }, { id: "temkinli", ad: "Temkinli", zit: "cesur" }, { id: "comert", ad: "Cömert" }, { id: "hirsli", ad: "Hırslı" }] },
+  afetler: [{ id: "kuraklik", ad: "Kuraklık" }, { id: "sel", ad: "Sel" }],
+  karsilasmalar: { not: "yolda bir olayın sahne sonucu", eskiya: { ad: "Yol kesenler", kisi: "rakip_savasci", adet: 2 } },
+});
+ORNEK_ICERIK["strateji/meslekler.json"] = { surum: 1, meslekler: [{ id: "demirci", ad: "Demirci" }, { id: "ciftci", ad: "Çiftçi" }, { id: "tuccar", ad: "Tüccar" }] };
+ORNEK_ICERIK["strateji/olaylar.json"] = {
+  surum: 3, not: "ÖRNEK: olaylar, metinler ve sonuçlar yer tutucudur. İlk seçenek, oyuncu karar vermezse uygulanan güvenli seçenektir.", cevap_suresi_ay: 1,
+  olaylar: [
+    { id: "hasat_bayrami", baslik: "Hasat bayramı", metin: "{bolge} halkı hasadı kutlamak için bayram yapmak istiyor.",
+      kosullar: { roller: ["bey", "hukumdar"], savasta: false }, aylik_olasilik: 0.028, bekleme_yil: 6,
+      secenekler: [
+        { metin: "Halk kendi düzenlesin", sonuclar: [{ tur: "memnuniyet", deger: 2 }] },
+        { metin: "Bayramı ben karşılarım (40 altın)", sonuclar: [{ tur: "altin", deger: -40 }, { tur: "memnuniyet", deger: 8 }] },
+        { metin: "Bayram vergisi koy", sonuclar: [{ tur: "altin", deger: 30 }, { tur: "ozellik_ekle", hedef: "hirsli", olasilik: 0.2 }] },
+      ] },
+    { id: "yol_eskiya", baslik: "Yol kesenler", metin: "Yolda eşkıyalar önünü kesti.", kosullar: { yolda: true }, aylik_olasilik: 0, bekleme_yil: 1,
+      secenekler: [
+        { metin: "Kesesini ver", sonuclar: [{ tur: "altin", deger: -10 }] },
+        { metin: "Dövüş (3D'de karşılaş)", sonuclar: [{ tur: "sahne", hedef: "eskiya" }] },
+      ] },
+  ],
+};

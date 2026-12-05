@@ -71,6 +71,8 @@ function BolumlerSayfasi({ dosya, veri }: { dosya: string; veri: any }) {
   const d = (fn: (v: any) => void, anahtar?: string) => degistir(dosya, fn, anahtar);
   const bd = (fn: (h: HamBolum) => void, anahtar?: string) => d(v => { const h = v.bolumler?.[i]; if (h) fn(h); }, anahtar);
   return <>
+    <div className="grup-aciklama genel-not" data-testid="yanki-bolumler-kapali">Harun'un kararı (05.12): oyunda şimdilik yalnız <b>sonsuz mağara</b> var; bölümler
+      menüden kaldırılıyor. Burada yaptığın bölümler silinmez, dosyada saklanır; bölüm modu geri açılınca oyunda görünür.</div>
     <p className="sayfa-aciklama">El yapımı bölümler: oyunun menüsünde bu sırayla görünür. Bir bölümü seç, aşağıda yandan görünüşünü düzenle:
       araç çubuğundan bir şey seçip mağaraya tıkla, var olanları sürükle. Kırmızı bölgeler yarasanın geçemeyeceği kadar dar.</p>
     <div className="yanki-bolum-listesi" data-testid="yanki-bolumler">

@@ -5,9 +5,11 @@ Her madde yaklaşık bir günlük çalışmadır. Sıra önemlidir; üstten baş
 > Not (2026-11-15): Oyun Unreal Engine 5.8'e geçti (`hikaye_oyun/unreal`). İçerik biçimi aynı (`icerik/*.json`, BICIM.md); araç yine bu dosyaları düzenler. Godot'ya özel alanları (ör. `tur: mh` görünüm parçaları) yeni iş olarak ekleme; MetaHuman görünüm alanları BICIM.md'ye eklenince araca taşı.
 
 ## Sırada
+- [ ] **Yankı'nın 05.12 değişiklikleri Atölye'ye** (Yankı gecesinde oyuna eklenince): `bocekBasinaEnerji` (ateş böceği başına sonik dalga
+      enerjisi) ayarı, yarasa sürüsü ayar kartı (ve bölüm düzenleyicisinde sürü aracı, bölüm modu geri açılırsa), bölüm modu kapalıyken
+      Bölümler sekmesinin davranışı. "Büyük yankı" → "Sonik dalga" adı ve "bölümler şimdilik kapalı" notu 2026-12-06'da yapıldı.
 - [ ] **Strateji ve yerleşim için özel görünümler** (genel form 2026-12-02'de geldi; her alan şimdiden düzenlenebilir). Sıradaki özel
-      görünümler, aşağıdaki uzun maddedeki "en kullanışlısı" notlarına göre: (1) `olaylar.json` olay düzenleyicisi (koşullar, seçenekler,
-      sonuç satırları açılır listelerle), (2) `devlet.yenilikler` çağ sütunlu yenilik ağacı, (3) hazır haritalarda `onizleme.jpg` üstünde
+      görünümler, aşağıdaki uzun maddedeki "en kullanışlısı" notlarına göre: ~~(1) `olaylar.json` olay düzenleyicisi~~ (2026-12-06'da geldi), (2) `devlet.yenilikler` çağ sütunlu yenilik ağacı, (3) hazır haritalarda `onizleme.jpg` üstünde
       illere tıklayıp ülke/kültür/din değiştirme, (4) `harita3d.json` kale parçaları için üstten sürükle-bırak kroki, (5) `halk.json`
       programlarının günlük saat şeridi, (6) kimlik alanlarında açılır listeler (yerlesim bina kimlikleri, modeller.json, esyalar.json).
 - [ ] (Ayrıntılı istek listesi) **Strateji içeriği (hikaye_oyun 2026-11-29, oyunun yeni ana yönü):** yeni klasör `icerik/strateji/` — `kurallar.json`
@@ -164,6 +166,11 @@ Oyun 2026-11-15'te bu içerik türleriyle oynanabilir oldu; araçta her biri iç
 - [ ] Kabul testi: Kanat Çırp'ı araçta sıfırdan kur, `ornekler/kanat_cirp.json` olarak kaydet, otomatik testle oynat
 
 ## Tamamlandı
+- [x] 2026-12-06 (gece) — **Strateji olay düzenleyicisi** (`strateji/olaylar.json`, oyunun sürüm 3 biçimi): olay listesi + seçili olay; koşullar
+      (roller, yaş, özellik olsun/olmasın, nitelik, altın, sadakat, savaşta/evli/yolda, meslek, afet; kimlikler oyunun kurallar.json ve
+      meslekler.json listelerinden), seçenekler (ilki "varsayılan") ve sonuçlar (16 tür; hedef açılır listesi, değer, olasılık); uyarılar.
+      Oyunun gerçek 28 olayında 0 uyarı. Yankı ayarlarında "sonik dalga" adı ve bölümler sekmesinde "şimdilik kapalı" notu.
+      Testler: 63 birim + 189 arayüz + API.
 - [x] 2026-12-04 (gece) — **Yankı düzenleyicisinde yosun** (Yankı 03.12'de yankıyı yutan yosunu ekledi; Atölye'nin "dosyadaki her ayar
       şemada" testi bu yüzden kırılmıştı → önce onarıldı): yosun aracı (tıkla-koy, sürükle, uçtan uzat, tavan/taban/ikisi, sil), bölüm
       listesinde yosun sayısı, Ayarlar'da "Yankıyı yutan yosun" kartı (4 alan, açıklamalı), alan rehberi. Testler: 59 birim + 177 arayüz + API.

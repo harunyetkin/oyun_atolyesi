@@ -269,3 +269,32 @@ svg.yanki-tuval.koyma { cursor: crosshair; }
 .genel-not { font-style: italic; color: var(--yazi3); white-space: pre-wrap; }
 .kart.genel-ic { background: var(--z0, rgba(0,0,0,.12)); }
 .kart.genel-ic .kart-icerik { grid-template-columns: 180px 1fr; }
+/* ---- Strateji → Olaylar (Olaylar.tsx) ---- */
+.olay-ust { display: flex; align-items: center; gap: 10px; margin: 6px 0 10px; flex-wrap: wrap; }
+.olay-ust > label { color: var(--yazi2); }
+.olay-duzen { display: grid; grid-template-columns: minmax(200px, 270px) 1fr; gap: 12px; align-items: start; }
+.olay-listesi { display: flex; flex-direction: column; gap: 4px; position: sticky; top: 0; max-height: calc(100vh - 220px); overflow-y: auto; padding-right: 2px; }
+.olay-satiri { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; padding: 7px 10px; border-radius: var(--r);
+  border: 1px solid var(--cizgi); background: var(--z1); color: var(--yazi); cursor: pointer; font: inherit; }
+.olay-satiri:hover { border-color: var(--cizgi2); }
+.olay-satiri.secili { border-color: var(--vurgu); background: var(--vurgu-zemin); }
+.olay-satiri.uyarili { border-left: 3px solid var(--sari); }
+.olay-satiri .soluk { font-size: 11.5px; }
+.olay-listesi > .dugme { margin-top: 6px; align-self: flex-start; }
+.olay-karti { min-width: 0; }
+.olay-baslik { margin: 10px 12px 2px; font-size: 13px; font-weight: 600; color: var(--yazi); border-top: 1px solid var(--cizgi); padding-top: 10px; }
+.olay-yan-yana { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 6px; }
+.olay-yan-yana .sayi-giris { width: 90px !important; }
+.olay-secenekler { display: flex; flex-direction: column; gap: 8px; padding: 6px 12px 12px; }
+.olay-secenek { display: flex; flex-direction: column; gap: 6px; padding: 8px; border: 1px solid var(--cizgi); border-radius: var(--r); background: var(--z2); }
+.olay-secenek-ust { display: flex; align-items: center; gap: 6px; }
+.olay-secenek .adim-no { width: 20px; height: 20px; border-radius: 10px; background: var(--z3); color: var(--yazi2); font-size: 11px; display: grid; place-items: center; flex: none; }
+.olay-sonuc { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; padding-left: 26px; }
+.etiketler .etiket { display: inline-flex; align-items: center; gap: 4px; padding: 2px 4px 2px 9px; }
+.etiketler .etiket.uyarili { border-color: var(--sari); color: var(--sari); }
+.etiketler .etiket button { background: none; border: 0; color: var(--yazi3); cursor: pointer; padding: 0 2px; display: grid; place-items: center; }
+.etiketler .etiket button:hover { color: var(--kirmizi); }
+.etiketler .etiket-ekle { width: auto; min-width: 120px; max-width: 220px; padding: 2px 6px; font-size: 12px; }
+.uyari-kutusu .tiklanir { cursor: pointer; }
+.uyari-kutusu .tiklanir:hover { text-decoration: underline; }
+@media (max-width: 900px) { .olay-duzen { grid-template-columns: 1fr; } .olay-listesi { position: static; max-height: 240px; } }

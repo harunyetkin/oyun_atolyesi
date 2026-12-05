@@ -477,18 +477,18 @@ Yarasanın hissi: ne kadar çabuk düştüğü, kanat çırpınca ne kadar yüks
 
 #### Yankı (sonar)
 
-Dokununca küçük, basılı tutunca büyük yankı çıkar; yankı değen duvar bir süre parlar ve söner. Önü kör: yankı değmeyen hiçbir şey görünmez.
+Dokununca küçük, basılı tutunca sonik dalga (büyük yankı) çıkar; yankı değen duvar bir süre parlar ve söner. Önü kör: yankı değmeyen hiçbir şey görünmez.
 
 | Alan | Ne işe yarar | Tür / birim | Dosyadaki adı |
 |---|---|---|---|
 | **Küçük yankı: hız** | Dalganın yayılma hızı. | sayı (birim/sn) | `ayarlar.kucukSonar.hiz` |
 | **Küçük yankı: menzil** | Dalganın ulaştığı en uzak mesafe. | sayı (birim) | `ayarlar.kucukSonar.menzil` |
 | **Küçük yankı: parlaklık** | Değdiği yeri ne kadar parlattığı (0–1). | sayı 0–1 | `ayarlar.kucukSonar.guc` |
-| **Büyük yankı: hız** | Büyük dalganın yayılma hızı. | sayı (birim/sn) | `ayarlar.buyukSonar.hiz` |
-| **Büyük yankı: menzil** | Büyük dalganın ulaştığı en uzak mesafe. | sayı (birim) | `ayarlar.buyukSonar.menzil` |
-| **Büyük yankı: parlaklık** | Büyük dalganın parlaklığı (0–1). | sayı 0–1 | `ayarlar.buyukSonar.guc` |
-| **Basılı tutma süresi** | Bu kadar basılı tutunca büyük yankı çıkar. | sayı (sn) | `ayarlar.buyukSonarEsigi` |
-| **Büyük yankı dolum hızı** | Enerjinin saniyede dolan payı (1 = dolu). 0,2 → 5 saniyede bir büyük yankı. | sayı (/sn) | `ayarlar.enerjiDolumu` |
+| **Sonik dalga: hız** | Büyük dalganın yayılma hızı. | sayı (birim/sn) | `ayarlar.buyukSonar.hiz` |
+| **Sonik dalga: menzil** | Büyük dalganın ulaştığı en uzak mesafe. | sayı (birim) | `ayarlar.buyukSonar.menzil` |
+| **Sonik dalga: parlaklık** | Büyük dalganın parlaklığı (0–1). | sayı 0–1 | `ayarlar.buyukSonar.guc` |
+| **Basılı tutma süresi** | Bu kadar basılı tutunca sonik dalga çıkar. | sayı (sn) | `ayarlar.buyukSonarEsigi` |
+| **Sonik dalga dolum hızı** | Enerjinin saniyede kendiliğinden dolan payı (1 = dolu). 0,2 → 5 saniyede bir sonik dalga. Harun'un kararıyla (05.12) yakında 0 olacak: dalga yalnız ateş böceği toplayınca dolacak. | sayı (/sn) | `ayarlar.enerjiDolumu` |
 | **Görünme süresi** | Yankı değen duvarın ne kadar sürede söndüğü. Büyük = daha uzun görünür, oyun kolaylaşır. | sayı (sn) | `ayarlar.sonmeSuresi` |
 | **Belirme süresi** | Duvarın parlamaya geçişi (küçük = anında, büyük = yumuşak). | sayı (sn) | `ayarlar.belirmeSuresi` |
 | **Dalga kalınlığı** | Yankı halkasının duvara değme kalınlığı. | sayı (birim) | `ayarlar.dalgaKalinligi` |
@@ -717,6 +717,33 @@ Bu dosyaların alanları oyunda sık değiştiği için Atölye onları **dosyad
 | nesne listesi (ör. arazi türleri) | kartlar: oklarla sırala, çoğalt (kimliğe `_kopya` eklenir), sil, Ekle |
 | iç içe nesne | açılır kart |
 | `not`, `…_not`, `_…` | oyunun açıklaması (düzenlenmez) |
+
+## 12. Strateji → Olaylar (`strateji/olaylar.json`)
+
+Biçim: oyunun `icerik/BICIM.md` "strateji/olaylar.json". Olayların içeriği (metinler, olasılıklar, sonuçlar) senindir; örnekler ÖRNEK'tir.
+
+| Alan | Ne işe yarar |
+|---|---|
+| **Cevap süresi** (ay) | Oyuncu bu sürede seçmezse **ilk seçenek** uygulanır. |
+| **Kimlik** | Değişmeyen ad (küçük harf, rakam, `_`); iki olay aynı kimliği taşıyamaz. |
+| **Başlık / Metin** | Olay penceresinde görünen yazı. Metindeki `{ad}` oyuncu, `{hukumdar}` efendisi/hükümdarı, `{ulke}`, `{bolge}`, `{es}` ile değişir. |
+| **Aylık olasılık** | Koşullar tutuyorsa her ay gelme olasılığı (0–1; 0,02 = ayda %2). Yol olaylarında 0 olmalı. |
+| **Bekleme** (yıl) | Olay geldikten sonra bu kadar yıl yeniden gelmez. |
+| **Bir kez** | Açıksa oyun boyunca yalnız bir kez gelir. |
+| **Roller** | Hükümdar, vasal bey, konsey üyesi, unvansız soylu, halktan; en az biri tutmalı. |
+| **Yaş** en az / en çok | Oyuncunun yaşı bu aralıkta olmalı. |
+| **Özelliği olsun / olmasın** | Listedekilerden en az biri olmalı / hiçbiri olmamalı (özellikler kurallar.json → kisiler). |
+| **Nitelik en az** | Yönetim, diplomasi, askerlik, entrika için alt sınırlar. |
+| **Altın en az** | Hazinede en az bu kadar altın. |
+| **Sadakat en çok** | Yalnız oyuncu vasalken: efendisine sadakati en çok bu kadar. |
+| **Savaşta / Evli / Yolda** | Evet · Hayır · Fark etmez. "Yolda: Evet" olayları yalnız yolculukta gelir. |
+| **Meslek** | Oyuncunun mesleği bunlardan biri (meslekler.json; `*` herhangi bir meslek, `yok` mesleksiz). |
+| **Afet** | Oyuncunun bölgesinde bu afetlerden biri sürüyor olmalı (kurallar.json → afetler). |
+| **Seçenek** | Oyuncunun gördüğü yazı ve altında sonuçlar. İlki **varsayılan**dır: en güvenli seçenek başta olmalı. |
+| **Sonuç: tür** | Altın, nitelik, özellik ekle/sil, efendiye sadakat, vasalların sadakati, halkın memnuniyeti, ülkelerle ilişki, bağımsızlık, konseyden istifa, afeti kısalt, meslek deneyimi, mesleği bırak, şan, yara (1 / 2 ağır), 3D sahneye in (karşılaşma). |
+| **Sonuç: hedef** | Türüne göre nitelik, özellik, afet ya da karşılaşma (kurallar.json → karsilasmalar). |
+| **Sonuç: değer** | Miktar (eksi olabilir); "afeti kısalt"ta ay. Hedefi olan bazı türlerde değer yoktur. |
+| **Sonuç: olasılık** | Bu sonucun gerçekleşme olasılığı (0–1); boş = her zaman. |
 
 ## 11. Kroki (haritanın kuşbakışı çizimi)
 
