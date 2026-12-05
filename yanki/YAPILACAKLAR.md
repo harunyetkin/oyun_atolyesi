@@ -3,6 +3,19 @@
 Her madde yaklaşık bir gecelik çalışmadır. Sıra önemlidir; üstten başla.
 
 ## Sırada
+- [ ] **Harun'un isteği (05.12) — 1. Şimdilik yalnız sonsuz mağara:** menüden bölüm listesini kaldır; açılışta doğrudan sonsuz mağara.
+      Bölüm kodu ve `icerik/yanki.json`'daki bölümler silinmez, yalnız gizlenir (ileride geri açılabilsin). Bölüme özgü ekranlar
+      ("Bölüm bitti", ilerleme ekranındaki bölüm listesi ve "bitirilen bölüm" kutucuğu) da gizlenir. Atölye'nin bölüm düzenleyicisi
+      durur ama Atölye gecesinde "oyunda şimdilik kapalı" notu eklenecek.
+- [ ] **Harun'un isteği (05.12) — 2. Büyük yankının adı "Sonik dalga" olsun:** oyundaki bütün yazılar (öğretici, menü yönergesi,
+      ayarlar "…için basılı tutma", ilerleme ekranı kutucuğu), BICIM.md ve Atölye'deki ayar adları (Atölye gecesinde).
+- [ ] **Harun'un isteği (05.12) — 3. Sonik dalga zamanla/yol aldıkça dolmasın, ateş böceği toplayınca dolsun:** şimdi 5 saniyede
+      kendiliğinden doluyor (çok hızlı). Yeni kural: her ateş böceği dalga enerjisinin bir payını doldurur (ÖNERİ: 4 böcek = 1 sonik dalga;
+      yeni ayar `bocekBasinaEnerji` 0,25), zamanla dolum kalkar (`enerjiDolumu` 0). Oyun başında dolu mu boş mu başlasın: ÖNERİ dolu.
+      Ateş böceği sıklığı da gözden geçirilecek ki dolum "çok hızlı" olmasın; değerler ÖRNEK, Harun dener.
+- [ ] **Harun'un isteği (05.12) — 4. Zorluklar daha erken gelsin:** sarkıt/dikit (şimdi 2500), ağ/damla (3600), yosun (5000) daha erken
+      başlasın (ÖNERİ: yaklaşık yarısı: 1200 / 1800 / 2500). "Yarasa sürüsü" oyunda henüz yok: Harun'a soruldu — yeni bir engel olarak mı
+      isteniyor (karşıdan gelen yarasa sürüsü), yoksa genel olarak engellerin erken gelmesi mi kastediliyor.
 - [ ] Harun'un telefonda deneme geri bildirimine göre his ayarı (kanat gücü, yerçekimi, mağara genişliği, yankının görünme süresi,
       sarkıt/dikit sıklığı). Geri bildirim gelene kadar bu madde bekler; sıradakine geç.
 - [ ] Bölüm sistemi: Mor → Buz → Lav (renk, ses, fizik farkı) — Harun'un onayından sonra.
