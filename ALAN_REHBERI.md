@@ -519,6 +519,17 @@ Dokununca küçük, basılı tutunca büyük yankı çıkar; yankı değen duvar
 | **Başladığı yer (sonsuz mağara)** | Sonsuz mağarada ağ ve damlaların başladığı yol. | sayı (birim) | `ayarlar.tehlikeBaslangic` |
 | **Aralık (sonsuz mağara)** | İki tehlike arasındaki yol. | En az, En çok (birim) | `ayarlar.tehlikeAraligi` |
 
+#### Yankıyı yutan yosun
+
+Yosunlu duvar yankıyı yutar: yankı değince çok soluk görünür (kenarı yeşil ve tüylü). Bölümlerde yosun elle konur (Bölümler → yosun aracı).
+
+| Alan | Ne işe yarar | Tür / birim | Dosyadaki adı |
+|---|---|---|---|
+| **Yutma oranı** | 0,85 → yosunlu duvar normalin %15'i kadar parlar; 1 → hiç görünmez; 0 → yosun etkisiz. | sayı 0–1 | `ayarlar.yosunYutma` |
+| **Başladığı yer (sonsuz mağara)** | Sonsuz mağarada yosunun başladığı yol. | sayı (birim) | `ayarlar.yosunBaslangic` |
+| **Aralık (sonsuz mağara)** | İki yosun bölgesi arasındaki yol. | En az, En çok (birim) | `ayarlar.yosunAraligi` |
+| **Uzunluk (sonsuz mağara)** | Bir yosun bölgesinin uzunluğu. | En az, En çok (birim) | `ayarlar.yosunUzunlugu` |
+
 #### Sonsuz mağara
 
 Yalnız rastgele (sonsuz) mağarayı etkiler: genişlik, daralma ve sarkıt/dikit üretimi. El yapımı bölümlerin duvarı ve sivrileri elle çizilir.
@@ -679,6 +690,7 @@ x yol boyunca, 0 başlangıç.
 | **Örümcek ağı** | Takılınca kanat zayıflar, biraz yavaşlarsın (süre ve güç Ayarlar'da). **Yer (x)**, **Yükseklik (y)** (boşsa geçidin ortası). |
 | **Su damlası** | Tavana asılı; yarasa yaklaşınca kopar, değerse ağırlaşırsın. Yalnız **Yer (x)**. |
 | **Ateş böceği** | Toplanınca puan. **Yer (x)**, **Yükseklik (y)** (boşsa geçidin ortası). |
+| **Yosun** | Duvarın bir parçasını kaplayan, yankıyı yutan yosun: yankı değince o duvar çok soluk görünür (ne kadar: Ayarlar → Yankıyı yutan yosun → Yutma oranı). **Başlangıç (x)**, **Uzunluk** (sağ uçtaki tutamaçla da), **Nerede**: Tavan / Taban / İkisi. Çarpmaz, yalnız görmeyi zorlaştırır. |
 | **Kırmızı bölge** | Sivriler dahil geçidin 150 birimden dar olduğu yer: yarasa buradan geçemez. Üstte "Her yerden geçilebilir" yazmalı. |
 
 Bölüm listesinde oklarla sıralanır (oyunun menüsündeki sıra), çoğaltılır, silinir. **Oyna** kaydedilmiş Yanki.html'i tarayıcıda açar;
@@ -687,7 +699,26 @@ düzenleyicideki ▷ düğmesi **seçili bölümü doğrudan** açar. Seçili ne
 **Uçuş önizlemesi** (yol simgesi): oyundaki otomatik pilot bölümü uçar ve yolunu kesik çizgiyle çizer; sağ üstte "Pilot bitirdi (16,5 sn)"
 ya da "Pilot …'de çarptı" yazar. Pilot geçidin ortasından gider: bitiremiyorsa bölüm büyük olasılıkla çok zordur ya da geçilmezdir.
 
-## 10. Kroki (haritanın kuşbakışı çizimi)
+## 10. Genel form (Strateji, Yerleşim ve diğer dosyalar)
+
+Bu dosyaların alanları oyunda sık değiştiği için Atölye onları **dosyada ne varsa** öyle gösterir; her alanın anlamı oyunun
+`icerik/BICIM.md` dosyasında ve formdaki soluk notlarda yazar. Girişler alanın türüne göre seçilir:
+
+| Dosyadaki değer | Formda |
+|---|---|
+| sayı | sayı kutusu |
+| doğru / yanlış | Evet/Hayır anahtarı |
+| `#rrggbb` | renk seçici (+ yazı kutusu) |
+| yazı | yazı kutusu (uzunsa çok satırlı) |
+| `[a, b]` (iki sayı) | En az / En çok kutuları |
+| sayı listesi (ör. `[piyade, okçu, süvari]`) | sıra numaralı kutular |
+| yazı listesi (ör. ad heceleri) | satır listesi (ekle / sil) |
+| `[[a, b], …]` tablo | satır satır kutular (+ Satır) |
+| nesne listesi (ör. arazi türleri) | kartlar: oklarla sırala, çoğalt (kimliğe `_kopya` eklenir), sil, Ekle |
+| iç içe nesne | açılır kart |
+| `not`, `…_not`, `_…` | oyunun açıklaması (düzenlenmez) |
+
+## 11. Kroki (haritanın kuşbakışı çizimi)
 
 Kişiler, Eşyalar, Sandıklar ve Mekânlar sekmelerinin üstünde durur. Fare tekerleği yakınlaştırır, boş yeri sürüklemek kaydırır,
 **Sığdır** her şeyi gösterir, **Yakın görünüm** kalabalık bölgeye odaklanır. Yalnız açık sekmenin nesneleri tutulup sürüklenebilir;

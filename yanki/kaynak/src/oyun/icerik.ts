@@ -79,8 +79,11 @@ export function bolumleriDogrula(ham: unknown[] | undefined): { bolumler: Bolum[
     const bocekler = (Array.isArray(h.bocekler) ? h.bocekler : [])
       .filter((b: any) => sayiMi(b?.x))
       .map((b: any) => (sayiMi(b.y) ? { x: b.x, y: sinirla(b.y, 0, H) } : { x: b.x }));
+    const yosunlar = (Array.isArray(h.yosunlar) ? h.yosunlar : [])
+      .filter((y: any) => sayiMi(y?.x) && sayiMi(y?.uzunluk) && y.uzunluk > 0)
+      .map((y: any) => ({ x: y.x, uzunluk: sinirla(y.uzunluk, 20, 5000), kenar: y.kenar === "ust" || y.kenar === "alt" ? y.kenar : "ikisi" }));
     kimlikler.add(id);
-    bolumler.push({ id, ad, aciklama: typeof h.aciklama === "string" ? h.aciklama : undefined, uzunluk: h.uzunluk, duvar, sivriler, tehlikeler, bocekler });
+    bolumler.push({ id, ad, aciklama: typeof h.aciklama === "string" ? h.aciklama : undefined, uzunluk: h.uzunluk, duvar, sivriler, tehlikeler, bocekler, yosunlar });
   });
   return { bolumler, uyarilar };
 }

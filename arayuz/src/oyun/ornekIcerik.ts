@@ -1141,3 +1141,8 @@ ORNEK_ICERIK["esyalar.json"] = { surum: 1, ekonomi: { baslangic_altin: 60, satis
   corek: { ad: "Haşhaşlı çörek", aciklama: "Tatlı, yolda yenecek küçük çörek.", fiyat: 3, tur: "yiyecek" },
   odun: { ad: "Odun", aciklama: "Bir kucak kuru odun.", fiyat: 1, tur: "malzeme" },
 } };
+
+// 2026-12-02: strateji kuralları (genel form düzenleyicisi testi için; oyundaki kurallar.json'dan kısaltıldı) ve gizlenmesi gereken
+// üretilmiş bir harita ızgarası.
+ORNEK_ICERIK["strateji/kurallar.json"] = {"surum": 2, "not": "ÖRNEK DEĞERLER: Strateji katmanının ilk denemesi (Aşama 1). Oranlar, nüfuslar ve arazi çarpanları yer tutucudur; Harun'la birlikte ayarlanacak.", "harita": {"varsayilan": "yesil_vadiler", "tohum": 0, "genislik": 320, "yukseklik": 200, "bolge_sayisi": [24, 36], "kara_orani": 0.42}, "arazi_turleri": [{"id": "ova", "ad": "Ova", "renk": "#8fa65a", "guz_renk": "#b3a75c", "kis_renk": "#8e8a63", "nufus_carpani": 1.0, "hareket_gun": 8, "savunma": 0.0, "verimlilik": 1.2, "agac": 0.025, "agac_turu": 0}, {"id": "orman", "ad": "Orman", "renk": "#3d6a2c", "guz_renk": "#9a6b2c", "kis_renk": "#5b5243", "nufus_carpani": 0.7, "hareket_gun": 12, "savunma": 0.15, "verimlilik": 0.8, "agac": 0.85, "agac_turu": 0}], "nufus": {"en_az": 3000, "en_cok": 14000}, "yonetim": {"not": "ÖRNEK: konsey koltukları, etkileri ve vasal sadakati yer tutucu (Aşama 6).", "konsey": [{"id": "sansolye", "ad": "Şansölye", "nitelik": "diplomasi", "aciklama": "diplomasi puanı başka ülkelerin bize bakışını iyileştirir"}, {"id": "maresal", "ad": "Mareşal", "nitelik": "askerlik", "aciklama": "askerlik puanı ordularımızı güçlendirir"}], "konsey_yasi": 16}, "birlikler": {"guc": [1.0, 0.9, 1.6]}};
+ORNEK_ICERIK["strateji/haritalar/deneme/harita.json"] = { surum: 1, izgara: [[0, 1], [1, 0]] };

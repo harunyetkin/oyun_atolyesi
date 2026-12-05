@@ -37,9 +37,11 @@ Yankı gecesinde `yanki/` dışına dokunma (kök `GUNLUK.md`'ye tek satırlık 
 - Ses ancak ilk dokunuşta açılır (tarayıcı kuralı); ses düğmesi sağ üstte, tercih saklanır.
 - `localStorage` her zaman `try/catch` içinde (gizli sekmede hata verebilir).
 - `?test=1` → çevrimdışı çalışma kaydedilmez; `?tohum=N` → hep aynı mağara (testler için); `?bolum=<kimlik>` → o bölüm doğrudan açılır.
-  `window.__yanki`, `__durum`, `__tercih`, `__bolumler` test kancalarıdır.
+  `window.__yanki`, `__durum`, `__tercih`, `__bolumler`, `__ilerleme` test kancalarıdır.
 - Oyuncu tercihleri (`src/tercihler.ts`, "yanki.tercihler"): ses düzeyi, titreşim (`titret()` hep bunun üzerinden), basılı tutma, el
   yerleşimi, öğretici görüldü mü. Bunlar oyuncunundur; his ayarları (yanki.json) tasarımcınındır, karıştırma.
+- İlerleme kaydı (`src/ilerleme.ts`, "yanki.ilerleme"): rekor, bölümlerin en iyi süresi/deneme/bitirme, toplam istatistikler. Yeni bir
+  sayaç eklenecekse buraya ekle (eski kayıtlar bozulmadan açılmalı; test var).
 
 ## Mobil oyun bütünlüğü (Harun'un sürekli görevi, 2026-11-25)
 - Bir mobil oyunda olması gereken her şey (ayarlar, öğretici, kayıt, başarımlar, müzik, dil, erişilebilirlik, uygulama kabuğu, paketleme…)

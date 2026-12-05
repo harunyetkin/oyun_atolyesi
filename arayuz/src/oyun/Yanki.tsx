@@ -5,7 +5,7 @@
 // Mağara ve geçit hesapları Yankı'nın kendi kodundan gelir (yankiIcerik.ts): burada görünen oyundakiyle aynıdır.
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
-  ArrowDown, ArrowUp, Copy, Hand, Route, PlayCircle, Maximize2, Minus, MousePointer2, Plus, Trash2, Triangle, Bug, Droplet, Spline, AlertTriangle, Play, Settings2, Layers,
+  ArrowDown, ArrowUp, Copy, Hand, Sprout, Route, PlayCircle, Maximize2, Minus, MousePointer2, Plus, Trash2, Triangle, Bug, Droplet, Spline, AlertTriangle, Play, Settings2, Layers,
 } from "lucide-react";
 import { useOyun } from "./durum";
 import { GrupKarti } from "./GrupKarti";
@@ -17,7 +17,7 @@ import {
   bolumCogalt, bolumDenetimi, bolumEkle, bolumOyunu, H, nesneY, noktaEkle, noktalaraCevir, sivriIcinYer, ucusOnizlemesi, type HamBolum,
 } from "./yankiIcerik";
 
-type Arac = "sec" | "sarkit" | "dikit" | "ag" | "damla" | "bocek" | "nokta";
+type Arac = "sec" | "sarkit" | "dikit" | "ag" | "damla" | "bocek" | "yosun" | "nokta";
 const ARACLAR: [Arac, string, ReactNode][] = [
   ["sec", "Seç ve sürükle (boş yeri sürükleyince kaydırır)", <MousePointer2 size={14} />],
   ["sarkit", "Sarkıt koy (tavandan)", <Triangle size={14} style={{ transform: "rotate(180deg)" }} />],
@@ -25,6 +25,7 @@ const ARACLAR: [Arac, string, ReactNode][] = [
   ["ag", "Örümcek ağı koy", <Spline size={14} />],
   ["damla", "Su damlası koy (tavana asılır)", <Droplet size={14} />],
   ["bocek", "Ateş böceği koy", <Bug size={14} />],
+  ["yosun", "Yosun koy (yankıyı yutar; tıkladığın yerin tavanına ya da tabanına)", <Sprout size={14} />],
   ["nokta", "Duvara nokta ekle (tıkladığın yerde)", <Plus size={14} />],
 ];
 
@@ -77,7 +78,7 @@ function BolumlerSayfasi({ dosya, veri }: { dosya: string; veri: any }) {
         <div key={h.id + k} className={"yanki-bolum-satiri" + (k === i ? " secili" : "")} onClick={() => setSeciliId(h.id)} data-testid={"yanki-bolum-" + h.id}>
           <span className="adim-no">{k + 1}</span>
           <b>{h.ad}</b>
-          <span className="soluk">{h.uzunluk} birim · {(h.sivriler || []).length} sivri · {(h.tehlikeler || []).length} tehlike · {(h.bocekler || []).length} böcek</span>
+          <span className="soluk">{h.uzunluk} birim · {(h.sivriler || []).length} sivri · {(h.tehlikeler || []).length} tehlike · {(h.bocekler || []).length} böcek{(h.yosunlar || []).length ? ` · ${(h.yosunlar || []).length} yosun` : ""}</span>
           <span style={{ marginLeft: "auto" }} />
           <button className="ikon-dugme" title="Yukarı" disabled={k === 0}
             onClick={e => { e.stopPropagation(); d(v => { const l = v.bolumler; [l[k - 1], l[k]] = [l[k], l[k - 1]]; }); }}><ArrowUp size={13} /></button>
@@ -96,7 +97,7 @@ function BolumlerSayfasi({ dosya, veri }: { dosya: string; veri: any }) {
   </>;
 }
 
-type SeciliNesne = { tur: "sivri" | "tehlike" | "bocek"; i: number } | { tur: "nokta"; i: number; kenar: "ust" | "alt" } | { tur: "cikis" } | null;
+type SeciliNesne = { tur: "sivri" | "tehlike" | "bocek" | "yosun"; i: number } | { tur: "nokta"; i: number; kenar: "ust" | "alt" } | { tur: "cikis" } | null;
 const anahtarYap = (s: SeciliNesne) => (s ? s.tur + ("i" in s ? ":" + s.i : "") + (s.tur === "nokta" ? ":" + s.kenar : "") : "");
 
 function BolumDuzenleyici({ dosya, ayarlar, b, bd, idDegisti, digerIdler }: {
@@ -111,7 +112,7 @@ function BolumDuzenleyici({ dosya, ayarlar, b, bd, idDegisti, digerIdler }: {
   const [arac, setArac] = useState<Arac>("sec");
   const [secili, setSecili] = useState<SeciliNesne>(null);
   const [onizleme, setOnizleme] = useState(false);
-  const surukle = useRef<{ tur: "kaydir"; cx: number; x0: number } | { tur: "nesne"; s: SeciliNesne; uc?: boolean } | null>(null);
+  const surukle = useRef<{ tur: "kaydir"; cx: number; x0: number } | { tur: "nesne"; s: SeciliNesne; uc?: boolean; dx?: number } | null>(null);
 
   useEffect(() => {
     const el = svgRef.current;
@@ -159,6 +160,10 @@ function BolumDuzenleyici({ dosya, ayarlar, b, bd, idDegisti, digerIdler }: {
       } else if (arac === "bocek") {
         (h.bocekler ||= []).push({ x, y });
         s = { tur: "bocek", i: h.bocekler.length - 1 };
+      } else if (arac === "yosun") {
+        const [u, a] = o.sinir(x);
+        (h.yosunlar ||= []).push({ x: Math.max(0, x - 200), uzunluk: 400, kenar: y < (u + a) / 2 ? "ust" : "alt" });
+        s = { tur: "yosun", i: h.yosunlar.length - 1 };
       } else if (arac === "nokta") {
         if (!h.duvar.noktalar) return;
         const k = noktaEkle(ayarlar, h, x);
@@ -182,7 +187,9 @@ function BolumDuzenleyici({ dosya, ayarlar, b, bd, idDegisti, digerIdler }: {
     e.stopPropagation();
     svgRef.current?.setPointerCapture?.(e.pointerId);
     setSecili(s);
-    surukle.current = { tur: "nesne", s, uc };
+    // yosunu tuttuğun yerden sürükle (başı imlecin altına zıplamasın)
+    const dx = s?.tur === "yosun" ? dunyaNoktasi(e).x - (b.yosunlar?.[s.i]?.x ?? 0) : 0;
+    surukle.current = { tur: "nesne", s, uc, dx };
   };
   const hareket = (e: React.PointerEvent) => {
     const sr = surukle.current;
@@ -203,6 +210,10 @@ function BolumDuzenleyici({ dosya, ayarlar, b, bd, idDegisti, digerIdler }: {
       } else if (s.tur === "bocek") {
         const bc = h.bocekler?.[s.i]; if (!bc) return;
         bc.x = x; bc.y = y;
+      } else if (s.tur === "yosun") {
+        const ys = h.yosunlar?.[s.i]; if (!ys) return;
+        if (sr.uc) ys.uzunluk = Math.max(40, x - ys.x);
+        else ys.x = Math.max(0, Math.round(p.x - (sr.dx ?? 0)));
       } else if (s.tur === "nokta") {
         const l = h.duvar.noktalar; const n = l?.[s.i]; if (!l || !n) return;
         const sol = l[s.i - 1], sag = l[s.i + 1];
@@ -229,6 +240,7 @@ function BolumDuzenleyici({ dosya, ayarlar, b, bd, idDegisti, digerIdler }: {
       if (s.tur === "sivri") h.sivriler?.splice(s.i, 1);
       else if (s.tur === "tehlike") h.tehlikeler?.splice(s.i, 1);
       else if (s.tur === "bocek") h.bocekler?.splice(s.i, 1);
+      else if (s.tur === "yosun") h.yosunlar?.splice(s.i, 1);
       else if (s.tur === "nokta" && (h.duvar.noktalar?.length ?? 0) > 2) h.duvar.noktalar!.splice(s.i, 1);
     });
     setSecili(null);
@@ -300,6 +312,24 @@ function BolumDuzenleyici({ dosya, ayarlar, b, bd, idDegisti, digerIdler }: {
           <rect x={b.uzunluk - 14 * sx} y={0} width={28 * sx} height={H} fill="transparent" />
           <line x1={b.uzunluk} y1={0} x2={b.uzunluk} y2={H} stroke={sk === "cikis" ? "#fff" : "#8ce6be"} strokeWidth={2} strokeDasharray="10 8" {...cizgi} />
         </g>
+        {/* yosun bölgeleri: duvarın üstünde yeşil şerit (tavan ya da taban) */}
+        {(b.yosunlar || []).map((ys, k) => {
+          const sec = sk === "yosun:" + k;
+          const adim = Math.max(10, ys.uzunluk / 40);
+          const kenarlar = ys.kenar === "ikisi" ? [0, 1] as const : ys.kenar === "ust" ? [0] as const : [1] as const;
+          return <g key={"y" + k} data-testid={"yanki-yosun-" + k}>
+            {kenarlar.map(kk => {
+              let d = "";
+              for (let x = ys.x; x <= ys.x + ys.uzunluk + 1e-6; x += adim) { const yy = o.sinir(x)[kk]; d += (d ? " L" : "M") + `${x},${yy + (kk === 0 ? 10 : -10)}`; }
+              for (let x = ys.x + ys.uzunluk; x >= ys.x - 1e-6; x -= adim) { const yy = o.sinir(x)[kk]; d += ` L${x},${yy + (kk === 0 ? -30 : 30)}`; }
+              return <path key={kk} d={d + " Z"} fill={sec ? "rgba(120,200,110,.55)" : "rgba(110,180,100,.35)"} stroke={sec ? "#fff" : "#7cc46c"}
+                strokeDasharray="6 4" {...cizgi} onPointerDown={nesneBas({ tur: "yosun", i: k })} style={{ cursor: "move" }} />;
+            })}
+            {sec && <rect x={ys.x + ys.uzunluk - 5 * sx} y={o.sinir(ys.x + ys.uzunluk)[kenarlar[0]] - 8 * sy} width={10 * sx} height={16 * sy}
+              fill="#fff" stroke="#000" {...cizgi} onPointerDown={nesneBas({ tur: "yosun", i: k }, true)} style={{ cursor: "ew-resize" }}
+              data-testid={"yanki-yosun-uc-" + k} />}
+          </g>;
+        })}
         {/* sivriler */}
         {(b.sivriler || []).map((sv, k) => {
           const [u, a] = o.sinir(sv.x);
@@ -423,6 +453,20 @@ function SeciliKarti({ s, b, bd, sil }: { s: SeciliNesne; b: HamBolum; bd: (fn: 
       <label title="Boşsa geçidin ortası">Yükseklik (y)</label>
       <SayiAlani alan={{ tur: "sayi", ad: "", birim: "birim", min: 0, max: H, adim: 5 }} deger={bc.y} ipucu="geçidin ortası"
         degisti={v => bd(h => { if (v === undefined) delete h.bocekler![s.i].y; else h.bocekler![s.i].y = v; })} />
+    </>;
+  } else if (s?.tur === "yosun" && b.yosunlar?.[s.i]) {
+    const ys = b.yosunlar[s.i];
+    baslik = "Yosun";
+    icerik = <>
+      <label>Başlangıç (x)</label>{sayi(ys.x, v => bd(h => { h.yosunlar![s.i].x = v; }), "birim", "yanki-secili-x", { min: 0 })}
+      <label title="Seçiliyken sağ ucundaki beyaz kareyi çekerek de değişir">Uzunluk</label>{sayi(ys.uzunluk, v => bd(h => { h.yosunlar![s.i].uzunluk = v; }), "birim", "yanki-secili-uzunluk", { min: 20 })}
+      <label>Nerede</label>
+      <div className="secenekler-satir" style={{ display: "flex", gap: 6 }}>
+        {([["ust", "Tavan"], ["alt", "Taban"], ["ikisi", "İkisi"]] as const).map(([d, ad]) => (
+          <button key={d} className={"dugme" + (ys.kenar === d ? " birincil" : " hayalet")} data-testid={"yanki-yosun-kenar-" + d}
+            onClick={() => bd(h => { h.yosunlar![s.i].kenar = d; })}>{ad}</button>))}
+      </div>
+      <div className="soluk" style={{ gridColumn: "1 / -1" }}>Yosunlu duvar yankıyı yutar (ne kadar: Ayarlar → Yankıyı yutan yosun).</div>
     </>;
   } else if (s?.tur === "nokta" && b.duvar.noktalar?.[s.i]) {
     const n = b.duvar.noktalar[s.i];

@@ -72,7 +72,8 @@ with sync_playwright() as p:
         # bırakınca düşer ve çarpar
         time.sleep(3)
         kontrol("dokunmayınca yarasa düştü, oyun bitti", oyun(s, "o.durum") == "bitti" and oyun(s, "o.carpmaNedeni") != "")
-        kontrol("rekor kaydedildi", s.evaluate("Number(localStorage.getItem('yanki.rekor'))") == oyun(s, "o.rekor") and oyun(s, "o.rekor") >= 0)
+        kontrol("rekor ve uçuş ilerleme kaydına yazıldı", s.evaluate("JSON.parse(localStorage.getItem('yanki.ilerleme') || '{}').rekor") == oyun(s, "o.rekor") and s.evaluate("JSON.parse(localStorage.getItem('yanki.ilerleme') || '{}').toplam.ucus") >= 1
+                and s.evaluate("JSON.parse(localStorage.getItem('yanki.ilerleme') || '{}').toplam.buyukYanki") >= 1 and s.evaluate("JSON.parse(localStorage.getItem('yanki.ilerleme') || '{}').toplam.carpma") >= 1)
         s.screenshot(path=f"{CIKTI}/{on}_3_bitti.png")
         s.touchscreen.tap(g["width"] / 2, g["height"] / 2)
         time.sleep(0.1)
@@ -145,7 +146,7 @@ with sync_playwright() as p:
             kontrol("pilot bölümü bitirdi", oyun(s, "o.durum") == "tamam", oyun(s, "o.carpmaNedeni"))
             time.sleep(1.0)
             kontrol("bölüm sonu düğmeleri göründü", s.is_visible("#tekrar") and s.is_visible("#son-menu"))
-            kontrol("en iyi süre kaydedildi", float(s.evaluate("localStorage.getItem('yanki.bolum.ilk_ucus')") or 0) > 5)
+            kontrol("en iyi süre kaydedildi", float(s.evaluate("(JSON.parse(localStorage.getItem('yanki.ilerleme') || '{}').bolumler || {}).ilk_ucus?.enIyi || 0") or 0) > 5)
             s.screenshot(path=f"{CIKTI}/{on}_5_bolum_bitti.png")
             s.evaluate("clearInterval(window.__pilot)")
             s.click("#son-menu")
@@ -153,6 +154,38 @@ with sync_playwright() as p:
             kontrol("menüye dönüldü, bölümün en iyi süresi listede", oyun(s, "o.durum") == "menu"
                     and "sn" in s.inner_text("#bolum-listesi button[data-bolum=ilk_ucus]"))
             s.screenshot(path=f"{CIKTI}/{on}_6_menu_bolumler.png")
+            # ilerleme ekranı (★): rekor, bitirilen bölüm, toplamlar, bölüm satırları; sıfırlama iki dokunuşla
+            kontrol("menüde ilerleme düğmesi görünüyor", s.is_visible("#ilerleme-dugmesi"))
+            s.click("#ilerleme-dugmesi")
+            kontrol("ilerleme ekranı açıldı", s.is_visible("#ilerleme-paneli") and not s.is_visible("#ayarlar-dugmesi"))
+            kontrol("ilerleme: 1 / 3 bölüm bitti, uçuşlar sayıldı", s.inner_text("[data-ad=bitirilen] b") == "1 / 3"
+                    and int(s.inner_text("[data-ad=ucus] b")) >= 3, s.inner_text("#ilerleme-ozet").replace("\n", " "))
+            kontrol("ilerleme: bölüm satırında en iyi süre ve deneme", "sn" in s.inner_text("[data-bolum=ilk_ucus].bolum-satiri")
+                    and "denenmedi" in s.inner_text("[data-bolum=dar_gecit].bolum-satiri"))
+            kontrol("ilerleme kutusu ekrana sığıyor", s.evaluate("(() => { const k = document.querySelector('#ilerleme-paneli .kutu').getBoundingClientRect(); return k.left >= 0 && k.right <= innerWidth; })()"))
+            s.screenshot(path=f"{CIKTI}/{on}_7_ilerleme.png")
+            s.click("#ilerleme-sifirla")
+            kontrol("sıfırla ilk dokunuşta yalnız soruyor", "Emin" in s.inner_text("#ilerleme-sifirla") and s.evaluate("window.__ilerleme().toplam.ucus") >= 3)
+            s.click("#ilerleme-sifirla")
+            kontrol("ikinci dokunuşta ilerleme sıfırlandı (saklanan da)", s.evaluate("window.__ilerleme().toplam.ucus") == 0 and oyun(s, "o.rekor") == 0
+                    and s.evaluate("JSON.parse(localStorage.getItem('yanki.ilerleme')).toplam.ucus") == 0
+                    and "sn" not in s.inner_text("#bolum-listesi button[data-bolum=ilk_ucus]"))
+            s.click("#ilerleme-kapat")
+            kontrol("ilerleme ekranı kapandı", not s.is_visible("#ilerleme-paneli") and s.is_visible("#ayarlar-dugmesi"))
+        if cihaz == "Pixel 7":
+            # yankıyı yutan yosun: önüne tavanda yosun koy, büyük yankıyla aydınlat; yosunlu tavan soluk kalmalı
+            oyun(s, "(window.__durum.ogretici = null, o.durum !== 'oyun' && o.sonsuzBaslat())")
+            s.evaluate(PILOT)
+            time.sleep(1.5)
+            oyun(s, "(o.yosunlar.push({ x: o.yarasaX + 120, uzunluk: 320, kenar: 'ust' }), o.isik.clear(), o.enerji = 1, o.sonar(true))")
+            time.sleep(0.6)
+            s.screenshot(path=f"{CIKTI}/{on}_9_yosun.png")
+            olcum = oyun(s, """(() => { const y = o.yosunlar[o.yosunlar.length - 1]; let ust = 0, alt = 0;
+                for (let x = y.x + 20; x < y.x + y.uzunluk - 20; x += 10) { const v = o.isik.get(Math.round(x / 10)); if (v) { ust = Math.max(ust, v[0]); alt = Math.max(alt, v[1]); } }
+                return [ust, alt]; })()""")
+            kontrol("yosunlu tavan yankıyı yuttu (taban parlak, tavan soluk)", olcum[1] > 0.3 and olcum[0] < olcum[1] * 0.3, str(olcum))
+            s.evaluate("clearInterval(window.__pilot)")
+            oyun(s, "o.menuyeDon()"); time.sleep(0.2)
         if cihaz == "Pixel 7":
             # ayarlar ekranı: menüdeki ⚙; ses düzeyi, titreşim, basılı tutma, el yerleşimi; saklanır
             kontrol("menüde ayarlar düğmesi görünüyor", s.is_visible("#ayarlar-dugmesi"))
@@ -238,6 +271,11 @@ with sync_playwright() as p:
     s.goto("file://" + os.path.abspath(os.path.join(KOK, "..", "Yanki.html")) + "?test=1")
     s.wait_for_function("!!window.__yanki")
     time.sleep(0.5)
+    # eski kayıt biçiminden taşıma: önceki sürümün rekoru ve bölüm süresi kaybolmamalı
+    s.evaluate("localStorage.clear(); localStorage.setItem('yanki.rekor', '77'); localStorage.setItem('yanki.bolum.dar_gecit', '33.5')")
+    s.reload(); s.wait_for_function("!!window.__yanki"); time.sleep(0.4)
+    kontrol("eski rekor ve bölüm süresi yeni ilerleme kaydına taşındı", s.evaluate("[window.__ilerleme().rekor, window.__ilerleme().bolumler.dar_gecit.enIyi, window.__yanki.rekor]") == [77, 33.5, 77]
+            and "33.5" in s.inner_text("#bolum-listesi button[data-bolum=dar_gecit]"))
     s.goto("file://" + os.path.abspath(os.path.join(KOK, "..", "Yanki.html")) + "?test=1&bolum=dar_gecit")
     s.wait_for_function("!!window.__yanki")
     time.sleep(0.4)

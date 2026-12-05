@@ -5,6 +5,7 @@ import { icerigiUygula, type Icerik } from "./oyun/icerik";
 import { ciz } from "./ciz";
 import { arkaPlan, muzikDuzeyiAyarla, muzikDurumu, muzikNesnesi, olayiCal, sesDuzeyi, sesiAc, sessizMi, sessizYap } from "./ses";
 import { HASSASIYET_CARPANI, tercihleriOku, tercihleriYaz, type Tercihler } from "./tercihler";
+import { bitirilenSayisi, bosIlerleme, ilerlemeOku, ilerlemeYaz, mesafeYaz, sureYaz, ucusuIsle } from "./ilerleme";
 import { ogreticiBaslat, ogreticiIlerle, OGRETICI_BITTI, type Ogretici } from "./ogretici";
 
 const parametre = new URLSearchParams(location.search);
@@ -15,10 +16,12 @@ const tuval = document.getElementById("oyun") as HTMLCanvasElement;
 const c = tuval.getContext("2d", { alpha: false })!;
 const oyun = new Oyun(tohum);
 
-// ---------------------------------------------------------------- rekor (tarayıcıda saklanır)
-const REKOR_ANAHTARI = "yanki.rekor";
-try { oyun.rekor = Number(localStorage.getItem(REKOR_ANAHTARI)) || 0; } catch { /* gizli sekme vb. */ }
-let eskiRekor = oyun.rekor;
+// ---------------------------------------------------------------- ilerleme kaydı (rekor, bölüm süreleri, istatistikler; ilerleme.ts)
+let ilerleme = ilerlemeOku();
+ilerlemeYaz(ilerleme);   // eski ayrı anahtarlardan taşındıysa yeni biçimde sakla
+oyun.rekor = ilerleme.rekor;
+/** Süren uçuşta toplananlar (olaylardan sayılır; uçuş bitince kayda işlenir). */
+const ucusSayac = { bocek: 0, buyukYanki: 0 };
 /** Çizime giden ek bilgiler: yeni rekor ve bölüm sonucu. */
 const durum: { yeniRekor: boolean; bolumEnIyi: number; bolumYeniEnIyi: boolean; ogretici: Ogretici | null } =
   { yeniRekor: false, bolumEnIyi: 0, bolumYeniEnIyi: false, ogretici: null };
@@ -56,10 +59,14 @@ async function icerigiYukle() {
   if (istenen && oyun.durum === "menu") oyun.bolumBaslat(istenen);
 }
 
-/** Bir bölümün en iyi sonucu (süre, sn; küçük daha iyi) tarayıcıda saklanır. */
-const bolumAnahtari = (id: string) => "yanki.bolum." + id;
-function enIyiSure(id: string): number {
-  try { return Number(localStorage.getItem(bolumAnahtari(id))) || 0; } catch { return 0; }
+/** Bir bölümün en iyi süresi (sn; küçük daha iyi; 0 = henüz bitirilmedi). */
+function enIyiSure(id: string): number { return ilerleme.bolumler[id]?.enIyi || 0; }
+/** Biten uçuşu ilerleme kaydına işler ve saklar. */
+function ucusuKaydet(son: "tamam" | "carpma") {
+  const r = ucusuIsle(ilerleme, { bolumId: oyun.bolum ? oyun.bolum.id : null, son, mesafe: oyun.kam, bocek: ucusSayac.bocek,
+    buyukYanki: ucusSayac.buyukYanki, sure: oyun.sure, skor: oyun.skor });
+  ilerlemeYaz(ilerleme);
+  return r;
 }
 
 // ---------------------------------------------------------------- ekran boyutu
@@ -193,6 +200,61 @@ document.querySelectorAll<HTMLButtonElement>("#el button").forEach(b =>
   if (oyun.durum !== "menu") { oyun.menuyeDon(); menuyuKur(); }   // sonraki oyunda baştan gösterilir
 });
 
+// ---------------------------------------------------------------- ilerleme ekranı (istatistikler)
+const ilerlemeDugmesi = document.getElementById("ilerleme-dugmesi") as HTMLButtonElement;
+const ilerlemePaneli = document.getElementById("ilerleme-paneli") as HTMLDivElement;
+const sifirlaDugmesi = document.getElementById("ilerleme-sifirla") as HTMLButtonElement;
+for (const el of [ilerlemeDugmesi, ilerlemePaneli]) el.addEventListener("pointerdown", e => e.stopPropagation());
+/** Bir kutucuk: büyük değer, altında küçük ad. */
+function kutucuk(ad: string, deger: string, kimlik: string): HTMLDivElement {
+  const d = document.createElement("div");
+  d.className = "kutucuk";
+  d.dataset.ad = kimlik;
+  const b = document.createElement("b"); b.textContent = deger;
+  const s = document.createElement("span"); s.textContent = ad;
+  d.append(b, s);
+  return d;
+}
+function ilerlemeyiGoster() {
+  const t = ilerleme.toplam;
+  (document.getElementById("ilerleme-ozet") as HTMLDivElement).replaceChildren(
+    kutucuk("Sonsuz mağara rekoru", String(ilerleme.rekor), "rekor"),
+    kutucuk("Bitirilen bölüm", `${bitirilenSayisi(ilerleme, bolumler.map(b => b.id))} / ${bolumler.length}`, "bitirilen"),
+    kutucuk("Uçuş", String(t.ucus), "ucus"),
+    kutucuk("Toplam yol", mesafeYaz(t.mesafe), "mesafe"),
+    kutucuk("Ateş böceği", String(t.bocek), "bocek"),
+    kutucuk("Büyük yankı", String(t.buyukYanki), "buyukYanki"),
+    kutucuk("Uçuş süresi", sureYaz(t.sure), "sure"),
+    kutucuk("Çarpma", String(t.carpma), "carpma"));
+  const liste = document.getElementById("ilerleme-bolumler") as HTMLDivElement;
+  liste.replaceChildren();
+  for (const b of bolumler) {
+    const k = ilerleme.bolumler[b.id];
+    const satir = document.createElement("div");
+    satir.className = "bolum-satiri";
+    satir.dataset.bolum = b.id;
+    const ad = document.createElement("span"); ad.textContent = (k?.bitirme ? "✓ " : "") + b.ad;
+    const bilgi = document.createElement("span");
+    bilgi.className = "soluk";
+    bilgi.textContent = !k ? "denenmedi" : k.enIyi ? `${k.enIyi.toFixed(1)} sn · ${k.deneme} deneme` : `${k.deneme} deneme`;
+    satir.append(ad, bilgi);
+    liste.append(satir);
+  }
+  sifirlaDugmesi.textContent = "İlerlemeyi sıfırla";
+  delete sifirlaDugmesi.dataset.emin;
+}
+ilerlemeDugmesi.addEventListener("click", () => { ilerlemeyiGoster(); ilerlemePaneli.hidden = false; });
+(document.getElementById("ilerleme-kapat") as HTMLButtonElement).addEventListener("click", () => { ilerlemePaneli.hidden = true; });
+// sıfırlama geri alınamaz: ilk dokunuşta sorar, ikincisinde siler
+sifirlaDugmesi.addEventListener("click", () => {
+  if (!sifirlaDugmesi.dataset.emin) { sifirlaDugmesi.dataset.emin = "1"; sifirlaDugmesi.textContent = "Emin misin? Silmek için yine dokun"; return; }
+  ilerleme = bosIlerleme();
+  ilerlemeYaz(ilerleme);
+  oyun.rekor = 0;
+  ilerlemeyiGoster();
+  menuyuKur();
+});
+
 // ---------------------------------------------------------------- duraklatma
 const duraklatDugmesi = document.getElementById("duraklat") as HTMLButtonElement;
 const duraklatPaneli = document.getElementById("duraklat-paneli") as HTMLDivElement;
@@ -209,7 +271,9 @@ function dugmeleriGuncelle() {
   duraklatDugmesi.hidden = !oynuyor || oyun.duraklatildi;
   duraklatPaneli.hidden = !(oynuyor && oyun.duraklatildi);
   menuPaneli.hidden = oyun.durum !== "menu";
-  ayarlarDugmesi.hidden = oyun.durum !== "menu" || !ayarlarPaneli.hidden;
+  ayarlarDugmesi.hidden = oyun.durum !== "menu" || !ayarlarPaneli.hidden || !ilerlemePaneli.hidden;
+  ilerlemeDugmesi.hidden = ayarlarDugmesi.hidden;
+  if (oyun.durum !== "menu") ilerlemePaneli.hidden = true;
   sonPaneli.hidden = !((oyun.durum === "tamam" || oyun.durum === "bitti") && oyun.bitisT >= AYAR.yenidenBaslamaBeklemesi);
 }
 
@@ -229,18 +293,17 @@ function olaylariIsle(dt: number) {
     olayiCal(olay);
     if (olay === "carpma") {
       titret(70);
-      durum.yeniRekor = oyun.rekor > eskiRekor;
-      if (durum.yeniRekor) { try { localStorage.setItem(REKOR_ANAHTARI, String(oyun.rekor)); } catch { /* yok say */ } }
+      durum.yeniRekor = ucusuKaydet("carpma").yeniRekor;
     }
-    if (olay === "basla") { eskiRekor = oyun.rekor; durum.yeniRekor = false; durum.bolumYeniEnIyi = false; }
+    if (olay === "basla") { durum.yeniRekor = false; durum.bolumYeniEnIyi = false; ucusSayac.bocek = 0; ucusSayac.buyukYanki = 0; }
     if (olay === "tamam" && oyun.bolum) {
-      const id = oyun.bolum.id, eski = enIyiSure(id);
-      durum.bolumYeniEnIyi = !eski || oyun.sure < eski;
-      durum.bolumEnIyi = durum.bolumYeniEnIyi ? oyun.sure : eski;
-      if (durum.bolumYeniEnIyi) { try { localStorage.setItem(bolumAnahtari(id), oyun.sure.toFixed(2)); } catch { /* yok say */ } }
+      const r = ucusuKaydet("tamam");
+      durum.bolumYeniEnIyi = r.yeniEnIyi;
+      durum.bolumEnIyi = r.enIyi;
       titret([30, 60, 30]);
     }
-    if (olay === "bocek") titret(12);
+    if (olay === "buyuk_sonar") ucusSayac.buyukYanki++;
+    if (olay === "bocek") { ucusSayac.bocek++; titret(12); }
     if (olay === "ag" || olay === "damla") titret(30);
   }
 }
@@ -271,6 +334,7 @@ document.addEventListener("visibilitychange", () => {
 (window as any).__bolumler = () => bolumler;
 (window as any).__durum = durum;
 (window as any).__tercih = tercih;
+(window as any).__ilerleme = () => ilerleme;
 (window as any).__muzik = muzikNesnesi;
 void icerigiYukle();
 (window as any).__cizim = () => ({ olcek, ox, oy, W: oyun.W, tw: tuval.width, th: tuval.height });

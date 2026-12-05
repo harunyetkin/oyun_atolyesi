@@ -65,7 +65,17 @@
   "damlaYaricap": 9,
   "damlaDusmeMesafesi": 330,
   "damlaSuresi": 4,
-  "damlaYercekimiCarpani": 1.3
+  "damlaYercekimiCarpani": 1.3,
+  "yosunBaslangic": 5000,
+  "yosunAraligi": [
+   2600,
+   5200
+  ],
+  "yosunUzunlugu": [
+   320,
+   720
+  ],
+  "yosunYutma": 0.85
  },
  "bolumler": [
   {
@@ -303,6 +313,18 @@
     {
      "x": 6800
     }
+   ],
+   "yosunlar": [
+    {
+     "x": 3300,
+     "uzunluk": 450,
+     "kenar": "ust"
+    },
+    {
+     "x": 5600,
+     "uzunluk": 400,
+     "kenar": "alt"
+    }
    ]
   },
   {
@@ -364,6 +386,13 @@
     },
     {
      "x": 8600
+    }
+   ],
+   "yosunlar": [
+    {
+     "x": 5200,
+     "uzunluk": 600,
+     "kenar": "ikisi"
     }
    ]
   }

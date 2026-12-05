@@ -2,6 +2,38 @@
 
 En yeni girdi en üsttedir.
 
+- Yankı gecesi (05.12): ilerleme kaydı ve ★ İlerleme ekranı (ayrıntı yanki/GUNLUK.md)
+
+## 2026-12-04 (gece) — Yankı'nın yosunu Atölye'de
+**Önce onarılan:** Dün gece Yankı'ya "yankıyı yutan yosun" eklenmişti; Atölye'nin "oyunun her ayarı araçta var mı" testi bu yeni
+ayarları tanımadığı için kırılmıştı. Bu gece ilk iş onu düzelttim.
+
+**Bu gece yapılanlar**
+- **Bölümler** sekmesinde yeni araç: **Yosun** (küçük filiz simgesi). Mağaranın tavanına yakın tıklarsan tavana, tabanına yakın
+  tıklarsan tabana yeşil bir yosun şeridi konur. Şeridi sürükleyerek taşıyorsun, sağ ucundaki tutamaçla uzatıp kısaltıyorsun.
+- **Seçili** kartında yosunun başlangıcı, uzunluğu ve **Nerede** düğmeleri (Tavan / Taban / İkisi); çöp kutusu ya da Delete ile silinir.
+- Bölüm listesinde her bölümün kaç yosunu olduğu yazıyor ("Dar geçit · 2 yosun").
+- **Ayarlar** sekmesinde yeni kart: **Yankıyı yutan yosun** — yutma oranı (0,85 → yosunlu duvar normalin %15'i kadar parlar) ve
+  sonsuz mağarada yosunun nereden başladığı, ne sıklıkla ve ne uzunlukta çıktığı. Her kutunun altında açıklaması var.
+- Alan rehberine ve kullanım kılavuzuna yosun eklendi.
+- Testler: 59 birim testi + Chrome'da 177 otomatik kontrol (4'ü yeni: yosun koyma, çizilmesi, kenar/uzunluk değiştirme, silme) +
+  dosya işleri testi; hepsi geçiyor.
+
+**Ekran görüntüsü:** `gunluk/2026-12-04/yanki_yosun.png` (Dar geçit: tavanda ve tabanda birer yeşil yosun şeridi)
+
+**Nasıl denenir**
+1. GitHub Desktop: **Fetch origin → Pull origin** (`oyun_atolyesi`), sonra `exe_yap.bat`, sonra `OyunAtolyesi.exe`.
+2. **Yankı'yı düzenle → Bölümler → İlk uçuş.** Filiz simgeli aracı seç, tavana yakın bir yere tıkla: yeşil şerit çıkmalı.
+   Sağ ucunu çekip uzat; Seçili kartında **İkisi**'ne bas: şerit tabanda da görünmeli.
+3. **Kaydet**, sonra ▷ (bu bölümü oyna): oyunda o yerde duvar yankıda neredeyse görünmez olmalı, kenarında yeşil tüyler.
+4. **Ayarlar → Yankıyı yutan yosun → Yutma oranı**'nı 0,5 yap, kaydet ve oyna: yosunlu duvar daha görünür olmalı.
+
+**Senin kararın gereken konular** (öncekiler hâlâ açık)
+- Yosun ne kadar "kör" etsin: şimdiki %15 parlaklık mı, tamamen görünmez mi, yoksa %30 mu? Ayarlar'dan kendin de deneyebilirsin.
+- Atölye'de sıradaki büyük iş: strateji için ilk özel görünüm (önerim: olay düzenleyicisi) mi, başka bir şey mi?
+
+**Sıradaki adım:** Strateji olay düzenleyicisi (`strateji/olaylar.json`: koşullar, seçenekler ve sonuçlar açılır listelerle).
+
 ## 2026-11-28 (gece) — Yankı düzenleyicisi: bölümleri Atölye'de çiz
 **Bu gece yapılanlar**
 - Başlangıç ekranında yeni düğme: **Yankı'yı düzenle**. Atölye, yanındaki `yanki` klasörünü kendisi buluyor.
@@ -70,6 +102,38 @@ En yeni girdi en üsttedir.
 
 **Sıradaki adım:** Pazar e-postasındaki üç sorunun ve bu sorunun cevabına göre; cevap gelmezse eşya kataloğu düzenleyicisi ve oyuncunun
 "bekleme hareketleri" alanı.
+
+## 2026-12-02 (gece) — Strateji ve yerleşim dosyaları Atölye'de düzenlenebilir
+**Bu gece yapılanlar**
+- **Önce bir onarım:** Atölye'nin yapılacaklar listesine oyun sohbetinden yazılan notlar ile benim notlarım çakışmış, dosyada
+  `<<<<<<<` / `>>>>>>>` gibi birleştirme işaretleri kalmıştı. Temizledim; iki taraftaki maddeleri birleştirdim, tekrarları çıkardım.
+- Oyun son günlerde çok yeni dosya kazandı: **strateji** (kurallar, isimler, kültürler, olaylar, 4 hazır harita, 3B harita) ve
+  **yerleşim** (yerleşim kuralları, halk, görevler, modeller). Bunların biçimi hâlâ her gün değişiyor; her birine ayrı ekran yazmak
+  yerine önce **genel bir form** yaptım: Atölye dosyada ne varsa ona bakarak formu kendisi kuruyor.
+  - Sayılar kutu, evet/hayır anahtar, renkler renk seçici, "en az / en çok" alanları iki kutu, ad listeleri satır listesi.
+  - Listeler (arazi türleri, konsey koltukları, yasalar, roller…) kart kart: sıralama, **çoğalt**, **sil**, **ekle**.
+  - Oyunun kendi açıklama notları ("ÖRNEK: vergi, asker ve yapı değerleri yer tutucu…") alanların üstünde soluk yazıyla görünüyor.
+  - Üstte **arama** (ör. "vergi" yazınca yalnız ilgili alanlar kalır) ve istersen **ham JSON** görünümü.
+  - Beceriler, eşya kataloğu, ölçekler ve karakter oluşturma dosyaları da artık bu formla düzenlenebiliyor (önce yalnız okunurdu).
+- Sol listede yeni gruplar: **Strateji** ve **Yerleşim**. Harita ızgaraları ve ölçülmüş ekipman verisi gibi araçlarla üretilen çok büyük
+  dosyalar (her biri ~2 MB) listede gizli; böylece Atölye hızlı açılıyor (altta "6 üretilmiş veri dosyası gizlendi" yazar).
+- Gerçek oyun içeriğiyle (53 dosya) denedim: kurallar dosyası anında açılıyor, değişiklik hatasız yazılıyor.
+- Testler: 59 birim testi + Chrome'da 173 otomatik kontrol + dosya işleri testi; hepsi geçiyor.
+
+**Ekran görüntüleri:** `gunluk/2026-12-02/strateji_kurallar_formu.png`, `arama.png`
+
+**Nasıl denenir**
+1. GitHub Desktop: **Fetch origin → Pull origin** (`oyun_atolyesi` ve `hikaye_oyun`), sonra `exe_yap.bat`, sonra `OyunAtolyesi.exe`.
+2. **Oyun içeriğini aç → Strateji → Kurallar.** "Ekonomi" kartını aç, vergi oranını değiştir, Kaydet; oyunda strateji haritasını aç.
+3. Üstteki aramaya "konsey" yaz: yalnız yönetim kartı ve konsey koltukları kalır. Bir koltuğu çoğalt, adını değiştir.
+
+**Senin kararın gereken konular**
+- Strateji/yerleşim için ilk **özel görünüm** hangisi olsun? (a) olay düzenleyicisi, (b) yenilik ağacı, (c) hazır haritada illere
+  tıklayarak ülke/kültür/din değiştirme, (d) halkın günlük programı için saat şeridi.
+
+**Sıradaki adım:** Senin seçimine göre; cevap gelmezse olay düzenleyicisi.
+
+> **2026-12-03 (gece) — Yankı gecesi:** yankıyı yutan yosun bölgeleri. Atölye'ye eklenecek: Yankı ayarlarına `yosunBaslangic/Araligi/Uzunlugu/Yutma`, bölüm düzenleyiciye `yosunlar[]` (ayrıntı: [yanki/GUNLUK.md](yanki/GUNLUK.md), biçim: yanki/icerik/BICIM.md).
 
 > **2026-12-01 (gece) — Yankı gecesi:** kodla üretilen mağara müziği ve ayarlarda ayrı müzik düzeyi (ayrıntı: [yanki/GUNLUK.md](yanki/GUNLUK.md)).
 

@@ -20,6 +20,7 @@ import { Kroki } from "./Kroki";
 import { GrupKarti } from "./GrupKarti";
 import { ArayuzSayfasi } from "./Arayuz";
 import { YankiSayfasi } from "./Yanki";
+import { GenelSayfa } from "./GenelForm";
 import { yankiAc } from "./ac";
 import { KisilerListesi as HaritaKisileri } from "./Kisiler";
 import { GorevlerListesi, SandiklarListesi } from "./SandiklarGorevler";
@@ -246,6 +247,8 @@ const dosyaAdi = (yol: string, veri: any) => {
   if (t === "arayuz") return "Arayüz (menü ve ekran)";
   if (t === "yanki") return "Yankı: ayarlar ve bölümler";
   if (yol === "esyalar.json") return "Eşya kataloğu";
+  if (yol.startsWith("strateji/haritalar/")) return "Harita: " + yol.split("/")[2];
+  if (yol.startsWith("strateji/") || yol.startsWith("yerlesim/")) { const a = yol.split("/").pop()!.replace(/\.json$/, "").replace(/_/g, " "); return a.charAt(0).toLocaleUpperCase("tr") + a.slice(1); }
   return veri?.ad || veri?.id || yol.split("/").pop()!.replace(/\.json$/, "");
 };
 
@@ -254,20 +257,24 @@ function DosyaListesi() {
   const veri = useOyun(o => o.veri);
   const acik = useOyun(o => o.acik);
   const degisen = new Set(useOyun(o => o.degisenler().join("\n")).split("\n"));  // metin: her çizimde yeni dizi dönmesin
+  const gizlenen = useOyun(o => o.gizlenen.length);
+  const ozel = (d: string) => ["karakterler", "harita", "diyalog", "yanki", "arayuz"].includes(dosyaTuru(d));
   const gruplar: [string, string[]][] = [
+    ["Yankı", dosyalar.filter(d => dosyaTuru(d) === "yanki")],
     ["Karakterler", dosyalar.filter(d => dosyaTuru(d) === "karakterler")],
     ["Haritalar", dosyalar.filter(d => dosyaTuru(d) === "harita")],
     ["Diyaloglar", dosyalar.filter(d => dosyaTuru(d) === "diyalog")],
-    ["Yankı", dosyalar.filter(d => dosyaTuru(d) === "yanki")],
     ["Genel", dosyalar.filter(d => dosyaTuru(d) === "arayuz")],
-    ["Diğer", dosyalar.filter(d => ["oyun", "karakter_olusturma", "diger"].includes(dosyaTuru(d)))],
+    ["Strateji", dosyalar.filter(d => d.startsWith("strateji/"))],
+    ["Yerleşim", dosyalar.filter(d => d.startsWith("yerlesim/"))],
+    ["Diğer", dosyalar.filter(d => !ozel(d) && !d.startsWith("strateji/") && !d.startsWith("yerlesim/"))],
   ];
   return (
     <div data-testid="oyun-dosyalari">
       {gruplar.filter(([, l]) => l.length).map(([baslik, liste]) => <div key={baslik}>
         <div className="liste-baslik">{baslik}</div>
         {liste.map(d => {
-          const duzenlenir = ["karakterler", "harita", "arayuz", "yanki"].includes(dosyaTuru(d));
+          const duzenlenir = dosyaTuru(d) !== "diyalog";
           return (
             <div key={d} className={"satir" + (d === acik ? " secili" : "")} onClick={() => useOyun.getState().dosyaAc(d)} data-testid={"dosya-" + d} title={d}>
               {dosyaIkonu(d)}<span className="ad" style={duzenlenir ? undefined : { color: "var(--yazi3)" }}>{dosyaAdi(d, veri[d])}</span>
@@ -276,6 +283,8 @@ function DosyaListesi() {
           );
         })}
       </div>)}
+      {gizlenen > 0 && <div className="cok-soluk" style={{ fontSize: 11, padding: "8px 10px" }} data-testid="gizlenen-dosyalar"
+        title="Harita ızgaraları ve ölçülmüş ekipman verisi: araçlarla üretilir, elle düzenlenmez">{gizlenen} üretilmiş veri dosyası gizlendi</div>}
     </div>
   );
 }
@@ -340,7 +349,8 @@ export function OyunIcerigiEkrani() {
             : tur === "harita" ? <HaritaSayfasi key={acik} dosya={acik} />
             : tur === "arayuz" ? <ArayuzSayfasi dosya={acik} />
             : tur === "yanki" ? <YankiSayfasi dosya={acik} />
-            : <HamGorunum dosya={acik} />}
+            : tur === "diyalog" ? <HamGorunum dosya={acik} />
+            : <GenelSayfa key={acik} dosya={acik} />}
         </div>
       </div>
       <div className="durum-cubugu">

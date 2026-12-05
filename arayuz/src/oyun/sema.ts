@@ -406,6 +406,14 @@ export const YANKI_GRUPLARI: Grup[] = [
       ["ayarlar.tehlikeBaslangic", ys("Başladığı yer (sonsuz mağara)", "birim", "Sonsuz mağarada ağ ve damlaların başladığı yol.", { adim: 100 })],
       ["ayarlar.tehlikeAraligi", aralik("Aralık (sonsuz mağara)", "İki tehlike arasındaki yol.", "birim")],
     ] },
+  { baslik: "Yankıyı yutan yosun",
+    aciklama: "Yosunlu duvar yankıyı yutar: yankı değince çok soluk görünür (kenarı yeşil ve tüylü). Bölümlerde yosun elle konur (Bölümler → yosun aracı).",
+    alanlar: [
+      ["ayarlar.yosunYutma", ys("Yutma oranı", "", "0,85 → yosunlu duvar normalin %15'i kadar parlar; 1 → hiç görünmez; 0 → yosun etkisiz.", { max: 1, adim: 0.05 })],
+      ["ayarlar.yosunBaslangic", ys("Başladığı yer (sonsuz mağara)", "birim", "Sonsuz mağarada yosunun başladığı yol.", { adim: 100 })],
+      ["ayarlar.yosunAraligi", aralik("Aralık (sonsuz mağara)", "İki yosun bölgesi arasındaki yol.", "birim")],
+      ["ayarlar.yosunUzunlugu", aralik("Uzunluk (sonsuz mağara)", "Bir yosun bölgesinin uzunluğu.", "birim")],
+    ] },
   { baslik: "Sonsuz mağara",
     aciklama: "Yalnız rastgele (sonsuz) mağarayı etkiler: genişlik, daralma ve sarkıt/dikit üretimi. El yapımı bölümlerin duvarı ve sivrileri elle çizilir.",
     alanlar: [
