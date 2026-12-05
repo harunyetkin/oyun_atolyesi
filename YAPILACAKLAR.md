@@ -90,6 +90,11 @@ Her madde yaklaşık bir günlük çalışmadır. Sıra önemlidir; üstten baş
       (129) tür listesine `gotur` (eşyalar seçici yalnız `tur: gorev` eşyalar; metinler `hedef_selam`, `hedef_tesekkur`,
       `adim_gotur`), topla'da `yenilenme_saat`; diyalog seçeneğinde `esya_al` + `adet`; esyalar.json'da `tur: gorev`.
       Biçim: hikaye_oyun/icerik/BICIM.md "yerlesim/halk.json".
+- [ ] **Yerleşim sürüm 5 (hikaye_oyun 2026-12-02, GUNLUK 146):** `yerlesim.json` bina listesine yeni kimlikler `atolye` ve `yonetim`
+      (bina seçicilerde görünsün); `turler.kale` artık `ic_kale: true` olabilir (iç kaleli şehir; `tepe` iç kale tepesi).
+      `halk.json`: `sade_roller` onay kutusu, `genel_rol` tablosu (yerleşim türü → rol seçici), yeni rol `sehirli`.
+      `gorevler.json` verenler listesine `sehirli`. Göç: sürüm 4 → 5'te alan silinmedi, yalnız eklendi.
+      Biçim: hikaye_oyun/icerik/BICIM.md "Sürüm 5" maddeleri.
 - [ ] **Seviyedeki nesneleri krokide taşıma (Harun'un kararı 2026-11-25):** köy meydanındaki binalar ve dekor Unreal seviyesine elle
       konmuş. Harita → yeni "Seviye nesneleri" katmanı: `icerik/haritalar/<harita>_seviye.json`'u (oyun aracının döktüğü ad, etiket,
       model, konum, açı, taban kutusu) okuyup krokide gri kutular olarak çiz; sürükleme ve döndürme tutamacıyla taşınan her nesne için
@@ -129,6 +134,8 @@ Her madde yaklaşık bir günlük çalışmadır. Sıra önemlidir; üstten baş
 - [ ] Oyunun `icerik/BICIM.md` biçimine göre 3D harita proje tipi (oyun tarafı biçimi yazınca)
 
 ## Küçük iyileştirmeler (fırsat buldukça)
+- [ ] Kişi düzenleyicisinde `tepkiler` listesine **`kilic`** türü (hikaye_oyun 2026-12-02, GUNLUK 145: oyuncu kılıcı çekik
+      bakınca silahsız kişinin sözü; biçim `icerik/BICIM.md`)
 - [ ] Kopyala / yapıştır (Ctrl+C / Ctrl+V), sahneler arası da çalışsın
 - [ ] Geri al geçmişini Düzen menüsünde adım adım listeleme ("Geçmiş" paneli)
 - [ ] Mıknatıs açıkken boyutlandırma ve döndürmede de ızgaraya yapışma
