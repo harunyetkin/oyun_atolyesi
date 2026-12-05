@@ -10,12 +10,16 @@ Her madde yaklaşık bir gecelik çalışmadır. Sıra önemlidir; üstten başl
 - [ ] **Harun'un isteği (05.12) — 2. Büyük yankının adı "Sonik dalga" olsun:** oyundaki bütün yazılar (öğretici, menü yönergesi,
       ayarlar "…için basılı tutma", ilerleme ekranı kutucuğu), BICIM.md ve Atölye'deki ayar adları (Atölye gecesinde).
 - [ ] **Harun'un isteği (05.12) — 3. Sonik dalga zamanla/yol aldıkça dolmasın, ateş böceği toplayınca dolsun:** şimdi 5 saniyede
-      kendiliğinden doluyor (çok hızlı). Yeni kural: her ateş böceği dalga enerjisinin bir payını doldurur (ÖNERİ: 4 böcek = 1 sonik dalga;
-      yeni ayar `bocekBasinaEnerji` 0,25), zamanla dolum kalkar (`enerjiDolumu` 0). Oyun başında dolu mu boş mu başlasın: ÖNERİ dolu.
+      kendiliğinden doluyor (çok hızlı). Yeni kural (Harun'un kararı 05.12): **10 ateş böceği = 1 sonik dalga** (yeni ayar
+      `bocekBasinaEnerji` 0,1), zamanla dolum kalkar (`enerjiDolumu` 0); enerji çubuğu dolan payı göstersin. Oyun başında dolu mu boş mu başlasın: ÖNERİ dolu.
       Ateş böceği sıklığı da gözden geçirilecek ki dolum "çok hızlı" olmasın; değerler ÖRNEK, Harun dener.
 - [ ] **Harun'un isteği (05.12) — 4. Zorluklar daha erken gelsin:** sarkıt/dikit (şimdi 2500), ağ/damla (3600), yosun (5000) daha erken
-      başlasın (ÖNERİ: yaklaşık yarısı: 1200 / 1800 / 2500). "Yarasa sürüsü" oyunda henüz yok: Harun'a soruldu — yeni bir engel olarak mı
-      isteniyor (karşıdan gelen yarasa sürüsü), yoksa genel olarak engellerin erken gelmesi mi kastediliyor.
+      başlasın (ÖNERİ: yaklaşık yarısı: 1200 / 1800 / 2500).
+- [ ] **Harun'un isteği (05.12) — 5. Yeni engel: yarasa sürüsü** (oyunda henüz yoktu; Harun istedi). Karşıdan gelen, kanat çırpan küçük
+      yarasalardan bir bulut. Önü kör kuralı geçerli: yalnız yankı değince görünür, ama kanat sesiyle yaklaştığı duyulur.
+      ÖNERİ (Harun onaylayınca kesinleşir): ölümcül değil; içinden geçerken yarasayı savurur ve biraz yavaşlatır; **sonik dalga sürüyü
+      dağıtır** (sonik dalgaya bir amaç verir). Sonsuz mağarada erken başlar (ÖNERİ ~2000 birim). Ayarları yanki.json'da (başlangıç,
+      aralık, büyüklük, hız, etki) ve BICIM.md'de; Atölye'ye karşılığı (ayar kartı) YAPILACAKLAR'a eklenir. Ses ve titreşim; testler.
 - [ ] Harun'un telefonda deneme geri bildirimine göre his ayarı (kanat gücü, yerçekimi, mağara genişliği, yankının görünme süresi,
       sarkıt/dikit sıklığı). Geri bildirim gelene kadar bu madde bekler; sıradakine geç.
 - [ ] Bölüm sistemi: Mor → Buz → Lav (renk, ses, fizik farkı) — Harun'un onayından sonra.

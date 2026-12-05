@@ -12,6 +12,8 @@ neyi değiştirmek istersin. GitHub sitesinde bu dosyayı açıp sağ üstteki k
 ## İşlendi
 - 2026-12-05 — "Sonsuz mağara dışında mod kalmasın şimdilik; büyük yankı çok hızlı doluyor, adı sonik dalga olsun; mesafeyle değil ateş
   böceği toplayınca dolsun ama çok hızlı değil; yarasa sürüsü vs. daha erken gelsin" → YAPILACAKLAR "Sırada"nın başına 4 madde.
+  Ek (aynı gün): "Yarasa sürüsü istiyorum, var olduğunu varsayıyordum. 4 ateş böceğinde bir sonar az, 10 ateş böceğinde bir olsun"
+  → dolum 10 böcek = 1 sonik dalga; yarasa sürüsü yeni engel olarak 5. madde.
 - 2026-11-25 — "Mobil bir oyunda olması gereken her şeyi zamanla ekle; uygulama kabuğu ve otomatik paket → evet; tam testten geçmeden mağazaya yüklenmeyecek" → YAPILACAKLAR'a ayarlar ekranı, öğretici ve "Mobil oyunda olması gerekenler" listesi (Capacitor + otomatik paket dahil) eklendi; kural CLAUDE.md ve PLAN'da.
 - 2026-11-25 — "Sarkıt ve dikitler duvarların içinden gelmiyor, üçgen gibi üstünde duruyor" → aynı gün düzeltildi: kökü duvara gömülü, genişleyen, pürüzlü kaya; kenarı duvarın kenar çizgisine bağlanıyor.
 - 2026-11-25 — "Oyun Atölyesi'nde sarkıt ve dikitleri elle nasıl düzenlerim?" → Harun'un seçimi: **ayarlar + el yapımı bölüm**. İki projede de YAPILACAKLAR'ın başına eklendi (Yankı: JSON biçimi ve bölüm modu; Atölye: Yankı düzenleyicisi).
