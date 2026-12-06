@@ -3,18 +3,6 @@
 Her madde yaklaşık bir gecelik çalışmadır. Sıra önemlidir; üstten başla.
 
 ## Sırada
-- [ ] **Harun'un isteği (05.12) — 1. Şimdilik yalnız sonsuz mağara:** menüden bölüm listesini kaldır; açılışta doğrudan sonsuz mağara.
-      Bölüm kodu ve `icerik/yanki.json`'daki bölümler silinmez, yalnız gizlenir (ileride geri açılabilsin). Bölüme özgü ekranlar
-      ("Bölüm bitti", ilerleme ekranındaki bölüm listesi ve "bitirilen bölüm" kutucuğu) da gizlenir. Atölye'nin bölüm düzenleyicisi
-      durur ama Atölye gecesinde "oyunda şimdilik kapalı" notu eklenecek.
-- [ ] **Harun'un isteği (05.12) — 2. Büyük yankının adı "Sonik dalga" olsun:** oyundaki bütün yazılar (öğretici, menü yönergesi,
-      ayarlar "…için basılı tutma", ilerleme ekranı kutucuğu), BICIM.md ve Atölye'deki ayar adları (Atölye gecesinde).
-- [ ] **Harun'un isteği (05.12) — 3. Sonik dalga zamanla/yol aldıkça dolmasın, ateş böceği toplayınca dolsun:** şimdi 5 saniyede
-      kendiliğinden doluyor (çok hızlı). Yeni kural (Harun'un kararı 05.12): **10 ateş böceği = 1 sonik dalga** (yeni ayar
-      `bocekBasinaEnerji` 0,1), zamanla dolum kalkar (`enerjiDolumu` 0); enerji çubuğu dolan payı göstersin. Oyun başında dolu mu boş mu başlasın: ÖNERİ dolu.
-      Ateş böceği sıklığı da gözden geçirilecek ki dolum "çok hızlı" olmasın; değerler ÖRNEK, Harun dener.
-- [ ] **Harun'un isteği (05.12) — 4. Zorluklar daha erken gelsin:** sarkıt/dikit (şimdi 2500), ağ/damla (3600), yosun (5000) daha erken
-      başlasın (ÖNERİ: yaklaşık yarısı: 1200 / 1800 / 2500).
 - [ ] **Harun'un isteği (05.12) — 5. Yeni engel: yarasa sürüsü** (oyunda henüz yoktu; Harun istedi). Karşıdan gelen, kanat çırpan küçük
       yarasalardan bir bulut. Önü kör kuralı geçerli: yalnız yankı değince görünür, ama kanat sesiyle yaklaştığı duyulur.
       ÖNERİ (Harun onaylayınca kesinleşir): ölümcül değil; içinden geçerken yarasayı savurur ve biraz yavaşlatır; **sonik dalga sürüyü
@@ -53,6 +41,12 @@ Google Play / App Store'a gönderilmez (hesaplar henüz açılmadı; açmak ve �
 - [ ] Yatay ekranda menü yazılarının yerleşimi
 
 ## Tamamlandı
+- [x] 2026-12-07 (gece) — **Harun'un 05.12 istekleri (1–4):** menüde yalnız sonsuz mağara (bölümler dosyada saklı, `BOLUM_MODU` ile geri
+      açılır; `?bolum=` yine çalışır; ilerleme ekranında bölüm kutucuğu/listesi gizli) · "büyük yankı" her yerde **sonik dalga** ·
+      sonik dalga zamanla dolmuyor, **10 ateş böceği = 1 dalga** (`bocekBasinaEnerji` 0,1; oyun dolu başlar; altta "N ateş böceği daha";
+      dolunca "Sonik dalga hazır!" yazısı, sesi, kısa titreşim) · zorluklar erken: sarkıt/dikit 1200, ağ/damla 1800, yosun 2500.
+      Atölye'ye eklenecek: `bocekBasinaEnerji` ayarı (Atölye'nin "her ayar şemada" testi bu yüzden kırılacak; Atölye gecesinde onarılır).
+      Testler: 48 birim + 104 oynanış.
 - [x] 2026-12-05 (gece) — **İlerleme kaydı ve istatistik ekranı:** tek kayıt (`yanki.ilerleme`): sonsuz mağara rekoru, her bölümün en iyi süresi,
       deneme ve bitirme sayısı, toplam uçuş/yol/ateş böceği/büyük yankı/süre/çarpma. Eski rekor ve süreler kendiliğinden taşınır.
       Menüde ★ düğmesi → **İlerleme** ekranı (8 kutucuk + bölüm listesi, iki dokunuşla sıfırlama). Testler: 46 birim + 99 oynanış.

@@ -22,8 +22,9 @@ export const AYAR = {
   guvenliBaslangic: 900,    // ilk bu kadar yol düz ve geniş
   kucukSonar: { hiz: 950, menzil: 430, guc: 0.85 },
   buyukSonar: { hiz: 1200, menzil: 1500, guc: 1 },
-  buyukSonarEsigi: 0.3,     // bu kadar basılı tutunca büyük sonar
-  enerjiDolumu: 0.2,        // büyük sonar enerjisi / sn (1 = dolu)
+  buyukSonarEsigi: 0.3,     // bu kadar basılı tutunca sonik dalga (büyük yankı)
+  enerjiDolumu: 0,          // sonik dalga enerjisinin kendiliğinden dolumu / sn (Harun'un kararı 05.12: 0, yalnız ateş böceğiyle dolar)
+  bocekBasinaEnerji: 0.1,   // her ateş böceği sonik dalga enerjisinin bu payını doldurur (0,1 → 10 böcek = 1 dalga; Harun'un kararı 05.12)
   dalgaKalinligi: 34,
   sonmeSuresi: 1.3,         // duvar ışığının sönme hızı (sn)
   belirmeSuresi: 0.09,      // yankı değince duvarın yumuşakça parlaması (sn; anında değil)
@@ -33,13 +34,13 @@ export const AYAR = {
   bocekYaricap: 34,
   yenidenBaslamaBeklemesi: 0.7,
   isinma: 6000,             // zorluk bu kadar yol boyunca yavaş yavaş artar (ilk ~25 sn yumuşak başlangıç)
-  sivriBaslangic: 2500,     // sarkıt ve dikitler bu noktadan sonra başlar
+  sivriBaslangic: 1200,     // sarkıt ve dikitler bu noktadan sonra başlar (Harun 05.12: daha erken)
   sivriAraligi: [650, 1300] as [number, number],   // iki sivri arası (ilerledikçe sıklaşır)
   sivriBoyu: [60, 150] as [number, number],
   sivriTaban: [46, 74] as [number, number],
   sivriGecit: 230,          // sivrinin yanında her zaman kalan en dar geçit
   // ölümcül olmayan tehlikeler (ÖRNEK değerler; his ayarında değişebilir)
-  tehlikeBaslangic: 3600,
+  tehlikeBaslangic: 1800,
   tehlikeAraligi: [950, 1800] as [number, number],
   agYaricap: 30,
   agSuresi: 2.2,            // ağa takılınca kanat zayıf kalır (sn)
@@ -50,7 +51,7 @@ export const AYAR = {
   damlaSuresi: 4,           // ıslanınca ağırlaşma süresi (sn)
   damlaYercekimiCarpani: 1.3,
   // yankıyı yutan yosun (ÖRNEK): bu bölgelerde duvar yankıyı yutar, çok soluk görünür (1 = hiç görünmez)
-  yosunBaslangic: 5000,
+  yosunBaslangic: 2500,
   yosunAraligi: [2600, 5200] as [number, number],
   yosunUzunlugu: [320, 720] as [number, number],
   yosunYutma: 0.85,
@@ -77,7 +78,13 @@ const PUS_TOPLAM = PUS.reduce((a, b) => a + b, 0);
 
 /** menu: başlangıç ekranı · oyun: uçuyor · bitti: çarptı · tamam: el yapımı bölümün sonuna vardı. */
 export type Durum = "menu" | "oyun" | "bitti" | "tamam";
-export type Olay = "basla" | "cirp" | "buyuk_sonar" | "bocek" | "carpma" | "ag" | "damla" | "tamam";
+export type Olay = "basla" | "cirp" | "buyuk_sonar" | "bocek" | "sonik_hazir" | "carpma" | "ag" | "damla" | "tamam";
+
+/** Sonik dalga dolana kadar kaç ateş böceği daha gerekir (ekrandaki yazı için). */
+export function sonikKalanBocek(enerji: number): number {
+  if (enerji >= 1 || AYAR.bocekBasinaEnerji <= 0) return 0;
+  return Math.ceil((1 - enerji) / AYAR.bocekBasinaEnerji - 1e-9);
+}
 
 export interface Dalga { x: number; y: number; r: number; hiz: number; menzil: number; guc: number; buyuk: boolean }
 /** Sarkıt (tavandan, ust = true) ya da dikit (tabandan): x'te tabanı duvarda, ucu `boy` kadar içeride. */
@@ -573,6 +580,14 @@ export class Oyun {
         b.alindi = true;
         this.bonus += AYAR.bocekPuani;
         this.olaylar.push("bocek");
+        // sonik dalga enerjisi ateş böceğiyle dolar; dolduğu an haber ver
+        const once = this.enerji;
+        this.enerji = Math.min(1, this.enerji + AYAR.bocekBasinaEnerji);
+        if (once < 1 && this.enerji >= 1 - 1e-9) {
+          this.enerji = 1;
+          this.yazilar.push({ metin: "Sonik dalga hazır!", renk: "#96dcff", x: x + 30, y: this.y - 60, omur: 1.4 });
+          this.olaylar.push("sonik_hazir");
+        }
       }
     }
   }

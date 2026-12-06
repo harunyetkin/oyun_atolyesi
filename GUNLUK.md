@@ -2,6 +2,8 @@
 
 En yeni girdi en üsttedir.
 
+- Yankı gecesi (07.12): yalnız sonsuz mağara, sonik dalga ateş böceğiyle doluyor, zorluklar erken (ayrıntı yanki/GUNLUK.md). Not: Yankı'ya yeni ayar `bocekBasinaEnerji` geldi; Atölye gecesinde şemaya eklenecek.
+
 ## 2026-12-06 (gece) — Strateji olayları Atölye'de; haftalık inceleme
 **Bu gece yapılanlar**
 - Oyunun **olaylar** dosyası (`strateji/olaylar.json`) artık genel form yerine **kendi ekranında** açılıyor (sol listede Strateji → **Olaylar**):

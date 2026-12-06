@@ -10,7 +10,7 @@ export interface Tercihler {
   /** Sesi tamamamen kapat (sağ üstteki düğme). */
   sessiz: boolean;
   titresim: boolean;
-  /** Büyük yankı için basılı tutma süresi: kısa / normal / uzun. */
+  /** Sonik dalga için basılı tutma süresi: kısa / normal / uzun. */
   hassasiyet: Hassasiyet;
   /** Düğmelerin yeri: "sag" = duraklat solda, ses sağda (varsayılan); "sol" = tersi (solak oyuncu için). */
   el: "sag" | "sol";

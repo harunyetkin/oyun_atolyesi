@@ -2,6 +2,33 @@
 
 En yeni girdi en üsttedir.
 
+## 2026-12-07 (gece) — Yalnız sonsuz mağara, sonik dalga ve erken gelen zorluklar
+**Bu gece yapılanlar** (senin 5 Aralık'taki isteklerin)
+- **Yalnız sonsuz mağara:** menüde artık yalnız "∞ Sonsuz mağara" düğmesi var; bölüm listesi kalktı. Yaptığımız bölümler silinmedi,
+  dosyada duruyor; istersen tek bir anahtarla geri açarım. İlerleme ekranındaki bölüm kutucuğu ve bölüm listesi de gizlendi.
+- **Sonik dalga:** "büyük yankı"nın adı her yerde (menü, öğretici, ayarlar, ilerleme ekranı) **sonik dalga** oldu.
+- **Sonik dalga artık zamanla dolmuyor, ateş böceğiyle doluyor:** her ateş böceği çubuğun onda birini dolduruyor; **10 ateş böceği = 1 sonik dalga**.
+  Altta "Sonik dalga: 4 ateş böceği daha" gibi yazıyor; dolunca yarasanın üstünde **"Sonik dalga hazır!"** çıkıyor, kısa bir ses ve titreşim geliyor.
+  Oyun başında dalga **dolu** başlıyor (küçük seçimim: ilk dalgayı hemen deneyebilesin diye); istersen boş başlatırım.
+- **Zorluklar daha erken:** sarkıt/dikit yaklaşık 4–5. saniyede (1200 birim; önce 2500), örümcek ağı ve su damlası 1800'de (önce 3600),
+  yosun 2500'de (önce 5000) başlıyor.
+- Testler: 48 birim testi (2'si yeni: dalganın zamanla dolmaması, her böceğin 1/10 doldurması ve 10.'da "hazır"; zorlukların erken başlaması)
+  + 104 oynanış kontrolü (yeni: menüde yalnız sonsuz mağara, dalganın zamanla dolmaması, böcekle dolması, "hazır" yazısı); hepsi geçiyor.
+
+**Ekran görüntüleri:** `gunluk/2026-12-07/menu_yalniz_sonsuz.png`, `gunluk/2026-12-07/sonik_hazir.png`
+
+**Telefonda nasıl denenir**
+- `https://harunyetkin.github.io/oyun_atolyesi/yanki/oyun/` (birkaç dakika içinde güncellenir; eski hâli görürsen oyunu kapatıp yeniden aç).
+- Menüde yalnız Sonsuz mağara olmalı. Bir kez basılı tutup sonik dalgayı kullan; çubuk boşalmalı ve kendiliğinden dolmamalı.
+  Ateş böceği topladıkça dolduğunu, 10.'da "Sonik dalga hazır!" yazısını gör. İlk sarkıtlar birkaç saniye içinde gelmeli.
+
+**Senin kararın gereken konular**
+- **Yarasa sürüsü** (sıradaki iş): (a) ölümcül değil, yarasayı savurur ve yavaşlatır, sonik dalga sürüyü dağıtır (önerim), (b) çarpınca oyun biter.
+- Sonik dalga oyun başında dolu mu (şimdiki) boş mu başlasın?
+- Ateş böceği sıklığına dokunmadım (ortalama ~1,5–2 sn'de bir); 10 böcek kaçırmadan toplanırsa ~20 sn'de bir dalga. Yavaş/hızlı gelirse söyle.
+
+**Sıradaki adım:** Yarasa sürüsü (yeni engel).
+
 ## 2026-12-05 (gece) — İlerleme kaydı ve istatistik ekranı
 **Bu gece yapılanlar** (sıradaki işler senin geri bildirimini/onayını beklediği için mobil listeden "ilerleme kaydı"nı aldım)
 - Oyun artık ilerlemeni **tek bir kayıtta** tutuyor: sonsuz mağara rekoru, her bölümün en iyi süresi, kaç kez denediğin ve bitirdiğin,

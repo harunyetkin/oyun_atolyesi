@@ -53,7 +53,8 @@ with sync_playwright() as p:
         s.screenshot(path=f"{CIKTI}/{on}_1_menu.png")
         # dokun: oyun başlar, yarasa yükselir, yankı çıkar
         y0 = oyun(s, "o.y")
-        kontrol("menüde sonsuz mağara düğmesi ve 3 örnek bölüm var", s.is_visible("#sonsuz") and s.locator("#bolum-listesi button").count() == 3)
+        kontrol("menüde yalnız sonsuz mağara var (bölüm modu kapalı; bölümler dosyada duruyor)", s.is_visible("#sonsuz") and s.locator("#bolum-listesi button").count() == 0
+                and s.evaluate("window.__bolumler().length") == 3)
         # menü düğmelerinin dışında (altta) ekrana dokununca sonsuz mağara başlar
         s.touchscreen.tap(g["width"] / 2, g["height"] * 0.86)
         time.sleep(0.12)
@@ -67,8 +68,9 @@ with sync_playwright() as p:
         # basılı tut: büyük yankı
         s.mouse.move(g["width"] / 2, g["height"] / 2)
         s.mouse.down(); time.sleep(0.45)
-        kontrol("basılı tutunca büyük yankı çıktı", oyun(s, "o.dalgalar.some(d => d.buyuk)") and oyun(s, "o.enerji") < 0.5)
+        kontrol("basılı tutunca sonik dalga çıktı", oyun(s, "o.dalgalar.some(d => d.buyuk)") and oyun(s, "o.enerji") < 0.5)
         s.mouse.up()
+        kontrol("sonik dalga zamanla dolmuyor (yalnız ateş böceğiyle)", oyun(s, "o.enerji") < 0.15)
         # bırakınca düşer ve çarpar
         time.sleep(3)
         kontrol("dokunmayınca yarasa düştü, oyun bitti", oyun(s, "o.durum") == "bitti" and oyun(s, "o.carpmaNedeni") != "")
@@ -83,10 +85,18 @@ with sync_playwright() as p:
         time.sleep(7)
         kontrol("7 sn uçuş: hâlâ oyunda, skor arttı", oyun(s, "o.durum") == "oyun" and oyun(s, "o.skor") > 15, f"{oyun(s, 'o.durum')} skor {oyun(s, 'o.skor')}")
         kontrol("ateş böcekleri var", oyun(s, "o.bocekler.length") > 0)
+        # ateş böceği sonik dalgayı 1/10 doldurur; 10. böcekte "Sonik dalga hazır!"
+        e0 = oyun(s, "(o.enerji = 0.85, o.bocekler.push({ x: o.yarasaX + 4, y0: o.y, y: o.y, faz: 0, alindi: false, isik: 0 }), o.enerji)")
+        time.sleep(0.15)
+        kontrol("ateş böceği sonik dalgayı 1/10 doldurdu", abs(oyun(s, "o.enerji") - (e0 + 0.1)) < 1e-6, str(oyun(s, "o.enerji")))
+        oyun(s, "o.bocekler.push({ x: o.yarasaX + 4, y0: o.y, y: o.y, faz: 0, alindi: false, isik: 0 })")
+        time.sleep(0.15)
+        kontrol("10. böcekte sonik dalga hazır (yazı çıktı)", oyun(s, "o.enerji") == 1 and oyun(s, "o.yazilar.some(y => y.metin === 'Sonik dalga hazır!')"))
+        s.screenshot(path=f"{CIKTI}/{on}_3b_sonik_hazir.png")
         kontrol("öğretici çırpışlarla ilerledi", (s.evaluate("window.__durum.ogretici ? window.__durum.ogretici.adim : 3") or 0) >= 1)
         if cihaz == "Pixel 7":
             s.screenshot(path=f"{CIKTI}/{on}_7_ogretici.png")
-        s.evaluate("window.__durum.ogretici = null")   # karanlık denetimini kutu etkilemesin
+        s.evaluate("window.__durum.ogretici = null; window.__yanki.yazilar = []")   # karanlık denetimini kutu ve uçan yazılar etkilemesin
         # önü kör: yankı olmadan ekranın ön tarafında hiçbir şey (duvar, böcek, sivri, tehlike) görünmemeli
         parlak = s.evaluate("""() => new Promise(r => {
             const o = window.__yanki, eski = o.sonar;
@@ -133,7 +143,8 @@ with sync_playwright() as p:
             # el yapımı bölüm: menüden seç, otomatik pilotla sonuna kadar uç, "Bölüm bitti", en iyi süre saklanır
             s.evaluate("window.__yanki.menuyeDon()")
             time.sleep(0.2)
-            s.click("#bolum-listesi button[data-bolum=ilk_ucus]")
+            # bölüm modu menüde kapalı (Harun 05.12); bölüm Atölye'nin ?bolum= yoluyla/kod ile yine açılır
+            s.evaluate("window.__yanki.bolumBaslat(window.__bolumler().find(b => b.id === 'ilk_ucus'))")
             time.sleep(0.1)
             kontrol("bölüm seçilince başladı", oyun(s, "o.durum") == "oyun" and oyun(s, "o.bolum.id") == "ilk_ucus")
             kontrol("bölümde rastgele sivri yok, listedekiler var", oyun(s, "o.sivriler.length") == 3)
@@ -151,17 +162,15 @@ with sync_playwright() as p:
             s.evaluate("clearInterval(window.__pilot)")
             s.click("#son-menu")
             time.sleep(0.2)
-            kontrol("menüye dönüldü, bölümün en iyi süresi listede", oyun(s, "o.durum") == "menu"
-                    and "sn" in s.inner_text("#bolum-listesi button[data-bolum=ilk_ucus]"))
+            kontrol("menüye dönüldü (bölüm listesi gizli)", oyun(s, "o.durum") == "menu" and s.locator("#bolum-listesi button").count() == 0)
             s.screenshot(path=f"{CIKTI}/{on}_6_menu_bolumler.png")
             # ilerleme ekranı (★): rekor, bitirilen bölüm, toplamlar, bölüm satırları; sıfırlama iki dokunuşla
             kontrol("menüde ilerleme düğmesi görünüyor", s.is_visible("#ilerleme-dugmesi"))
             s.click("#ilerleme-dugmesi")
             kontrol("ilerleme ekranı açıldı", s.is_visible("#ilerleme-paneli") and not s.is_visible("#ayarlar-dugmesi"))
-            kontrol("ilerleme: 1 / 3 bölüm bitti, uçuşlar sayıldı", s.inner_text("[data-ad=bitirilen] b") == "1 / 3"
-                    and int(s.inner_text("[data-ad=ucus] b")) >= 3, s.inner_text("#ilerleme-ozet").replace("\n", " "))
-            kontrol("ilerleme: bölüm satırında en iyi süre ve deneme", "sn" in s.inner_text("[data-bolum=ilk_ucus].bolum-satiri")
-                    and "denenmedi" in s.inner_text("[data-bolum=dar_gecit].bolum-satiri"))
+            kontrol("ilerleme: uçuşlar sayıldı, bölüm kutucuğu ve listesi yok (yalnız sonsuz mağara)", s.locator("[data-ad=bitirilen]").count() == 0
+                    and s.locator(".bolum-satiri").count() == 0 and int(s.inner_text("[data-ad=ucus] b")) >= 3
+                    and s.inner_text("[data-ad=buyukYanki] span") == "Sonik dalga", s.inner_text("#ilerleme-ozet").replace("\n", " "))
             kontrol("ilerleme kutusu ekrana sığıyor", s.evaluate("(() => { const k = document.querySelector('#ilerleme-paneli .kutu').getBoundingClientRect(); return k.left >= 0 && k.right <= innerWidth; })()"))
             s.screenshot(path=f"{CIKTI}/{on}_7_ilerleme.png")
             s.click("#ilerleme-sifirla")
@@ -169,8 +178,8 @@ with sync_playwright() as p:
             s.click("#ilerleme-sifirla")
             kontrol("ikinci dokunuşta ilerleme sıfırlandı (saklanan da)", s.evaluate("window.__ilerleme().toplam.ucus") == 0 and oyun(s, "o.rekor") == 0
                     and s.evaluate("JSON.parse(localStorage.getItem('yanki.ilerleme')).toplam.ucus") == 0
-                    and "sn" not in s.inner_text("#bolum-listesi button[data-bolum=ilk_ucus]"))
-            s.click("#ilerleme-kapat")
+                    and s.evaluate("Object.keys(window.__ilerleme().bolumler).length") == 0)
+            s.click("#ilerleme-kapat"); time.sleep(0.15)
             kontrol("ilerleme ekranı kapandı", not s.is_visible("#ilerleme-paneli") and s.is_visible("#ayarlar-dugmesi"))
         if cihaz == "Pixel 7":
             # yankıyı yutan yosun: önüne tavanda yosun koy, büyük yankıyla aydınlat; yosunlu tavan soluk kalmalı
@@ -275,7 +284,7 @@ with sync_playwright() as p:
     s.evaluate("localStorage.clear(); localStorage.setItem('yanki.rekor', '77'); localStorage.setItem('yanki.bolum.dar_gecit', '33.5')")
     s.reload(); s.wait_for_function("!!window.__yanki"); time.sleep(0.4)
     kontrol("eski rekor ve bölüm süresi yeni ilerleme kaydına taşındı", s.evaluate("[window.__ilerleme().rekor, window.__ilerleme().bolumler.dar_gecit.enIyi, window.__yanki.rekor]") == [77, 33.5, 77]
-            and "33.5" in s.inner_text("#bolum-listesi button[data-bolum=dar_gecit]"))
+)
     s.goto("file://" + os.path.abspath(os.path.join(KOK, "..", "Yanki.html")) + "?test=1&bolum=dar_gecit")
     s.wait_for_function("!!window.__yanki")
     time.sleep(0.4)
@@ -283,7 +292,7 @@ with sync_playwright() as p:
     s.goto("file://" + os.path.abspath(os.path.join(KOK, "..", "Yanki.html")) + "?test=1")
     s.wait_for_function("!!window.__yanki")
     time.sleep(0.4)
-    kontrol("Yanki.html gömülü içerikle açıldı (3 bölüm)", s.evaluate("window.__bolumler().length") == 3 and s.locator("#bolum-listesi button").count() == 3 and not konsol, "; ".join(konsol[:2]))
+    kontrol("Yanki.html gömülü içerikle açıldı (3 bölüm dosyada, menüde gizli)", s.evaluate("window.__bolumler().length") == 3 and s.locator("#bolum-listesi button").count() == 0 and not konsol, "; ".join(konsol[:2]))
     ctx.close()
 
     # çevrimdışı: test kipi olmadan açılınca çevrimdışı çalışma kurulur; internet kesilince de açılır

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { AYAR, H, isinmaEgrisi, Oyun, rastgeleUretici } from "./dunya";
+import { AYAR, H, isinmaEgrisi, Oyun, rastgeleUretici, sonikKalanBocek } from "./dunya";
 
 /** Oyunu sabit adımlarla ilerletir. */
 function ilerlet(o: Oyun, sn: number, adim = 1 / 120) {
@@ -201,7 +201,7 @@ describe("Yankı oyun mantığı", () => {
     expect(o.durum).toBe("oyun");
   });
 
-  it("tehlikeler 3600'den sonra üretilir, sivrilerin dibine konmaz, yankıyla görünür olur", () => {
+  it("tehlikeler tehlikeBaslangic'tan sonra üretilir, sivrilerin dibine konmaz, yankıyla görünür olur", () => {
     const o = new Oyun(12);
     o.kam = 20000; o.W = 8000;
     (o as any).sivrileriUret();
@@ -236,6 +236,42 @@ describe("Yankı oyun mantığı", () => {
     const tepe = b.isik;
     for (let i = 0; i < 180; i++) { o.y = H / 2; o.vy = 0; o.dalgalar = []; o.adim(1 / 120); }
     expect(b.isik).toBeLessThan(tepe * 0.4);   // ve sönüyor
+  });
+
+  it("sonik dalga zamanla dolmaz; her ateş böceği 1/10 doldurur, 10. böcekte 'hazır' olur", () => {
+    const o = new Oyun(2);
+    o.dokun(); o.birak();
+    expect(o.enerji).toBe(1);                    // oyun başında dolu (ÖNERİ)
+    o.enerji = 0;
+    for (let i = 0; i < 600; i++) { o.y = H / 2; o.vy = 0; o.adim(1 / 120); }   // 5 sn bekle
+    expect(o.enerji).toBe(0);
+    expect(sonikKalanBocek(o.enerji)).toBe(10);
+    o.olaylariAl();
+    for (let i = 1; i <= 10; i++) {
+      o.bocekler.push({ x: o.yarasaX + 5, y0: o.y, y: o.y, faz: 0, alindi: false, isik: 0 });
+      o.y = H / 2; o.vy = 0; o.adim(1 / 120);
+      const olaylar = o.olaylariAl();
+      expect(o.enerji).toBeCloseTo(Math.min(1, i / 10), 6);
+      expect(sonikKalanBocek(o.enerji)).toBe(10 - i);
+      expect(olaylar.includes("sonik_hazir")).toBe(i === 10);
+    }
+    expect(o.yazilar.some(y => y.metin === "Sonik dalga hazır!")).toBe(true);
+    // doluyken böcek almak yeniden "hazır" demez
+    o.bocekler.push({ x: o.yarasaX + 5, y0: o.y, y: o.y, faz: 0, alindi: false, isik: 0 });
+    o.adim(1 / 120);
+    expect(o.olaylariAl()).not.toContain("sonik_hazir");
+  });
+
+  it("zorluklar erken gelir: sarkıt/dikit, tehlike ve yosun ilk 2500 birim içinde başlar", () => {
+    expect([AYAR.sivriBaslangic, AYAR.tehlikeBaslangic, AYAR.yosunBaslangic]).toEqual([1200, 1800, 2500]);
+    const o = new Oyun(5);
+    o.kam = 0; o.W = 3200;
+    (o as any).sivrileriUret();
+    (o as any).tehlikeleriGuncelle(0.01);
+    expect(Math.min(...o.sivriler.map(s => s.x))).toBeGreaterThanOrEqual(1200);
+    expect(Math.min(...o.sivriler.map(s => s.x))).toBeLessThan(2600);
+    expect(o.tehlikeler.length).toBeGreaterThan(0);
+    expect(Math.min(...o.tehlikeler.map(t => t.x))).toBeLessThan(3400);
   });
 
   it("böceğe değince puan verir", () => {

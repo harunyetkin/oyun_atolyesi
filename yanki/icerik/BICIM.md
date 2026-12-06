@@ -17,7 +17,7 @@ ikincisini kendi yapar.
 | `surum` | sayı | Biçim sürümü. Şimdi **1**. |
 | `_aciklama` | yazı | Not; oyun okumaz. `_` ile başlayan her alan nottur. |
 | `ayarlar` | nesne | His ayarları (aşağıda). |
-| `bolumler` | liste | El yapımı bölümler (aşağıda). Menüde bu sırayla görünür. |
+| `bolumler` | liste | El yapımı bölümler (aşağıda). Menüde bu sırayla görünür (bölüm modu açıkken; 2026-12-07 itibarıyla kapalı). |
 
 ## `ayarlar`
 
@@ -39,9 +39,10 @@ Aralıklar `[en az, en çok]` iki sayıdır.
 | `daralma` | 7 | Her 1000 birimde daralma. |
 | `guvenliBaslangic` | 900 | Sonsuz mağaranın ilk düz ve geniş bölümü. |
 | `kucukSonar` | `{hiz, menzil, guc}` | Dokununca çıkan yankı: dalga hızı, ulaştığı mesafe, parlaklığı (0–1). |
-| `buyukSonar` | `{hiz, menzil, guc}` | Basılı tutunca çıkan büyük yankı. |
-| `buyukSonarEsigi` | 0.3 | Büyük yankı için basılı tutma süresi (sn). |
-| `enerjiDolumu` | 0.2 | Büyük yankı enerjisinin saniyede dolan payı (1 = dolu; 0,2 → 5 sn). |
+| `buyukSonar` | `{hiz, menzil, guc}` | Basılı tutunca çıkan **sonik dalga** (büyük yankı). |
+| `buyukSonarEsigi` | 0.3 | Sonik dalga için basılı tutma süresi (sn). |
+| `enerjiDolumu` | 0 | Sonik dalga enerjisinin saniyede kendiliğinden dolan payı (1 = dolu). Harun'un kararıyla 0: yalnız ateş böceğiyle dolar. |
+| `bocekBasinaEnerji` | 0.1 | Her ateş böceğinin doldurduğu sonik dalga payı (0,1 → 10 böcek = 1 dalga). Oyun dolu başlar. |
 | `dalgaKalinligi` | 34 | Yankı halkasının duvara değme kalınlığı. |
 | `sonmeSuresi` | 1.3 | Yankı değen duvarın sönme hızı (sn). Büyük = daha uzun görünür. |
 | `belirmeSuresi` | 0.09 | Duvarın parlamaya geçiş süresi (sn). |
@@ -51,12 +52,12 @@ Aralıklar `[en az, en çok]` iki sayıdır.
 | `bocekYaricap` | 34 | Ateş böceğini toplama yakınlığı. |
 | `yenidenBaslamaBeklemesi` | 0.7 | Çarpınca ya da bölüm bitince dokunuşun kabul edilmesine kadar bekleme (sn). |
 | `isinma` | 6000 | Sonsuz mağarada zorluğun yumuşak arttığı ilk yol. |
-| `sivriBaslangic` | 2500 | Sonsuz mağarada sarkıt/dikitlerin başladığı yer. |
+| `sivriBaslangic` | 1200 | Sonsuz mağarada sarkıt/dikitlerin başladığı yer. |
 | `sivriAraligi` | [650, 1300] | İki sivri arası (sonsuz mağara; ilerledikçe sıklaşır). |
 | `sivriBoyu` | [60, 150] | Sivri boyu (sonsuz mağara). |
 | `sivriTaban` | [46, 74] | Sivri taban genişliği (sonsuz mağara). |
 | `sivriGecit` | 230 | Sivrinin yanında her zaman kalan geçit (sonsuz mağara). |
-| `tehlikeBaslangic` | 3600 | Sonsuz mağarada ağ/damlanın başladığı yer. |
+| `tehlikeBaslangic` | 1800 | Sonsuz mağarada ağ/damlanın başladığı yer. |
 | `tehlikeAraligi` | [950, 1800] | İki tehlike arası (sonsuz mağara). |
 | `agYaricap` | 30 | Örümcek ağının büyüklüğü. |
 | `agSuresi` | 2.2 | Ağa takılınca etkinin süresi (sn). |
@@ -66,7 +67,7 @@ Aralıklar `[en az, en çok]` iki sayıdır.
 | `damlaDusmeMesafesi` | 330 | Yarasa bu kadar yaklaşınca damla tavandan kopar. |
 | `damlaSuresi` | 4 | Islanınca ağırlaşmanın süresi (sn). |
 | `damlaYercekimiCarpani` | 1.3 | Islakken yerçekimi bu oranla çarpılır. |
-| `yosunBaslangic` | 5000 | Sonsuz mağarada yankıyı yutan yosunun başladığı yer. |
+| `yosunBaslangic` | 2500 | Sonsuz mağarada yankıyı yutan yosunun başladığı yer. |
 | `yosunAraligi` | [2600, 5200] | İki yosun bölgesi arası (sonsuz mağara). |
 | `yosunUzunlugu` | [320, 720] | Bir yosun bölgesinin uzunluğu (sonsuz mağara). |
 | `yosunYutma` | 0.85 | Yosunun yankıyı yutma oranı: 0,85 → duvar normalin %15'i kadar parlar; 1 → hiç görünmez. |
@@ -104,6 +105,10 @@ Rekor (en yüksek puan) yalnız sonsuz mağaranındır; bölümlerde **en kısa 
 (`gecitDenetimi`, `kaynak/src/oyun/icerik.ts`; testler örnek bölümlerde dar yer olmadığını denetler). Atölye bu yerleri kırmızı gösterecek.
 
 ## Değişiklikler
+- 2026-12-07 — Sürüm aynı (Harun'un 05.12 kararları): büyük yankının adı **sonik dalga** (alan adları aynı: `buyukSonar*`);
+  yeni ayar `bocekBasinaEnerji` (ateş böceği başına sonik dalga enerjisi), `enerjiDolumu` 0; zorluklar erken: `sivriBaslangic` 1200,
+  `tehlikeBaslangic` 1800, `yosunBaslangic` 2500. Oyunda şimdilik yalnız sonsuz mağara (bölümler dosyada saklanır, menüde görünmez;
+  `?bolum=` yine açar). Atölye'ye eklenecek: `bocekBasinaEnerji` (Yankı ayarları şeması).
 - 2026-12-03 — Sürüm aynı (eklemeler): ayarlarda `yosunBaslangic`, `yosunAraligi`, `yosunUzunlugu`, `yosunYutma`; bölümde `yosunlar[]`.
   Eski dosyalar aynen açılır (eksik alan varsayılana döner). Atölye'nin Yankı düzenleyicisine eklenecek.
 - 2026-11-27 — Sürüm 1: ilk biçim (ayarlar + bölümler). Örnek bölümler: İlk uçuş, Dar geçit, Uzun mağara (ÖRNEK; Harun'un değiştirmesi için).

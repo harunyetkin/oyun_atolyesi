@@ -1,6 +1,6 @@
 // Yankı'nın çizimi (canvas 2D). Oyun mantığını yalnızca okur, değiştirmez.
 import { OGRETICI_ALT, OGRETICI_METNI, type Ogretici } from "./ogretici";
-import { AYAR, H, type Oyun } from "./oyun/dunya";
+import { AYAR, H, sonikKalanBocek, type Oyun } from "./oyun/dunya";
 
 const RENK = {
   arka1: "#07060c", arka2: "#120d1d",
@@ -325,14 +325,14 @@ export function ciz(c: CanvasRenderingContext2D, o: Oyun, olcek: number, ox: num
       c.fillStyle = RENK.soluk;
       sigdir(c, o.bolum.ad, W / 2, 168, 22, 500, W - 40);
     }
-    // büyük sonar enerjisi: altta ince çubuk
+    // sonik dalga (büyük yankı) enerjisi: altta ince çubuk; ateş böcekleriyle dolar
     const bw = Math.min(260, W * 0.5), bx = (W - bw) / 2, by = H - 60;
     c.fillStyle = "rgba(255,255,255,0.12)";
     c.fillRect(bx, by, bw, 10);
     c.fillStyle = o.enerji >= 1 ? "rgba(150,220,255,0.95)" : "rgba(150,220,255,0.45)";
     c.fillRect(bx, by, bw * o.enerji, 10);
     c.fillStyle = RENK.soluk;
-    sigdir(c, o.enerji >= 1 ? "Büyük yankı hazır: basılı tut" : "Büyük yankı doluyor", W / 2, by + 34, 22, 500, W - 40);
+    sigdir(c, o.enerji >= 1 ? "Sonik dalga hazır: basılı tut" : `Sonik dalga: ${sonikKalanBocek(o.enerji)} ateş böceği daha`, W / 2, by + 34, 22, 500, W - 40);
     const etki = [o.etkiler.ag > 0 ? `Ağ: kanat zayıf ${o.etkiler.ag.toFixed(1)} sn` : "", o.etkiler.islak > 0 ? `Islak: ağır ${o.etkiler.islak.toFixed(1)} sn` : ""].filter(Boolean).join("  ·  ");
     if (etki) { c.fillStyle = "#c9e4ff"; sigdir(c, etki, W / 2, by - 26, 22, 600, W - 40); }
     // ilk oyunda öğretici ipucu (yarı saydam kutu; oyunu kapatmaz)
@@ -356,7 +356,7 @@ export function ciz(c: CanvasRenderingContext2D, o: Oyun, olcek: number, ox: num
     c.fillStyle = RENK.yazi;
     sigdir(c, "Yankı", W / 2, H * 0.24, 120, 700, W - 40);
     c.fillStyle = RENK.soluk;
-    const satirlar = ["Dokun: kanat çırp, yankı gönder", "Basılı tut: büyük yankı", "Ateş böceklerini topla"];
+    const satirlar = ["Dokun: kanat çırp, yankı gönder", "Basılı tut: sonik dalga", "Ateş böcekleri sonik dalgayı doldurur"];
     satirlar.forEach((s, i) => sigdir(c, s, W / 2, H * 0.73 + i * 40, 28, 500, W - 40));
     c.fillStyle = `rgba(236,232,247,${0.55 + 0.45 * Math.sin(o.t * 3)})`;
     sigdir(c, "Ya da ekrana dokun: sonsuz mağara", W / 2, H * 0.9, 30, 600, W - 40);

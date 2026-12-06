@@ -10,6 +10,9 @@ import { ogreticiBaslat, ogreticiIlerle, OGRETICI_BITTI, type Ogretici } from ".
 
 const parametre = new URLSearchParams(location.search);
 const testKipi = parametre.has("test");
+/** Bölüm modu (el yapımı bölümler). Harun'un kararı 05.12: şimdilik yalnız sonsuz mağara; bölümler menüde ve ilerleme ekranında görünmez.
+ *  Bölümler dosyada saklanır; `?bolum=<kimlik>` (Oyun Atölyesi'nin "bu bölümü oyna"sı) yine çalışır. Geri açmak için true yap. */
+const BOLUM_MODU = false;
 const tohum = parametre.has("tohum") ? Number(parametre.get("tohum")) : undefined;
 
 const tuval = document.getElementById("oyun") as HTMLCanvasElement;
@@ -132,7 +135,7 @@ for (const el of [menuPaneli, sonPaneli]) el.addEventListener("pointerdown", e =
 /** Bölüm düğmelerini (ad ve en iyi süre) yeniden yazar. */
 function menuyuKur() {
   bolumListesi.replaceChildren();
-  if (!bolumler.length) return;
+  if (!BOLUM_MODU || !bolumler.length) return;
   const baslik = document.createElement("div");
   baslik.className = "baslik";
   baslik.textContent = "Bölümler";
@@ -219,16 +222,16 @@ function ilerlemeyiGoster() {
   const t = ilerleme.toplam;
   (document.getElementById("ilerleme-ozet") as HTMLDivElement).replaceChildren(
     kutucuk("Sonsuz mağara rekoru", String(ilerleme.rekor), "rekor"),
-    kutucuk("Bitirilen bölüm", `${bitirilenSayisi(ilerleme, bolumler.map(b => b.id))} / ${bolumler.length}`, "bitirilen"),
+    ...(BOLUM_MODU ? [kutucuk("Bitirilen bölüm", `${bitirilenSayisi(ilerleme, bolumler.map(b => b.id))} / ${bolumler.length}`, "bitirilen")] : []),
     kutucuk("Uçuş", String(t.ucus), "ucus"),
     kutucuk("Toplam yol", mesafeYaz(t.mesafe), "mesafe"),
     kutucuk("Ateş böceği", String(t.bocek), "bocek"),
-    kutucuk("Büyük yankı", String(t.buyukYanki), "buyukYanki"),
+    kutucuk("Sonik dalga", String(t.buyukYanki), "buyukYanki"),
     kutucuk("Uçuş süresi", sureYaz(t.sure), "sure"),
     kutucuk("Çarpma", String(t.carpma), "carpma"));
   const liste = document.getElementById("ilerleme-bolumler") as HTMLDivElement;
   liste.replaceChildren();
-  for (const b of bolumler) {
+  for (const b of BOLUM_MODU ? bolumler : []) {
     const k = ilerleme.bolumler[b.id];
     const satir = document.createElement("div");
     satir.className = "bolum-satiri";
@@ -304,6 +307,7 @@ function olaylariIsle(dt: number) {
     }
     if (olay === "buyuk_sonar") ucusSayac.buyukYanki++;
     if (olay === "bocek") { ucusSayac.bocek++; titret(12); }
+    if (olay === "sonik_hazir") titret([15, 40, 15]);
     if (olay === "ag" || olay === "damla") titret(30);
   }
 }

@@ -26,7 +26,8 @@
    "guc": 1
   },
   "buyukSonarEsigi": 0.3,
-  "enerjiDolumu": 0.2,
+  "enerjiDolumu": 0,
+  "bocekBasinaEnerji": 0.1,
   "dalgaKalinligi": 34,
   "sonmeSuresi": 1.3,
   "belirmeSuresi": 0.09,
@@ -39,7 +40,7 @@
   "bocekYaricap": 34,
   "yenidenBaslamaBeklemesi": 0.7,
   "isinma": 6000,
-  "sivriBaslangic": 2500,
+  "sivriBaslangic": 1200,
   "sivriAraligi": [
    650,
    1300
@@ -53,7 +54,7 @@
    74
   ],
   "sivriGecit": 230,
-  "tehlikeBaslangic": 3600,
+  "tehlikeBaslangic": 1800,
   "tehlikeAraligi": [
    950,
    1800
@@ -66,7 +67,7 @@
   "damlaDusmeMesafesi": 330,
   "damlaSuresi": 4,
   "damlaYercekimiCarpani": 1.3,
-  "yosunBaslangic": 5000,
+  "yosunBaslangic": 2500,
   "yosunAraligi": [
    2600,
    5200

@@ -70,3 +70,4 @@ body.sol-el #ilerleme-dugmesi { left: auto; right: calc(env(safe-area-inset-righ
 .pencere .bolum-satiri { display: flex; justify-content: space-between; gap: 10px; font-size: 15px; padding: 6px 2px;
   border-bottom: 1px solid rgba(200,185,255,.12); }
 .pencere .bolum-satiri .soluk { color: #b7aed0; font-size: 13.5px; white-space: nowrap; }
+.pencere .kutucuklar > .kutucuk:first-child:nth-last-child(2n+1) { grid-column: span 2; }   /* tek sayıda kutucukta ilki (rekor) tam satır */
