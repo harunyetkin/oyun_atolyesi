@@ -3,10 +3,14 @@
 Her madde yaklaşık bir gecelik çalışmadır. Sıra önemlidir; üstten başla.
 
 ## Sırada
+- [ ] **Harun'un kararı (07.12): sonik dalga oyun başında boş başlasın** (şimdi dolu). İlk 10 ateş böceğine kadar sonik dalga yok;
+      öğreticinin 2. adımı ("Basılı tut: sonik dalga") buna göre değişmeli: dalga dolunca gösterilsin ya da "ateş böceği topla" adımından
+      sonraya alınsın. Yarasa sürüsüyle aynı gece yapılacak.
 - [ ] **Harun'un isteği (05.12) — 5. Yeni engel: yarasa sürüsü** (oyunda henüz yoktu; Harun istedi). Karşıdan gelen, kanat çırpan küçük
       yarasalardan bir bulut. Önü kör kuralı geçerli: yalnız yankı değince görünür, ama kanat sesiyle yaklaştığı duyulur.
-      ÖNERİ (Harun onaylayınca kesinleşir): ölümcül değil; içinden geçerken yarasayı savurur ve biraz yavaşlatır; **sonik dalga sürüyü
-      dağıtır** (sonik dalgaya bir amaç verir). Sonsuz mağarada erken başlar (ÖNERİ ~2000 birim). Ayarları yanki.json'da (başlangıç,
+      **Harun'un kararı (07.12): çarpınca oyun bitmez, ama kontrolü gerçekten zorlaştırır.** Plan: sürünün içindeyken ve çıktıktan
+      sonra birkaç saniye yarasa rastgele yukarı/aşağı itilir, kanat çırpışı zayıflar ve gecikir, yarasa sallanır; ekran ve ses bunu
+      belli eder. ÖNERİ: sonik dalga sürüyü dağıtır (sonik dalgaya bir amaç verir). Sonsuz mağarada erken başlar (ÖNERİ ~2000 birim). Ayarları yanki.json'da (başlangıç,
       aralık, büyüklük, hız, etki) ve BICIM.md'de; Atölye'ye karşılığı (ayar kartı) YAPILACAKLAR'a eklenir. Ses ve titreşim; testler.
 - [ ] Harun'un telefonda deneme geri bildirimine göre his ayarı (kanat gücü, yerçekimi, mağara genişliği, yankının görünme süresi,
       sarkıt/dikit sıklığı). Geri bildirim gelene kadar bu madde bekler; sıradakine geç.

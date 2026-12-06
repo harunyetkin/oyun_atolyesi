@@ -10,6 +10,8 @@ neyi değiştirmek istersin. GitHub sitesinde bu dosyayı açıp sağ üstteki k
 - 
 
 ## İşlendi
+- 2026-12-07 — "Sürü çarpınca oyun bitmesin ama kontrol etmek gerçekten zorlaşsın. Sonik dalga boş başlasın" → YAPILACAKLAR: yarasa sürüsü
+  maddesine karar işlendi; "sonik dalga boş başlasın" maddesi eklendi (öğretici sırası da değişecek). Sonraki Yankı gecesi.
 - 2026-12-05 — "Sonsuz mağara dışında mod kalmasın şimdilik; büyük yankı çok hızlı doluyor, adı sonik dalga olsun; mesafeyle değil ateş
   böceği toplayınca dolsun ama çok hızlı değil; yarasa sürüsü vs. daha erken gelsin" → YAPILACAKLAR "Sırada"nın başına 4 madde.
   Ek (aynı gün): "Yarasa sürüsü istiyorum, var olduğunu varsayıyordum. 4 ateş böceğinde bir sonar az, 10 ateş böceğinde bir olsun"
