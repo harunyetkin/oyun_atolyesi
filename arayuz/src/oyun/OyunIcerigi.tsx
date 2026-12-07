@@ -23,6 +23,8 @@ import { YankiSayfasi } from "./Yanki";
 import { GenelSayfa } from "./GenelForm";
 import { OlaylarSayfasi } from "./Olaylar";
 import { OLAY_DOSYASI } from "./olaylar";
+import { SenaryoSayfasi } from "./Senaryo";
+import { senaryoMu } from "./senaryo";
 import { yankiAc } from "./ac";
 import { KisilerListesi as HaritaKisileri } from "./Kisiler";
 import { GorevlerListesi, SandiklarListesi } from "./SandiklarGorevler";
@@ -353,6 +355,7 @@ export function OyunIcerigiEkrani() {
             : tur === "yanki" ? <YankiSayfasi dosya={acik} />
             : tur === "diyalog" ? <HamGorunum dosya={acik} />
             : acik === OLAY_DOSYASI ? <OlaylarSayfasi key={acik} dosya={acik} />
+            : senaryoMu(acik) ? <SenaryoSayfasi key={acik} dosya={acik} />
             : <GenelSayfa key={acik} dosya={acik} />}
         </div>
       </div>

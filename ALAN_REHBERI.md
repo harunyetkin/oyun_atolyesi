@@ -488,7 +488,8 @@ Dokununca küçük, basılı tutunca sonik dalga (büyük yankı) çıkar; yank�
 | **Sonik dalga: menzil** | Büyük dalganın ulaştığı en uzak mesafe. | sayı (birim) | `ayarlar.buyukSonar.menzil` |
 | **Sonik dalga: parlaklık** | Büyük dalganın parlaklığı (0–1). | sayı 0–1 | `ayarlar.buyukSonar.guc` |
 | **Basılı tutma süresi** | Bu kadar basılı tutunca sonik dalga çıkar. | sayı (sn) | `ayarlar.buyukSonarEsigi` |
-| **Sonik dalga dolum hızı** | Enerjinin saniyede kendiliğinden dolan payı (1 = dolu). 0,2 → 5 saniyede bir sonik dalga. Harun'un kararıyla (05.12) yakında 0 olacak: dalga yalnız ateş böceği toplayınca dolacak. | sayı (/sn) | `ayarlar.enerjiDolumu` |
+| **Ateş böceği başına dolum** | Her ateş böceğinin doldurduğu sonik dalga payı (1 = tam dalga). 0,1 → 10 ateş böceği = 1 sonik dalga (Harun'un kararı 05.12). | sayı 0–1 | `ayarlar.bocekBasinaEnerji` |
+| **Kendiliğinden dolum** | Sonik dalganın zamanla kendiliğinden dolan payı (1 = dolu). Harun'un kararıyla 0: dalga yalnız ateş böceğiyle dolar. 0,2 → 5 saniyede bir. | sayı (/sn) | `ayarlar.enerjiDolumu` |
 | **Görünme süresi** | Yankı değen duvarın ne kadar sürede söndüğü. Büyük = daha uzun görünür, oyun kolaylaşır. | sayı (sn) | `ayarlar.sonmeSuresi` |
 | **Belirme süresi** | Duvarın parlamaya geçişi (küçük = anında, büyük = yumuşak). | sayı (sn) | `ayarlar.belirmeSuresi` |
 | **Dalga kalınlığı** | Yankı halkasının duvara değme kalınlığı. | sayı (birim) | `ayarlar.dalgaKalinligi` |
@@ -744,6 +745,25 @@ Biçim: oyunun `icerik/BICIM.md` "strateji/olaylar.json". Olayların içeriği (
 | **Sonuç: hedef** | Türüne göre nitelik, özellik, afet ya da karşılaşma (kurallar.json → karsilasmalar). |
 | **Sonuç: değer** | Miktar (eksi olabilir); "afeti kısalt"ta ay. Hedefi olan bazı türlerde değer yoktur. |
 | **Sonuç: olasılık** | Bu sonucun gerçekleşme olasılığı (0–1); boş = her zaman. |
+
+## 13. Strateji → Harita senaryosu (`strateji/haritalar/<kimlik>/senaryo.json`)
+
+Haritanın şekli (il sınırları, arazi) üreticinin `harita.json`'undadır; Atölye onu yalnız çizer. Biçim: oyunun BICIM.md'si.
+
+| Alan | Ne işe yarar |
+|---|---|
+| **Ad / Açıklama** | Harita seçme ekranında görünen ad ve tanıtım. |
+| **Kip** (Ülke / Kültür / Din) | Haritanın neye göre boyanacağı ve Boya'nın neyi değiştireceği. |
+| **Boya** | Seçiliyken haritada tıkladığın il bu ülkeye/kültüre/dine geçer. Kapalıyken tıklamak yalnız ili seçer. |
+| **İl: Ülke** | İlin başlangıçtaki sahibi (boş = sahipsiz). |
+| **İl: Kültür / Din** | İl halkının kültürü ve dini (`kulturler.json` listelerinden). |
+| **İl: Başkent** | Ülkesinin başkenti. Her ülkenin bir başkenti olmalı; açınca aynı ülkenin eski başkenti kapanır. |
+| **İl: Nüfus çarpanı** | İlin nüfusu bu kat (boş = 1, arazisine göre normal). |
+| **İl: Kaynaklar** | İlin sabit kaynakları (`kurallar.json` kaynaklar listesinden). Boşsa oyun rastgele seçer. |
+| **İl: Ana ürün** | İlin temel geçim kaynağı (kaynaklarından biri); boşsa en çok gelir getiren. |
+| **Ülke: Renk / Ad** | Haritadaki rengi ve oyundaki adı. |
+| **Ülke: Kimlik** | Değişmeyen ad (küçük harf, rakam, `_`). Değişince illeri ve tarihî olaylar da güncellenir. |
+| **Ülke: Kültür / Din** | Hanedanın kültürü ve devlet dini. |
 
 ## 11. Kroki (haritanın kuşbakışı çizimi)
 

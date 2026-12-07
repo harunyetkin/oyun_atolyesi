@@ -1170,3 +1170,23 @@ ORNEK_ICERIK["strateji/olaylar.json"] = {
       ] },
   ],
 };
+// Hazır strateji haritası (Senaryo haritası düzenleyicisi) için küçük örnek: 12×8 ızgara, 4 il, 2 ülke. ÖRNEK.
+ORNEK_ICERIK["strateji/haritalar/deneme/harita.json"] = {
+  surum: 2, genislik: 12, yukseklik: 8, izgara: [[0, 1], [1, 0]],
+  iller: Array.from({ length: 96 }, (_, i) => { const x = i % 12, y = Math.floor(i / 12); return x === 0 || x === 11 ? -1 : (y < 4 ? 0 : 2) + (x < 6 ? 0 : 1); }),
+};
+ORNEK_ICERIK["strateji/haritalar/deneme/senaryo.json"] = {
+  surum: 2, id: "deneme", ad: "Deneme haritası", aciklama: "ÖRNEK: dört illik küçük harita.", harita: "strateji/haritalar/deneme/harita.json",
+  baslangic: { yil: 1000, ay: 1, gun: 1 }, tarihi_olaylar: [{ id: "savas_1", tur: "savas", yil: 1000, ay: 3, saldiran: "kuzey", savunan: "guney", metin: "Savaş" }],
+  ulkeler: [{ id: "kuzey", ad: "Kuzey Beyliği", renk: "#6e8caa", din: "isik", kultur: "elyan" }, { id: "guney", ad: "Güney Krallığı", renk: "#8c2c34", din: "atalar", kultur: "kadesi" }],
+  bolgeler: [
+    { ad: "Ayvalı", ulke: "kuzey", kultur: "elyan", din: "isik", kaynaklar: ["tahil"], baskent: true, nufus_carpani: 1.5 },
+    { ad: "Taşlık", ulke: "kuzey", kultur: "elyan", din: "isik", kaynaklar: ["demir", "tas"] },
+    { ad: "Kumsal", ulke: "guney", kultur: "kadesi", din: "atalar", kaynaklar: ["balik"], baskent: true },
+    { ad: "Bağlar", ulke: "guney", kultur: "kadesi", din: "atalar", kaynaklar: ["uzum"] },
+  ],
+};
+ORNEK_ICERIK["strateji/kulturler.json"] = { surum: 2,
+  dinler: [{ id: "isik", ad: "Işık Kilisesi", renk: "#d8c46a" }, { id: "atalar", ad: "Atalar Yolu", renk: "#8a6a4a" }],
+  kulturler: [{ id: "elyan", ad: "Elyan", renk: "#4a8ab0" }, { id: "kadesi", ad: "Kadesi", renk: "#b05a4a" }, { id: "kirvan", ad: "Kirvan", renk: "#5aa060" }] };
+ORNEK_ICERIK["strateji/kurallar.json"].kaynaklar = ["demir", "tas", "tahil", "balik", "uzum", "at"].map(id => ({ id, ad: id[0].toUpperCase() + id.slice(1) }));

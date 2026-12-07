@@ -14,7 +14,7 @@ import {
 const SONUC_SECENEKLERI: [string, string][] = Object.entries(SONUC_TURLERI).map(([k, v]) => [k, v.ad]);
 
 /** Liste alanı için çoklu seçim: seçilenler küçük etiket, yanında "ekle" açılır listesi. Katalog boşsa yazarak eklenir. */
-function CokluSecim({ secili, secenekler, degisti, testId, bosYazi = "ekle" }: {
+export function CokluSecim({ secili, secenekler, degisti, testId, bosYazi = "ekle" }: {
   secili: string[] | undefined; secenekler: [string, string][]; degisti: (l: string[] | undefined) => void; testId: string; bosYazi?: string;
 }) {
   const l = Array.isArray(secili) ? secili : [];

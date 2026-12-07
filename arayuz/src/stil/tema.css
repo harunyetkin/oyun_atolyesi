@@ -298,3 +298,24 @@ svg.yanki-tuval.koyma { cursor: crosshair; }
 .uyari-kutusu .tiklanir { cursor: pointer; }
 .uyari-kutusu .tiklanir:hover { text-decoration: underline; }
 @media (max-width: 900px) { .olay-duzen { grid-template-columns: 1fr; } .olay-listesi { position: static; max-height: 240px; } }
+/* ---- Strateji → hazır harita senaryosu (Senaryo.tsx) ---- */
+.senaryo-ust { padding: 0 0 8px; max-width: 900px; }
+.senaryo-arac { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 8px 0; }
+.senaryo-arac .soluk { display: inline-flex; align-items: center; gap: 4px; }
+.secenek-grubu { display: inline-flex; gap: 4px; }
+.senaryo-duzen { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 380px); gap: 12px; align-items: start; }
+.senaryo-harita canvas { width: 100%; height: auto; image-rendering: pixelated; border-radius: 6px; border: 1px solid var(--cizgi); cursor: pointer; display: block; }
+.senaryo-harita canvas.boyuyor { cursor: crosshair; outline: 2px solid var(--sari); }
+.senaryo-lejant { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.senaryo-lejant .etiket { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+.senaryo-lejant .etiket.secili { border-color: var(--sari); color: var(--sari); }
+.senaryo-lejant i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+.senaryo-il { min-width: 0; }
+.senaryo-ulkeler { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+.senaryo-ulke { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 6px 8px; border: 1px solid var(--cizgi); border-radius: var(--r); background: var(--z1); }
+.senaryo-ulke .alan-satir { flex: none; }
+.senaryo-diger { margin: 6px 0 10px; }
+@media (max-width: 1000px) { .senaryo-duzen { grid-template-columns: 1fr; } }
+.senaryo-il .kart-icerik { grid-template-columns: 96px minmax(0, 1fr); }
+.senaryo-il .kart-icerik > *, .senaryo-il select.giris, .senaryo-il .giris { min-width: 0; max-width: 100%; }
+.senaryo-il .liste-karti-baslik > div { flex: none; }

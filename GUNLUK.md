@@ -2,6 +2,36 @@
 
 En yeni girdi en üsttedir.
 
+## 2026-12-08 (gece) — Hazır haritalarda illeri boyama
+**Önce onarılan:** Dün gece Yankı'ya yeni bir ayar geldi ("ateş böceği başına sonik dalga dolumu"); Atölye'nin "oyunun her ayarı araçta var mı"
+testi bu yüzden kırılmıştı. İlk iş onu ekledim: Yankı → Ayarlar → "Yankı (sonar)" kartında **Ateş böceği başına dolum** (0,1 = 10 böcek bir dalga).
+
+**Bu gece yapılanlar**
+- Stratejinin hazır haritaları (sol listede Strateji → **Harita: yesil_vadiler** gibi) artık kendi ekranında açılıyor:
+  - Üstte haritanın **gerçek il haritası** çiziliyor (oyunun üreticisinin çizdiği sınırlarla); başkentler küçük noktalar.
+  - **Ülke / Kültür / Din** düğmeleriyle harita o bilgiye göre boyanıyor; altında renkli etiketler ve her birinin il sayısı.
+  - Bir ile **tıklayınca** sağda il kartı açılıyor: ad, ülke, kültür, din, başkent, nüfus çarpanı, kaynaklar, ana ürün.
+  - **Boya:** listeden bir ülke (ya da kültür, din) seçince tıkladığın her il ona geçiyor. Sınırları böyle "boyayarak" çizebilirsin.
+  - **Ülkeler** listesi: renk, ad, kimlik, kültür, din, il sayısı. **Ülke ekle** yeni ülkeyi hemen boya yapıyor: haritada illerine tıkla.
+  - Sarı **Dikkat** kutusu: başkenti olmayan ya da iki başkentli ülke, hiç ili olmayan ülke, listede olmayan ülke/kültür/din/kaynak.
+  - Ticaret yolları, tarihî olaylar gibi diğer alanlar en altta "Bütün alanlar" düğmesiyle açılan formda.
+- Oyunun gerçek "Yeşil Vadiler" haritasıyla denedim: 203 il, 19 ülke doğru çiziliyor, hiç uyarı yok.
+- Testler: 69 birim testi + Chrome'da 200 otomatik kontrol (11'i yeni: haritanın çizilmesi, tıklayıp seçme, ülke ve kültür boyama, başkent
+  uyarısı, kaynak/ana ürün/nüfus, ülke ekleme, kimlik değişince illerin güncellenmesi, kaydetme) + dosya işleri testi; hepsi geçiyor.
+
+**Ekran görüntüleri:** `gunluk/2026-12-08/senaryo_harita.png` (ülkeler; seçili il açık renkli), `gunluk/2026-12-08/senaryo_kultur.png` (kültürler)
+
+**Nasıl denenir**
+1. GitHub Desktop: **Fetch origin → Pull origin** (`oyun_atolyesi`), sonra `exe_yap.bat`, sonra `OyunAtolyesi.exe`.
+2. **Oyun içeriği** → Strateji → **Harita: yesil_vadiler**. Bir ile tıkla, sağda bilgilerini gör.
+3. **Boya**'dan bir ülke seç, komşu bir ile tıkla: il o ülkenin rengine geçmeli. **Kaydet**; oyunda yeni oyun başlatınca il o ülkenin olur.
+
+**Senin kararın gereken konular**
+- Stratejide sıradaki özel ekran: (a) yenilik ağacı (çağ sütunlu), (b) halk programlarının günlük saat şeridi, (c) kale parçaları için üstten kroki.
+- Hazır haritada il **ekleme/silme** ya da sınır değiştirme üreticiyle yapılıyor (Atölye'de değil). Bunu Atölye'de de istersen söyle; büyük bir iş.
+
+**Sıradaki adım:** Yankı'nın yarasa sürüsü ayarları gelince Atölye karşılığı; sonra senin seçeceğin strateji ekranı (cevap gelmezse yenilik ağacı).
+
 - Yankı gecesi (07.12): yalnız sonsuz mağara, sonik dalga ateş böceğiyle doluyor, zorluklar erken (ayrıntı yanki/GUNLUK.md). Not: Yankı'ya yeni ayar `bocekBasinaEnerji` geldi; Atölye gecesinde şemaya eklenecek.
 
 ## 2026-12-06 (gece) — Strateji olayları Atölye'de; haftalık inceleme

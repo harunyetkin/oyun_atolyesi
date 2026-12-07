@@ -497,6 +497,17 @@ Oyunun kendi açıklama notları soluk eğik yazıyla görünür. Üstte **arama
 Harita ızgaraları ve ölçülmüş ekipman gibi araçlarla üretilen büyük veri dosyaları listede gizlidir (altta sayısı yazar).
 **Diyaloglar** şimdilik yalnızca okunur gösterilir
 
+**Strateji → Harita: <ad>** (hazır haritanın `senaryo.json`'u) kendi ekranında açılır:
+- Üstte haritanın adı ve açıklaması; altında **Ülke / Kültür / Din** düğmeleri (harita o kipe göre boyanır) ve **Boya** listesi.
+- **Harita:** illerin sınırları ve renkleri; başkentler küçük noktadır. Bir ile tıklamak onu seçer. **Boya**da bir ülke (kültür, din) seçiliyse
+  tıkladığın her il o ülkeye (kültüre, dine) geçer. Haritanın altındaki renkli etiketler o kipteki ülkeler/kültürler/dinler ve il sayılarıdır;
+  birine tıklamak onu boya yapar.
+- Sağda **il kartı**: ad, ülke, kültür, din, başkent (açınca ülkenin eski başkenti kapanır), nüfus çarpanı, kaynaklar, ana ürün.
+- **Ülkeler:** renk, ad, kimlik (değişince illeri ve tarihî olaylar da güncellenir), kültür, din, il sayısı; illeri olan ülke silinemez.
+  **Ülke ekle** yeni ülkeyi boya olarak seçer: haritada illerine tıkla.
+- **Bütün alanlar … genel form**: ticaret yolları, tarihî olaylar, zorluk gibi diğer alanlar.
+- Haritanın şekli üreticiden gelen `harita.json`'dadır; Atölye onu yalnız okur.
+
 **Strateji → Olaylar** (`strateji/olaylar.json`) kendi düzenleyicisinde açılır:
 - Üstte **Cevap süresi** (oyuncu bu kadar ayda seçmezse ilk seçenek uygulanır) ve sorun varsa sarı **Dikkat** kutusu (bir uyarıya tıklamak o olayı seçer).
 - Solda olay listesi (başlık, aylık olasılık ya da "yolda", roller, seçenek sayısı; sorunlu olay sarı çizgili) ve **Olay ekle**.
@@ -564,6 +575,7 @@ Her satır bir çalışma oturumudur; ayrıntılar GUNLUK.md'de.
 | 2026-12-02 gece | **v0.12** — Genel form | Strateji, yerleşim, beceriler, eşya kataloğu gibi özel ekranı olmayan bütün dosyalar form olarak düzenlenir (alan türüne göre giriş, sıralanabilir listeler, oyunun notları, arama, ham JSON); üretilmiş büyük veri dosyaları gizli. |
 | 2026-12-04 gece | **v0.13** — Yosun | Yankı'ya eklenen **yankıyı yutan yosun** Atölye'de: bölüm düzenleyicisinde yosun aracı (koy, sürükle, uçtan uzat, tavan/taban/ikisi) ve Ayarlar'da **Yankıyı yutan yosun** kartı (yutma oranı, sonsuz mağarada başlangıç/aralık/uzunluk). Yankı'nın yeni ayarları yüzünden kırılan test onarıldı. |
 | 2026-12-06 gece | **v0.14** — Olay düzenleyicisi | **Strateji → Olaylar** kendi ekranında: olay listesi, koşullar (oyunun özellik/afet/meslek listelerinden seçim), seçenekler ve sonuçlar (tür, hedef, değer, olasılık), uyarılar (aynı kimlik, seçeneksiz olay, bilinmeyen yer tutucu ya da hedef, yol olayının olasılığı). Yankı ayarlarında "büyük yankı" artık "sonik dalga"; bölümler sekmesinde "oyunda şimdilik kapalı" notu. |
+| 2026-12-08 gece | **v0.15** — Harita senaryosu | Hazır strateji haritalarında **illere tıklayarak** ülke, kültür ve din değiştirme (Boya), il kartı (başkent, nüfus, kaynaklar, ana ürün), ülkeler listesi (renk, kimlik, kültür, din), uyarılar. Yankı'nın yeni ayarı "ateş böceği başına dolum" (kırılan test önce onarıldı). |
 
 **Sıradaki adımlar:** Aşama 2 — 3D görünüm (3D Harita sekmesi, yörünge kamerası, glTF modeller,
 taşı/döndür/ölçekle tutamaçları, ışık ve gökyüzü önizlemesi).
