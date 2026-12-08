@@ -55,6 +55,15 @@ export const AYAR = {
   yosunAraligi: [2600, 5200] as [number, number],
   yosunUzunlugu: [320, 720] as [number, number],
   yosunYutma: 0.85,
+  // yarasa sürüsü (Harun'un kararı 07.12: ölümcül değil ama kontrolü gerçekten zorlaştırır; değerler ÖRNEK)
+  suruBaslangic: 2000,      // sonsuz mağarada ilk sürünün çıktığı yer
+  suruAraligi: [2600, 4600] as [number, number],   // iki sürü arası
+  suruYaricap: 75,          // sürünün büyüklüğü (içine girme yarıçapı)
+  suruHizi: 140,            // sürü yarasaya doğru uçar (birim/sn)
+  suruSuresi: 2.5,          // sürüden çıktıktan sonra etkinin sürmesi (sn)
+  suruKanatCarpani: 0.6,    // sürüdeyken kanat gücü bu oranla çarpılır
+  suruItme: 2600,           // sürüdeyken yarasayı rastgele yukarı/aşağı iten ivme (birim/sn²)
+  suruGecikme: 0.14,        // sürüdeyken kanat çırpışı bu kadar geç gelir (sn)
 };
 
 /** Isınma eğrisi: ilk `L` birimde artış yavaş başlar (karesel), sonra normal hızda sürer. Sonuç "etkili ilerleme"dir. */
@@ -78,7 +87,12 @@ const PUS_TOPLAM = PUS.reduce((a, b) => a + b, 0);
 
 /** menu: başlangıç ekranı · oyun: uçuyor · bitti: çarptı · tamam: el yapımı bölümün sonuna vardı. */
 export type Durum = "menu" | "oyun" | "bitti" | "tamam";
-export type Olay = "basla" | "cirp" | "buyuk_sonar" | "bocek" | "sonik_hazir" | "carpma" | "ag" | "damla" | "tamam";
+export type Olay = "basla" | "cirp" | "buyuk_sonar" | "bocek" | "sonik_hazir" | "carpma" | "ag" | "damla" | "tamam" | "suru_yakin" | "suru" | "suru_dagildi";
+
+/** Sürüdeyken yarasayı iten düzensiz kuvvetin yönü (-1..1): üst üste binen üç dalga; rastgele görünür ama hep aynıdır. */
+export function suruItmesi(t: number): number {
+  return Math.sin(t * 9.7) * 0.5 + Math.sin(t * 23.3 + 1.3) * 0.3 + Math.sin(t * 4.1 + 2.1) * 0.2;
+}
 
 /** Sonik dalga dolana kadar kaç ateş böceği daha gerekir (ekrandaki yazı için). */
 export function sonikKalanBocek(enerji: number): number {
@@ -86,6 +100,9 @@ export function sonikKalanBocek(enerji: number): number {
   return Math.ceil((1 - enerji) / AYAR.bocekBasinaEnerji - 1e-9);
 }
 
+/** Yarasa sürüsü: karşıdan gelen küçük yarasalardan bir bulut. Ölümcül değil; içine giren yarasanın kontrolünü zorlaştırır.
+ *  Yalnız yankıyla görünür (`isik`); sonik dalga değince dağılır. */
+export interface Suru { x: number; y: number; isik: number; dagildi: boolean; dagilmaT: number; carpti: boolean; duyuldu: boolean; tohum: number }
 export interface Dalga { x: number; y: number; r: number; hiz: number; menzil: number; guc: number; buyuk: boolean }
 /** Sarkıt (tavandan, ust = true) ya da dikit (tabandan): x'te tabanı duvarda, ucu `boy` kadar içeride. */
 export interface Sivri { x: number; ust: boolean; boy: number; taban: number }
@@ -148,7 +165,10 @@ export class Oyun {
   yosunlar: Yosun[] = [];
   yazilar: Yazi[] = [];
   /** Süren etkiler (kalan saniye): ağa takılma (kanat zayıf) ve ıslanma (ağırlaşma). */
-  etkiler = { ag: 0, islak: 0 };
+  etkiler = { ag: 0, islak: 0, suru: 0 };
+  suruler: Suru[] = [];
+  /** Sürüdeyken geciken kanat çırpışının kalan süresi (sn; 0 = bekleyen yok). */
+  bekleyenCirp = 0;
   /** Duraklatıldıysa zaman durur; dokununca devam eder (kanat çırpmadan). */
   duraklatildi = false;
   /** Duvar örneklerinin ışığı: örnek sırası → [tavan, taban, tavan hedefi, taban hedefi] (0–1).
@@ -169,6 +189,7 @@ export class Oyun {
   private sonrakiBocek = 0;
   private sonrakiSivri = 0;
   private sonrakiTehlike = 0;
+  private sonrakiSuru = 0;
   private sonrakiYosun = 0;
   private menuDalga = 0;
 
@@ -194,10 +215,11 @@ export class Oyun {
     if (yeniTohum !== undefined) { this.tohum = yeniTohum; this.rnd = rastgeleUretici(yeniTohum); }
     this.faz = [0, 0, 0, 0].map(() => this.rnd() * Math.PI * 2);
     this.kam = 0; this.y = H / 2; this.vy = 0; this.t = 0; this.kanatT = 1;
-    this.bonus = 0; this.enerji = 1; this.bitisT = 0; this.basiliSure = 0; this.buyukKullanildi = false;
+    this.bonus = 0; this.enerji = 0; this.bitisT = 0;   // sonik dalga boş başlar (Harun'un kararı 07.12) this.basiliSure = 0; this.buyukKullanildi = false;
     this.dalgalar = []; this.bocekler = []; this.sivriler = []; this.isik.clear(); this.carpmaNedeni = "";
-    this.tehlikeler = []; this.yazilar = []; this.etkiler = { ag: 0, islak: 0 };
+    this.tehlikeler = []; this.yazilar = []; this.etkiler = { ag: 0, islak: 0, suru: 0 };
     this.sonrakiTehlike = AYAR.tehlikeBaslangic;
+    this.suruler = []; this.sonrakiSuru = AYAR.suruBaslangic; this.bekleyenCirp = 0;
     this.sonrakiYosun = AYAR.yosunBaslangic;
     this.yosunlar = [];
     this.duraklatildi = false;
@@ -209,7 +231,7 @@ export class Oyun {
     if (b) {
       // el yapımı bölüm: her şey listeden gelir, hiçbir şey rastgele üretilmez
       if (b.duvar.tohum !== undefined) { const r = rastgeleUretici(b.duvar.tohum); this.faz = [0, 0, 0, 0].map(() => r() * Math.PI * 2); }
-      this.sonrakiBocek = this.sonrakiSivri = this.sonrakiTehlike = this.sonrakiYosun = Infinity;
+      this.sonrakiBocek = this.sonrakiSivri = this.sonrakiTehlike = this.sonrakiYosun = this.sonrakiSuru = Infinity;
       this.yosunlar = (b.yosunlar || []).map(y => ({ ...y }));
       this.sivriler = b.sivriler.map(sv => ({ ...sv }));
       this.tehlikeler = b.tehlikeler.map(t => {
@@ -326,7 +348,15 @@ export class Oyun {
 
   /** Kanat çırp: yukarı it ve küçük bir yankı gönder. */
   cirp(): void {
-    this.vy = -AYAR.kanatGucu * (this.etkiler.ag > 0 ? AYAR.agKanatCarpani : 1);
+    // sürüdeyken çırpış gecikir (dokunuş kaybolmaz; bekleyen tek çırpış vardır)
+    if (this.etkiler.suru > 0 && this.durum === "oyun") { if (this.bekleyenCirp <= 0) this.bekleyenCirp = AYAR.suruGecikme; return; }
+    this.kanatCirp();
+  }
+
+  /** Kanat çırpışının kendisi: yukarı it, küçük yankı gönder. */
+  private kanatCirp(): void {
+    const carpan = (this.etkiler.ag > 0 ? AYAR.agKanatCarpani : 1) * (this.etkiler.suru > 0 ? AYAR.suruKanatCarpani : 1);
+    this.vy = -AYAR.kanatGucu * carpan;
     this.kanatT = 0;
     this.sonar(false);
     this.olaylar.push("cirp");
@@ -380,6 +410,8 @@ export class Oyun {
 
     this.etkiler.ag = Math.max(0, this.etkiler.ag - dt);
     this.etkiler.islak = Math.max(0, this.etkiler.islak - dt);
+    this.etkiler.suru = Math.max(0, this.etkiler.suru - dt);
+    if (this.bekleyenCirp > 0) { this.bekleyenCirp -= dt; if (this.bekleyenCirp <= 0) { this.bekleyenCirp = 0; this.kanatCirp(); } }
     for (const y of this.yazilar) { y.y -= 50 * dt; y.omur -= dt; }
     this.yazilar = this.yazilar.filter(y => y.omur > 0);
 
@@ -387,9 +419,12 @@ export class Oyun {
     this.kam += this.hiz * dt;
     const g = AYAR.yercekimi * (this.etkiler.islak > 0 ? AYAR.damlaYercekimiCarpani : 1);
     this.vy = Math.min(this.vy + g * dt, AYAR.enFazlaDusus);
+    // sürüdeyken yarasa düzensizce yukarı/aşağı itilir (rastgele görünen ama tekrarlanabilir dalgalanma)
+    if (this.etkiler.suru > 0) this.vy += AYAR.suruItme * suruItmesi(this.t) * Math.min(1, this.etkiler.suru) * dt;
     this.y += this.vy * dt;
 
     this.sivrileriUret();
+    this.suruleriGuncelle(dt);
     this.tehlikeleriGuncelle(dt);
     this.yosunlariUret();
     this.bocekleriGuncelle(dt);
@@ -508,6 +543,45 @@ export class Oyun {
     this.tehlikeler = this.tehlikeler.filter(t => !t.alindi && t.x > this.kam - 80 && t.y < H + 40 && !(t.tur === "damla" && t.y > this.sinir(t.x)[1]));
   }
 
+  /** Yarasa sürülerini üretir, yarasaya doğru uçurur, yankıyla görünür kılar; sonik dalga değince dağıtır. */
+  private suruleriGuncelle(dt: number): void {
+    const R = AYAR.suruYaricap;
+    while (this.sonrakiSuru < this.kam + this.W + 300) {
+      const x = this.sonrakiSuru;
+      const [u, a] = this.sinir(x);
+      const pay = Math.min(R, (a - u) / 2 - 10);
+      const y = u + pay + this.rnd() * Math.max(1, a - u - 2 * pay);
+      this.suruler.push({ x, y, isik: 0, dagildi: false, dagilmaT: 0, carpti: false, duyuldu: false, tohum: (this.rnd() * 1e6) | 0 });
+      const [s0, s1] = AYAR.suruAraligi;
+      this.sonrakiSuru += s0 + this.rnd() * (s1 - s0);
+    }
+    const son = Math.exp(-dt / AYAR.sonmeSuresi), bx = this.yarasaX;
+    for (const s of this.suruler) {
+      if (s.dagildi) { s.dagilmaT += dt; continue; }
+      s.x -= AYAR.suruHizi * dt;
+      // geçidin içinde kal (duvarlar kıvrıldıkça)
+      const [u, a] = this.sinir(s.x);
+      s.y = Math.max(u + R * 0.6, Math.min(a - R * 0.6, s.y));
+      // yankıyla görünürlük: dalga cephesi sürünün herhangi bir yerine değerse
+      let v = s.isik * son;
+      for (const d of this.dalgalar) {
+        const uzak = Math.hypot(s.x - d.x, s.y - d.y);
+        if (Math.abs(uzak - d.r) < AYAR.dalgaKalinligi + R) v = Math.max(v, d.guc);
+        // sonik dalga sürüyü dağıtır
+        if (d.buyuk && uzak <= d.r + R * 0.5) {
+          s.dagildi = true;
+          this.yazilar.push({ metin: "Sürü dağıldı!", renk: "#c9b8ff", x: s.x, y: s.y - 50, omur: 1.3 });
+          this.olaylar.push("suru_dagildi");
+          break;
+        }
+      }
+      s.isik = v;
+      // kanat sesi: sürü yaklaşınca bir kez duyulur (önü kör: görmeden önce duyarsın)
+      if (!s.duyuldu && s.x - bx < 700) { s.duyuldu = true; this.olaylar.push("suru_yakin"); }
+    }
+    this.suruler = this.suruler.filter(s => s.x > this.kam - 200 && s.dagilmaT < 1.6);
+  }
+
   /** Bir noktanın yankı ışığı: bir dalganın cephesi o noktadan geçiyorsa dalganın gücü, yoksa verilen (sönmekte olan) değer.
    *  Önü karanlıktır: yarasanın kendi ışığı hiçbir şeyi göstermez, yalnız yankı gösterir. */
   yankiIsigi(x: number, y: number, mevcut: number): number {
@@ -573,6 +647,15 @@ export class Oyun {
         this.etkiler.islak = AYAR.damlaSuresi;
         this.yazilar.push({ metin: "Islandın!", renk: "#8cc8ff", x: x + 30, y: this.y - 40, omur: 1.2 });
         this.olaylar.push("damla");
+      }
+    }
+    for (const s of this.suruler) {
+      if (s.dagildi || Math.hypot(s.x - x, s.y - this.y) >= AYAR.suruYaricap + r * 0.5) continue;
+      this.etkiler.suru = AYAR.suruSuresi;   // içindeyken sürekli tazelenir
+      if (!s.carpti) {
+        s.carpti = true;
+        this.yazilar.push({ metin: "Sürüye daldın!", renk: "#c9b8ff", x: x + 30, y: this.y - 40, omur: 1.2 });
+        this.olaylar.push("suru");
       }
     }
     for (const b of this.bocekler) {

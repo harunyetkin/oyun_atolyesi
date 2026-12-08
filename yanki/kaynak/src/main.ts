@@ -287,7 +287,7 @@ function olaylariIsle(dt: number) {
   const olaylar = oyun.olaylariAl();
   // ilk oyunda öğretici: "basla" ile açılır, oyuncu her adımı yapınca ilerler
   if (!tercih.ogreticiGoruldu && olaylar.includes("basla") && !durum.ogretici) durum.ogretici = ogreticiBaslat();
-  if (durum.ogretici && oyun.durum === "oyun" && !oyun.duraklatildi && ogreticiIlerle(durum.ogretici, olaylar, dt)) {
+  if (durum.ogretici && oyun.durum === "oyun" && !oyun.duraklatildi && ogreticiIlerle(durum.ogretici, olaylar, dt, oyun.enerji >= 1)) {
     tercih.ogreticiGoruldu = true;
     tercihleriYaz(tercih);
   }
@@ -308,6 +308,8 @@ function olaylariIsle(dt: number) {
     if (olay === "buyuk_sonar") ucusSayac.buyukYanki++;
     if (olay === "bocek") { ucusSayac.bocek++; titret(12); }
     if (olay === "sonik_hazir") titret([15, 40, 15]);
+    if (olay === "suru") titret([25, 30, 25, 30, 25]);
+    if (olay === "suru_dagildi") titret(20);
     if (olay === "ag" || olay === "damla") titret(30);
   }
 }

@@ -72,6 +72,9 @@ export function olayiCal(olay: Olay): void {
     case "damla": ton(1900, 900, 0.09, 0.08); ton(1500, 700, 0.08, 0.04, "sine", 0.1); break;        // "plink"
     case "tamam": [660, 880, 1100, 1320].forEach((f, i) => ton(f, f, 0.16, 0.06, "triangle", i * 0.11)); break;   // küçük zafer melodisi
     case "sonik_hazir": [990, 1480].forEach((f, i) => ton(f, f * 1.5, 0.14, 0.05, "sine", 0.18 + i * 0.09)); break;   // dalga doldu: yükselen iki nota
+    case "suru_yakin": for (let k = 0; k < 7; k++) ton(260 + k * 13, 180, 0.05, 0.035, "square", k * 0.07); break;   // uzaktan pır pır kanat sesi
+    case "suru": for (let k = 0; k < 10; k++) ton(420 - k * 9, 220, 0.045, 0.06, "square", k * 0.04); ton(140, 90, 0.3, 0.08, "sawtooth"); break;   // kanat kargaşası
+    case "suru_dagildi": for (let k = 0; k < 8; k++) ton(500 + k * 120, 1400 + k * 80, 0.08, 0.04, "triangle", k * 0.03); break;   // dağılan kanatlar
     case "basla": break;
   }
 }

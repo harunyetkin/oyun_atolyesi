@@ -242,6 +242,29 @@ export function ciz(c: CanvasRenderingContext2D, o: Oyun, olcek: number, ox: num
     }
   }
 
+  // yarasa sürüleri: küçük yarasalardan bir bulut; yalnız yankı değince görünür, sonik dalgayla dağılınca dört yana uçar
+  for (const s of o.suruler) {
+    const sx = s.x - kx;
+    if (sx < -200 || sx > W + 200) continue;
+    const p = Math.min(1, s.isik) * (s.dagildi ? Math.max(0, 1 - s.dagilmaT / 1.6) : 1);
+    if (p < 0.03) continue;
+    c.fillStyle = `rgba(26,20,38,${0.9 * p})`;
+    c.strokeStyle = `rgba(201,184,255,${0.75 * p})`;
+    c.lineWidth = 1.3;
+    for (let k = 0; k < 16; k++) {
+      // her küçük yarasanın sabit bir yeri ve kanat ritmi (sürünün tohumundan)
+      const a = ((s.tohum * 0.37 + k * 2.399) % (Math.PI * 2)), d = AYAR.suruYaricap * (0.25 + 0.75 * (((s.tohum >> (k % 12)) & 7) / 7));
+      const sal = Math.sin(o.t * 3 + k) * 8;
+      const dag = s.dagildi ? s.dagilmaT * 320 : 0;
+      const bx = sx + Math.cos(a) * (d + dag) + sal, by = s.y + Math.sin(a) * (d + dag) * 0.8 + Math.cos(o.t * 2.5 + k) * 6;
+      const kn = Math.sin(o.t * 22 + k * 1.7), r = 6.5;
+      c.beginPath();
+      c.moveTo(bx - r * 1.6, by - r * 0.9 * kn); c.lineTo(bx - r * 0.4, by); c.lineTo(bx, by - r * 0.35);
+      c.lineTo(bx + r * 0.4, by); c.lineTo(bx + r * 1.6, by - r * 0.9 * kn); c.lineTo(bx + r * 0.5, by + r * 0.4); c.lineTo(bx - r * 0.5, by + r * 0.4);
+      c.closePath(); c.fill(); c.stroke();
+    }
+  }
+
   // yankı dalgaları: ince halkalar
   for (const d of o.dalgalar) {
     const a = (1 - d.r / d.menzil) * (d.buyuk ? 0.55 : 0.35);
@@ -273,7 +296,9 @@ export function ciz(c: CanvasRenderingContext2D, o: Oyun, olcek: number, ox: num
   c.fillStyle = hale;
   c.fillRect(yx - haleR, o.y - haleR, haleR * 2, haleR * 2);
   const kanat = o.kanatT < 0.22 ? Math.cos((o.kanatT / 0.22) * Math.PI) : 0.25 * Math.sin(o.t * 7) - 0.2;
-  const egim = Math.max(-0.5, Math.min(0.6, o.vy / 1600));
+  // sürüdeyken yarasa sallanır
+  const sallanma = o.etkiler.suru > 0 ? Math.sin(o.t * 18) * 0.35 * Math.min(1, o.etkiler.suru) : 0;
+  const egim = Math.max(-0.5, Math.min(0.6, o.vy / 1600)) + sallanma;
   yarasaCiz(c, yx, o.y, AYAR.yarasaYaricap * 1.25, kanat, egim);
   if (o.etkiler.ag > 0) {   // kanatlara yapışmış ağ telleri
     c.strokeStyle = `rgba(232,228,242,${Math.min(1, o.etkiler.ag) * 0.8})`;
@@ -333,11 +358,11 @@ export function ciz(c: CanvasRenderingContext2D, o: Oyun, olcek: number, ox: num
     c.fillRect(bx, by, bw * o.enerji, 10);
     c.fillStyle = RENK.soluk;
     sigdir(c, o.enerji >= 1 ? "Sonik dalga hazır: basılı tut" : `Sonik dalga: ${sonikKalanBocek(o.enerji)} ateş böceği daha`, W / 2, by + 34, 22, 500, W - 40);
-    const etki = [o.etkiler.ag > 0 ? `Ağ: kanat zayıf ${o.etkiler.ag.toFixed(1)} sn` : "", o.etkiler.islak > 0 ? `Islak: ağır ${o.etkiler.islak.toFixed(1)} sn` : ""].filter(Boolean).join("  ·  ");
+    const etki = [o.etkiler.ag > 0 ? `Ağ: kanat zayıf ${o.etkiler.ag.toFixed(1)} sn` : "", o.etkiler.islak > 0 ? `Islak: ağır ${o.etkiler.islak.toFixed(1)} sn` : "", o.etkiler.suru > 0 ? `Sürü: kontrol zor ${o.etkiler.suru.toFixed(1)} sn` : ""].filter(Boolean).join("  ·  ");
     if (etki) { c.fillStyle = "#c9e4ff"; sigdir(c, etki, W / 2, by - 26, 22, 600, W - 40); }
     // ilk oyunda öğretici ipucu (yarı saydam kutu; oyunu kapatmaz)
     const og = enIyi.ogretici;
-    if (og && og.adim < OGRETICI_METNI.length) {
+    if (og && og.adim < OGRETICI_METNI.length && !og.gizli) {
       const kw = Math.min(W - 40, 560), kx = (W - kw) / 2, ky = H * 0.66;
       c.fillStyle = "rgba(20,16,32,0.78)";
       c.strokeStyle = "rgba(200,185,255,0.45)";

@@ -76,7 +76,15 @@
    320,
    720
   ],
-  "yosunYutma": 0.85
+  "yosunYutma": 0.85,
+  "suruBaslangic": 2000,
+  "suruAraligi": [2600, 4600],
+  "suruYaricap": 75,
+  "suruHizi": 140,
+  "suruSuresi": 2.5,
+  "suruKanatCarpani": 0.6,
+  "suruItme": 2600,
+  "suruGecikme": 0.14
  },
  "bolumler": [
   {

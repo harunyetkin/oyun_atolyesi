@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { AYAR, H, isinmaEgrisi, Oyun, rastgeleUretici, sonikKalanBocek } from "./dunya";
 
+const VARSAYILAN_SURU = AYAR.suruBaslangic;
+
 /** Oyunu sabit adımlarla ilerletir. */
 function ilerlet(o: Oyun, sn: number, adim = 1 / 120) {
   for (let t = 0; t < sn; t += adim) o.adim(adim);
@@ -82,12 +84,14 @@ describe("Yankı oyun mantığı", () => {
   });
 
   it("iyi uçan yarasa uzun süre yaşar, skor artar, ateş böceği toplar", () => {
+    AYAR.suruBaslangic = Infinity;   // bu test mağaranın geçilebilirliği için; sürünün etkisi ayrı testte
     const o = new Oyun(11);
     o.dokun(); o.birak();
     pilot(o, 40);
     expect(o.durum).toBe("oyun");
     expect(o.skor).toBeGreaterThan(100);
     expect(o.hiz).toBeGreaterThan(AYAR.hiz);
+    AYAR.suruBaslangic = VARSAYILAN_SURU;
   });
 
   it("ısınma: zorluk ilk ~6000 birimde yumuşak başlar, sonra eski hızında artar", () => {
@@ -101,12 +105,14 @@ describe("Yankı oyun mantığı", () => {
   });
 
   it("sarkıt ve dikitler: her birinin yanında geçit kalır, iyi uçan yarasa 50 sn yaşar", () => {
+    AYAR.suruBaslangic = Infinity;
     for (const tohum of [21, 3, 5, 7]) {
       const o = new Oyun(tohum);
       o.dokun(); o.birak();
       pilot(o, 50);
       expect(o.durum, `tohum ${tohum}: ${o.carpmaNedeni}`).toBe("oyun");
     }
+    AYAR.suruBaslangic = VARSAYILAN_SURU;
     const o2 = new Oyun(21);
     o2.kam = 30000; o2.W = 6000;
     (o2 as any).sivrileriUret();
@@ -241,8 +247,7 @@ describe("Yankı oyun mantığı", () => {
   it("sonik dalga zamanla dolmaz; her ateş böceği 1/10 doldurur, 10. böcekte 'hazır' olur", () => {
     const o = new Oyun(2);
     o.dokun(); o.birak();
-    expect(o.enerji).toBe(1);                    // oyun başında dolu (ÖNERİ)
-    o.enerji = 0;
+    expect(o.enerji).toBe(0);                    // oyun başında boş (Harun'un kararı 07.12)
     for (let i = 0; i < 600; i++) { o.y = H / 2; o.vy = 0; o.adim(1 / 120); }   // 5 sn bekle
     expect(o.enerji).toBe(0);
     expect(sonikKalanBocek(o.enerji)).toBe(10);
@@ -272,6 +277,67 @@ describe("Yankı oyun mantığı", () => {
     expect(Math.min(...o.sivriler.map(s => s.x))).toBeLessThan(2600);
     expect(o.tehlikeler.length).toBeGreaterThan(0);
     expect(Math.min(...o.tehlikeler.map(t => t.x))).toBeLessThan(3400);
+  });
+
+  it("yarasa sürüsü: yankıyla görünür, içine girince ölmezsin ama kanat zayıflar, gecikir ve yarasa itilir; çıkınca bir süre sürer", () => {
+    const o = new Oyun(8);
+    o.dokun(); o.birak();
+    o.suruler = [];
+    (o as any).sonrakiSuru = Infinity;
+    const s = { x: o.yarasaX + 400, y: o.y, isik: 0, dagildi: false, dagilmaT: 0, carpti: false, duyuldu: false, tohum: 1 };
+    o.suruler.push(s);
+    o.olaylariAl();
+    o.y = H / 2; o.vy = 0; o.adim(1 / 120);
+    expect(s.isik).toBe(0);                                  // önü kör: yankı değmeden görünmez
+    expect(o.olaylariAl()).toContain("suru_yakin");            // ama sesi duyulur
+    o.sonar(false);
+    for (let i = 0; i < 40; i++) { o.y = H / 2; o.vy = 0; o.adim(1 / 120); }
+    expect(s.isik).toBeGreaterThan(0.5);                     // yankı değince görünür
+    s.x = o.yarasaX; s.y = o.y;                               // yarasa sürünün içinde
+    o.y = H / 2; s.y = o.y; o.adim(1 / 120);
+    expect(o.durum).toBe("oyun");                            // ölümcül değil
+    expect(o.etkiler.suru).toBeCloseTo(AYAR.suruSuresi, 1);
+    expect(o.olaylariAl()).toContain("suru");
+    // kanat çırpışı gecikir ve zayıflar
+    o.vy = 0; o.cirp();
+    expect(o.vy).toBe(0);
+    expect(o.bekleyenCirp).toBeCloseTo(AYAR.suruGecikme, 5);
+    let t = 0;
+    while (o.bekleyenCirp > 0 && t < 1) { o.adim(1 / 120); t += 1 / 120; }
+    expect(t).toBeGreaterThan(AYAR.suruGecikme - 0.02);
+    expect(o.vy).toBeGreaterThan(-AYAR.kanatGucu * AYAR.suruKanatCarpani - 1);
+    expect(o.vy).toBeLessThan(-AYAR.kanatGucu * AYAR.suruKanatCarpani * 0.8);
+    // itme: aynı başlangıçtan sürüsüz bir yarasaya göre farklı düşer
+    o.suruler = [];
+    const etkili = new Oyun(8), etkisiz = new Oyun(8);
+    for (const x of [etkili, etkisiz]) { x.dokun(); x.birak(); x.suruler = []; (x as any).sonrakiSuru = Infinity; x.y = H / 2; x.vy = 0; }
+    etkili.etkiler.suru = 2;
+    for (let i = 0; i < 30; i++) { etkili.adim(1 / 120); etkisiz.adim(1 / 120); }
+    expect(Math.abs(etkili.y - etkisiz.y)).toBeGreaterThan(3);
+    // etki zamanla biter
+    for (let i = 0; i < 400; i++) { o.y = H / 2; o.vy = 0; o.adim(1 / 120); }
+    expect(o.etkiler.suru).toBe(0);
+  });
+
+  it("sonik dalga yarasa sürüsünü dağıtır; dağılan sürü etkilemez; sonsuz mağarada sürüler suruBaslangic'tan sonra gelir", () => {
+    const o = new Oyun(9);
+    o.dokun(); o.birak();
+    o.suruler = []; (o as any).sonrakiSuru = Infinity;
+    const s = { x: o.yarasaX + 250, y: o.y, isik: 0, dagildi: false, dagilmaT: 0, carpti: false, duyuldu: true, tohum: 2 };
+    o.suruler.push(s);
+    o.enerji = 1; o.sonar(true);
+    o.olaylariAl();
+    for (let i = 0; i < 40; i++) { o.y = H / 2; o.vy = 0; o.adim(1 / 120); }
+    expect(s.dagildi).toBe(true);
+    expect(o.olaylariAl()).toContain("suru_dagildi");
+    s.x = o.yarasaX; s.y = o.y; o.adim(1 / 120);
+    expect(o.etkiler.suru).toBe(0);
+    const u = new Oyun(10);
+    u.kam = 0; u.W = 4000;
+    (u as any).suruleriGuncelle(0);
+    expect(u.suruler.length).toBeGreaterThan(0);
+    expect(Math.min(...u.suruler.map(x => x.x))).toBeGreaterThanOrEqual(AYAR.suruBaslangic);
+    for (const x of u.suruler) { const [a, b] = u.sinir(x.x); expect(x.y).toBeGreaterThan(a); expect(x.y).toBeLessThan(b); }
   });
 
   it("böceğe değince puan verir", () => {
@@ -328,6 +394,8 @@ describe("Yankı oyun mantığı", () => {
   it("basılı tutunca büyük sonar çıkar, enerji harcar ve dolana kadar tekrar çıkmaz", () => {
     const o = new Oyun(4);
     o.dokun(); o.birak();
+    expect(o.enerji).toBe(0);                    // sonik dalga boş başlar (Harun'un kararı 07.12)
+    o.enerji = 1;
     o.olaylariAl();
     o.dokun();
     for (let i = 0; i < 50; i++) { o.y = H / 2; o.adim(1 / 120); }   // 0.42 sn basılı

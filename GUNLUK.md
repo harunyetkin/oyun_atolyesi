@@ -2,6 +2,8 @@
 
 En yeni girdi en üsttedir.
 
+- Yankı gecesi (09.12): yarasa sürüsü (ölümcül değil, kontrolü zorlaştırır; sonik dalga dağıtır), sonik dalga boş başlar (ayrıntı yanki/GUNLUK.md). Not: Yankı'ya 8 yeni ayar (`suru*`) geldi; Atölye gecesinde şemaya eklenecek.
+
 ## 2026-12-08 (gece) — Hazır haritalarda illeri boyama
 **Önce onarılan:** Dün gece Yankı'ya yeni bir ayar geldi ("ateş böceği başına sonik dalga dolumu"); Atölye'nin "oyunun her ayarı araçta var mı"
 testi bu yüzden kırılmıştı. İlk iş onu ekledim: Yankı → Ayarlar → "Yankı (sonar)" kartında **Ateş böceği başına dolum** (0,1 = 10 böcek bir dalga).

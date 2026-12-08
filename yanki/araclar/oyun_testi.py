@@ -66,6 +66,8 @@ with sync_playwright() as p:
         time.sleep(0.25)
         kontrol("yankı duvarları aydınlattı", oyun(s, "[...o.isik.values()].filter(v => v[0] > 0.3 || v[1] > 0.3).length") > 10)
         # basılı tut: büyük yankı
+        kontrol("sonik dalga boş başladı", oyun(s, "o.enerji") == 0)
+        oyun(s, "o.enerji = 1")   # denemek için doldur
         s.mouse.move(g["width"] / 2, g["height"] / 2)
         s.mouse.down(); time.sleep(0.45)
         kontrol("basılı tutunca sonik dalga çıktı", oyun(s, "o.dalgalar.some(d => d.buyuk)") and oyun(s, "o.enerji") < 0.5)
@@ -93,6 +95,19 @@ with sync_playwright() as p:
         time.sleep(0.15)
         kontrol("10. böcekte sonik dalga hazır (yazı çıktı)", oyun(s, "o.enerji") == 1 and oyun(s, "o.yazilar.some(y => y.metin === 'Sonik dalga hazır!')"))
         s.screenshot(path=f"{CIKTI}/{on}_3b_sonik_hazir.png")
+        # yarasa sürüsü: önüne bir sürü koy; yankıyla görünür, içine girince oyun bitmez ama "Sürüye daldın!" ve etki başlar
+        oyun(s, "(o.suruler.push({ x: o.yarasaX + 230, y: o.y, isik: 0, dagildi: false, dagilmaT: 0, carpti: false, duyuldu: false, tohum: 7 }), o.sonar(false))")
+        time.sleep(0.25)
+        kontrol("yarasa sürüsü yankıyla göründü", oyun(s, "o.suruler[o.suruler.length - 1].isik") > 0.3)
+        s.screenshot(path=f"{CIKTI}/{on}_3c_suru.png")
+        oyun(s, "(() => { const x = o.suruler[o.suruler.length - 1]; x.x = o.yarasaX + 5; x.y = o.y; })()")
+        time.sleep(0.15)
+        kontrol("sürüye girince oyun bitmedi, etki başladı", oyun(s, "o.durum") == "oyun" and oyun(s, "o.etkiler.suru") > 1
+                and oyun(s, "o.yazilar.some(y => y.metin === 'Sürüye daldın!')"))
+        oyun(s, "(o.suruler.push({ x: o.yarasaX + 200, y: o.y, isik: 0, dagildi: false, dagilmaT: 0, carpti: false, duyuldu: true, tohum: 9 }), o.enerji = 1, o.sonar(true))")
+        time.sleep(0.4)
+        kontrol("sonik dalga sürüyü dağıttı", oyun(s, "o.suruler.some(x => x.tohum === 9 && x.dagildi)"))
+        oyun(s, "(o.suruler = [], o.etkiler.suru = 0)")
         kontrol("öğretici çırpışlarla ilerledi", (s.evaluate("window.__durum.ogretici ? window.__durum.ogretici.adim : 3") or 0) >= 1)
         if cihaz == "Pixel 7":
             s.screenshot(path=f"{CIKTI}/{on}_7_ogretici.png")

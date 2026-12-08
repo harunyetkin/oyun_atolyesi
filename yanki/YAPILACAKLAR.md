@@ -3,15 +3,6 @@
 Her madde yaklaşık bir gecelik çalışmadır. Sıra önemlidir; üstten başla.
 
 ## Sırada
-- [ ] **Harun'un kararı (07.12): sonik dalga oyun başında boş başlasın** (şimdi dolu). İlk 10 ateş böceğine kadar sonik dalga yok;
-      öğreticinin 2. adımı ("Basılı tut: sonik dalga") buna göre değişmeli: dalga dolunca gösterilsin ya da "ateş böceği topla" adımından
-      sonraya alınsın. Yarasa sürüsüyle aynı gece yapılacak.
-- [ ] **Harun'un isteği (05.12) — 5. Yeni engel: yarasa sürüsü** (oyunda henüz yoktu; Harun istedi). Karşıdan gelen, kanat çırpan küçük
-      yarasalardan bir bulut. Önü kör kuralı geçerli: yalnız yankı değince görünür, ama kanat sesiyle yaklaştığı duyulur.
-      **Harun'un kararı (07.12): çarpınca oyun bitmez, ama kontrolü gerçekten zorlaştırır.** Plan: sürünün içindeyken ve çıktıktan
-      sonra birkaç saniye yarasa rastgele yukarı/aşağı itilir, kanat çırpışı zayıflar ve gecikir, yarasa sallanır; ekran ve ses bunu
-      belli eder. ÖNERİ: sonik dalga sürüyü dağıtır (sonik dalgaya bir amaç verir). Sonsuz mağarada erken başlar (ÖNERİ ~2000 birim). Ayarları yanki.json'da (başlangıç,
-      aralık, büyüklük, hız, etki) ve BICIM.md'de; Atölye'ye karşılığı (ayar kartı) YAPILACAKLAR'a eklenir. Ses ve titreşim; testler.
 - [ ] Harun'un telefonda deneme geri bildirimine göre his ayarı (kanat gücü, yerçekimi, mağara genişliği, yankının görünme süresi,
       sarkıt/dikit sıklığı). Geri bildirim gelene kadar bu madde bekler; sıradakine geç.
 - [ ] Bölüm sistemi: Mor → Buz → Lav (renk, ses, fizik farkı) — Harun'un onayından sonra.
@@ -45,6 +36,12 @@ Google Play / App Store'a gönderilmez (hesaplar henüz açılmadı; açmak ve �
 - [ ] Yatay ekranda menü yazılarının yerleşimi
 
 ## Tamamlandı
+- [x] 2026-12-09 (gece) — **Yarasa sürüsü ve boş başlayan sonik dalga** (Harun'un 05.12 isteği ve 07.12 kararları): karşıdan uçan 16 küçük
+      yarasalık bulut; yalnız yankıyla görünür, yaklaşınca kanat sesi; içine girince ölmezsin ama 2,5 sn boyunca kanat %60 güçte ve 0,14 sn
+      geç çırpar, yarasa düzensizce itilir ve sallanır ("Sürü: kontrol zor"); sonik dalga sürüyü dağıtır. 2000'den sonra ~2600–4600 arayla.
+      Ayarlar `suru*` (8 alan; ÖRNEK). Sonik dalga boş başlar; öğretici sırası: dokun → ateş böceği → (dalga dolunca) basılı tut.
+      Otomatik pilotla ölçüm (30 tohum, 60 sn): sürüsüz 15/30, sürülü 8/30 yaşadı (sonik dalgayı kullanan pilot 12/30) — "gerçekten zor".
+      Atölye'ye eklenecek: Yarasa sürüsü ayar kartı (Atölye testi yine kırılacak; Atölye gecesinde onarılır). Testler: 50 birim + 112 oynanış.
 - [x] 2026-12-07 (gece) — **Harun'un 05.12 istekleri (1–4):** menüde yalnız sonsuz mağara (bölümler dosyada saklı, `BOLUM_MODU` ile geri
       açılır; `?bolum=` yine çalışır; ilerleme ekranında bölüm kutucuğu/listesi gizli) · "büyük yankı" her yerde **sonik dalga** ·
       sonik dalga zamanla dolmuyor, **10 ateş böceği = 1 dalga** (`bocekBasinaEnerji` 0,1; oyun dolu başlar; altta "N ateş böceği daha";

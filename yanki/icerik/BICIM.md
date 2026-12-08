@@ -42,7 +42,7 @@ Aralıklar `[en az, en çok]` iki sayıdır.
 | `buyukSonar` | `{hiz, menzil, guc}` | Basılı tutunca çıkan **sonik dalga** (büyük yankı). |
 | `buyukSonarEsigi` | 0.3 | Sonik dalga için basılı tutma süresi (sn). |
 | `enerjiDolumu` | 0 | Sonik dalga enerjisinin saniyede kendiliğinden dolan payı (1 = dolu). Harun'un kararıyla 0: yalnız ateş böceğiyle dolar. |
-| `bocekBasinaEnerji` | 0.1 | Her ateş böceğinin doldurduğu sonik dalga payı (0,1 → 10 böcek = 1 dalga). Oyun dolu başlar. |
+| `bocekBasinaEnerji` | 0.1 | Her ateş böceğinin doldurduğu sonik dalga payı (0,1 → 10 böcek = 1 dalga). Oyun **boş** başlar (Harun'un kararı 07.12). |
 | `dalgaKalinligi` | 34 | Yankı halkasının duvara değme kalınlığı. |
 | `sonmeSuresi` | 1.3 | Yankı değen duvarın sönme hızı (sn). Büyük = daha uzun görünür. |
 | `belirmeSuresi` | 0.09 | Duvarın parlamaya geçiş süresi (sn). |
@@ -71,6 +71,14 @@ Aralıklar `[en az, en çok]` iki sayıdır.
 | `yosunAraligi` | [2600, 5200] | İki yosun bölgesi arası (sonsuz mağara). |
 | `yosunUzunlugu` | [320, 720] | Bir yosun bölgesinin uzunluğu (sonsuz mağara). |
 | `yosunYutma` | 0.85 | Yosunun yankıyı yutma oranı: 0,85 → duvar normalin %15'i kadar parlar; 1 → hiç görünmez. |
+| `suruBaslangic` | 2000 | Sonsuz mağarada ilk **yarasa sürüsünün** çıktığı yer. Sürü ölümcül değil ama kontrolü zorlaştırır; yalnız yankıyla görünür, sonik dalga dağıtır. |
+| `suruAraligi` | [2600, 4600] | İki sürü arası. |
+| `suruYaricap` | 75 | Sürünün büyüklüğü (içine girme yarıçapı). |
+| `suruHizi` | 140 | Sürünün yarasaya doğru uçma hızı (birim/sn). |
+| `suruSuresi` | 2.5 | Sürüden çıktıktan sonra etkinin sürdüğü süre (sn). |
+| `suruKanatCarpani` | 0.6 | Sürüdeyken kanat gücü bu oranla çarpılır. |
+| `suruItme` | 2600 | Sürüdeyken yarasayı düzensizce yukarı/aşağı iten ivme (birim/sn²). |
+| `suruGecikme` | 0.14 | Sürüdeyken kanat çırpışı bu kadar geç gelir (sn). |
 
 Sonsuz mağaraya özgü ayarlar (`bosluk`, `sivri*`, `tehlikeAraligi`…) el yapımı bölümleri etkilemez; fizik, yankı, hız ve tehlike etkileri
 her ikisinde de geçerlidir.
@@ -105,6 +113,8 @@ Rekor (en yüksek puan) yalnız sonsuz mağaranındır; bölümlerde **en kısa 
 (`gecitDenetimi`, `kaynak/src/oyun/icerik.ts`; testler örnek bölümlerde dar yer olmadığını denetler). Atölye bu yerleri kırmızı gösterecek.
 
 ## Değişiklikler
+- 2026-12-09 — Sürüm aynı (eklemeler): **yarasa sürüsü** ayarları `suru*` (yalnız sonsuz mağarada; bölümlerde henüz yok). Sonik dalga oyun
+  başında boş. Atölye'ye eklenecek: "Yarasa sürüsü" ayar kartı (8 alan).
 - 2026-12-07 — Sürüm aynı (Harun'un 05.12 kararları): büyük yankının adı **sonik dalga** (alan adları aynı: `buyukSonar*`);
   yeni ayar `bocekBasinaEnerji` (ateş böceği başına sonik dalga enerjisi), `enerjiDolumu` 0; zorluklar erken: `sivriBaslangic` 1200,
   `tehlikeBaslangic` 1800, `yosunBaslangic` 2500. Oyunda şimdilik yalnız sonsuz mağara (bölümler dosyada saklanır, menüde görünmez;

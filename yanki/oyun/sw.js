@@ -1,5 +1,5 @@
-self.__DOSYALAR__ = ["./","./assets/index-C3rSlFG7.css","./assets/index-CFrfxR_f.js","./icerik.json","./index.html","./manifest.webmanifest","./simge-180.png","./simge-192.png","./simge-512.png"];
-self.__SURUM__ = "mxcfwd0g";
+self.__DOSYALAR__ = ["./","./assets/index-BBgHSa99.js","./assets/index-C3rSlFG7.css","./icerik.json","./index.html","./manifest.webmanifest","./simge-180.png","./simge-192.png","./simge-512.png"];
+self.__SURUM__ = "mxfat32b";
 // Yankı çevrimdışı çalışma: ağ varsa her zaman en yenisi indirilir ve saklanır; ağ yoksa saklanan sürüm açılır.
 // DOSYALAR listesini derleme (vite.config.ts) doldurur; sürüm her derlemede değişir, eski saklananlar silinir.
 const DOSYALAR = self.__DOSYALAR__ || ["./", "./index.html"];

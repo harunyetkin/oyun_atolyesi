@@ -2,6 +2,35 @@
 
 En yeni girdi en üsttedir.
 
+## 2026-12-09 (gece) — Yarasa sürüsü ve boş başlayan sonik dalga
+**Bu gece yapılanlar** (senin 7 Aralık kararların)
+- **Yarasa sürüsü** geldi: karşıdan sana doğru uçan, 16 küçük yarasadan oluşan bir bulut.
+  - Önü kör kuralı geçerli: sürü **yalnız yankı değince görünür**. Ama yaklaştığında uzaktan "pır pır" kanat sesi duyuluyor.
+  - İçine girersen **ölmüyorsun** ama kontrol gerçekten zorlaşıyor: yaklaşık 2,5 saniye boyunca kanat çırpışın zayıf (%60) ve
+    biraz geç geliyor, yarasa düzensizce yukarı aşağı itiliyor ve sallanıyor. Altta "Sürü: kontrol zor 1,8 sn" yazıyor; ses ve titreşim var.
+  - **Sonik dalga sürüyü dağıtıyor:** yarasalar dört bir yana kaçışıyor ("Sürü dağıldı!"). Ateş böceklerini toplamanın yeni bir amacı oldu.
+  - Sonsuz mağarada ilk sürü yaklaşık 7–8. saniyede (2000 birim) geliyor, sonra her 10–15 saniyede bir.
+- **Sonik dalga boş başlıyor:** ilk dalga için 10 ateş böceği toplaman gerekiyor.
+- **Öğretici yeni sıraya geçti:** 1) dokun, 2) ateş böceklerini topla (10'u bir sonik dalga), 3) dalga dolunca "Sonik dalga hazır: basılı tut".
+- Zorluğu ölçtüm: otomatik pilot (kusursuz değil, mağaranın ortasından uçuyor) 30 farklı mağarada 60 saniye uçtu.
+  Sürüsüz 15'inde, sürülü 8'inde hayatta kaldı; sonik dalgayı sürülere karşı kullanınca 12'sinde. Yani sürü gerçekten zorlaştırıyor ama
+  sonik dalgayla başa çıkılıyor. Bütün sayılar **ÖRNEK**: çok zor/kolay gelirse söyle, ayarlardan değişir.
+- Testler: 50 birim testi (yeni: sürünün yankıyla görünmesi, sesinin duyulması, ölümcül olmaması, kanadın zayıflayıp gecikmesi, itme,
+  etkinin bitmesi, sonik dalganın dağıtması, sürülerin mağara içinde doğması; öğreticinin yeni sırası) + 112 oynanış kontrolü; hepsi geçiyor.
+
+**Ekran görüntüsü:** `gunluk/2026-12-09/yarasa_surusu.png` (yankının aydınlattığı sürü, yarasanın sağında)
+
+**Telefonda nasıl denenir**
+- `https://harunyetkin.github.io/oyun_atolyesi/yanki/oyun/` (birkaç dakikada güncellenir; eski hâli görürsen oyunu kapatıp yeniden aç).
+- Uçarken "pır pır" sesini duyunca önüne yankı gönder: sürüyü gör. İçine dal ve kontrolün nasıl zorlaştığını hisset.
+- 10 ateş böceği toplayıp sonik dalgayı bir sürüye karşı kullan: dağılmalı.
+
+**Senin kararın gereken konular**
+- Sürünün zorluğu: (a) böyle kalsın, (b) daha sert (daha uzun süre / daha güçlü itme), (c) daha yumuşak.
+- Sürü çok sık mı geliyor (şimdi ~10–15 sn'de bir)?
+
+**Sıradaki adım:** Senin deneme sonrası his ayarı; ya da mobil listeden başarımlar / Android deneme paketi.
+
 ## 2026-12-07 (gece) — Yalnız sonsuz mağara, sonik dalga ve erken gelen zorluklar
 **Bu gece yapılanlar** (senin 5 Aralık'taki isteklerin)
 - **Yalnız sonsuz mağara:** menüde artık yalnız "∞ Sonsuz mağara" düğmesi var; bölüm listesi kalktı. Yaptığımız bölümler silinmedi,
