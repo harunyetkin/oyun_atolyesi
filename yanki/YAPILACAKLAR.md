@@ -3,6 +3,17 @@
 Her madde yaklaşık bir gecelik çalışmadır. Sıra önemlidir; üstten başla.
 
 ## Sırada
+- [ ] **Harun'un isteği (09.12) — 1. Sonik dalgayı kullanırken yarasa düşmesin, sabit kalsın:** şimdi basılı tutarken kanat çırpılmadığı için
+      yarasa aşağı düşüyor. Basılı tutma başlayınca (ve dalga çıktıktan sonra kısa bir süre, ÖNERİ ~0,4 sn) yarasa olduğu yükseklikte
+      süzülsün (düşme hızı sıfırlanır, yerçekimi işlemez); sonra normal uçuşa döner. Sürü itmesi de bu sırada durur mu: ÖNERİ hayır
+      (sürüdeyken zorluk sürsün). Ayar: `sonikSuzulme` (sn).
+- [ ] **Harun'un isteği (09.12) — 2. Sonik dalga daha geniş alanı aydınlatsın, ileriyi görebilelim:** menzil büyüsün (ÖNERİ 1500 → 2600),
+      dalga daha kalın (duvara değme kalınlığı) ve aydınlattığı yer daha uzun görünsün (sonik dalganın değdiği yerler normal yankıdan
+      ~2 kat uzun söner). Dikey telefonda ekranın sağ kenarının ötesi de (yaklaşık 1–1,5 ekran ilerisi) aydınlanmalı; testte ölçülecek.
+- [ ] **Harun'un isteği (09.12) — 3. Aynı anda birden fazla olumsuz etki olmasın; engeller aralıklı gelsin:** ağ, damla ve yarasa sürüsü
+      aynı yerde/üst üste gelmesin: üretimde aralarında en az bir mesafe (ÖNERİ ~900 birim, yaklaşık 3 sn) bırakılsın (sarkıt/dikit ve yosun
+      da tehlikelerin dibine konmasın). Güvence olarak bir etki sürerken yenisi başlamasın (yeni engel etkisizce geçilir ya da önceki
+      bitince başlar: ÖNERİ etkisiz geçer). Testte: üretilen mağarada iki etkili engel arası ≥ bu mesafe; iki etki aynı anda hiç olmaz.
 - [ ] Harun'un telefonda deneme geri bildirimine göre his ayarı (kanat gücü, yerçekimi, mağara genişliği, yankının görünme süresi,
       sarkıt/dikit sıklığı). Geri bildirim gelene kadar bu madde bekler; sıradakine geç.
 - [ ] Bölüm sistemi: Mor → Buz → Lav (renk, ses, fizik farkı) — Harun'un onayından sonra.

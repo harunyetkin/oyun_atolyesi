@@ -10,6 +10,9 @@ neyi değiştirmek istersin. GitHub sitesinde bu dosyayı açıp sağ üstteki k
 - 
 
 ## İşlendi
+- 2026-12-09 — "Sonik dalgayı kullanırken yarasa aşağı düşüyor, düşmesin sabit kalsın. Sonik dalga daha geniş bir alanı aydınlatsın ileriyi
+  görebilelim. Aynı anda birden fazla debuff (ıslanma, ağa takılma vb) olmasın. Yani engeller aralıklı gelsin" → YAPILACAKLAR "Sırada"nın
+  başına 3 madde. Sonraki Yankı gecesi (11.12).
 - 2026-12-07 — "Sürü çarpınca oyun bitmesin ama kontrol etmek gerçekten zorlaşsın. Sonik dalga boş başlasın" → YAPILACAKLAR: yarasa sürüsü
   maddesine karar işlendi; "sonik dalga boş başlasın" maddesi eklendi (öğretici sırası da değişecek). Sonraki Yankı gecesi.
 - 2026-12-05 — "Sonsuz mağara dışında mod kalmasın şimdilik; büyük yankı çok hızlı doluyor, adı sonik dalga olsun; mesafeyle değil ateş
