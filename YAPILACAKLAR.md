@@ -6,8 +6,7 @@ Her madde yaklaşık bir günlük çalışmadır. Sıra önemlidir; üstten baş
 
 ## Sırada
 - [ ] **Yankı'nın yenilikleri her gece Atölye'ye (Harun'un kararı 09.12: önce Yankı, sonra Atölye aynı gece çalışır):** Yankı o gece yeni ayar
-      ya da içerik türü eklediyse Atölye bölümünün ilk işi onu almaktır. Sıradakiler: yarasa sürüsü ayar kartı (`suru*`, 8 alan; şu an
-      Atölye testi bu yüzden kırık), sonik dalga süzülmesi, giriş tanıtımı (gerekirse metinleri), **element haritaları** (harita türleri,
+      ya da içerik türü eklediyse Atölye bölümünün ilk işi onu almaktır. Sıradakiler: ~~yarasa sürüsü ayar kartı, sonik dalga süzülmesi, engel aralığı~~ (2026-12-10), giriş tanıtımı (gerekirse metinleri), **element haritaları** (harita türleri,
       portal sıklığı, puan çarpanları, her haritanın engel ayarları: Yankı → Ayarlar'da harita başına kart).
 - [ ] **Yankı'nın 05.12 değişiklikleri Atölye'ye** (Yankı gecesinde oyuna eklenince): ~~`bocekBasinaEnerji` ayarı~~ (2026-12-08), yarasa sürüsü ayar kartı (ve bölüm düzenleyicisinde sürü aracı, bölüm modu geri açılırsa), bölüm modu kapalıyken
       Bölümler sekmesinin davranışı. "Büyük yankı" → "Sonik dalga" adı ve "bölümler şimdilik kapalı" notu 2026-12-06'da yapıldı.

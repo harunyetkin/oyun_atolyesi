@@ -883,6 +883,11 @@ with sync_playwright() as p:
     s.fill("[data-testid='alan-ayarlar.kanatGucu']", "760"); s.keyboard.press("Enter")
     s.fill("[data-testid='alan-ayarlar.kucukSonar.menzil']", "480"); s.keyboard.press("Enter")
     kontrol("Yankı ayarları yazıldı (iç içe ayar dahil)", oyun(f"[{Y}.ayarlar.kanatGucu, {Y}.ayarlar.kucukSonar.menzil, {Y}.ayarlar.kucukSonar.hiz]") == [760, 480, 950])
+    for baslik in ["Yarasa sürüsü", "Örümcek ağı ve su damlası"]:
+        s.locator(f".kart-baslik:has-text('{baslik}')").first.click()
+    s.fill("[data-testid='alan-ayarlar.suruItme']", "3000"); s.keyboard.press("Enter")
+    kontrol("Yarasa sürüsü kartı: savrulma yazıldı; süzülme ve engel aralığı alanları var", oyun(f"{Y}.ayarlar.suruItme") == 3000
+            and s.locator("[data-testid='alan-ayarlar.sonikSuzulme']").count() == 1 and s.locator("[data-testid='alan-ayarlar.engelAraligi']").count() == 1)
     kontrol("ayarlarda 'yeni' rozetli (açıklamasız) alan yok", s.locator("[data-testid=oyun-icerigi] .rozet:has-text('yeni')").count() == 0)
     s.screenshot(path=f"{CIKTI}/14_yanki_ayarlar.png")
     s.click("[data-testid=yanki-oyna]")
@@ -901,7 +906,7 @@ with sync_playwright() as p:
     kontrol("'Bu bölümü oyna' bölümün kimliğiyle açtı", s.evaluate("window.__yankiBolum") == "dar_gecit")
     s.click("[data-testid=yanki-sekme-ayarlar]")
     s.keyboard.press("Control+z")
-    kontrol("Yankı'da geri al çalışıyor", oyun(f"{Y}.ayarlar.kucukSonar.menzil") == 430)
+    kontrol("Yankı'da geri al çalışıyor (son değişiklik: sürü savrulması)", oyun(f"{Y}.ayarlar.suruItme") == 2600)
     s.click("[data-testid=oyun-at]")
     s.click("[data-testid=oyun-cik]")
     tarayici.close()

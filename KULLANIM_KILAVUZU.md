@@ -546,7 +546,7 @@ Ekran Oyun içeriğiyle aynıdır: solda tek dosya (**Yankı: ayarlar ve bölüm
     (kaydedilmiş oyunu bu bölümle açar). Seçili nesne **Delete** tuşuyla silinir.
   - Altta **Bölüm** kartı (ad, kimlik, açıklama, uzunluk, duvar türü; tohumlu duvarı "Noktalara çevir") ve **Seçili** kartı (seçili
     nesnenin sayıları, çöp kutusuyla silme). Kaydırıcı bölüm boyunca gezdirir; ⤢ bütün bölümü, ✋ gerçek oranı gösterir.
-- **Ayarlar sekmesi:** uçuş, yankı, ateş böcekleri, ağ ve damla, sonsuz mağara, **yankıyı yutan yosun** kartları; her kutunun altında ne işe yaradığı yazar.
+- **Ayarlar sekmesi:** uçuş, yankı (sonik dalga, süzülme), ateş böcekleri, ağ ve damla (engeller arası en az yol), **yarasa sürüsü**, sonsuz mağara, **yankıyı yutan yosun** kartları; her kutunun altında ne işe yaradığı yazar.
 - **Kaydet (Ctrl+S)**: dosya yazılır, eski hâli yedeklenir ve bilgisayarda çift tıklanan **Yanki.html** de yenilenir.
   **Oyna (Yanki.html)** kaydedilmiş oyunu tarayıcıda açar (kaydedilmemiş değişiklik varsa önce kaydetmeni ister).
 - Telefonda görmek için değişikliği GitHub Desktop'ta Commit + Push yap; GitHub Pages bağlantısı birkaç dakikada güncellenir.
@@ -576,6 +576,7 @@ Her satır bir çalışma oturumudur; ayrıntılar GUNLUK.md'de.
 | 2026-12-04 gece | **v0.13** — Yosun | Yankı'ya eklenen **yankıyı yutan yosun** Atölye'de: bölüm düzenleyicisinde yosun aracı (koy, sürükle, uçtan uzat, tavan/taban/ikisi) ve Ayarlar'da **Yankıyı yutan yosun** kartı (yutma oranı, sonsuz mağarada başlangıç/aralık/uzunluk). Yankı'nın yeni ayarları yüzünden kırılan test onarıldı. |
 | 2026-12-06 gece | **v0.14** — Olay düzenleyicisi | **Strateji → Olaylar** kendi ekranında: olay listesi, koşullar (oyunun özellik/afet/meslek listelerinden seçim), seçenekler ve sonuçlar (tür, hedef, değer, olasılık), uyarılar (aynı kimlik, seçeneksiz olay, bilinmeyen yer tutucu ya da hedef, yol olayının olasılığı). Yankı ayarlarında "büyük yankı" artık "sonik dalga"; bölümler sekmesinde "oyunda şimdilik kapalı" notu. |
 | 2026-12-08 gece | **v0.15** — Harita senaryosu | Hazır strateji haritalarında **illere tıklayarak** ülke, kültür ve din değiştirme (Boya), il kartı (başkent, nüfus, kaynaklar, ana ürün), ülkeler listesi (renk, kimlik, kültür, din), uyarılar. Yankı'nın yeni ayarı "ateş böceği başına dolum" (kırılan test önce onarıldı). |
+| 2026-12-10 gece | **v0.16** — Yankı: yarasa sürüsü | Yankı → Ayarlar'da **Yarasa sürüsü** kartı (başlangıç, aralık, büyüklük, hız, etki süresi, kanat gücü, savrulma, kanat gecikmesi), **sonik dalgada süzülme** ve **engeller arası en az yol**. Bu geceden itibaren Atölye, Yankı'nın yeniliklerini aynı gece alıyor. |
 
 **Sıradaki adımlar:** Aşama 2 — 3D görünüm (3D Harita sekmesi, yörünge kamerası, glTF modeller,
 taşı/döndür/ölçekle tutamaçları, ışık ve gökyüzü önizlemesi).

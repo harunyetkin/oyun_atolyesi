@@ -488,6 +488,7 @@ Dokununca küçük, basılı tutunca sonik dalga (büyük yankı) çıkar; yank�
 | **Sonik dalga: menzil** | Büyük dalganın ulaştığı en uzak mesafe. | sayı (birim) | `ayarlar.buyukSonar.menzil` |
 | **Sonik dalga: parlaklık** | Büyük dalganın parlaklığı (0–1). | sayı 0–1 | `ayarlar.buyukSonar.guc` |
 | **Basılı tutma süresi** | Bu kadar basılı tutunca sonik dalga çıkar. | sayı (sn) | `ayarlar.buyukSonarEsigi` |
+| **Sonik dalgada süzülme** | Sonik dalga kullanılırken yarasa düşmez (süzülür); bıraktıktan sonra da bu kadar saniye sabit kalır (Harun'un isteği 09.12). | sayı (sn) | `ayarlar.sonikSuzulme` |
 | **Ateş böceği başına dolum** | Her ateş böceğinin doldurduğu sonik dalga payı (1 = tam dalga). 0,1 → 10 ateş böceği = 1 sonik dalga (Harun'un kararı 05.12). | sayı 0–1 | `ayarlar.bocekBasinaEnerji` |
 | **Kendiliğinden dolum** | Sonik dalganın zamanla kendiliğinden dolan payı (1 = dolu). Harun'un kararıyla 0: dalga yalnız ateş böceğiyle dolar. 0,2 → 5 saniyede bir. | sayı (/sn) | `ayarlar.enerjiDolumu` |
 | **Görünme süresi** | Yankı değen duvarın ne kadar sürede söndüğü. Büyük = daha uzun görünür, oyun kolaylaşır. | sayı (sn) | `ayarlar.sonmeSuresi` |
@@ -519,6 +520,22 @@ Dokununca küçük, basılı tutunca sonik dalga (büyük yankı) çıkar; yank�
 | **Damla: ağırlaşma** | Islakken yerçekimi bu oranla çarpılır (1,3 = %30 ağır). | sayı (×) | `ayarlar.damlaYercekimiCarpani` |
 | **Başladığı yer (sonsuz mağara)** | Sonsuz mağarada ağ ve damlaların başladığı yol. | sayı (birim) | `ayarlar.tehlikeBaslangic` |
 | **Aralık (sonsuz mağara)** | İki tehlike arasındaki yol. | En az, En çok (birim) | `ayarlar.tehlikeAraligi` |
+| **Engeller arası en az yol** | Ağ, damla ve yarasa sürüsü arasında en az bu kadar yol kalır (üst üste gelmesinler). Bir etki sürerken yeni engel etkisiz geçilir (Harun'un isteği 09.12). | sayı (birim) | `ayarlar.engelAraligi` |
+
+#### Yarasa sürüsü
+
+Karşıdan uçan küçük yarasalardan bir bulut. Yalnız yankıyla görünür, yaklaşınca kanat sesi duyulur. Çarpınca oyun bitmez ama kontrol zorlaşır (Harun'un kararı 07.12); sonik dalga sürüyü dağıtır. Şimdilik yalnız sonsuz mağarada.
+
+| Alan | Ne işe yarar | Tür / birim | Dosyadaki adı |
+|---|---|---|---|
+| **Başladığı yer** | Sonsuz mağarada ilk sürünün çıktığı yol (2000 ≈ 7–8. saniye). | sayı (birim) | `ayarlar.suruBaslangic` |
+| **Aralık** | İki sürü arasındaki yol. | En az, En çok (birim) | `ayarlar.suruAraligi` |
+| **Büyüklük** | Sürünün yarıçapı: yarasa bu kadar yaklaşınca içine girmiş sayılır. | sayı (birim) | `ayarlar.suruYaricap` |
+| **Uçuş hızı** | Sürünün yarasaya doğru uçma hızı. | sayı (birim/sn) | `ayarlar.suruHizi` |
+| **Etki süresi** | Sürüden çıktıktan sonra kontrolün zor kaldığı süre. | sayı (sn) | `ayarlar.suruSuresi` |
+| **Kanat gücü** | Sürüdeyken kanat gücü bu oranla çarpılır (0,6 = %40 zayıf). | sayı (×) 0–1 | `ayarlar.suruKanatCarpani` |
+| **Savrulma** | Sürüdeyken yarasayı düzensizce yukarı/aşağı iten güç. Büyük = daha zor. | sayı (birim/sn²) | `ayarlar.suruItme` |
+| **Kanat gecikmesi** | Sürüdeyken dokunuştan sonra kanadın bu kadar geç çırpması. | sayı (sn) | `ayarlar.suruGecikme` |
 
 #### Yankıyı yutan yosun
 
