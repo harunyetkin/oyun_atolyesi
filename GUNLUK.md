@@ -2,6 +2,28 @@
 
 En yeni girdi en üsttedir.
 
+## 2026-12-10 (gece) — Yankı'nın yarasa sürüsü ve yeni ayarları Atölye'de
+**Bu geceden itibaren** Yankı ve Atölye her gece birlikte çalışıyor: önce Yankı, sonra Atölye; Atölye, Yankı'nın o gece eklediklerini hemen alıyor.
+
+**Bu gece yapılanlar**
+- **Yankı → Ayarlar**'da yeni **Yarasa sürüsü** kartı: sürünün başladığı yer, iki sürü arası, büyüklüğü, uçuş hızı, etki süresi, sürüdeyken
+  kanat gücü, savrulma gücü ve kanat gecikmesi. Her kutunun altında ne işe yaradığı yazıyor.
+- **Yankı (sonar)** kartında **Sonik dalgada süzülme** (dalgadan sonra yarasanın kaç saniye sabit kaldığı); **Örümcek ağı ve su damlası**
+  kartında **Engeller arası en az yol** (engellerin üst üste gelmemesi için).
+- Dünden beri kırık olan "oyunun her ayarı Atölye'de var mı" testi yeniden geçiyor. Alan rehberi yenilendi.
+- Testler: 69 birim testi + Chrome'da 201 otomatik kontrol (yeni: sürü kartında değer yazma) + dosya işleri testi; hepsi geçiyor.
+
+**Ekran görüntüsü:** `gunluk/2026-12-10/yanki_yarasa_surusu_ayarlari.png`
+
+**Nasıl denenir**
+1. GitHub Desktop: **Fetch origin → Pull origin** (`oyun_atolyesi`), sonra `exe_yap.bat`, sonra `OyunAtolyesi.exe`.
+2. **Yankı'yı düzenle → Ayarlar → Yarasa sürüsü**: "Savrulma"yı büyüt, **Kaydet**, **Oyna**: sürüye girince daha çok savrulmalısın.
+
+**Senin kararın gereken konular**
+- Stratejide sıradaki özel ekran: (a) yenilik ağacı, (b) halkın günlük saat şeridi, (c) kale parçaları için üstten çizim (önceki sorudan açık).
+
+**Sıradaki adım:** Yankı'nın giriş tanıtımı ve element haritaları geldikçe karşılıkları; arada strateji özel ekranı.
+
 - Yankı (10.12): sonik dalgada süzülme, daha geniş aydınlatma, olumsuz etkiler üst üste gelmiyor (ayrıntı yanki/GUNLUK.md).
 
 - Yankı gecesi (09.12): yarasa sürüsü (ölümcül değil, kontrolü zorlaştırır; sonik dalga dağıtır), sonik dalga boş başlar (ayrıntı yanki/GUNLUK.md). Not: Yankı'ya 8 yeni ayar (`suru*`) geldi; Atölye gecesinde şemaya eklenecek.

@@ -168,6 +168,9 @@ Oyun 2026-11-15'te bu içerik türleriyle oynanabilir oldu; araçta her biri iç
 - [ ] Kabul testi: Kanat Çırp'ı araçta sıfırdan kur, `ornekler/kanat_cirp.json` olarak kaydet, otomatik testle oynat
 
 ## Tamamlandı
+- [x] 2026-12-10 (gece) — **Yankı'nın yeni ayarları Atölye'de:** "Yarasa sürüsü" kartı (8 alan, açıklamalı), "Sonik dalgada süzülme" (Yankı kartı),
+      "Engeller arası en az yol" (ağ ve damla kartı); Atölye'nin "her ayar şemada" testi yeniden geçiyor; alan rehberi yenilendi.
+      Testler: 69 birim + 201 arayüz + API.
 - [x] 2026-12-08 (gece) — **Hazır harita senaryosu düzenleyicisi** (`strateji/haritalar/<kimlik>/senaryo.json`): il ızgarası `harita.json`'dan
       okunup çiziliyor (ülke/kültür/din kipi, sınırlar, başkent noktaları); ile tıkla-seç, **Boya** ile tıklanan ilin ülkesi/kültürü/dini
       değişir; il kartı (ad, ülke, kültür, din, başkent — ülkede tek, nüfus, kaynaklar, ana ürün); ülkeler listesi (renk, ad, kimlik → iller
