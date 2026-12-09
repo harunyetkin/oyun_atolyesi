@@ -3,17 +3,6 @@
 Her madde yaklaşık bir gecelik çalışmadır. Sıra önemlidir; üstten başla.
 
 ## Sırada
-- [ ] **Harun'un isteği (09.12) — 1. Sonik dalgayı kullanırken yarasa düşmesin, sabit kalsın:** şimdi basılı tutarken kanat çırpılmadığı için
-      yarasa aşağı düşüyor. Basılı tutma başlayınca (ve dalga çıktıktan sonra kısa bir süre, ÖNERİ ~0,4 sn) yarasa olduğu yükseklikte
-      süzülsün (düşme hızı sıfırlanır, yerçekimi işlemez); sonra normal uçuşa döner. Sürü itmesi de bu sırada durur mu: ÖNERİ hayır
-      (sürüdeyken zorluk sürsün). Ayar: `sonikSuzulme` (sn).
-- [ ] **Harun'un isteği (09.12) — 2. Sonik dalga daha geniş alanı aydınlatsın, ileriyi görebilelim:** menzil büyüsün (ÖNERİ 1500 → 2600),
-      dalga daha kalın (duvara değme kalınlığı) ve aydınlattığı yer daha uzun görünsün (sonik dalganın değdiği yerler normal yankıdan
-      ~2 kat uzun söner). Dikey telefonda ekranın sağ kenarının ötesi de (yaklaşık 1–1,5 ekran ilerisi) aydınlanmalı; testte ölçülecek.
-- [ ] **Harun'un isteği (09.12) — 3. Aynı anda birden fazla olumsuz etki olmasın; engeller aralıklı gelsin:** ağ, damla ve yarasa sürüsü
-      aynı yerde/üst üste gelmesin: üretimde aralarında en az bir mesafe (ÖNERİ ~900 birim, yaklaşık 3 sn) bırakılsın (sarkıt/dikit ve yosun
-      da tehlikelerin dibine konmasın). Güvence olarak bir etki sürerken yenisi başlamasın (yeni engel etkisizce geçilir ya da önceki
-      bitince başlar: ÖNERİ etkisiz geçer). Testte: üretilen mağarada iki etkili engel arası ≥ bu mesafe; iki etki aynı anda hiç olmaz.
 - [ ] **Giriş tanıtımı (Harun'un isteği 09.12; PLAN "Giriş tanıtımı"):** oyunun girişinde mekanikleri ve nesneleri etkileriyle tanıtan sayfalar,
       İleri / Atla düğmeleri, her sayfada nesnenin oyundaki canlı çizimi. İlk açılışta kendiliğinden; Ayarlar'da "Tanıtımı yeniden göster".
       Yeni nesne eklendikçe tanıtıma sayfası eklenir (element haritaları geldikçe).
@@ -64,6 +53,10 @@ Google Play / App Store'a gönderilmez (hesaplar henüz açılmadı; açmak ve �
 - [ ] Yatay ekranda menü yazılarının yerleşimi
 
 ## Tamamlandı
+- [x] 2026-12-10 (gece) — **Harun'un 09.12 istekleri:** sonik dalga kullanılırken yarasa süzülür (basılı tutarken ve bıraktıktan sonra 0,4 sn;
+      `sonikSuzulme`), sonik dalga çok daha uzağı aydınlatır ve orası daha uzun parlak kalır (`buyukSonar` 1500/2600/1,8), olumsuz etkiler
+      üst üste gelmez (ağ, damla, sürü arası en az `engelAraligi` 900; bir etki sürerken yeni engel etkisiz geçilir). Atölye'ye eklenecek:
+      `sonikSuzulme`, `engelAraligi`. Testler: 53 birim + 114 oynanış.
 - [x] 2026-12-09 (gece) — **Yarasa sürüsü ve boş başlayan sonik dalga** (Harun'un 05.12 isteği ve 07.12 kararları): karşıdan uçan 16 küçük
       yarasalık bulut; yalnız yankıyla görünür, yaklaşınca kanat sesi; içine girince ölmezsin ama 2,5 sn boyunca kanat %60 güçte ve 0,14 sn
       geç çırpar, yarasa düzensizce itilir ve sallanır ("Sürü: kontrol zor"); sonik dalga sürüyü dağıtır. 2000'den sonra ~2600–4600 arayla.

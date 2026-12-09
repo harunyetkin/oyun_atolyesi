@@ -340,6 +340,60 @@ describe("Yankı oyun mantığı", () => {
     for (const x of u.suruler) { const [a, b] = u.sinir(x.x); expect(x.y).toBeGreaterThan(a); expect(x.y).toBeLessThan(b); }
   });
 
+  it("sonik dalga kullanılırken yarasa düşmez (süzülür), bıraktıktan kısa süre sonra normal düşer; dalga boşken basılı tutmak süzdürmez", () => {
+    const o = new Oyun(3);
+    o.dokun(); o.birak();
+    o.suruler = []; (o as any).sonrakiSuru = Infinity;
+    for (let i = 0; i < 60; i++) o.adim(1 / 120);
+    o.enerji = 1; o.y = H / 2; o.vy = 0;
+    o.dokun();                                               // çırpar ve basılı kalır
+    for (let i = 0; i < 60; i++) o.adim(1 / 120);              // 0,5 sn: dalga çıkar
+    expect(o.dalgalar.some(d => d.buyuk)).toBe(true);
+    const y1 = o.y;
+    for (let i = 0; i < 60; i++) o.adim(1 / 120);              // basılı tutmaya devam: süzülür
+    expect(Math.abs(o.y - y1)).toBeLessThan(3);
+    o.birak();
+    for (let i = 0; i < Math.floor(AYAR.sonikSuzulme * 120) - 2; i++) o.adim(1 / 120);
+    expect(Math.abs(o.y - y1)).toBeLessThan(4);               // bıraktıktan sonra da kısa süre
+    for (let i = 0; i < 60; i++) o.adim(1 / 120);
+    expect(o.y - y1).toBeGreaterThan(30);                    // sonra düşer
+    // dalga boşken basılı tutmak süzdürmez
+    const b = new Oyun(3); b.dokun(); b.suruler = []; (b as any).sonrakiSuru = Infinity;
+    expect(b.enerji).toBe(0);
+    const yb = b.y; for (let i = 0; i < 120; i++) b.adim(1 / 120);
+    expect(b.y).toBeGreaterThan(yb + 50);
+  });
+
+  it("sonik dalga küçük yankıdan çok daha uzağı aydınlatır ve orası daha uzun parlak kalır", () => {
+    const o = new Oyun(6);
+    o.dokun(); o.birak(); o.suruler = []; (o as any).sonrakiSuru = Infinity;
+    o.isik.clear(); o.dalgalar = []; o.enerji = 1; o.sonar(true);
+    for (let i = 0; i < 240; i++) { o.y = H / 2; o.vy = 0; o.adim(1 / 120); }
+    const enUzak = Math.max(...[...o.isik.entries()].filter(([, v]) => v[2] > 0.3 || v[3] > 0.3).map(([i]) => i * AYAR.ornekAraligi));
+    expect(enUzak - o.yarasaX).toBeGreaterThan(1200);         // dikey telefonda ~2,5 ekran ileri
+    expect(AYAR.buyukSonar.menzil).toBeGreaterThan(AYAR.kucukSonar.menzil * 4);
+  });
+
+  it("engeller aralıklı: ağ, damla ve sürüler arasında en az engelAraligi; bir etki sürerken yenisi işlemez", () => {
+    for (const tohum of [1, 2, 3]) {
+      const o = new Oyun(tohum);
+      o.kam = 0; o.W = 30000;
+      (o as any).sivrileriUret(); (o as any).suruleriGuncelle(0); (o as any).tehlikeleriGuncelle(0);
+      const xler = [...o.tehlikeler.map(t => t.x), ...o.suruler.map(s => s.x)].sort((a, b) => a - b);
+      expect(xler.length).toBeGreaterThan(10);
+      for (let i = 1; i < xler.length; i++) expect(xler[i] - xler[i - 1]).toBeGreaterThanOrEqual(AYAR.engelAraligi - 1e-6);
+    }
+    const o = new Oyun(4);
+    o.dokun(); o.birak(); o.suruler = []; (o as any).sonrakiSuru = Infinity; o.tehlikeler = [];
+    o.etkiler.ag = 2;
+    o.tehlikeler.push({ tur: "damla", x: o.yarasaX, y: o.y, vy: 0, dustu: true, alindi: false, isik: 0 });
+    o.suruler.push({ x: o.yarasaX, y: o.y, isik: 0, dagildi: false, dagilmaT: 0, carpti: false, duyuldu: true, tohum: 1 });
+    o.adim(1 / 120);
+    expect(o.etkiler.islak).toBe(0);
+    expect(o.etkiler.suru).toBe(0);
+    expect(o.etkiler.ag).toBeGreaterThan(1.9);
+  });
+
   it("böceğe değince puan verir", () => {
     const o = new Oyun(2);
     o.dokun(); o.birak();

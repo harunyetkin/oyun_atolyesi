@@ -21,11 +21,12 @@
    "guc": 0.85
   },
   "buyukSonar": {
-   "hiz": 1200,
-   "menzil": 1500,
-   "guc": 1
+   "hiz": 1500,
+   "menzil": 2600,
+   "guc": 1.8
   },
   "buyukSonarEsigi": 0.3,
+  "sonikSuzulme": 0.4,
   "enerjiDolumu": 0,
   "bocekBasinaEnerji": 0.1,
   "dalgaKalinligi": 34,
@@ -84,7 +85,8 @@
   "suruSuresi": 2.5,
   "suruKanatCarpani": 0.6,
   "suruItme": 2600,
-  "suruGecikme": 0.14
+  "suruGecikme": 0.14,
+  "engelAraligi": 900
  },
  "bolumler": [
   {

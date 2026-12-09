@@ -2,6 +2,29 @@
 
 En yeni girdi en üsttedir.
 
+## 2026-12-10 (gece) — Sonik dalgada süzülme, daha geniş aydınlatma, aralıklı engeller
+**Bu gece yapılanlar** (senin 9 Aralık isteklerin)
+- **Sonik dalgayı kullanırken yarasa düşmüyor:** dalga doluyken basılı tutunca yarasa olduğu yükseklikte süzülüyor; dalga çıktıktan sonra
+  da sen bırakana kadar ve bıraktıktan sonra 0,4 saniye sabit kalıyor, sonra normal uçuşa dönüyor. Dalga boşken basılı tutmak süzdürmüyor
+  (yoksa bedava "havada durma" olurdu). Sürüdeyken itilme yine sürüyor.
+- **Sonik dalga çok daha geniş:** neredeyse iki kat uzağa gidiyor (1500 → 2600) ve daha hızlı yayılıyor; dikey telefonda ekranın 2–3 katı
+  ileriyi aydınlatıyor. Değdiği duvarlar normal yankıdan yaklaşık bir saniye daha uzun tam parlak kalıyor.
+- **Olumsuz etkiler üst üste gelmiyor:** ağ, damla ve yarasa sürüsü arasında her zaman en az ~3 saniyelik yol var. Yine de bir etki
+  sürerken başka bir engele değersen o engel zararsızca geçiliyor: aynı anda yalnız bir etki olabiliyor.
+- Testler: 53 birim testi (3'ü yeni: süzülme, sonik dalganın menzili, engellerin aralığı ve tek etki kuralı) + 114 oynanış kontrolü
+  (yeni: basılı tutarken yarasanın düşmemesi); hepsi geçiyor.
+
+**Ekran görüntüsü:** `gunluk/2026-12-10/genis_sonik_dalga.png` (sonik dalgadan sonra ekranın sağ kenarına kadar aydınlanan mağara)
+
+**Telefonda nasıl denenir**
+- `https://harunyetkin.github.io/oyun_atolyesi/yanki/oyun/` (birkaç dakikada güncellenir; eski hâli görürsen oyunu kapatıp yeniden aç).
+- 10 ateş böceği topla, basılı tut: yarasa havada durmalı, mağaranın çok uzak kısmı görünmeli.
+
+**Senin kararın gereken konular**
+- Süzülme süresi (bıraktıktan sonra 0,4 sn) ve sonik dalganın genişliği yeterli mi?
+
+**Sıradaki adım:** Giriş tanıtımı (İleri / Atla düğmeli sayfalar), sonra element haritalarının altyapısı.
+
 ## 2026-12-09 (gece) — Yarasa sürüsü ve boş başlayan sonik dalga
 **Bu gece yapılanlar** (senin 7 Aralık kararların)
 - **Yarasa sürüsü** geldi: karşıdan sana doğru uçan, 16 küçük yarasadan oluşan bir bulut.

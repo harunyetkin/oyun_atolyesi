@@ -2,6 +2,8 @@
 
 En yeni girdi en üsttedir.
 
+- Yankı (10.12): sonik dalgada süzülme, daha geniş aydınlatma, olumsuz etkiler üst üste gelmiyor (ayrıntı yanki/GUNLUK.md).
+
 - Yankı gecesi (09.12): yarasa sürüsü (ölümcül değil, kontrolü zorlaştırır; sonik dalga dağıtır), sonik dalga boş başlar (ayrıntı yanki/GUNLUK.md). Not: Yankı'ya 8 yeni ayar (`suru*`) geldi; Atölye gecesinde şemaya eklenecek.
 
 ## 2026-12-08 (gece) — Hazır haritalarda illeri boyama

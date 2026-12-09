@@ -39,8 +39,9 @@ Aralıklar `[en az, en çok]` iki sayıdır.
 | `daralma` | 7 | Her 1000 birimde daralma. |
 | `guvenliBaslangic` | 900 | Sonsuz mağaranın ilk düz ve geniş bölümü. |
 | `kucukSonar` | `{hiz, menzil, guc}` | Dokununca çıkan yankı: dalga hızı, ulaştığı mesafe, parlaklığı (0–1). |
-| `buyukSonar` | `{hiz, menzil, guc}` | Basılı tutunca çıkan **sonik dalga** (büyük yankı). |
+| `buyukSonar` | `{hiz, menzil, guc}` | Basılı tutunca çıkan **sonik dalga** (büyük yankı). Örnek `{1500, 2600, 1.8}`: güç 1'den büyükse değdiği yer daha uzun tam parlak kalır. |
 | `buyukSonarEsigi` | 0.3 | Sonik dalga için basılı tutma süresi (sn). |
+| `sonikSuzulme` | 0.4 | Sonik dalga kullanılırken yarasa düşmez (süzülür); dalga çıktıktan sonra da bu kadar sn süzülür. |
 | `enerjiDolumu` | 0 | Sonik dalga enerjisinin saniyede kendiliğinden dolan payı (1 = dolu). Harun'un kararıyla 0: yalnız ateş böceğiyle dolar. |
 | `bocekBasinaEnerji` | 0.1 | Her ateş böceğinin doldurduğu sonik dalga payı (0,1 → 10 böcek = 1 dalga). Oyun **boş** başlar (Harun'un kararı 07.12). |
 | `dalgaKalinligi` | 34 | Yankı halkasının duvara değme kalınlığı. |
@@ -79,6 +80,7 @@ Aralıklar `[en az, en çok]` iki sayıdır.
 | `suruKanatCarpani` | 0.6 | Sürüdeyken kanat gücü bu oranla çarpılır. |
 | `suruItme` | 2600 | Sürüdeyken yarasayı düzensizce yukarı/aşağı iten ivme (birim/sn²). |
 | `suruGecikme` | 0.14 | Sürüdeyken kanat çırpışı bu kadar geç gelir (sn). |
+| `engelAraligi` | 900 | Ağ, damla ve yarasa sürüsü arasında en az bu kadar yol (üst üste gelmesinler). Bir etki sürerken yeni engel etkisiz geçilir. |
 
 Sonsuz mağaraya özgü ayarlar (`bosluk`, `sivri*`, `tehlikeAraligi`…) el yapımı bölümleri etkilemez; fizik, yankı, hız ve tehlike etkileri
 her ikisinde de geçerlidir.
@@ -113,6 +115,8 @@ Rekor (en yüksek puan) yalnız sonsuz mağaranındır; bölümlerde **en kısa 
 (`gecitDenetimi`, `kaynak/src/oyun/icerik.ts`; testler örnek bölümlerde dar yer olmadığını denetler). Atölye bu yerleri kırmızı gösterecek.
 
 ## Değişiklikler
+- 2026-12-10 — Sürüm aynı: yeni ayarlar `sonikSuzulme`, `engelAraligi`; `buyukSonar` örnek değerleri büyüdü (menzil 2600, güç 1,8).
+  Atölye'ye eklenecek: bu iki ayar.
 - 2026-12-09 — Sürüm aynı (eklemeler): **yarasa sürüsü** ayarları `suru*` (yalnız sonsuz mağarada; bölümlerde henüz yok). Sonik dalga oyun
   başında boş. Atölye'ye eklenecek: "Yarasa sürüsü" ayar kartı (8 alan).
 - 2026-12-07 — Sürüm aynı (Harun'un 05.12 kararları): büyük yankının adı **sonik dalga** (alan adları aynı: `buyukSonar*`);

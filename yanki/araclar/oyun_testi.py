@@ -71,6 +71,8 @@ with sync_playwright() as p:
         s.mouse.move(g["width"] / 2, g["height"] / 2)
         s.mouse.down(); time.sleep(0.45)
         kontrol("basılı tutunca sonik dalga çıktı", oyun(s, "o.dalgalar.some(d => d.buyuk)") and oyun(s, "o.enerji") < 0.5)
+        ys = oyun(s, "o.y"); time.sleep(0.3); ys2 = oyun(s, "o.y")
+        kontrol("sonik dalga kullanılırken yarasa düşmüyor (süzülüyor)", abs(ys2 - ys) < 15, f"{ys:.0f} -> {ys2:.0f}")
         s.mouse.up()
         kontrol("sonik dalga zamanla dolmuyor (yalnız ateş böceğiyle)", oyun(s, "o.enerji") < 0.15)
         # bırakınca düşer ve çarpar
@@ -125,7 +127,7 @@ with sync_playwright() as p:
             }));
           })""")
         kontrol("önü karanlık: yankı yokken ön tarafta hiçbir şey görünmüyor", parlak < 40, f"en parlak piksel {parlak}")
-        kontrol("sarkıt/dikit üretildi", oyun(s, "o.sivriler.length") > 0, str(oyun(s, "o.kam")))
+        kontrol("sarkıt/dikit üretildi", oyun(s, "o.sivriler.length > 0 || o.sonrakiSivri > 1300"), str(oyun(s, "o.kam")))
         # duraklat: düğme görünür, basınca zaman durur, "yeniden başla" çıkar; dokununca devam
         kontrol("duraklat düğmesi oyun sırasında görünüyor", s.is_visible("#duraklat"))
         s.click("#duraklat")

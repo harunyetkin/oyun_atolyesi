@@ -21,8 +21,9 @@ export const AYAR = {
   daralma: 7,               // her 1000 birimde daralma
   guvenliBaslangic: 900,    // ilk bu kadar yol düz ve geniş
   kucukSonar: { hiz: 950, menzil: 430, guc: 0.85 },
-  buyukSonar: { hiz: 1200, menzil: 1500, guc: 1 },
+  buyukSonar: { hiz: 1500, menzil: 2600, guc: 1.8 },   // sonik dalga: daha uzağa gider, değdiği yer daha uzun görünür (güç > 1 → tam parlak kalır; Harun 09.12)
   buyukSonarEsigi: 0.3,     // bu kadar basılı tutunca sonik dalga (büyük yankı)
+  sonikSuzulme: 0.4,        // sonik dalga kullanılırken yarasa süzülür (düşmez); dalga çıktıktan sonra da bu kadar sn (Harun 09.12)
   enerjiDolumu: 0,          // sonik dalga enerjisinin kendiliğinden dolumu / sn (Harun'un kararı 05.12: 0, yalnız ateş böceğiyle dolar)
   bocekBasinaEnerji: 0.1,   // her ateş böceği sonik dalga enerjisinin bu payını doldurur (0,1 → 10 böcek = 1 dalga; Harun'un kararı 05.12)
   dalgaKalinligi: 34,
@@ -64,6 +65,8 @@ export const AYAR = {
   suruKanatCarpani: 0.6,    // sürüdeyken kanat gücü bu oranla çarpılır
   suruItme: 2600,           // sürüdeyken yarasayı rastgele yukarı/aşağı iten ivme (birim/sn²)
   suruGecikme: 0.14,        // sürüdeyken kanat çırpışı bu kadar geç gelir (sn)
+  // olumsuz etkiler üst üste gelmesin (Harun 09.12): ağ, damla ve sürü arasında en az bu kadar yol; bir etki sürerken yenisi işlemez
+  engelAraligi: 900,
 };
 
 /** Isınma eğrisi: ilk `L` birimde artış yavaş başlar (karesel), sonra normal hızda sürer. Sonuç "etkili ilerleme"dir. */
@@ -169,6 +172,10 @@ export class Oyun {
   suruler: Suru[] = [];
   /** Sürüdeyken geciken kanat çırpışının kalan süresi (sn; 0 = bekleyen yok). */
   bekleyenCirp = 0;
+  /** Sonik dalgadan sonra süzülmenin kalan süresi (sn). */
+  suzulmeKalan = 0;
+  /** Etkili engellerin (ağ, damla, sürü) yerleri: aralarında `engelAraligi` kalsın diye. */
+  private engelXler: number[] = [];
   /** Duraklatıldıysa zaman durur; dokununca devam eder (kanat çırpmadan). */
   duraklatildi = false;
   /** Duvar örneklerinin ışığı: örnek sırası → [tavan, taban, tavan hedefi, taban hedefi] (0–1).
@@ -219,7 +226,7 @@ export class Oyun {
     this.dalgalar = []; this.bocekler = []; this.sivriler = []; this.isik.clear(); this.carpmaNedeni = "";
     this.tehlikeler = []; this.yazilar = []; this.etkiler = { ag: 0, islak: 0, suru: 0 };
     this.sonrakiTehlike = AYAR.tehlikeBaslangic;
-    this.suruler = []; this.sonrakiSuru = AYAR.suruBaslangic; this.bekleyenCirp = 0;
+    this.suruler = []; this.sonrakiSuru = AYAR.suruBaslangic; this.bekleyenCirp = 0; this.suzulmeKalan = 0; this.engelXler = [];
     this.sonrakiYosun = AYAR.yosunBaslangic;
     this.yosunlar = [];
     this.duraklatildi = false;
@@ -402,10 +409,13 @@ export class Oyun {
     if (this.basili) {
       this.basiliSure += dt;
       if (!this.buyukKullanildi && this.basiliSure >= AYAR.buyukSonarEsigi * this.esikCarpani) {
-        this.buyukKullanildi = true;
-        this.sonar(true);
+        this.buyukKullanildi = this.sonar(true);
       }
+      if (this.buyukKullanildi) this.suzulmeKalan = AYAR.sonikSuzulme;   // basılı tuttukça süzülme sürer
     }
+    // sonik dalga kullanılırken yarasa düşmez (Harun 09.12): dalga dolu iken basılı tutulunca (kısa bir an sonra) ve dalgadan sonra kısa süre
+    const suzul = this.suzulmeKalan > 0 || (this.basili && this.enerji >= 1 && this.basiliSure > 0.08);
+    this.suzulmeKalan = Math.max(0, this.suzulmeKalan - (this.basili && this.buyukKullanildi ? 0 : dt));
     this.enerji = Math.min(1, this.enerji + AYAR.enerjiDolumu * dt);
 
     this.etkiler.ag = Math.max(0, this.etkiler.ag - dt);
@@ -418,7 +428,8 @@ export class Oyun {
     this.sure += dt;
     this.kam += this.hiz * dt;
     const g = AYAR.yercekimi * (this.etkiler.islak > 0 ? AYAR.damlaYercekimiCarpani : 1);
-    this.vy = Math.min(this.vy + g * dt, AYAR.enFazlaDusus);
+    if (suzul) this.vy *= Math.exp(-dt * 14);   // süzülürken hız hızla sıfırlanır, yerçekimi işlemez
+    else this.vy = Math.min(this.vy + g * dt, AYAR.enFazlaDusus);
     // sürüdeyken yarasa düzensizce yukarı/aşağı itilir (rastgele görünen ama tekrarlanabilir dalgalanma)
     if (this.etkiler.suru > 0) this.vy += AYAR.suruItme * suruItmesi(this.t) * Math.min(1, this.etkiler.suru) * dt;
     this.y += this.vy * dt;
@@ -516,10 +527,11 @@ export class Oyun {
   /** Örümcek ağı ve su damlalarını üretir, damlaları düşürür. Ağ geçidin içinde, sivrilerden uzakta asılı durur. */
   private tehlikeleriGuncelle(dt: number): void {
     while (this.sonrakiTehlike < this.kam + this.W + 200) {
-      const x = this.sonrakiTehlike;
+      const x = this.sonrakiTehlike = this.engelYeri(this.sonrakiTehlike);
       const [u, a] = this.serbestAralik(x);
       const sivriYakin = this.sivriler.some(sv => Math.abs(sv.x - x) < 120);
       if (!sivriYakin) {
+        this.engelXler.push(x);
         if (this.rnd() < 0.5) {
           const pay = AYAR.agYaricap + 50;
           const y = u + pay + this.rnd() * Math.max(1, a - u - 2 * pay);
@@ -547,7 +559,8 @@ export class Oyun {
   private suruleriGuncelle(dt: number): void {
     const R = AYAR.suruYaricap;
     while (this.sonrakiSuru < this.kam + this.W + 300) {
-      const x = this.sonrakiSuru;
+      const x = this.sonrakiSuru = this.engelYeri(this.sonrakiSuru, AYAR.suruYaricap * 2);
+      this.engelXler.push(x);
       const [u, a] = this.sinir(x);
       const pay = Math.min(R, (a - u) / 2 - 10);
       const y = u + pay + this.rnd() * Math.max(1, a - u - 2 * pay);
@@ -580,6 +593,23 @@ export class Oyun {
       if (!s.duyuldu && s.x - bx < 700) { s.duyuldu = true; this.olaylar.push("suru_yakin"); }
     }
     this.suruler = this.suruler.filter(s => s.x > this.kam - 200 && s.dagilmaT < 1.6);
+  }
+
+  /** Etkili bir engel için yer: başka bir etkili engele `engelAraligi`ndan (ve ek payından) yakınsa ileri kaydırır. */
+  private engelYeri(x: number, ekPay = 0): number {
+    const ara = AYAR.engelAraligi + ekPay;
+    this.engelXler = this.engelXler.filter(e => e > this.kam - 2000);
+    for (let tur = 0; tur < 20; tur++) {
+      const yakin = this.engelXler.find(e => Math.abs(e - x) < ara);
+      if (yakin === undefined) break;
+      x = yakin + ara;
+    }
+    return x;
+  }
+
+  /** Şu an süren olumsuz etki var mı (`haric` sayılmaz). Aynı anda yalnız bir etki olur (Harun 09.12). */
+  etkiVar(haric?: "ag" | "islak" | "suru"): boolean {
+    return (["ag", "islak", "suru"] as const).some(k => k !== haric && this.etkiler[k] > 0);
   }
 
   /** Bir noktanın yankı ışığı: bir dalganın cephesi o noktadan geçiyorsa dalganın gücü, yoksa verilen (sönmekte olan) değer.
@@ -639,6 +669,7 @@ export class Oyun {
       const yar = t.tur === "ag" ? AYAR.agYaricap * 0.85 : AYAR.damlaYaricap;
       if (Math.hypot(t.x - x, t.y - this.y) >= yar + r * 0.8) continue;
       t.alindi = true;
+      if (this.etkiVar()) continue;   // başka bir etki sürerken yenisi işlemez (engel zararsızca geçilir)
       if (t.tur === "ag") {
         this.etkiler.ag = AYAR.agSuresi;
         this.yazilar.push({ metin: "Ağa takıldın!", renk: "#e8e4f2", x: x + 30, y: this.y - 40, omur: 1.2 });
@@ -651,6 +682,7 @@ export class Oyun {
     }
     for (const s of this.suruler) {
       if (s.dagildi || Math.hypot(s.x - x, s.y - this.y) >= AYAR.suruYaricap + r * 0.5) continue;
+      if (this.etkiVar("suru")) continue;   // ağ ya da ıslaklık sürerken sürü etkilemez
       this.etkiler.suru = AYAR.suruSuresi;   // içindeyken sürekli tazelenir
       if (!s.carpti) {
         s.carpti = true;
