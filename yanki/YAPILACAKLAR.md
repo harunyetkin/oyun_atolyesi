@@ -24,7 +24,7 @@ Her madde yaklaşık bir gecelik çalışmadır. Sıra önemlidir; üstten başl
       (Harun'un kararı 09.12). Ayarlar `yanki.json`'a; ilk harita olarak en basiti (Buz) ile uçtan uca denenir.
 - [ ] **Element haritaları 2 — Buz:** her şey yavaşlar (akış, yarasa, düşüş, dalga), puan ×0,5 (ÖRNEK); buz rengi, buz sarkıtları.
 - [ ] **Element haritaları 3 — Ateş:** ateş mağarası görünümü, tabandan/tavandan ateş püskürmesi (uyarı ışığı → alev sütunu), daha büyük alevli
-      yaratık sürüleri; zorluk ve puan ×2 (ÖRNEK). Karar bekliyor: püskürme ölümcül mü?
+      yaratık sürüleri; zorluk ve puan ×2 (ÖRNEK). Püskürmeye çarpınca **oyun biter** (Harun'un kararı 09.12); uyarı ışığı mutlaka önceden görünsün.
 - [ ] **Element haritaları 4 — Rüzgâr:** önden/arkadan rastgele ve farklı şiddette rüzgârlar (önceden görünen çizgiler + uğultu); hızlandırır,
       yavaşlatır, savurur; geri savrulunca puan düşer; puan ×1,8 (ÖRNEK).
 - [ ] **Element haritaları 5 — Şimşek:** rastgele çakmalar (uyarı ışıltısı → çakma, bir an her şeyi aydınlatır); denk gelirse kontrol zorlaşır;

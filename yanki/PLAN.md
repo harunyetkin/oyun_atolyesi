@@ -46,7 +46,7 @@ elindedir (Harun'un kararı 09.12). Puan tek skordur; her haritanın **puan çar
 - Element haritalarında **ateş böceği yoktur**; **sonik dalga kendiliğinden yavaşça dolar** (ÖNERİ ~25 sn). Basılı tutunca sonik dalga hem
   geniş alanı **aydınlatır** hem de birkaç saniye o haritanın engellerinden koruyan bir **ışık kalkanı** açar (Harun'un kararı 09.12; ÖNERİ 3 sn).
 - **Ateş:** mağara ateş mağarasına döner (kızıl ışık, kor renkli duvarlar). Tabandan ve tavandan **ateş püskürmesi** (önce titreşen bir
-  uyarı ışığı, sonra alev sütunu; çarpınca ÖNERİ: ölümcül — Harun onaylayacak), **daha büyük, alevli yaratık sürüleri**. Zorluk ve puan çarpanı
+  uyarı ışığı, sonra alev sütunu; çarpınca **oyun biter** — Harun'un kararı 09.12), **daha büyük, alevli yaratık sürüleri**. Zorluk ve puan çarpanı
   artar (ÖNERİ ×2).
 - **Buz:** her şey yavaşlar (mağaranın akışı, yarasa, düşüş, yankı dalgası). Görece kolay ama puan kazanımı da yavaşlar (ÖNERİ ×0,5).
   ÖNERİ: buzdan sarkıtlar, soğuk mavi ışık.
