@@ -14,6 +14,23 @@ Her madde yaklaşık bir gecelik çalışmadır. Sıra önemlidir; üstten başl
       aynı yerde/üst üste gelmesin: üretimde aralarında en az bir mesafe (ÖNERİ ~900 birim, yaklaşık 3 sn) bırakılsın (sarkıt/dikit ve yosun
       da tehlikelerin dibine konmasın). Güvence olarak bir etki sürerken yenisi başlamasın (yeni engel etkisizce geçilir ya da önceki
       bitince başlar: ÖNERİ etkisiz geçer). Testte: üretilen mağarada iki etkili engel arası ≥ bu mesafe; iki etki aynı anda hiç olmaz.
+- [ ] **Giriş tanıtımı (Harun'un isteği 09.12; PLAN "Giriş tanıtımı"):** oyunun girişinde mekanikleri ve nesneleri etkileriyle tanıtan sayfalar,
+      İleri / Atla düğmeleri, her sayfada nesnenin oyundaki canlı çizimi. İlk açılışta kendiliğinden; Ayarlar'da "Tanıtımı yeniden göster".
+      Yeni nesne eklendikçe tanıtıma sayfası eklenir (element haritaları geldikçe).
+- [ ] **Element haritaları 1 — altyapı (Harun'un isteği 09.12; PLAN "Element haritaları"):** harita türü (standart / ateş / buz / rüzgâr /
+      şimşek / toprak), rastgele gelen **element portalı** (girmek isteğe bağlı) ve element haritasında ara ara gelen **çıkış portalı**
+      (Harun'un kararı: çıkış oyuncunun seçimi); haritaya göre renk ve ışık; **puan çarpanı** (tek skor, ekranda "×2" gibi; geri savrulunca
+      puan düşer); element haritalarında ateş böceği yok, **sonik dalga kendiliğinden dolar**; sonik dalga **aydınlatır + ışık kalkanı**
+      (Harun'un kararı 09.12). Ayarlar `yanki.json`'a; ilk harita olarak en basiti (Buz) ile uçtan uca denenir.
+- [ ] **Element haritaları 2 — Buz:** her şey yavaşlar (akış, yarasa, düşüş, dalga), puan ×0,5 (ÖRNEK); buz rengi, buz sarkıtları.
+- [ ] **Element haritaları 3 — Ateş:** ateş mağarası görünümü, tabandan/tavandan ateş püskürmesi (uyarı ışığı → alev sütunu), daha büyük alevli
+      yaratık sürüleri; zorluk ve puan ×2 (ÖRNEK). Karar bekliyor: püskürme ölümcül mü?
+- [ ] **Element haritaları 4 — Rüzgâr:** önden/arkadan rastgele ve farklı şiddette rüzgârlar (önceden görünen çizgiler + uğultu); hızlandırır,
+      yavaşlatır, savurur; geri savrulunca puan düşer; puan ×1,8 (ÖRNEK).
+- [ ] **Element haritaları 5 — Şimşek:** rastgele çakmalar (uyarı ışıltısı → çakma, bir an her şeyi aydınlatır); denk gelirse kontrol zorlaşır;
+      puan ×1,4 (ÖRNEK).
+- [ ] **Element haritaları 6 — Toprak:** dönen kum hortumları; yakalanınca savrulur, geri gider, puan düşer; puan ×1,6 (ÖRNEK).
+- [ ] Element haritalarının müzikleri ve sesleri; tanıtıma her haritanın sayfası.
 - [ ] Harun'un telefonda deneme geri bildirimine göre his ayarı (kanat gücü, yerçekimi, mağara genişliği, yankının görünme süresi,
       sarkıt/dikit sıklığı). Geri bildirim gelene kadar bu madde bekler; sıradakine geç.
 - [ ] Bölüm sistemi: Mor → Buz → Lav (renk, ses, fizik farkı) — Harun'un onayından sonra.

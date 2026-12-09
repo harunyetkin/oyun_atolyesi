@@ -5,6 +5,10 @@ Her madde yaklaşık bir günlük çalışmadır. Sıra önemlidir; üstten baş
 > Not (2026-11-15): Oyun Unreal Engine 5.8'e geçti (`hikaye_oyun/unreal`). İçerik biçimi aynı (`icerik/*.json`, BICIM.md); araç yine bu dosyaları düzenler. Godot'ya özel alanları (ör. `tur: mh` görünüm parçaları) yeni iş olarak ekleme; MetaHuman görünüm alanları BICIM.md'ye eklenince araca taşı.
 
 ## Sırada
+- [ ] **Yankı'nın yenilikleri her gece Atölye'ye (Harun'un kararı 09.12: önce Yankı, sonra Atölye aynı gece çalışır):** Yankı o gece yeni ayar
+      ya da içerik türü eklediyse Atölye bölümünün ilk işi onu almaktır. Sıradakiler: yarasa sürüsü ayar kartı (`suru*`, 8 alan; şu an
+      Atölye testi bu yüzden kırık), sonik dalga süzülmesi, giriş tanıtımı (gerekirse metinleri), **element haritaları** (harita türleri,
+      portal sıklığı, puan çarpanları, her haritanın engel ayarları: Yankı → Ayarlar'da harita başına kart).
 - [ ] **Yankı'nın 05.12 değişiklikleri Atölye'ye** (Yankı gecesinde oyuna eklenince): ~~`bocekBasinaEnerji` ayarı~~ (2026-12-08), yarasa sürüsü ayar kartı (ve bölüm düzenleyicisinde sürü aracı, bölüm modu geri açılırsa), bölüm modu kapalıyken
       Bölümler sekmesinin davranışı. "Büyük yankı" → "Sonik dalga" adı ve "bölümler şimdilik kapalı" notu 2026-12-06'da yapıldı.
 - [ ] **Strateji ve yerleşim için özel görünümler** (genel form 2026-12-02'de geldi; her alan şimdiden düzenlenebilir). Sıradaki özel

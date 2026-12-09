@@ -10,6 +10,10 @@ neyi değiştirmek istersin. GitHub sitesinde bu dosyayı açıp sağ üstteki k
 - 
 
 ## İşlendi
+- 2026-12-09 — Giriş tanıtımı (İleri/Atla) ve element haritaları (ateş, buz, rüzgâr, şimşek, toprak; rastgele portal, girmek isteğe bağlı;
+  element haritalarında ateş böceği yok, sonik dalga kendiliğinden dolar ve kalkan olur). Harun'un cevapları: çıkış portalını oyuncu seçer;
+  sonik dalga hem aydınlatır hem kalkan; tek puan, çarpanla. → PLAN "Giriş tanıtımı ve element haritaları", YAPILACAKLAR'a 8 madde.
+  Ayrıca: iki ajan artık her gece çalışıyor (önce Yankı, sonra Atölye; ayrı e-postalar).
 - 2026-12-09 — "Sonik dalgayı kullanırken yarasa aşağı düşüyor, düşmesin sabit kalsın. Sonik dalga daha geniş bir alanı aydınlatsın ileriyi
   görebilelim. Aynı anda birden fazla debuff (ıslanma, ağa takılma vb) olmasın. Yani engeller aralıklı gelsin" → YAPILACAKLAR "Sırada"nın
   başına 3 madde. Sonraki Yankı gecesi (11.12).
