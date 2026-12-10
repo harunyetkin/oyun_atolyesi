@@ -2,6 +2,30 @@
 
 En yeni girdi en üsttedir.
 
+## 2026-12-11 (gece) — Giriş tanıtımı
+**Bu gece yapılanlar** (senin 9 Aralık isteğin)
+- Oyunun girişine **tanıtım** geldi: oyunu ilk açışta 9 kısa sayfa çıkıyor. Her sayfada üstte o şeyin oyundaki görünüşüne benzeyen
+  **canlı küçük bir çizim**, altında adı ve ne yaptığı:
+  dokun/yankı · basılı tut/sonik dalga · ateş böceği · sarkıt ve dikit · örümcek ağı · su damlası · yosun · yarasa sürüsü · aynı anda tek etki.
+- Altta **Atla**, **‹ Geri** ve **İleri ›** düğmeleri; son sayfada İleri'nin yerinde **Başla** yazıyor. Noktalar kaçıncı sayfada olduğunu gösteriyor.
+- Tanıtım bir kez görülünce bir daha kendiliğinden çıkmıyor; **Ayarlar → Tanıtımı yeniden göster** ile istediğin zaman açılıyor.
+  Oyunun içindeki kısa 3 adımlı ipuçları da duruyor (adı "Oyun içi ipuçlarını yeniden göster" oldu).
+- Sayfalardaki süreler ayarlardan geliyor: Atölye'de ağın süresini değiştirirsen tanıtımdaki yazı da değişiyor.
+- Element haritaları geldikçe tanıtıma onların sayfaları eklenecek.
+- Testler: 56 birim testi (3'ü yeni) + 132 oynanış kontrolü (18'i yeni: iki telefonda açılış, İleri/Geri/Atla, çizim, ekrana sığma,
+  tekrar açılmama, Ayarlar'dan açma); hepsi geçiyor.
+
+**Ekran görüntüsü:** `gunluk/2026-12-11/tanitim.png` (Yarasa sürüsü sayfası)
+
+**Telefonda nasıl denenir**
+- `https://harunyetkin.github.io/oyun_atolyesi/yanki/oyun/` (birkaç dakikada güncellenir). Sen oyunu daha önce açtığın için tanıtım
+  kendiliğinden çıkmayabilir: **⚙ Ayarlar → Tanıtımı yeniden göster**.
+
+**Senin kararın gereken konular**
+- Metinler ve sıra uygun mu? Değiştirmek istediğin bir cümle varsa yaz.
+
+**Sıradaki adım:** Element haritalarının altyapısı (portal, çıkış portalı, puan çarpanı, kendiliğinden dolan sonik dalga ve ışık kalkanı), ilk harita Buz.
+
 ## 2026-12-10 (gece) — Sonik dalgada süzülme, daha geniş aydınlatma, aralıklı engeller
 **Bu gece yapılanlar** (senin 9 Aralık isteklerin)
 - **Sonik dalgayı kullanırken yarasa düşmüyor:** dalga doluyken basılı tutunca yarasa olduğu yükseklikte süzülüyor; dalga çıktıktan sonra

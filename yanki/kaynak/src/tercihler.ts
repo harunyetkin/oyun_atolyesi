@@ -15,9 +15,11 @@ export interface Tercihler {
   /** Düğmelerin yeri: "sag" = duraklat solda, ses sağda (varsayılan); "sol" = tersi (solak oyuncu için). */
   el: "sag" | "sol";
   ogreticiGoruldu: boolean;
+  /** Giriş tanıtımı (İleri/Atla sayfaları) görüldü mü. */
+  tanitimGoruldu: boolean;
 }
 
-export const VARSAYILAN_TERCIH: Tercihler = { ses: 0.8, muzik: 0.5, sessiz: false, titresim: true, hassasiyet: "normal", el: "sag", ogreticiGoruldu: false };
+export const VARSAYILAN_TERCIH: Tercihler = { ses: 0.8, muzik: 0.5, sessiz: false, titresim: true, hassasiyet: "normal", el: "sag", ogreticiGoruldu: false, tanitimGoruldu: false };
 
 /** Basılı tutma süresinin çarpanı (oyunun büyük yankı eşiğiyle çarpılır). */
 export const HASSASIYET_CARPANI: Record<Hassasiyet, number> = { kisa: 0.65, normal: 1, uzun: 1.6 };
@@ -37,6 +39,7 @@ export function tercihleriCoz(metin: string | null, eskiSessiz: string | null = 
   if (h.hassasiyet in HASSASIYET_CARPANI) t.hassasiyet = h.hassasiyet;
   if (h.el === "sag" || h.el === "sol") t.el = h.el;
   if (typeof h.ogreticiGoruldu === "boolean") t.ogreticiGoruldu = h.ogreticiGoruldu;
+  if (typeof h.tanitimGoruldu === "boolean") t.tanitimGoruldu = h.tanitimGoruldu;
   return t;
 }
 

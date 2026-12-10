@@ -3,9 +3,6 @@
 Her madde yaklaşık bir gecelik çalışmadır. Sıra önemlidir; üstten başla.
 
 ## Sırada
-- [ ] **Giriş tanıtımı (Harun'un isteği 09.12; PLAN "Giriş tanıtımı"):** oyunun girişinde mekanikleri ve nesneleri etkileriyle tanıtan sayfalar,
-      İleri / Atla düğmeleri, her sayfada nesnenin oyundaki canlı çizimi. İlk açılışta kendiliğinden; Ayarlar'da "Tanıtımı yeniden göster".
-      Yeni nesne eklendikçe tanıtıma sayfası eklenir (element haritaları geldikçe).
 - [ ] **Element haritaları 1 — altyapı (Harun'un isteği 09.12; PLAN "Element haritaları"):** harita türü (standart / ateş / buz / rüzgâr /
       şimşek / toprak), rastgele gelen **element portalı** (girmek isteğe bağlı) ve element haritasında ara ara gelen **çıkış portalı**
       (Harun'un kararı: çıkış oyuncunun seçimi); haritaya göre renk ve ışık; **puan çarpanı** (tek skor, ekranda "×2" gibi; geri savrulunca
@@ -53,6 +50,10 @@ Google Play / App Store'a gönderilmez (hesaplar henüz açılmadı; açmak ve �
 - [ ] Yatay ekranda menü yazılarının yerleşimi
 
 ## Tamamlandı
+- [x] 2026-12-11 (gece) — **Giriş tanıtımı** (Harun'un isteği 09.12): 9 sayfa (yankı, sonik dalga, ateş böceği, sarkıt/dikit, ağ, damla, yosun,
+      yarasa sürüsü, tek etki kuralı), her birinde canlı küçük çizim ve etkisi (sayılar ayarlardan); İleri / Geri / Atla, son sayfada "Başla";
+      ilk açılışta kendiliğinden, Ayarlar'da "Tanıtımı yeniden göster" (oyun içi 3 adımlı ipuçları da kalıyor). Element haritaları geldikçe
+      tanıtıma sayfa eklenecek. Testler: 56 birim + 132 oynanış.
 - [x] 2026-12-10 (gece) — **Harun'un 09.12 istekleri:** sonik dalga kullanılırken yarasa süzülür (basılı tutarken ve bıraktıktan sonra 0,4 sn;
       `sonikSuzulme`), sonik dalga çok daha uzağı aydınlatır ve orası daha uzun parlak kalır (`buyukSonar` 1500/2600/1,8), olumsuz etkiler
       üst üste gelmez (ağ, damla, sürü arası en az `engelAraligi` 900; bir etki sürerken yeni engel etkisiz geçilir). Atölye'ye eklenecek:

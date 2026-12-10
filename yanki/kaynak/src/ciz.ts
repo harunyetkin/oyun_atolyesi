@@ -415,3 +415,107 @@ export function ciz(c: CanvasRenderingContext2D, o: Oyun, olcek: number, ox: num
   }
   c.restore();
 }
+
+// ---------------------------------------------------------------- giriş tanıtımı: her sayfanın küçük canlı çizimi
+/** Tanıtım sayfasının çizimi (w×h tuval, t saniye). Nesneler oyundakine benzer biçim ve renklerde; sahne sade tutulur. */
+export function tanitimCizimi(c: CanvasRenderingContext2D, w: number, h: number, tur: string, t: number) {
+  c.save();
+  c.fillStyle = RENK.arka2;
+  c.fillRect(0, 0, w, h);
+  c.textAlign = "center";
+  const ust = (x: number) => h * 0.16 + Math.sin(x * 0.035 + 1) * 7, alt = (x: number) => h * 0.84 + Math.sin(x * 0.03) * 7;
+  /** Duvar çizgisi: `isik(x)` 0–1 parlaklık; yosunlu kısım yeşil. */
+  const duvar = (isik: (x: number) => number, yosun?: (x: number) => boolean) => {
+    for (let x = 0; x < w; x += 6) {
+      for (const [f, yon] of [[ust, -1], [alt, 1]] as const) {
+        const ys = yosun?.(x) && yon < 0;
+        const p = Math.min(1, isik(x)) * (ys ? 0.25 : 1);
+        if (p < 0.03) continue;
+        c.strokeStyle = ys ? `rgba(120,200,110,${0.55 + 0.3 * Math.sin(x)})` : `rgba(${RENK.kenar.join(",")},${p})`;
+        c.lineWidth = ys ? 3 : 2;
+        c.beginPath(); c.moveTo(x, f(x)); c.lineTo(x + 6, f(x + 6)); c.stroke();
+        c.fillStyle = `rgba(${RENK.kaya.join(",")},${p * 0.35})`;
+        c.beginPath(); c.moveTo(x, f(x)); c.lineTo(x + 6, f(x + 6)); c.lineTo(x + 6, yon < 0 ? 0 : h); c.lineTo(x, yon < 0 ? 0 : h); c.fill();
+      }
+    }
+  };
+  const yx = w * 0.24, yy = h / 2 + Math.sin(t * 2.4) * 6;
+  const kanat = Math.cos(t * 7);
+  const halka = (r: number, renk: string, a: number, kal: number) => {
+    c.strokeStyle = `rgba(${renk},${a})`; c.lineWidth = kal;
+    c.beginPath(); c.arc(yx, yy, r, 0, Math.PI * 2); c.stroke();
+  };
+  const sabitIsik = (x: number) => 0.55 + 0.25 * Math.sin(x * 0.02 + t);
+  switch (tur) {
+    case "yanki": {
+      const r = ((t % 1.6) / 1.6) * w * 0.7;
+      duvar(x => Math.max(0, 1 - Math.abs(Math.hypot(x - yx, h * 0.34) - r) / 60) + Math.max(0, 0.6 - Math.max(0, r - Math.hypot(x - yx, h * 0.34)) / 220));
+      halka(r, RENK.dalga, 0.5 * (1 - r / (w * 0.7)), 2.5);
+      break;
+    }
+    case "sonik": {
+      const r = ((t % 2.2) / 2.2) * w * 1.4;
+      duvar(x => (Math.hypot(x - yx, h * 0.34) < r ? 1 : 0));
+      halka(r, RENK.buyukDalga, 0.6 * (1 - r / (w * 1.4)), 4);
+      break;
+    }
+    case "bocek": {
+      duvar(() => 0.35);
+      const bx = w * 0.62, by = h / 2 + Math.sin(t * 2.2) * 12, boy = 70 * (0.8 + 0.2 * Math.sin(t * 9));
+      c.globalAlpha = 0.9; c.drawImage(bocekIsigi(), bx - boy / 2, by - boy / 2, boy, boy); c.globalAlpha = 1;
+      c.fillStyle = `rgba(216,255,122,${0.5 + 0.5 * Math.sin(t * 3)})`;
+      sigdir(c, `+${AYAR.bocekPuani}`, bx + 34, by - 26, 22, 700, 80);
+      break;
+    }
+    case "sivri": {
+      duvar(sabitIsik);
+      c.fillStyle = `rgba(${RENK.kaya.join(",")},0.8)`; c.strokeStyle = `rgba(${RENK.kenar.join(",")},0.9)`; c.lineWidth = 1.6;
+      for (const [x, yukari, boy] of [[w * 0.55, true, h * 0.3], [w * 0.78, false, h * 0.28]] as const) {
+        const y0 = yukari ? ust(x) - 2 : alt(x) + 2, uc = yukari ? y0 + boy : y0 - boy;
+        c.beginPath(); c.moveTo(x - 18, y0); c.lineTo(x + 18, y0); c.lineTo(x + 3, (y0 + uc) / 2); c.lineTo(x, uc); c.lineTo(x - 4, (y0 + uc) / 2); c.closePath(); c.fill(); c.stroke();
+      }
+      break;
+    }
+    case "ag": {
+      duvar(() => 0.3);
+      const ax = w * 0.62, ay = h / 2, R = 34;
+      c.strokeStyle = "rgba(232,228,242,0.8)"; c.lineWidth = 1.3; c.beginPath();
+      for (let k = 0; k < 8; k++) { const a = (k / 8) * Math.PI * 2 + 0.2; c.moveTo(ax, ay); c.lineTo(ax + Math.cos(a) * R, ay + Math.sin(a) * R); }
+      for (const hh of [0.35, 0.65, 0.95]) for (let k = 0; k <= 8; k++) { const a = (k / 8) * Math.PI * 2 + 0.2; const px = ax + Math.cos(a) * R * hh, py = ay + Math.sin(a) * R * hh; if (k === 0) c.moveTo(px, py); else c.lineTo(px, py); }
+      c.moveTo(ax, ay - R); c.lineTo(ax, ust(ax)); c.stroke();
+      break;
+    }
+    case "damla": {
+      duvar(() => 0.3);
+      const dx = w * 0.6, faz = t % 1.8, dy = ust(dx) + 12 + (faz > 0.6 ? (faz - 0.6) ** 2 * 260 : 0), r = 8;
+      c.fillStyle = "rgba(140,200,255,0.9)";
+      c.beginPath(); c.moveTo(dx, dy - r * 2.2); c.quadraticCurveTo(dx + r * 1.1, dy - r * 0.2, dx, dy + r); c.quadraticCurveTo(dx - r * 1.1, dy - r * 0.2, dx, dy - r * 2.2); c.fill();
+      break;
+    }
+    case "yosun": duvar(() => 0.85, x => x > w * 0.38 && x < w * 0.85); break;
+    case "suru": {
+      duvar(() => 0.3);
+      const sx = w * 0.95 - ((t * 60) % (w * 0.7)), sy = h / 2;
+      c.fillStyle = "rgba(26,20,38,0.9)"; c.strokeStyle = "rgba(201,184,255,0.8)"; c.lineWidth = 1.1;
+      for (let k = 0; k < 12; k++) {
+        const a = k * 2.399, d = 10 + (k * 7) % 30, bx = sx + Math.cos(a) * d, by = sy + Math.sin(a) * d * 0.8 + Math.sin(t * 3 + k) * 4;
+        const kn = Math.sin(t * 22 + k * 1.7), r = 5;
+        c.beginPath(); c.moveTo(bx - r * 1.6, by - r * 0.9 * kn); c.lineTo(bx - r * 0.4, by); c.lineTo(bx, by - r * 0.35);
+        c.lineTo(bx + r * 0.4, by); c.lineTo(bx + r * 1.6, by - r * 0.9 * kn); c.lineTo(bx + r * 0.5, by + r * 0.4); c.lineTo(bx - r * 0.5, by + r * 0.4); c.closePath(); c.fill(); c.stroke();
+      }
+      break;
+    }
+    case "tek_etki": {
+      duvar(() => 0.3);
+      c.fillStyle = RENK.soluk; c.strokeStyle = RENK.soluk; c.lineWidth = 1.5;
+      c.setLineDash([5, 6]); c.beginPath(); c.moveTo(w * 0.45, h * 0.66); c.lineTo(w * 0.85, h * 0.66); c.stroke(); c.setLineDash([]);
+      sigdir(c, "~3 sn yol", w * 0.65, h * 0.78, 15, 500, w * 0.4);
+      c.strokeStyle = "rgba(232,228,242,0.8)"; c.beginPath(); c.arc(w * 0.45, h * 0.45, 16, 0, Math.PI * 2); c.stroke();
+      c.fillStyle = "rgba(140,200,255,0.9)"; c.beginPath(); c.arc(w * 0.85, h * 0.45, 7, 0, Math.PI * 2); c.fill();
+      break;
+    }
+  }
+  const sallan = tur === "suru" ? Math.sin(t * 18) * 0.25 : 0;
+  yarasaCiz(c, yx, yy, 13, kanat, sallan);
+  c.restore();
+}

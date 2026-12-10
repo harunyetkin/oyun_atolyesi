@@ -13,8 +13,8 @@
   <link rel="icon" href="./simge-192.png" />
   <link rel="apple-touch-icon" href="./simge-180.png" />
   <title>Yankı</title>
-  <script type="module" crossorigin src="./assets/index-BI_bDZfu.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-C3rSlFG7.css">
+  <script type="module" crossorigin src="./assets/index-B6n7z97Q.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Bmc1mdS_.css">
 </head>
 <body>
   <canvas id="oyun" aria-label="Yankı oyunu"></canvas>
@@ -39,7 +39,8 @@
         <div class="secenekler" id="el">
           <button type="button" data-deger="sag">Sağ el</button><button type="button" data-deger="sol">Sol el</button>
         </div></div>
-      <button id="ogretici-tekrar" type="button" class="ikincil">Öğreticiyi yeniden göster</button>
+      <button id="tanitim-tekrar" type="button" class="ikincil">Tanıtımı yeniden göster</button>
+      <button id="ogretici-tekrar" type="button" class="ikincil">Oyun içi ipuçlarını yeniden göster</button>
       <button id="ayarlar-kapat" type="button" class="birincil">Tamam</button>
     </div>
   </div>
@@ -52,6 +53,20 @@
       <div id="ilerleme-bolumler"></div>
       <button id="ilerleme-sifirla" type="button" class="ikincil">İlerlemeyi sıfırla</button>
       <button id="ilerleme-kapat" type="button" class="birincil">Tamam</button>
+    </div>
+  </div>
+  <!-- giriş tanıtımı: mekanikler ve nesneler, etkileriyle (src/tanitim.ts) -->
+  <div id="tanitim-paneli" class="pencere" role="dialog" aria-label="Tanıtım" hidden>
+    <div class="kutu">
+      <canvas id="tanitim-cizim" width="300" height="170" aria-hidden="true"></canvas>
+      <h2 id="tanitim-baslik"></h2>
+      <p id="tanitim-metin"></p>
+      <div id="tanitim-noktalar" aria-hidden="true"></div>
+      <div class="tanitim-dugmeler">
+        <button id="tanitim-atla" type="button" class="ikincil">Atla</button>
+        <button id="tanitim-geri" type="button" class="ikincil">‹ Geri</button>
+        <button id="tanitim-ileri" type="button" class="birincil">İleri ›</button>
+      </div>
     </div>
   </div>
   <!-- başlangıç ekranı: sonsuz mağara ve el yapımı bölümler (yanki/icerik/yanki.json) -->

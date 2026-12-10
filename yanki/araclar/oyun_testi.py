@@ -288,6 +288,46 @@ with sync_playwright() as p:
         s.evaluate("clearInterval(window.__pilot)")
         ctx.close()
 
+    # giriş tanıtımı: ilk açılışta (testte ?tanitim=1) sayfalar; İleri / Geri / Atla; görüldüğü saklanır, Ayarlar'dan yeniden açılır
+    print("\n== Giriş tanıtımı ==")
+    for cihaz in ["Pixel 7", "iPhone 14"]:
+        ctx = tarayici.new_context(**{k: v for k, v in p.devices[cihaz].items() if k != "default_browser_type"})
+        s = ctx.new_page()
+        konsol = []
+        s.on("pageerror", lambda e: konsol.append(str(e)))
+        s.goto(ADRES + "?test=1&tanitim=1")
+        s.wait_for_function("!!window.__yanki")
+        time.sleep(0.4)
+        kontrol(f"{cihaz}: ilk açılışta tanıtım açıldı (1. sayfa, Geri kapalı)", s.is_visible("#tanitim-paneli") and s.get_attribute("#tanitim-paneli", "data-sayfa") == "0"
+                and s.is_disabled("#tanitim-geri") and not s.is_visible("#ayarlar-dugmesi"))
+        kutu = s.evaluate("(() => { const k = document.querySelector('#tanitim-paneli .kutu').getBoundingClientRect(); return [k.left, k.right, k.top, k.bottom, innerWidth, innerHeight]; })()")
+        kontrol(f"{cihaz}: tanıtım kutusu ekrana sığıyor", kutu[0] >= 0 and kutu[1] <= kutu[4] and kutu[2] >= 0 and kutu[3] <= kutu[5], str(kutu))
+        s.tap("#tanitim-ileri"); s.tap("#tanitim-ileri")
+        kontrol(f"{cihaz}: İleri ile sayfalar ilerliyor, ekrana dokunmak oyunu başlatmıyor", s.get_attribute("#tanitim-paneli", "data-sayfa") == "2"
+                and "Ateş böceği" in s.inner_text("#tanitim-baslik") and s.evaluate("window.__yanki.durum") == "menu")
+        cizildi = s.evaluate("(() => { const c = document.getElementById('tanitim-cizim'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 0; i < d.length; i += 16) if (d[i] + d[i + 1] + d[i + 2] > 180) n++; return n; })()")
+        kontrol(f"{cihaz}: sayfanın canlı çizimi var", cizildi > 20, str(cizildi))
+        if cihaz == "Pixel 7":
+            for _ in range(5): s.tap("#tanitim-ileri")
+            time.sleep(0.3)
+            s.screenshot(path=f"{CIKTI}/tanitim_suru.png")
+            s.tap("#tanitim-geri")
+            kontrol("Geri bir önceki sayfaya döndü", s.get_attribute("#tanitim-paneli", "data-sayfa") == "6")
+            s.tap("#tanitim-ileri"); s.tap("#tanitim-ileri")
+            kontrol("son sayfada düğme 'Başla'", s.inner_text("#tanitim-ileri") == "Başla")
+            s.tap("#tanitim-ileri")
+        else:
+            s.tap("#tanitim-atla")
+        time.sleep(0.2)
+        kontrol(f"{cihaz}: tanıtım kapandı, görüldü olarak saklandı, menü açık", not s.is_visible("#tanitim-paneli") and s.is_visible("#sonsuz")
+                and s.evaluate("JSON.parse(localStorage.getItem('yanki.tercihler')).tanitimGoruldu") is True)
+        s.reload(); s.wait_for_function("!!window.__yanki"); time.sleep(0.3)
+        kontrol(f"{cihaz}: ikinci açılışta tanıtım çıkmıyor", not s.is_visible("#tanitim-paneli"))
+        s.click("#ayarlar-dugmesi"); s.click("#tanitim-tekrar")
+        kontrol(f"{cihaz}: Ayarlar'dan tanıtım yeniden açıldı", s.is_visible("#tanitim-paneli") and s.get_attribute("#tanitim-paneli", "data-sayfa") == "0" and not s.is_visible("#ayarlar-paneli"))
+        kontrol(f"{cihaz}: tanıtımda konsol hatası yok", not konsol, "; ".join(konsol[:2]))
+        ctx.close()
+
     # tek dosyalık paket (Yanki.html): içerik gömülü, dosya olarak açılınca da bölümler gelir
     print("\n== Yanki.html ==")
     ctx = tarayici.new_context(**{k: v for k, v in p.devices["Pixel 7"].items() if k != "default_browser_type"})

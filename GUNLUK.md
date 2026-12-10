@@ -2,6 +2,8 @@
 
 En yeni girdi en üsttedir.
 
+- Yankı (11.12): giriş tanıtımı, İleri/Geri/Atla düğmeli 9 sayfa (ayrıntı yanki/GUNLUK.md).
+
 ## 2026-12-10 (gece) — Yankı'nın yarasa sürüsü ve yeni ayarları Atölye'de
 **Bu geceden itibaren** Yankı ve Atölye her gece birlikte çalışıyor: önce Yankı, sonra Atölye; Atölye, Yankı'nın o gece eklediklerini hemen alıyor.
 

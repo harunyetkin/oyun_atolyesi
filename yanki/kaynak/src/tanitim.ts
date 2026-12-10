@@ -1,0 +1,44 @@
+// Giriş tanıtımı (Harun'un isteği 09.12): oyundaki mekanikleri ve nesneleri etkileriyle birlikte kısaca tanıtan sayfalar.
+// İleri / Geri / Atla düğmeleri; her sayfada nesnenin oyundaki görünüşüne benzeyen canlı küçük çizim (ciz.ts → tanitimCizimi).
+// İlk açılışta kendiliğinden açılır; Ayarlar'da "Tanıtımı yeniden göster". Yeni nesne eklenince buraya sayfa ekle.
+// Sayfa metinleri ayarlardan (AYAR) sayı alır: ayar değişince tanıtım da doğru kalır. DOM'suz (birim testli).
+import { AYAR } from "./oyun/dunya";
+
+export type TanitimCizimi = "yanki" | "sonik" | "bocek" | "sivri" | "ag" | "damla" | "yosun" | "suru" | "tek_etki";
+export interface TanitimSayfasi { cizim: TanitimCizimi; baslik: string; metin: string }
+
+const sn = (v: number) => (Math.round(v * 10) / 10).toString().replace(".", ",");
+
+/** Tanıtım sayfaları (sıra = gösterim sırası). */
+export function tanitimSayfalari(): TanitimSayfasi[] {
+  const bocekSayisi = AYAR.bocekBasinaEnerji > 0 ? Math.round(1 / AYAR.bocekBasinaEnerji) : 0;
+  return [
+    { cizim: "yanki", baslik: "Dokun: kanat çırp, yankı gönder",
+      metin: "Mağara zifiri karanlık. Yankının değdiği duvarlar bir süre görünür, sonra söner. Önündekini görmek için sık sık yankı gönder." },
+    { cizim: "sonik", baslik: "Basılı tut: sonik dalga",
+      metin: `Çok uzağı aydınlatır ve yarasa sürülerini dağıtır. Kullanırken yarasa havada durur. Boş başlar; ${bocekSayisi} ateş böceği bir dalgayı doldurur.` },
+    { cizim: "bocek", baslik: "Ateş böceği",
+      metin: `Topla: +${AYAR.bocekPuani} puan ve sonik dalgaya enerji. Onları da yalnız yankı gösterir.` },
+    { cizim: "sivri", baslik: "Sarkıt ve dikit",
+      metin: "Tavandan ve tabandan uzanan sivri kayalar. Duvarlar gibi bunlara da çarparsan oyun biter." },
+    { cizim: "ag", baslik: "Örümcek ağı",
+      metin: `Takılırsan ${sn(AYAR.agSuresi)} saniye kanadın zayıflar ve biraz yavaşlarsın. Ölmezsin.` },
+    { cizim: "damla", baslik: "Su damlası",
+      metin: `Yaklaşınca tavandan kopar. Islanırsan ${sn(AYAR.damlaSuresi)} saniye ağırlaşır, daha hızlı düşersin.` },
+    { cizim: "yosun", baslik: "Yosun",
+      metin: "Yankıyı yutar: yosunlu duvar çok soluk görünür. Kenarındaki yeşil tüylerden tanırsın." },
+    { cizim: "suru", baslik: "Yarasa sürüsü",
+      metin: `Yaklaşınca kanat seslerini duyarsın. İçine girersen ölmezsin ama ${sn(AYAR.suruSuresi)} saniye kontrol zorlaşır: savrulursun, kanadın geç ve zayıf çırpar. Sonik dalga sürüyü dağıtır.` },
+    { cizim: "tek_etki", baslik: "Aynı anda tek etki",
+      metin: "Bir etki sürerken başka bir engel sana bir şey yapmaz. Engeller arasında hep biraz yol vardır. Hazırsan başlayalım!" },
+  ];
+}
+
+/** Tanıtımın gezinme durumu: sayfa ileri/geri, son sayfada İleri = bitir. */
+export interface Tanitim { sayfa: number; bitti: boolean }
+export const tanitimBaslat = (): Tanitim => ({ sayfa: 0, bitti: false });
+export function tanitimIleri(t: Tanitim, toplam = tanitimSayfalari().length): void {
+  if (t.sayfa >= toplam - 1) t.bitti = true; else t.sayfa++;
+}
+export function tanitimGeri(t: Tanitim): void { t.sayfa = Math.max(0, t.sayfa - 1); }
+export function tanitimAtla(t: Tanitim): void { t.bitti = true; }

@@ -2,10 +2,11 @@
 import "./stil.css";
 import { AYAR, H, Oyun, type Bolum } from "./oyun/dunya";
 import { icerigiUygula, type Icerik } from "./oyun/icerik";
-import { ciz } from "./ciz";
+import { ciz, tanitimCizimi } from "./ciz";
 import { arkaPlan, muzikDuzeyiAyarla, muzikDurumu, muzikNesnesi, olayiCal, sesDuzeyi, sesiAc, sessizMi, sessizYap } from "./ses";
 import { HASSASIYET_CARPANI, tercihleriOku, tercihleriYaz, type Tercihler } from "./tercihler";
 import { bitirilenSayisi, bosIlerleme, ilerlemeOku, ilerlemeYaz, mesafeYaz, sureYaz, ucusuIsle } from "./ilerleme";
+import { tanitimAtla, tanitimBaslat, tanitimGeri, tanitimIleri, tanitimSayfalari, type Tanitim } from "./tanitim";
 import { ogreticiBaslat, ogreticiIlerle, OGRETICI_BITTI, type Ogretici } from "./ogretici";
 
 const parametre = new URLSearchParams(location.search);
@@ -258,6 +259,53 @@ sifirlaDugmesi.addEventListener("click", () => {
   menuyuKur();
 });
 
+// ---------------------------------------------------------------- giriş tanıtımı (İleri / Geri / Atla)
+const tanitimPaneli = document.getElementById("tanitim-paneli") as HTMLDivElement;
+const tanitimTuval = document.getElementById("tanitim-cizim") as HTMLCanvasElement;
+const tanitimIleriDugme = document.getElementById("tanitim-ileri") as HTMLButtonElement;
+const tanitimGeriDugme = document.getElementById("tanitim-geri") as HTMLButtonElement;
+let tanitim: Tanitim | null = null;
+tanitimPaneli.addEventListener("pointerdown", e => e.stopPropagation());
+function tanitimGoster() {
+  if (!tanitim) return;
+  const sayfalar = tanitimSayfalari(), s = sayfalar[tanitim.sayfa];
+  (document.getElementById("tanitim-baslik") as HTMLElement).textContent = s.baslik;
+  (document.getElementById("tanitim-metin") as HTMLElement).textContent = s.metin;
+  const nokta = document.getElementById("tanitim-noktalar") as HTMLDivElement;
+  nokta.replaceChildren(...sayfalar.map((_, i) => { const e = document.createElement("i"); if (i === tanitim!.sayfa) e.className = "secili"; return e; }));
+  tanitimGeriDugme.disabled = tanitim.sayfa === 0;
+  tanitimIleriDugme.textContent = tanitim.sayfa === sayfalar.length - 1 ? "Başla" : "İleri ›";
+  tanitimPaneli.dataset.sayfa = String(tanitim.sayfa);
+}
+function tanitimAc() {
+  if (oyun.durum === "oyun") oyun.duraklat();
+  ayarlarPaneli.hidden = true;
+  tanitim = tanitimBaslat();
+  tanitimPaneli.hidden = false;
+  tanitimGoster();
+}
+function tanitimKapat() {
+  tanitim = null;
+  tanitimPaneli.hidden = true;
+  tercih.tanitimGoruldu = true;
+  tercihleriYaz(tercih);
+}
+tanitimIleriDugme.addEventListener("click", () => { if (!tanitim) return; sesiAc(); tanitimIleri(tanitim); if (tanitim.bitti) tanitimKapat(); else tanitimGoster(); });
+tanitimGeriDugme.addEventListener("click", () => { if (tanitim) { tanitimGeri(tanitim); tanitimGoster(); } });
+(document.getElementById("tanitim-atla") as HTMLButtonElement).addEventListener("click", () => { if (tanitim) { tanitimAtla(tanitim); tanitimKapat(); } });
+(document.getElementById("tanitim-tekrar") as HTMLButtonElement).addEventListener("click", tanitimAc);
+/** Tanıtımın küçük çizimini her karede yeniden çizer (yalnız açıkken). */
+function tanitimKaresi(simdi: number) {
+  if (!tanitim) return;
+  const dpr = Math.min(2, window.devicePixelRatio || 1), w = 300, h = 170;
+  if (tanitimTuval.width !== w * dpr) { tanitimTuval.width = w * dpr; tanitimTuval.height = h * dpr; }
+  const g = tanitimTuval.getContext("2d")!;
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  tanitimCizimi(g, w, h, tanitimSayfalari()[tanitim.sayfa].cizim, simdi / 1000);
+}
+// İlk açılışta kendiliğinden (testte yalnız ?tanitim=1 ile; diğer testler doğrudan menüden başlasın)
+if (!tercih.tanitimGoruldu && (!testKipi || parametre.has("tanitim")) && !parametre.has("bolum")) tanitimAc();
+
 // ---------------------------------------------------------------- duraklatma
 const duraklatDugmesi = document.getElementById("duraklat") as HTMLButtonElement;
 const duraklatPaneli = document.getElementById("duraklat-paneli") as HTMLDivElement;
@@ -274,7 +322,7 @@ function dugmeleriGuncelle() {
   duraklatDugmesi.hidden = !oynuyor || oyun.duraklatildi;
   duraklatPaneli.hidden = !(oynuyor && oyun.duraklatildi);
   menuPaneli.hidden = oyun.durum !== "menu";
-  ayarlarDugmesi.hidden = oyun.durum !== "menu" || !ayarlarPaneli.hidden || !ilerlemePaneli.hidden;
+  ayarlarDugmesi.hidden = oyun.durum !== "menu" || !ayarlarPaneli.hidden || !ilerlemePaneli.hidden || !tanitimPaneli.hidden;
   ilerlemeDugmesi.hidden = ayarlarDugmesi.hidden;
   if (oyun.durum !== "menu") ilerlemePaneli.hidden = true;
   sonPaneli.hidden = !((oyun.durum === "tamam" || oyun.durum === "bitti") && oyun.bitisT >= AYAR.yenidenBaslamaBeklemesi);
@@ -323,6 +371,7 @@ function kare(simdi: number) {
   }
   muzikDurumu(oyun.durum === "oyun" && !oyun.duraklatildi ? "oyun" : oyun.duraklatildi ? "durakli" : "menu");
   ciz(c, oyun, olcek, ox, oy, durum);
+  tanitimKaresi(simdi);
   dugmeleriGuncelle();
   requestAnimationFrame(kare);
 }
@@ -341,6 +390,7 @@ document.addEventListener("visibilitychange", () => {
 (window as any).__durum = durum;
 (window as any).__tercih = tercih;
 (window as any).__ilerleme = () => ilerleme;
+(window as any).__tanitim = () => tanitim;
 (window as any).__muzik = muzikNesnesi;
 void icerigiYukle();
 (window as any).__cizim = () => ({ olcek, ox, oy, W: oyun.W, tw: tuval.width, th: tuval.height });

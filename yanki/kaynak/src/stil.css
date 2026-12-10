@@ -71,3 +71,16 @@ body.sol-el #ilerleme-dugmesi { left: auto; right: calc(env(safe-area-inset-righ
   border-bottom: 1px solid rgba(200,185,255,.12); }
 .pencere .bolum-satiri .soluk { color: #b7aed0; font-size: 13.5px; white-space: nowrap; }
 .pencere .kutucuklar > .kutucuk:first-child:nth-last-child(2n+1) { grid-column: span 2; }   /* tek sayıda kutucukta ilki (rekor) tam satır */
+/* giriş tanıtımı */
+#tanitim-paneli { z-index: 6; }
+#tanitim-cizim { width: 100%; height: auto; aspect-ratio: 300 / 170; border-radius: 12px; display: block; }
+#tanitim-paneli h2 { font-size: 21px; }
+#tanitim-metin { margin: 0; color: #cfc8e4; line-height: 1.45; font-size: 15.5px; min-height: 4.4em; text-align: center; }
+#tanitim-noktalar { display: flex; justify-content: center; gap: 6px; }
+#tanitim-noktalar i { width: 7px; height: 7px; border-radius: 4px; background: rgba(200,185,255,.25); }
+#tanitim-noktalar i.secili { background: #c9b8ff; width: 18px; }
+.tanitim-dugmeler { display: flex; gap: 8px; }
+.tanitim-dugmeler button { flex: 1; padding: 11px 6px; border-radius: 12px; border: 1px solid rgba(200,185,255,.3); font: 600 16px system-ui, sans-serif;
+  cursor: pointer; color: #ece8f7; background: transparent; }
+.tanitim-dugmeler button.birincil { flex: 1.4; background: rgba(90,70,160,.9); }
+.tanitim-dugmeler button:disabled { opacity: .35; }
