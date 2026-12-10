@@ -2,6 +2,33 @@
 
 En yeni girdi en üsttedir.
 
+## 2026-12-11 (gece) — Stratejinin yenilik ağacı
+**Yankı'dan gelen:** Yankı bu gece giriş tanıtımını ekledi; yeni bir ayar eklemediği için Atölye'de değişen bir şey yok
+(tanıtımdaki süreler Atölye'deki ayarlardan okunuyor).
+
+**Bu gece yapılanlar**
+- **Strateji → Kurallar** artık iki sekmeli: **Yenilik ağacı** ve **Bütün alanlar** (önceki form).
+- Yenilik ağacında her çağ bir sütun (Kuruluş, Yükseliş, Olgunluk…). Kartlarda yeniliğin adı, araştırma puanı, kaç yeniliğe bağlı olduğu ve
+  etkileri (yeşil: "Vergi +5%", "Kale erzakı +2 ay").
+- Bir yeniliğe tıklayınca: onun için gereken yenilikler **mavi**, onu gerektirenler **sarı** çerçeveyle görünüyor; altta düzenleme kartı açılıyor:
+  ad, açıklama, çağ, maliyet, **gerekli** yenilikler (yalnız aynı ya da önceki çağlardan; döngü olmasın diye ardılları sunulmuyor) ve
+  **etkiler** ("+ etki ekle" listesinden). Yenilik ekleyip silebilir, çağların adını değiştirip yeni çağ ekleyebilirsin.
+- Sorunları üstteki uyarı kutusu gösteriyor (aynı kimlik, sonraki bir çağdan gereklilik, döngü, oyunun tanımadığı etki).
+  Oyunun gerçek 15 yeniliğinde hiç uyarı çıkmadı.
+- Testler: 73 birim testi (4'ü yeni) + Chrome'da 207 otomatik kontrol (6'sı yeni) + dosya işleri testi; hepsi geçiyor.
+
+**Ekran görüntüsü:** `gunluk/2026-12-11/yenilik_agaci.png`
+
+**Nasıl denenir**
+1. GitHub Desktop: **Fetch origin → Pull origin** (`oyun_atolyesi`), sonra `exe_yap.bat`, sonra `OyunAtolyesi.exe`.
+2. **Oyun içeriği → Strateji → Kurallar → Yenilik ağacı**. "Zırhlı süvari"ye tıkla: Üzengi ve Kuşatma makineleri mavi olmalı.
+   Yeni bir yenilik ekle, etkisini seç, **Kaydet**; oyunda araştırma ekranında görünmeli.
+
+**Senin kararın gereken konular**
+- Stratejide sıradaki ekran: (a) halkın günlük saat şeridi, (b) kale parçaları için üstten çizim.
+
+**Sıradaki adım:** Yankı'nın element haritaları ayarları (yarın Yankı altyapıyı ekleyince), sonra strateji ekranı.
+
 - Yankı (11.12): giriş tanıtımı, İleri/Geri/Atla düğmeli 9 sayfa (ayrıntı yanki/GUNLUK.md).
 
 ## 2026-12-10 (gece) — Yankı'nın yarasa sürüsü ve yeni ayarları Atölye'de

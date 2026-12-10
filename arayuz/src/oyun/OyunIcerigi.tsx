@@ -24,6 +24,8 @@ import { GenelSayfa } from "./GenelForm";
 import { OlaylarSayfasi } from "./Olaylar";
 import { OLAY_DOSYASI } from "./olaylar";
 import { SenaryoSayfasi } from "./Senaryo";
+import { KurallarSayfasi } from "./Yenilikler";
+import { KURALLAR_DOSYASI } from "./yenilikler";
 import { senaryoMu } from "./senaryo";
 import { yankiAc } from "./ac";
 import { KisilerListesi as HaritaKisileri } from "./Kisiler";
@@ -356,6 +358,7 @@ export function OyunIcerigiEkrani() {
             : tur === "diyalog" ? <HamGorunum dosya={acik} />
             : acik === OLAY_DOSYASI ? <OlaylarSayfasi key={acik} dosya={acik} />
             : senaryoMu(acik) ? <SenaryoSayfasi key={acik} dosya={acik} />
+            : acik === KURALLAR_DOSYASI ? <KurallarSayfasi key={acik} dosya={acik} />
             : <GenelSayfa key={acik} dosya={acik} />}
         </div>
       </div>

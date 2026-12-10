@@ -782,6 +782,18 @@ Haritanın şekli (il sınırları, arazi) üreticinin `harita.json`'undadır; A
 | **Ülke: Kimlik** | Değişmeyen ad (küçük harf, rakam, `_`). Değişince illeri ve tarihî olaylar da güncellenir. |
 | **Ülke: Kültür / Din** | Hanedanın kültürü ve devlet dini. |
 
+## 14. Strateji → Kurallar → Yenilik ağacı (`devlet.yenilikler`)
+
+| Alan | Ne işe yarar |
+|---|---|
+| **Çağ adı** | Sütunun başlığı (`cag_adlari`). Bir çağın yeniliklerinin belli oranı (`cag_gecis_orani`, Bütün alanlar'da) bilinince sonraki çağ açılır. |
+| **Kimlik** | Değişmeyen ad; değişince onu gerektiren yeniliklerin listeleri de güncellenir. |
+| **Ad / Açıklama** | Oyunda yenilik ekranında görünen yazılar. |
+| **Çağ** | Hangi sütunda olduğu (1, 2, 3…). |
+| **Maliyet** | Araştırma puanı. |
+| **Gerekli** | Bunların hepsi bilinmeden araştırılamaz. Yalnız aynı ya da önceki çağlardan seçilir. |
+| **Etkiler** | Bilinince ülkeye kazandırdığı: vergi, asker gücü, nüfus artışı, kuşatma, ikmal, ticaret, araştırma, borç faizi (oran; 0,05 = %5), memnuniyet (puan), inşa maliyeti indirimi (oran, en çok 0,5), doğrudan yönetilen il (sayı), kale erzakı (ay). |
+
 ## 11. Kroki (haritanın kuşbakışı çizimi)
 
 Kişiler, Eşyalar, Sandıklar ve Mekânlar sekmelerinin üstünde durur. Fare tekerleği yakınlaştırır, boş yeri sürüklemek kaydırır,

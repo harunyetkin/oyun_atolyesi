@@ -1190,3 +1190,15 @@ ORNEK_ICERIK["strateji/kulturler.json"] = { surum: 2,
   dinler: [{ id: "isik", ad: "Işık Kilisesi", renk: "#d8c46a" }, { id: "atalar", ad: "Atalar Yolu", renk: "#8a6a4a" }],
   kulturler: [{ id: "elyan", ad: "Elyan", renk: "#4a8ab0" }, { id: "kadesi", ad: "Kadesi", renk: "#b05a4a" }, { id: "kirvan", ad: "Kirvan", renk: "#5aa060" }] };
 ORNEK_ICERIK["strateji/kurallar.json"].kaynaklar = ["demir", "tas", "tahil", "balik", "uzum", "at"].map(id => ({ id, ad: id[0].toUpperCase() + id.slice(1) }));
+// Yenilik ağacı (Kurallar → Yenilik ağacı) için örnek: 3 çağ, 6 yenilik. ÖRNEK.
+ORNEK_ICERIK["strateji/kurallar.json"].devlet = {
+  not: "ÖRNEK: yenilikler ve etkileri yer tutucu.", cag_adlari: ["Kuruluş çağı", "Yükseliş çağı", "Olgunluk çağı"], cag_gecis_orani: 0.6,
+  yenilikler: [
+    { id: "uc_tarla", ad: "Üç tarla düzeni", cag: 1, maliyet: 120, aciklama: "Tarlalar dönüşümlü ekilir.", etkiler: { nufus_artisi: 0.001 } },
+    { id: "uzengi", ad: "Üzengi", cag: 1, maliyet: 140, aciklama: "Atlı savaşçı eyerde sağlam durur.", etkiler: { asker_gucu: 0.05 } },
+    { id: "yol_aglari", ad: "Yol ağları", cag: 1, maliyet: 150, etkiler: { ikmal: 0.1, ticaret: 0.05 } },
+    { id: "tas_kaleler", ad: "Taş kaleler", cag: 2, maliyet: 220, gerekli: ["yol_aglari"], etkiler: { erzak: 2 } },
+    { id: "kusatma_makineleri", ad: "Kuşatma makineleri", cag: 2, maliyet: 240, gerekli: ["uzengi"], etkiler: { kusatma: 0.25 } },
+    { id: "zirhli_suvari", ad: "Zırhlı süvari", cag: 3, maliyet: 320, gerekli: ["uzengi", "kusatma_makineleri"], etkiler: { asker_gucu: 0.08 } },
+  ],
+};

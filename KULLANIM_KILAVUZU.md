@@ -508,6 +508,13 @@ Harita ızgaraları ve ölçülmüş ekipman gibi araçlarla üretilen büyük v
 - **Bütün alanlar … genel form**: ticaret yolları, tarihî olaylar, zorluk gibi diğer alanlar.
 - Haritanın şekli üreticiden gelen `harita.json`'dadır; Atölye onu yalnız okur.
 
+**Strateji → Kurallar** iki sekmeyle açılır: **Yenilik ağacı** ve **Bütün alanlar** (genel form).
+- Yenilik ağacında her **çağ** bir sütundur (üstteki kutu çağın adı; **Çağ ekle** yeni sütun). Kartlarda yeniliğin adı, araştırma puanı,
+  gerekli sayısı ve etkileri (yeşil). Bir karta tıklayınca gerektirdikleri mavi, onu gerektirenler sarı çerçeveli olur.
+- Altta seçili yenilik: kimlik (değişince gereklilikler güncellenir), ad, açıklama, çağ, maliyet, **gerekli** (aynı ya da önceki çağlardan;
+  onu gerektirenler listede çıkmaz ki döngü olmasın) ve **etkiler** (vergi, asker gücü, ticaret, erzak…; "+ etki ekle"). Çöp kutusu siler ve
+  onu gerektirenlerin listesinden de çıkarır. Sorunlar (aynı kimlik, sonraki çağdan gereklilik, döngü, bilinmeyen etki) üstte kırmızı uyarıdır.
+
 **Strateji → Olaylar** (`strateji/olaylar.json`) kendi düzenleyicisinde açılır:
 - Üstte **Cevap süresi** (oyuncu bu kadar ayda seçmezse ilk seçenek uygulanır) ve sorun varsa sarı **Dikkat** kutusu (bir uyarıya tıklamak o olayı seçer).
 - Solda olay listesi (başlık, aylık olasılık ya da "yolda", roller, seçenek sayısı; sorunlu olay sarı çizgili) ve **Olay ekle**.
@@ -577,6 +584,7 @@ Her satır bir çalışma oturumudur; ayrıntılar GUNLUK.md'de.
 | 2026-12-06 gece | **v0.14** — Olay düzenleyicisi | **Strateji → Olaylar** kendi ekranında: olay listesi, koşullar (oyunun özellik/afet/meslek listelerinden seçim), seçenekler ve sonuçlar (tür, hedef, değer, olasılık), uyarılar (aynı kimlik, seçeneksiz olay, bilinmeyen yer tutucu ya da hedef, yol olayının olasılığı). Yankı ayarlarında "büyük yankı" artık "sonik dalga"; bölümler sekmesinde "oyunda şimdilik kapalı" notu. |
 | 2026-12-08 gece | **v0.15** — Harita senaryosu | Hazır strateji haritalarında **illere tıklayarak** ülke, kültür ve din değiştirme (Boya), il kartı (başkent, nüfus, kaynaklar, ana ürün), ülkeler listesi (renk, kimlik, kültür, din), uyarılar. Yankı'nın yeni ayarı "ateş böceği başına dolum" (kırılan test önce onarıldı). |
 | 2026-12-10 gece | **v0.16** — Yankı: yarasa sürüsü | Yankı → Ayarlar'da **Yarasa sürüsü** kartı (başlangıç, aralık, büyüklük, hız, etki süresi, kanat gücü, savrulma, kanat gecikmesi), **sonik dalgada süzülme** ve **engeller arası en az yol**. Bu geceden itibaren Atölye, Yankı'nın yeniliklerini aynı gece alıyor. |
+| 2026-12-11 gece | **v0.17** — Yenilik ağacı | Strateji → Kurallar'da **Yenilik ağacı** sekmesi: çağ sütunları, öncül/ardıl vurgusu, yenilik ekleme/silme, gereklilik ve etki düzenleme, uyarılar. |
 
 **Sıradaki adımlar:** Aşama 2 — 3D görünüm (3D Harita sekmesi, yörünge kamerası, glTF modeller,
 taşı/döndür/ölçekle tutamaçları, ışık ve gökyüzü önizlemesi).

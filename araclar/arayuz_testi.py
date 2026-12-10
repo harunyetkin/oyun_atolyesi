@@ -667,6 +667,33 @@ with sync_playwright() as p:
     kontrol("oturma ayarları dosyaya yazıldı", yazilan["oyuncu"]["oturma"]["kalca_yuksekligi"] == 9 and len(yazilan["oyuncu"]["oturma"]["beklemeler"]) == 3)
     # genel form: strateji kuralları (alanlar türüne göre form; liste ekle/sil; arama; ham JSON)
     s.click("[data-testid='dosya-strateji/kurallar.json']")
+    # yenilik ağacı (kuralların ilk sekmesi): çağ sütunları, seçince öncüller vurgulanır, gereklilik ve etki düzenleme, uyarı
+    K = "o.veri['strateji/kurallar.json'].devlet"
+    s.wait_for_selector("[data-testid=yenilik-agaci]")
+    kontrol("yenilik ağacı: 3 çağ sütunu, 6 yenilik, uyarı yok", s.locator(".yenilik-sutun").count() == 3 and s.locator(".yenilik-kart").count() == 6
+            and s.locator("[data-testid=yenilik-uyarilari]").count() == 0)
+    s.click("[data-testid=yenilik-zirhli_suvari]")
+    kontrol("seçilen yeniliğin öncülleri vurgulandı", s.locator(".yenilik-kart.onc").count() == 2 and s.locator("[data-testid=yenilik-duzenleyici]").count() == 1)
+    s.click("[data-testid=yenilik-uzengi]")
+    kontrol("ardılları vurgulandı", s.locator(".yenilik-kart.ard").count() == 2)
+    s.click("[data-testid=yenilik-ekle-2]")
+    s.fill("[data-testid=yenilik-ad]", "Medreseler"); s.keyboard.press("Enter")
+    s.select_option("[data-testid=yenilik-gerekli-ekle]", "uc_tarla")
+    s.select_option("[data-testid=yenilik-etki-ekle]", "arastirma")
+    s.fill("[data-testid=yenilik-etki-arastirma]", "0.2"); s.keyboard.press("Enter")
+    kontrol("yeni yenilik: ad, gereklilik ve etki yazıldı", oyun(f"JSON.stringify({K}.yenilikler[6])")
+            == '{"id":"yeni_yenilik","ad":"Medreseler","cag":2,"maliyet":260,"aciklama":"","etkiler":{"arastirma":0.2},"gerekli":["uc_tarla"]}')
+    s.select_option("[data-testid=yenilik-cag]", "1")
+    s.click("[data-testid=yenilik-uc_tarla]"); s.select_option("[data-testid=yenilik-gerekli-ekle]", "yeni_yenilik") if s.locator("[data-testid=yenilik-gerekli-ekle] option[value=yeni_yenilik]").count() else None
+    kontrol("ardılını gerekli yapmak listede sunulmuyor (döngü önlenir)", s.locator("[data-testid=yenilik-gerekli-ekle] option[value=yeni_yenilik]").count() == 0)
+    s.click("[data-testid=yenilik-yeni_yenilik]")
+    s.fill("[data-testid=yenilik-kimlik]", "medreseler"); s.keyboard.press("Enter")
+    s.click("[data-testid=yenilik-uzengi]"); s.click("[data-testid=yenilik-sil]")
+    kontrol("silinen yenilik gerekli listelerinden çıktı", oyun(f"{K}.yenilikler.some(y => (y.gerekli || []).includes('uzengi'))") is False
+            and oyun(f"{K}.yenilikler.length") == 6)
+    s.click("[data-testid=yenilik-medreseler]")
+    s.screenshot(path=f"{CIKTI}/10c_yenilik_agaci.png")
+    s.click("[data-testid=kurallar-sekme-form]")
     s.wait_for_selector("[data-testid=genel-sayfa]")
     K = "o.veri['strateji/kurallar.json']"
     kontrol("strateji kuralları form olarak açıldı (oyunun notu görünüyor)", s.locator("[data-testid=genel-sayfa] .genel-not").count() >= 1

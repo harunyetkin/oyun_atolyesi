@@ -319,3 +319,19 @@ svg.yanki-tuval.koyma { cursor: crosshair; }
 .senaryo-il .kart-icerik { grid-template-columns: 96px minmax(0, 1fr); }
 .senaryo-il .kart-icerik > *, .senaryo-il select.giris, .senaryo-il .giris { min-width: 0; max-width: 100%; }
 .senaryo-il .liste-karti-baslik > div { flex: none; }
+/* ---- Strateji → Kurallar → Yenilik ağacı (Yenilikler.tsx) ---- */
+.kurallar-sekmeleri { display: flex; gap: 2px; border-bottom: 1px solid var(--cizgi); padding: 0 16px; }
+.yenilik-sutunlar { display: grid; gap: 10px; overflow-x: auto; padding-bottom: 4px; }
+.yenilik-sutun { display: flex; flex-direction: column; gap: 6px; padding: 8px; background: var(--z1); border: 1px solid var(--cizgi); border-radius: 8px; min-width: 0; }
+.yenilik-cag-baslik .giris { font-weight: 600; }
+.yenilik-kart { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; text-align: left; padding: 7px 9px; border-radius: var(--r);
+  border: 1px solid var(--cizgi2); background: var(--z2); color: var(--yazi); cursor: pointer; font: inherit; }
+.yenilik-kart b { display: inline-flex; align-items: center; gap: 5px; }
+.yenilik-kart .soluk { font-size: 11.5px; }
+.yenilik-kart .yenilik-etki { font-size: 11.5px; color: var(--yesil); }
+.yenilik-kart.secili { border-color: var(--vurgu); box-shadow: 0 0 0 1px var(--vurgu) inset; background: var(--vurgu-zemin); }
+.yenilik-kart.onc { border-color: var(--vurgu); }
+.yenilik-kart.ard { border-color: var(--sari); }
+.yenilik-kart.uyarili { border-left: 3px solid var(--kirmizi); }
+.yenilik-ornek.onc { color: var(--vurgu); } .yenilik-ornek.ard { color: var(--sari); }
+.yenilik-etkiler { display: grid; grid-template-columns: max-content auto 28px; gap: 6px 10px; align-items: center; justify-content: start; }
