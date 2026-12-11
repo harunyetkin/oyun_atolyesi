@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { AYAR, H, isinmaEgrisi, Oyun, rastgeleUretici, sonikKalanBocek } from "./dunya";
 
-const VARSAYILAN_SURU = AYAR.suruBaslangic;
+const VARSAYILAN_SURU = AYAR.suruBaslangic, VARSAYILAN_PORTAL = AYAR.portalBaslangic;
 
 /** Oyunu sabit adımlarla ilerletir. */
 function ilerlet(o: Oyun, sn: number, adim = 1 / 120) {
@@ -84,14 +84,14 @@ describe("Yankı oyun mantığı", () => {
   });
 
   it("iyi uçan yarasa uzun süre yaşar, skor artar, ateş böceği toplar", () => {
-    AYAR.suruBaslangic = Infinity;   // bu test mağaranın geçilebilirliği için; sürünün etkisi ayrı testte
+    AYAR.suruBaslangic = Infinity; AYAR.portalBaslangic = Infinity;   // bu test mağaranın geçilebilirliği için; sürünün etkisi ayrı testte
     const o = new Oyun(11);
     o.dokun(); o.birak();
     pilot(o, 40);
     expect(o.durum).toBe("oyun");
     expect(o.skor).toBeGreaterThan(100);
     expect(o.hiz).toBeGreaterThan(AYAR.hiz);
-    AYAR.suruBaslangic = VARSAYILAN_SURU;
+    AYAR.suruBaslangic = VARSAYILAN_SURU; AYAR.portalBaslangic = VARSAYILAN_PORTAL;
   });
 
   it("ısınma: zorluk ilk ~6000 birimde yumuşak başlar, sonra eski hızında artar", () => {
@@ -105,14 +105,14 @@ describe("Yankı oyun mantığı", () => {
   });
 
   it("sarkıt ve dikitler: her birinin yanında geçit kalır, iyi uçan yarasa 50 sn yaşar", () => {
-    AYAR.suruBaslangic = Infinity;
+    AYAR.suruBaslangic = Infinity; AYAR.portalBaslangic = Infinity;
     for (const tohum of [21, 3, 5, 7]) {
       const o = new Oyun(tohum);
       o.dokun(); o.birak();
       pilot(o, 50);
       expect(o.durum, `tohum ${tohum}: ${o.carpmaNedeni}`).toBe("oyun");
     }
-    AYAR.suruBaslangic = VARSAYILAN_SURU;
+    AYAR.suruBaslangic = VARSAYILAN_SURU; AYAR.portalBaslangic = VARSAYILAN_PORTAL;
     const o2 = new Oyun(21);
     o2.kam = 30000; o2.W = 6000;
     (o2 as any).sivrileriUret();

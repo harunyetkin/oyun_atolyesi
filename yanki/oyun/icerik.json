@@ -86,7 +86,18 @@
   "suruKanatCarpani": 0.6,
   "suruItme": 2600,
   "suruGecikme": 0.14,
-  "engelAraligi": 900
+  "engelAraligi": 900,
+  "portalBaslangic": 3500,
+  "portalAraligi": [5000, 8000],
+  "cikisAraligi": [3500, 6000],
+  "portalYaricap": 55,
+  "sonikKendiliginden": 0.04,
+  "kalkanSuresi": 3,
+  "buzHizCarpani": 0.6,
+  "buzYercekimiCarpani": 0.6,
+  "buzKanatCarpani": 0.78,
+  "buzDalgaCarpani": 0.7,
+  "buzPuanCarpani": 0.5
  },
  "bolumler": [
   {

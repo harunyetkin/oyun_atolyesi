@@ -81,6 +81,17 @@ Aralıklar `[en az, en çok]` iki sayıdır.
 | `suruItme` | 2600 | Sürüdeyken yarasayı düzensizce yukarı/aşağı iten ivme (birim/sn²). |
 | `suruGecikme` | 0.14 | Sürüdeyken kanat çırpışı bu kadar geç gelir (sn). |
 | `engelAraligi` | 900 | Ağ, damla ve yarasa sürüsü arasında en az bu kadar yol (üst üste gelmesinler). Bir etki sürerken yeni engel etkisiz geçilir. |
+| `portalBaslangic` | 3500 | **Element haritaları:** ilk element portalının çıktığı yer. Portaldan geçen o haritaya girer (isteğe bağlı). |
+| `portalAraligi` | [5000, 8000] | Standart mağarada iki element portalı arası. |
+| `cikisAraligi` | [3500, 6000] | Element haritasında iki çıkış portalı arası (çıkmak da isteğe bağlı). |
+| `portalYaricap` | 55 | Portalın büyüklüğü (içinden geçen girer). |
+| `sonikKendiliginden` | 0.04 | Element haritalarında sonik dalganın saniyede kendiliğinden dolan payı (0,04 → 25 sn). Orada ateş böceği yok. |
+| `kalkanSuresi` | 3 | Element haritalarında sonik dalganın açtığı ışık kalkanının süresi (sn); kalkan sürerken engellerin etkisi işlemez. |
+| `buzHizCarpani` | 0.6 | **Buz mağarası:** ilerleme hızı çarpanı. |
+| `buzYercekimiCarpani` | 0.6 | Buz: düşüş (yerçekimi) çarpanı. |
+| `buzKanatCarpani` | 0.78 | Buz: kanat gücü çarpanı. |
+| `buzDalgaCarpani` | 0.7 | Buz: yankı dalgalarının yayılma hızı çarpanı. |
+| `buzPuanCarpani` | 0.5 | Buz: mesafe puanı çarpanı (ekranda "×0,5"). |
 
 Sonsuz mağaraya özgü ayarlar (`bosluk`, `sivri*`, `tehlikeAraligi`…) el yapımı bölümleri etkilemez; fizik, yankı, hız ve tehlike etkileri
 her ikisinde de geçerlidir.
@@ -115,6 +126,8 @@ Rekor (en yüksek puan) yalnız sonsuz mağaranındır; bölümlerde **en kısa 
 (`gecitDenetimi`, `kaynak/src/oyun/icerik.ts`; testler örnek bölümlerde dar yer olmadığını denetler). Atölye bu yerleri kırmızı gösterecek.
 
 ## Değişiklikler
+- 2026-12-12 — Sürüm aynı (eklemeler): **element haritaları** altyapısı ve **Buz mağarası** (`portal*`, `cikisAraligi`, `sonikKendiliginden`,
+  `kalkanSuresi`, `buz*`). Puan artık harita çarpanıyla birikir. Atölye'ye eklenecek: "Element haritaları" ve "Buz mağarası" ayar kartları.
 - 2026-12-10 — Sürüm aynı: yeni ayarlar `sonikSuzulme`, `engelAraligi`; `buyukSonar` örnek değerleri büyüdü (menzil 2600, güç 1,8).
   Atölye'ye eklenecek: bu iki ayar.
 - 2026-12-09 — Sürüm aynı (eklemeler): **yarasa sürüsü** ayarları `suru*` (yalnız sonsuz mağarada; bölümlerde henüz yok). Sonik dalga oyun

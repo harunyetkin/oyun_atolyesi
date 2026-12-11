@@ -3,12 +3,6 @@
 Her madde yaklaşık bir gecelik çalışmadır. Sıra önemlidir; üstten başla.
 
 ## Sırada
-- [ ] **Element haritaları 1 — altyapı (Harun'un isteği 09.12; PLAN "Element haritaları"):** harita türü (standart / ateş / buz / rüzgâr /
-      şimşek / toprak), rastgele gelen **element portalı** (girmek isteğe bağlı) ve element haritasında ara ara gelen **çıkış portalı**
-      (Harun'un kararı: çıkış oyuncunun seçimi); haritaya göre renk ve ışık; **puan çarpanı** (tek skor, ekranda "×2" gibi; geri savrulunca
-      puan düşer); element haritalarında ateş böceği yok, **sonik dalga kendiliğinden dolar**; sonik dalga **aydınlatır + ışık kalkanı**
-      (Harun'un kararı 09.12). Ayarlar `yanki.json`'a; ilk harita olarak en basiti (Buz) ile uçtan uca denenir.
-- [ ] **Element haritaları 2 — Buz:** her şey yavaşlar (akış, yarasa, düşüş, dalga), puan ×0,5 (ÖRNEK); buz rengi, buz sarkıtları.
 - [ ] **Element haritaları 3 — Ateş:** ateş mağarası görünümü, tabandan/tavandan ateş püskürmesi (uyarı ışığı → alev sütunu), daha büyük alevli
       yaratık sürüleri; zorluk ve puan ×2 (ÖRNEK). Püskürmeye çarpınca **oyun biter** (Harun'un kararı 09.12); uyarı ışığı mutlaka önceden görünsün.
 - [ ] **Element haritaları 4 — Rüzgâr:** önden/arkadan rastgele ve farklı şiddette rüzgârlar (önceden görünen çizgiler + uğultu); hızlandırır,
@@ -50,6 +44,11 @@ Google Play / App Store'a gönderilmez (hesaplar henüz açılmadı; açmak ve �
 - [ ] Yatay ekranda menü yazılarının yerleşimi
 
 ## Tamamlandı
+- [x] 2026-12-12 (gece) — **Element haritaları altyapısı + Buz mağarası:** standart mağarada ~3500'den sonra rastgele element portalı (yalnız yankıyla
+      görünür, yaklaşınca çınlama sesi, içinden geçen girer), element haritasında ara ara çıkış portalı; tek skor + harita çarpanı (ekranda
+      "Buz mağarası · puan ×0,5"); element haritalarında ateş böceği yok, sonik dalga kendiliğinden dolar (~25 sn) ve 3 sn ışık kalkanı açar
+      (kalkan sürerken engeller etkilemez). Buz: akış, düşüş, kanat ve yankı yavaş, puan ×0,5, buz mavisi renkler. Tanıtıma Portallar ve Buz
+      sayfaları. Ayarlar `portal*`, `cikisAraligi`, `sonikKendiliginden`, `kalkanSuresi`, `buz*` (Atölye'ye eklenecek). Testler: 60 birim + 138 oynanış.
 - [x] 2026-12-11 (gece) — **Giriş tanıtımı** (Harun'un isteği 09.12): 9 sayfa (yankı, sonik dalga, ateş böceği, sarkıt/dikit, ağ, damla, yosun,
       yarasa sürüsü, tek etki kuralı), her birinde canlı küçük çizim ve etkisi (sayılar ayarlardan); İleri / Geri / Atla, son sayfada "Başla";
       ilk açılışta kendiliğinden, Ayarlar'da "Tanıtımı yeniden göster" (oyun içi 3 adımlı ipuçları da kalıyor). Element haritaları geldikçe

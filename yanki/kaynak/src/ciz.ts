@@ -1,6 +1,6 @@
 // Yankı'nın çizimi (canvas 2D). Oyun mantığını yalnızca okur, değiştirmez.
 import { OGRETICI_ALT, OGRETICI_METNI, type Ogretici } from "./ogretici";
-import { AYAR, H, sonikKalanBocek, type Oyun } from "./oyun/dunya";
+import { AYAR, H, HARITA_ADLARI, puanCarpani, sonikKalanBocek, type Oyun } from "./oyun/dunya";
 
 const RENK = {
   arka1: "#07060c", arka2: "#120d1d",
@@ -11,6 +11,13 @@ const RENK = {
   bocek: "#d8ff7a",
   yazi: "#ece8f7", soluk: "#9a92b4",
 };
+
+/** Haritaya göre renkler: standart mor mağara; Buz soğuk mavi. (Diğer element haritaları geldikçe eklenir.) */
+const PALETLER: Record<string, { kaya: readonly number[]; kenar: readonly number[]; arka1: string; arka2: string }> = {
+  standart: { kaya: RENK.kaya, kenar: RENK.kenar, arka1: RENK.arka1, arka2: RENK.arka2 },
+  buz: { kaya: [110, 150, 185], kenar: [190, 235, 255], arka1: "#050a10", arka2: "#0b1824" },
+};
+const palet = (h: string) => PALETLER[h] || PALETLER.standart;
 
 /** Ateş böceği ışığı: bir kez çizilip tekrar kullanılan küçük resim (pil dostu). */
 let bocekResmi: HTMLCanvasElement | null = null;
@@ -76,14 +83,15 @@ function sigdir(c: CanvasRenderingContext2D, metin: string, x: number, y: number
 export function ciz(c: CanvasRenderingContext2D, o: Oyun, olcek: number, ox: number, oy: number,
   enIyi: { yeniRekor: boolean; bolumEnIyi: number; bolumYeniEnIyi: boolean; ogretici?: Ogretici | null }) {
   const W = o.W;
+  const pal = palet(o.harita);
   c.setTransform(1, 0, 0, 1, 0, 0);
-  c.fillStyle = RENK.arka1;
+  c.fillStyle = pal.arka1;
   c.fillRect(0, 0, c.canvas.width, c.canvas.height);
   c.setTransform(olcek, 0, 0, olcek, ox, oy);
   c.save();
   c.beginPath(); c.rect(0, 0, W, H); c.clip();   // oyun alanının dışına taşan çizim olmasın
   const arka = c.createLinearGradient(0, 0, 0, H);
-  arka.addColorStop(0, RENK.arka1); arka.addColorStop(0.5, RENK.arka2); arka.addColorStop(1, RENK.arka1);
+  arka.addColorStop(0, pal.arka1); arka.addColorStop(0.5, pal.arka2); arka.addColorStop(1, pal.arka1);
   c.fillStyle = arka;
   c.fillRect(0, 0, W, H);
 
@@ -132,8 +140,8 @@ export function ciz(c: CanvasRenderingContext2D, o: Oyun, olcek: number, ox: num
   c.lineCap = "butt";
   for (const b of dolu) {
     const p = b / BASAMAK;
-    KATLAR.forEach(([, a], j) => { c.fillStyle = `rgba(${RENK.kaya.join(",")},${a * p})`; c.fill(yollar[j][b]); });
-    c.strokeStyle = `rgba(${RENK.kenar.join(",")},${p})`;
+    KATLAR.forEach(([, a], j) => { c.fillStyle = `rgba(${pal.kaya.join(",")},${a * p})`; c.fill(yollar[j][b]); });
+    c.strokeStyle = `rgba(${pal.kenar.join(",")},${p})`;
     c.stroke(kenarlar[b]);
     c.strokeStyle = `rgba(120,190,110,${Math.min(1, p * 2.2)})`;   // yutulan ışık yüzünden soluk: yeşil biraz güçlendirilir
     c.lineWidth = 4;
@@ -171,16 +179,16 @@ export function ciz(c: CanvasRenderingContext2D, o: Oyun, olcek: number, ox: num
     for (const [x, y] of sol) yol.lineTo(x, y);
     for (let k = sag.length - 1; k >= 0; k--) yol.lineTo(sag[k][0], sag[k][1]);
     yol.closePath();
-    c.fillStyle = RENK.arka2;                          // altındaki duvar kenar çizgisini örter
+    c.fillStyle = pal.arka2;                          // altındaki duvar kenar çizgisini örter
     c.fill(yol);
     const kokY = kenarY(0), ucY = kokY + yon * sv.boy;
     const gr = c.createLinearGradient(sx, kokY, sx, ucY);
-    gr.addColorStop(0, `rgba(${RENK.kaya.join(",")},${0.62 * p})`);
-    gr.addColorStop(1, `rgba(${RENK.kaya.join(",")},${0.28 * p})`);
+    gr.addColorStop(0, `rgba(${pal.kaya.join(",")},${0.62 * p})`);
+    gr.addColorStop(1, `rgba(${pal.kaya.join(",")},${0.28 * p})`);
     c.fillStyle = gr;
     c.fill(yol);
     // yalnız yanlar çizilir (kökte duvarın kenar çizgisine bağlanır)
-    c.strokeStyle = `rgba(${RENK.kenar.join(",")},${p})`;
+    c.strokeStyle = `rgba(${pal.kenar.join(",")},${p})`;
     c.lineWidth = 2.5;
     c.lineJoin = "round";
     c.beginPath();
@@ -265,6 +273,28 @@ export function ciz(c: CanvasRenderingContext2D, o: Oyun, olcek: number, ox: num
     }
   }
 
+  // portallar: yankı değince görünen, dönen ışık halkası; rengi gideceği haritanın (buz mavi, çıkış mor)
+  for (const pt of o.portallar) {
+    const px = pt.x - kx;
+    if (px < -100 || px > W + 100) continue;
+    const p = Math.min(1, pt.isik);
+    if (p < 0.03) continue;
+    const renk = pt.hedef === "buz" ? "150,220,255" : pt.hedef === "standart" ? "201,184,255" : "255,200,140";
+    const R = AYAR.portalYaricap;
+    const ic = c.createRadialGradient(px, pt.y, R * 0.2, px, pt.y, R);
+    ic.addColorStop(0, `rgba(${renk},${0.05 * p})`); ic.addColorStop(1, `rgba(${renk},${0.32 * p})`);
+    c.fillStyle = ic;
+    c.beginPath(); c.ellipse(px, pt.y, R * 0.75, R, 0, 0, Math.PI * 2); c.fill();
+    c.lineWidth = 3;
+    for (let k = 0; k < 3; k++) {
+      c.strokeStyle = `rgba(${renk},${(0.85 - k * 0.22) * p})`;
+      c.beginPath(); c.ellipse(px, pt.y, R * (0.75 - k * 0.12), R * (1 - k * 0.12), 0, o.t * (2 + k) , o.t * (2 + k) + Math.PI * 1.4); c.stroke();
+    }
+    c.fillStyle = `rgba(${renk},${0.9 * p})`;
+    c.textAlign = "center";
+    sigdir(c, pt.hedef === "standart" ? "Çıkış" : HARITA_ADLARI[pt.hedef].split(" ")[0], px, pt.y - R - 12, 20, 600, 160);
+  }
+
   // yankı dalgaları: ince halkalar
   for (const d of o.dalgalar) {
     const a = (1 - d.r / d.menzil) * (d.buyuk ? 0.55 : 0.35);
@@ -300,6 +330,12 @@ export function ciz(c: CanvasRenderingContext2D, o: Oyun, olcek: number, ox: num
   const sallanma = o.etkiler.suru > 0 ? Math.sin(o.t * 18) * 0.35 * Math.min(1, o.etkiler.suru) : 0;
   const egim = Math.max(-0.5, Math.min(0.6, o.vy / 1600)) + sallanma;
   yarasaCiz(c, yx, o.y, AYAR.yarasaYaricap * 1.25, kanat, egim);
+  if (o.kalkan > 0) {   // element haritalarında sonik dalganın açtığı ışık kalkanı (bitmeye yakın yanıp söner)
+    const sonu = o.kalkan < 0.8 ? 0.5 + 0.5 * Math.sin(o.t * 30) : 1;
+    c.strokeStyle = `rgba(190,235,255,${0.75 * sonu})`; c.lineWidth = 3;
+    c.beginPath(); c.arc(yx, o.y, 40 + Math.sin(o.t * 6) * 2, 0, Math.PI * 2); c.stroke();
+    c.fillStyle = `rgba(150,220,255,${0.1 * sonu})`; c.fill();
+  }
   if (o.etkiler.ag > 0) {   // kanatlara yapışmış ağ telleri
     c.strokeStyle = `rgba(232,228,242,${Math.min(1, o.etkiler.ag) * 0.8})`;
     c.lineWidth = 1.2;
@@ -340,6 +376,10 @@ export function ciz(c: CanvasRenderingContext2D, o: Oyun, olcek: number, ox: num
   } else if (o.durum === "oyun") {
     c.fillStyle = RENK.yazi;
     sigdir(c, String(o.skor), W / 2, 90, 64, 600, W - 40);
+    if (o.harita !== "standart") {   // element haritası: adı ve puan çarpanı
+      c.fillStyle = o.harita === "buz" ? "#a8e4ff" : RENK.soluk;
+      sigdir(c, `${HARITA_ADLARI[o.harita]} · puan ×${String(puanCarpani(o.harita)).replace(".", ",")}`, W / 2, 128, 24, 600, W - 40);
+    }
     if (o.bolum) {
       // bölümde: adı ve ne kadar yol kaldığı (üstte ince çubuk)
       const pw = Math.min(300, W * 0.6), px = (W - pw) / 2;
@@ -357,7 +397,8 @@ export function ciz(c: CanvasRenderingContext2D, o: Oyun, olcek: number, ox: num
     c.fillStyle = o.enerji >= 1 ? "rgba(150,220,255,0.95)" : "rgba(150,220,255,0.45)";
     c.fillRect(bx, by, bw * o.enerji, 10);
     c.fillStyle = RENK.soluk;
-    sigdir(c, o.enerji >= 1 ? "Sonik dalga hazır: basılı tut" : `Sonik dalga: ${sonikKalanBocek(o.enerji)} ateş böceği daha`, W / 2, by + 34, 22, 500, W - 40);
+    sigdir(c, o.enerji >= 1 ? (o.harita === "standart" ? "Sonik dalga hazır: basılı tut" : "Sonik dalga + kalkan hazır: basılı tut")
+      : o.harita === "standart" ? `Sonik dalga: ${sonikKalanBocek(o.enerji)} ateş böceği daha` : "Sonik dalga kendiliğinden doluyor", W / 2, by + 34, 22, 500, W - 40);
     const etki = [o.etkiler.ag > 0 ? `Ağ: kanat zayıf ${o.etkiler.ag.toFixed(1)} sn` : "", o.etkiler.islak > 0 ? `Islak: ağır ${o.etkiler.islak.toFixed(1)} sn` : "", o.etkiler.suru > 0 ? `Sürü: kontrol zor ${o.etkiler.suru.toFixed(1)} sn` : ""].filter(Boolean).join("  ·  ");
     if (etki) { c.fillStyle = "#c9e4ff"; sigdir(c, etki, W / 2, by - 26, 22, 600, W - 40); }
     // ilk oyunda öğretici ipucu (yarı saydam kutu; oyunu kapatmaz)
@@ -503,6 +544,27 @@ export function tanitimCizimi(c: CanvasRenderingContext2D, w: number, h: number,
         c.beginPath(); c.moveTo(bx - r * 1.6, by - r * 0.9 * kn); c.lineTo(bx - r * 0.4, by); c.lineTo(bx, by - r * 0.35);
         c.lineTo(bx + r * 0.4, by); c.lineTo(bx + r * 1.6, by - r * 0.9 * kn); c.lineTo(bx + r * 0.5, by + r * 0.4); c.lineTo(bx - r * 0.5, by + r * 0.4); c.closePath(); c.fill(); c.stroke();
       }
+      break;
+    }
+    case "portal": {
+      duvar(() => 0.35);
+      const px = w * 0.68, py = h / 2, R = 34;
+      for (let k = 0; k < 3; k++) {
+        c.strokeStyle = `rgba(150,220,255,${0.85 - k * 0.22})`; c.lineWidth = 3;
+        c.beginPath(); c.ellipse(px, py, R * (0.75 - k * 0.12), R * (1 - k * 0.12), 0, t * (2 + k), t * (2 + k) + Math.PI * 1.4); c.stroke();
+      }
+      c.fillStyle = "rgba(150,220,255,0.9)"; sigdir(c, "Buz", px, py - R - 8, 15, 600, 80);
+      break;
+    }
+    case "buz": {
+      c.fillStyle = "#0b1824"; c.fillRect(0, 0, w, h);
+      for (let x = 0; x < w; x += 6) for (const [f, yon] of [[ust, -1], [alt, 1]] as const) {
+        c.strokeStyle = "rgba(190,235,255,0.75)"; c.lineWidth = 2;
+        c.beginPath(); c.moveTo(x, f(x)); c.lineTo(x + 6, f(x + 6)); c.stroke();
+        c.fillStyle = "rgba(110,150,185,0.3)"; c.beginPath(); c.moveTo(x, f(x)); c.lineTo(x + 6, f(x + 6)); c.lineTo(x + 6, yon < 0 ? 0 : h); c.lineTo(x, yon < 0 ? 0 : h); c.fill();
+      }
+      c.fillStyle = "rgba(220,245,255,0.8)";   // yavaş düşen kar taneleri
+      for (let k = 0; k < 14; k++) { const x = (k * 53 + t * 8) % w, y = (k * 29 + t * 14) % h; c.beginPath(); c.arc(x, y, 1.5, 0, Math.PI * 2); c.fill(); }
       break;
     }
     case "tek_etki": {

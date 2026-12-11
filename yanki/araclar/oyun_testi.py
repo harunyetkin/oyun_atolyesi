@@ -110,6 +110,19 @@ with sync_playwright() as p:
         time.sleep(0.4)
         kontrol("sonik dalga sürüyü dağıttı", oyun(s, "o.suruler.some(x => x.tohum === 9 && x.dagildi)"))
         oyun(s, "(o.suruler = [], o.etkiler.suru = 0)")
+        # element portalı: önüne Buz portalı koy, yankıyla gör, içinden geç → Buz mağarası (yavaş, puan ×0,5, kalkan)
+        oyun(s, "(o.portallar.push({ x: o.yarasaX + 260, y: o.y, hedef: 'buz', isik: 0, gecildi: false, duyuldu: false }), o.sonar(false))")
+        time.sleep(0.3)
+        kontrol("Buz portalı yankıyla göründü", oyun(s, "o.portallar.length > 0 && o.portallar[o.portallar.length - 1].isik > 0.3"))
+        if cihaz == "Pixel 7": s.screenshot(path=f"{CIKTI}/{on}_3d_portal.png")
+        oyun(s, "(() => { const p = o.portallar[o.portallar.length - 1]; p.x = o.yarasaX + 5; p.y = o.y; })()")
+        time.sleep(0.2)
+        kontrol("portaldan geçince Buz mağarası, ateş böceği yok, sonik dalga kendiliğinden doluyor", oyun(s, "o.harita") == "buz"
+                and oyun(s, "(() => { const e = o.enerji; return new Promise(r => setTimeout(() => r(o.enerji > e), 400)); })()"))
+        oyun(s, "(o.enerji = 1, o.sonar(true))"); time.sleep(0.3)
+        kontrol("Buz'da sonik dalga kalkan açtı", oyun(s, "o.kalkan") > 1)
+        if cihaz == "Pixel 7": s.screenshot(path=f"{CIKTI}/{on}_3e_buz.png")
+        oyun(s, "o.haritayaGec('standart')")
         kontrol("öğretici çırpışlarla ilerledi", (s.evaluate("window.__durum.ogretici ? window.__durum.ogretici.adim : 3") or 0) >= 1)
         if cihaz == "Pixel 7":
             s.screenshot(path=f"{CIKTI}/{on}_7_ogretici.png")
@@ -313,8 +326,10 @@ with sync_playwright() as p:
             s.screenshot(path=f"{CIKTI}/tanitim_suru.png")
             s.tap("#tanitim-geri")
             kontrol("Geri bir önceki sayfaya döndü", s.get_attribute("#tanitim-paneli", "data-sayfa") == "6")
-            s.tap("#tanitim-ileri"); s.tap("#tanitim-ileri")
-            kontrol("son sayfada düğme 'Başla'", s.inner_text("#tanitim-ileri") == "Başla")
+            for _ in range(12):
+                if s.inner_text("#tanitim-ileri") == "Başla": break
+                s.tap("#tanitim-ileri")
+            kontrol("son sayfada düğme 'Başla' (portal ve Buz sayfaları dahil)", s.inner_text("#tanitim-ileri") == "Başla" and s.get_attribute("#tanitim-paneli", "data-sayfa") == "10")
             s.tap("#tanitim-ileri")
         else:
             s.tap("#tanitim-atla")

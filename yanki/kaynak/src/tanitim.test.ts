@@ -6,7 +6,7 @@ import { tercihleriCoz } from "./tercihler";
 describe("giriş tanıtımı", () => {
   it("oyundaki bütün nesneleri ve mekanikleri tanıtır; sayılar ayarlardan gelir", () => {
     const s = tanitimSayfalari();
-    expect(s.map(x => x.cizim)).toEqual(["yanki", "sonik", "bocek", "sivri", "ag", "damla", "yosun", "suru", "tek_etki"]);
+    expect(s.map(x => x.cizim)).toEqual(["yanki", "sonik", "bocek", "sivri", "ag", "damla", "yosun", "suru", "portal", "buz", "tek_etki"]);
     for (const x of s) { expect(x.baslik.length).toBeGreaterThan(3); expect(x.metin.length).toBeGreaterThan(30); }
     const eski = AYAR.agSuresi;
     AYAR.agSuresi = 3.5;

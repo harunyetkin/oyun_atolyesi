@@ -4,7 +4,7 @@
 // Sayfa metinleri ayarlardan (AYAR) sayı alır: ayar değişince tanıtım da doğru kalır. DOM'suz (birim testli).
 import { AYAR } from "./oyun/dunya";
 
-export type TanitimCizimi = "yanki" | "sonik" | "bocek" | "sivri" | "ag" | "damla" | "yosun" | "suru" | "tek_etki";
+export type TanitimCizimi = "yanki" | "sonik" | "bocek" | "sivri" | "ag" | "damla" | "yosun" | "suru" | "portal" | "buz" | "tek_etki";
 export interface TanitimSayfasi { cizim: TanitimCizimi; baslik: string; metin: string }
 
 const sn = (v: number) => (Math.round(v * 10) / 10).toString().replace(".", ",");
@@ -29,6 +29,10 @@ export function tanitimSayfalari(): TanitimSayfasi[] {
       metin: "Yankıyı yutar: yosunlu duvar çok soluk görünür. Kenarındaki yeşil tüylerden tanırsın." },
     { cizim: "suru", baslik: "Yarasa sürüsü",
       metin: `Yaklaşınca kanat seslerini duyarsın. İçine girersen ölmezsin ama ${sn(AYAR.suruSuresi)} saniye kontrol zorlaşır: savrulursun, kanadın geç ve zayıf çırpar. Sonik dalga sürüyü dağıtır.` },
+    { cizim: "portal", baslik: "Portallar",
+      metin: "Yolda ara ara bir element portalı çıkar: içinden geçersen başka bir mağaraya geçersin, istemezsen yanından geç. Orada ateş böceği yoktur; sonik dalga kendiliğinden dolar ve seni koruyan bir ışık kalkanı da açar. Çıkış portalı seni geri getirir." },
+    { cizim: "buz", baslik: "Buz mağarası",
+      metin: `Her şey yavaşlar: mağara, düşüşün, yankın. Uçmak kolaylaşır ama puan da yavaş gelir (×${String(AYAR.buzPuanCarpani).replace(".", ",")}).` },
     { cizim: "tek_etki", baslik: "Aynı anda tek etki",
       metin: "Bir etki sürerken başka bir engel sana bir şey yapmaz. Engeller arasında hep biraz yol vardır. Hazırsan başlayalım!" },
   ];

@@ -2,6 +2,35 @@
 
 En yeni girdi en üsttedir.
 
+## 2026-12-12 (gece) — Portallar ve ilk element haritası: Buz mağarası
+**Bu gece yapılanlar** (senin 9 Aralık tarifin ve kararların)
+- **Portallar:** standart mağarada ilk ~15 saniyeden sonra ara ara bir **element portalı** çıkıyor (dönen ışık halkası; önü kör kuralı
+  geçerli, yankıyla görünüyor; yaklaşınca çınlayan bir ses geliyor). **İçinden geçersen** o haritaya giriyorsun, istemezsen yanından geç.
+  Element haritasında ara ara **çıkış portalı** geliyor; çıkmak da senin seçimin.
+- **Puan:** tek skor, haritanın çarpanıyla birikiyor; skorun altında "Buz mağarası · puan ×0,5" yazıyor.
+- **Element haritalarında:** ateş böceği yok; **sonik dalga kendiliğinden** yavaşça doluyor (~25 sn). Basılı tutunca hem uzağı aydınlatıyor
+  hem de yarasanın çevresinde 3 saniyelik bir **ışık kalkanı** açıyor: kalkan sürerken ağ, damla ve sürüler sana bir şey yapamıyor
+  (bitmeye yakın yanıp sönüyor).
+- **Buz mağarası:** mağara buz mavisine dönüyor; her şey yavaşlıyor (ilerleme, düşüş, kanat, yankı dalgası). Uçmak kolaylaşıyor ama
+  puan yarı hızda geliyor (×0,5).
+- **Tanıtım**a iki sayfa eklendi: "Portallar" ve "Buz mağarası".
+- Diğer haritalar (Ateş, Rüzgâr, Şimşek, Toprak) sırada; şimdilik portallar yalnız Buz'a açılıyor.
+- Testler: 60 birim testi (4'ü yeni: portaldan girme/yanından geçme/çıkış, portal üretimi, Buz'un yavaşlığı ve puanı, kendiliğinden dolum,
+  kalkan) + 138 oynanış kontrolü; hepsi geçiyor.
+
+**Ekran görüntüleri:** `gunluk/2026-12-12/buz_portali.png` (yankının gösterdiği portal), `gunluk/2026-12-12/buz_magarasi.png` (Buz mağarası,
+kalkan açık)
+
+**Telefonda nasıl denenir**
+- `https://harunyetkin.github.io/oyun_atolyesi/yanki/oyun/`; ilk portal yaklaşık 15. saniyede gelir. Önüne yankı gönder, mavi halkanın içinden geç.
+- Buz'da sonik dalganın dolmasını bekle, basılı tut: çevrende kalkan görmelisin.
+
+**Senin kararın gereken konular**
+- Portal sıklığı (şimdi ~20–30 sn'de bir) ve Buz'un yavaşlığı uygun mu?
+- Kalkan 3 saniye yeterli mi?
+
+**Sıradaki adım:** Ateş mağarası (ateş püskürmesi → çarpınca oyun biter, önceden uyarı ışığı; alevli yaratık sürüleri; puan ×2).
+
 ## 2026-12-11 (gece) — Giriş tanıtımı
 **Bu gece yapılanlar** (senin 9 Aralık isteğin)
 - Oyunun girişine **tanıtım** geldi: oyunu ilk açışta 9 kısa sayfa çıkıyor. Her sayfada üstte o şeyin oyundaki görünüşüne benzeyen

@@ -75,6 +75,9 @@ export function olayiCal(olay: Olay): void {
     case "suru_yakin": for (let k = 0; k < 7; k++) ton(260 + k * 13, 180, 0.05, 0.035, "square", k * 0.07); break;   // uzaktan pır pır kanat sesi
     case "suru": for (let k = 0; k < 10; k++) ton(420 - k * 9, 220, 0.045, 0.06, "square", k * 0.04); ton(140, 90, 0.3, 0.08, "sawtooth"); break;   // kanat kargaşası
     case "suru_dagildi": for (let k = 0; k < 8; k++) ton(500 + k * 120, 1400 + k * 80, 0.08, 0.04, "triangle", k * 0.03); break;   // dağılan kanatlar
+    case "portal_yakin": [520, 660, 780].forEach((f, i) => ton(f, f * 1.02, 0.5, 0.025, "sine", i * 0.12)); break;   // uzaktan çınlayan portal
+    case "portal": ton(300, 1500, 0.6, 0.07, "sine"); ton(450, 2200, 0.5, 0.04, "triangle", 0.08); break;   // portaldan geçiş: yükselen süzülme
+    case "kalkan": ton(700, 1100, 0.35, 0.05, "triangle"); ton(1100, 1400, 0.4, 0.03, "sine", 0.1); break;
     case "basla": break;
   }
 }

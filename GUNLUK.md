@@ -2,6 +2,8 @@
 
 En yeni girdi en üsttedir.
 
+- Yankı (12.12): portallar ve ilk element haritası Buz mağarası; puan çarpanı, kendiliğinden dolan sonik dalga ve ışık kalkanı (ayrıntı yanki/GUNLUK.md).
+
 ## 2026-12-11 (gece) — Stratejinin yenilik ağacı
 **Yankı'dan gelen:** Yankı bu gece giriş tanıtımını ekledi; yeni bir ayar eklemediği için Atölye'de değişen bir şey yok
 (tanıtımdaki süreler Atölye'deki ayarlardan okunuyor).
