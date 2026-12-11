@@ -910,8 +910,11 @@ with sync_playwright() as p:
     s.fill("[data-testid='alan-ayarlar.kanatGucu']", "760"); s.keyboard.press("Enter")
     s.fill("[data-testid='alan-ayarlar.kucukSonar.menzil']", "480"); s.keyboard.press("Enter")
     kontrol("Yankı ayarları yazıldı (iç içe ayar dahil)", oyun(f"[{Y}.ayarlar.kanatGucu, {Y}.ayarlar.kucukSonar.menzil, {Y}.ayarlar.kucukSonar.hiz]") == [760, 480, 950])
-    for baslik in ["Yarasa sürüsü", "Örümcek ağı ve su damlası"]:
+    for baslik in ["Yarasa sürüsü", "Örümcek ağı ve su damlası", "Buz mağarası", "Element haritaları"]:
         s.locator(f".kart-baslik:has-text('{baslik}')").first.click()
+    s.fill("[data-testid='alan-ayarlar.buzPuanCarpani']", "0.4"); s.keyboard.press("Enter")
+    kontrol("Buz mağarası ve Element haritaları kartları: puan çarpanı yazıldı, portal alanları var", oyun(f"{Y}.ayarlar.buzPuanCarpani") == 0.4
+            and s.locator("[data-testid='alan-ayarlar.portalBaslangic']").count() == 1 and s.locator("[data-testid='alan-ayarlar.kalkanSuresi']").count() == 1)
     s.fill("[data-testid='alan-ayarlar.suruItme']", "3000"); s.keyboard.press("Enter")
     kontrol("Yarasa sürüsü kartı: savrulma yazıldı; süzülme ve engel aralığı alanları var", oyun(f"{Y}.ayarlar.suruItme") == 3000
             and s.locator("[data-testid='alan-ayarlar.sonikSuzulme']").count() == 1 and s.locator("[data-testid='alan-ayarlar.engelAraligi']").count() == 1)

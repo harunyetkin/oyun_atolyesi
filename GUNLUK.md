@@ -2,6 +2,28 @@
 
 En yeni girdi en üsttedir.
 
+## 2026-12-12 (gece) — Yankı'nın portalları ve Buz mağarası Atölye'de
+**Yankı'dan gelen:** Yankı bu gece element haritalarının altyapısını (portallar, puan çarpanı, kendiliğinden dolan sonik dalga, ışık kalkanı)
+ve ilk haritası **Buz mağarası**nı ekledi. Yeni ayarları hemen Atölye'ye aldım.
+
+**Bu gece yapılanlar**
+- **Yankı → Ayarlar**'da iki yeni kart:
+  - **Element haritaları (portallar):** ilk portalın yeri, iki portal arası, element haritasında iki çıkış portalı arası, portalın büyüklüğü,
+    sonik dalganın kendiliğinden dolma hızı, ışık kalkanının süresi.
+  - **Buz mağarası:** ilerleme hızı, düşüş, kanat gücü, yankı hızı ve puan çarpanı (×0,5).
+- Her kutunun altında ne işe yaradığı yazıyor; alan rehberi yenilendi.
+- Testler: 73 birim testi + Chrome'da 208 otomatik kontrol (yeni: Buz kartında değer yazma) + dosya işleri testi; hepsi geçiyor.
+
+**Nasıl denenir**
+1. GitHub Desktop: **Fetch origin → Pull origin** (`oyun_atolyesi`), sonra `exe_yap.bat`, sonra `OyunAtolyesi.exe`.
+2. **Yankı'yı düzenle → Ayarlar → Element haritaları**: "İlk portalın yeri"ni 1000 yap, **Kaydet**, **Oyna**: portal birkaç saniyede gelmeli.
+   **Buz mağarası → Puan çarpanı**'nı değiştirip Buz'da skorun nasıl arttığına bak.
+
+**Senin kararın gereken konular**
+- Stratejide sıradaki ekran: (a) halkın günlük saat şeridi, (b) kale parçaları için üstten çizim (önceki sorudan açık).
+
+**Sıradaki adım:** Yankı'nın Ateş mağarası ayarları (yarın), sonra strateji ekranı.
+
 - Yankı (12.12): portallar ve ilk element haritası Buz mağarası; puan çarpanı, kendiliğinden dolan sonik dalga ve ışık kalkanı (ayrıntı yanki/GUNLUK.md).
 
 ## 2026-12-11 (gece) — Stratejinin yenilik ağacı

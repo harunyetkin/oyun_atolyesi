@@ -553,7 +553,7 @@ Ekran Oyun içeriğiyle aynıdır: solda tek dosya (**Yankı: ayarlar ve bölüm
     (kaydedilmiş oyunu bu bölümle açar). Seçili nesne **Delete** tuşuyla silinir.
   - Altta **Bölüm** kartı (ad, kimlik, açıklama, uzunluk, duvar türü; tohumlu duvarı "Noktalara çevir") ve **Seçili** kartı (seçili
     nesnenin sayıları, çöp kutusuyla silme). Kaydırıcı bölüm boyunca gezdirir; ⤢ bütün bölümü, ✋ gerçek oranı gösterir.
-- **Ayarlar sekmesi:** uçuş, yankı (sonik dalga, süzülme), ateş böcekleri, ağ ve damla (engeller arası en az yol), **yarasa sürüsü**, sonsuz mağara, **yankıyı yutan yosun** kartları; her kutunun altında ne işe yaradığı yazar.
+- **Ayarlar sekmesi:** uçuş, yankı (sonik dalga, süzülme), ateş böcekleri, ağ ve damla (engeller arası en az yol), **yarasa sürüsü**, **element haritaları (portallar)**, **Buz mağarası**, sonsuz mağara, **yankıyı yutan yosun** kartları; her kutunun altında ne işe yaradığı yazar.
 - **Kaydet (Ctrl+S)**: dosya yazılır, eski hâli yedeklenir ve bilgisayarda çift tıklanan **Yanki.html** de yenilenir.
   **Oyna (Yanki.html)** kaydedilmiş oyunu tarayıcıda açar (kaydedilmemiş değişiklik varsa önce kaydetmeni ister).
 - Telefonda görmek için değişikliği GitHub Desktop'ta Commit + Push yap; GitHub Pages bağlantısı birkaç dakikada güncellenir.
@@ -585,6 +585,7 @@ Her satır bir çalışma oturumudur; ayrıntılar GUNLUK.md'de.
 | 2026-12-08 gece | **v0.15** — Harita senaryosu | Hazır strateji haritalarında **illere tıklayarak** ülke, kültür ve din değiştirme (Boya), il kartı (başkent, nüfus, kaynaklar, ana ürün), ülkeler listesi (renk, kimlik, kültür, din), uyarılar. Yankı'nın yeni ayarı "ateş böceği başına dolum" (kırılan test önce onarıldı). |
 | 2026-12-10 gece | **v0.16** — Yankı: yarasa sürüsü | Yankı → Ayarlar'da **Yarasa sürüsü** kartı (başlangıç, aralık, büyüklük, hız, etki süresi, kanat gücü, savrulma, kanat gecikmesi), **sonik dalgada süzülme** ve **engeller arası en az yol**. Bu geceden itibaren Atölye, Yankı'nın yeniliklerini aynı gece alıyor. |
 | 2026-12-11 gece | **v0.17** — Yenilik ağacı | Strateji → Kurallar'da **Yenilik ağacı** sekmesi: çağ sütunları, öncül/ardıl vurgusu, yenilik ekleme/silme, gereklilik ve etki düzenleme, uyarılar. |
+| 2026-12-12 gece | **v0.18** — Yankı: element haritaları | Yankı → Ayarlar'da **Element haritaları (portallar)** kartı (ilk portal, portal ve çıkış aralığı, portal büyüklüğü, kendiliğinden dolum, kalkan süresi) ve **Buz mağarası** kartı (hız, düşüş, kanat, yankı hızı, puan çarpanı). |
 
 **Sıradaki adımlar:** Aşama 2 — 3D görünüm (3D Harita sekmesi, yörünge kamerası, glTF modeller,
 taşı/döndür/ölçekle tutamaçları, ışık ve gökyüzü önizlemesi).

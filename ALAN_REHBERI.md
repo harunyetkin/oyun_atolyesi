@@ -537,6 +537,31 @@ Karşıdan uçan küçük yarasalardan bir bulut. Yalnız yankıyla görünür, 
 | **Savrulma** | Sürüdeyken yarasayı düzensizce yukarı/aşağı iten güç. Büyük = daha zor. | sayı (birim/sn²) | `ayarlar.suruItme` |
 | **Kanat gecikmesi** | Sürüdeyken dokunuştan sonra kanadın bu kadar geç çırpması. | sayı (sn) | `ayarlar.suruGecikme` |
 
+#### Element haritaları (portallar)
+
+Standart mağarada rastgele bir element portalı gelir; içinden geçen o haritaya girer (girmek isteğe bağlı). Element haritasında ara ara çıkış portalı gelir. Orada ateş böceği yoktur; sonik dalga kendiliğinden dolar ve ışık kalkanı da açar (Harun'un kararları 09.12). Şimdilik yalnız Buz mağarası oynanıyor.
+
+| Alan | Ne işe yarar | Tür / birim | Dosyadaki adı |
+|---|---|---|---|
+| **İlk portalın yeri** | Sonsuz mağarada ilk element portalının çıktığı yol (3500 ≈ 15. saniye). | sayı (birim) | `ayarlar.portalBaslangic` |
+| **Portal aralığı** | Standart mağarada iki element portalı arasındaki yol. | En az, En çok (birim) | `ayarlar.portalAraligi` |
+| **Çıkış portalı aralığı** | Element haritasında iki çıkış portalı arasındaki yol. | En az, En çok (birim) | `ayarlar.cikisAraligi` |
+| **Portalın büyüklüğü** | Yarasa portalın merkezine bu kadar yaklaşınca içinden geçmiş sayılır. | sayı (birim) | `ayarlar.portalYaricap` |
+| **Sonik dalga kendiliğinden dolum** | Element haritalarında sonik dalganın saniyede dolan payı (0,04 → 25 saniyede bir dalga). | sayı (/sn) | `ayarlar.sonikKendiliginden` |
+| **Işık kalkanı süresi** | Element haritalarında sonik dalganın açtığı kalkanın süresi; kalkan sürerken engellerin etkisi işlemez. | sayı (sn) | `ayarlar.kalkanSuresi` |
+
+#### Buz mağarası
+
+Her şey yavaşlar: mağaranın akışı, düşüş, kanat ve yankı. Uçmak kolaylaşır ama puan da yavaş kazanılır. Çarpanlar 1'den küçükse yavaşlatır.
+
+| Alan | Ne işe yarar | Tür / birim | Dosyadaki adı |
+|---|---|---|---|
+| **İlerleme hızı** | Buz mağarasında ilerleme hızı bu oranla çarpılır (0,6 = %40 yavaş). | sayı (×) | `ayarlar.buzHizCarpani` |
+| **Düşüş** | Buz mağarasında yerçekimi bu oranla çarpılır. | sayı (×) | `ayarlar.buzYercekimiCarpani` |
+| **Kanat gücü** | Buz mağarasında kanat gücü bu oranla çarpılır (düşüş azaldığı için kanat da yumuşar). | sayı (×) | `ayarlar.buzKanatCarpani` |
+| **Yankı hızı** | Buz mağarasında yankı dalgalarının yayılma hızı bu oranla çarpılır. | sayı (×) | `ayarlar.buzDalgaCarpani` |
+| **Puan çarpanı** | Buz mağarasında mesafe puanı bu oranla çarpılır (ekranda '×0,5' yazar). | sayı (×) | `ayarlar.buzPuanCarpani` |
+
 #### Yankıyı yutan yosun
 
 Yosunlu duvar yankıyı yutar: yankı değince çok soluk görünür (kenarı yeşil ve tüylü). Bölümlerde yosun elle konur (Bölümler → yosun aracı).

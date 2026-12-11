@@ -6,7 +6,7 @@ Her madde yaklaşık bir günlük çalışmadır. Sıra önemlidir; üstten baş
 
 ## Sırada
 - [ ] **Yankı'nın yenilikleri her gece Atölye'ye (Harun'un kararı 09.12: önce Yankı, sonra Atölye aynı gece çalışır):** Yankı o gece yeni ayar
-      ya da içerik türü eklediyse Atölye bölümünün ilk işi onu almaktır. Sıradakiler: ~~yarasa sürüsü ayar kartı, sonik dalga süzülmesi, engel aralığı~~ (2026-12-10), giriş tanıtımı (gerekirse metinleri), **element haritaları** (harita türleri,
+      ya da içerik türü eklediyse Atölye bölümünün ilk işi onu almaktır. Sıradakiler: ~~yarasa sürüsü ayar kartı, sonik dalga süzülmesi, engel aralığı~~ (2026-12-10), giriş tanıtımı (gerekirse metinleri), **element haritaları** (~~altyapı ve Buz kartları~~ 2026-12-12; sırada Ateş, Rüzgâr, Şimşek, Toprak geldikçe kartları; harita türleri,
       portal sıklığı, puan çarpanları, her haritanın engel ayarları: Yankı → Ayarlar'da harita başına kart).
 - [ ] **Yankı'nın 05.12 değişiklikleri Atölye'ye** (Yankı gecesinde oyuna eklenince): ~~`bocekBasinaEnerji` ayarı~~ (2026-12-08), yarasa sürüsü ayar kartı (ve bölüm düzenleyicisinde sürü aracı, bölüm modu geri açılırsa), bölüm modu kapalıyken
       Bölümler sekmesinin davranışı. "Büyük yankı" → "Sonik dalga" adı ve "bölümler şimdilik kapalı" notu 2026-12-06'da yapıldı.
@@ -168,6 +168,8 @@ Oyun 2026-11-15'te bu içerik türleriyle oynanabilir oldu; araçta her biri iç
 - [ ] Kabul testi: Kanat Çırp'ı araçta sıfırdan kur, `ornekler/kanat_cirp.json` olarak kaydet, otomatik testle oynat
 
 ## Tamamlandı
+- [x] 2026-12-12 (gece) — **Yankı'nın element haritaları Atölye'de:** "Element haritaları (portallar)" kartı (6 alan) ve "Buz mağarası" kartı (5 alan),
+      açıklamalı; alan rehberi yenilendi. Testler: 73 birim + 208 arayüz + API.
 - [x] 2026-12-11 (gece) — **Yenilik ağacı** (Strateji → Kurallar, ilk sekme): çağ sütunları (ad düzenlenir, çağ eklenir), kartlarda puan/gerekli/etkiler,
       seçince öncül (mavi) ve ardıl (sarı) vurgusu, yenilik ekle/sil (silinen gereklilik listelerinden çıkar), kimlik değişince başvurular
       güncellenir, gereklilik (döngüye yol açan ardıllar sunulmaz), etki ekle/değiştir/kaldır, uyarılar. Oyunun gerçek 15 yeniliğinde uyarı yok.
