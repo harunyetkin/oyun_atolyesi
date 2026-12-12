@@ -2,6 +2,15 @@
 
 En yeni girdi en üsttedir.
 
+## 2026-12-12 (gündüz, 5) — Portallar artık "Girdap"
+**Senin seçiminle.** Dört seçenek çizdim (Girdap, Işık kapısı, Rün halkası, Ufuk geçidi). Sen **A · Girdap**'ı seçtin.
+Portallar artık içe doğru dönen beş spiral kollu, ortası karanlık, kenarı parlak bir girdap. Rengi yine gidilecek mağaranın rengi
+(Buz mavi, Ateş turuncu, Çıkış mor…). Yine yalnız yankıyla görünüyor; tanıtımdaki portal sayfası da yeni görünüşte.
+
+![Seçenekler](gunluk/2026-12-12/portal_secenekleri.png) ![Oyunda](gunluk/2026-12-12/portal_girdap.png)
+
+**Test:** birim 70/70, oynanış 160/160.
+
 ## 2026-12-12 (gündüz, 4) — Yarasa nişanı küçüldü
 **Senin isteğinle.** Mağaradaki nişan eskisinin yaklaşık %60'ı boyunda; ateş böceğinden biraz büyük. Toplama alanı da buna göre biraz daraldı
 (`nisanYaricap` 30 → 26). Üstteki sayaç simgesi aynı kaldı. Testler: birim 70/70, oynanış 160/160.

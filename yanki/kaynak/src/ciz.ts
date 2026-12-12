@@ -26,6 +26,35 @@ const palet = (h: string) => PALETLER[h] || PALETLER.standart;
 /** Portalın rengi (gideceği haritaya göre). */
 const PORTAL_RENGI: Record<string, string> = { standart: "201,184,255", buz: "150,220,255", ates: "255,140,70", ruzgar: "170,240,215", simsek: "255,240,140", toprak: "230,190,120" };
 
+/** "r,g,b" rengini beyaza doğru açar (k: 0–1). */
+const acikRenk = (r: string, k: number) => r.split(",").map(v => Math.round(+v + (255 - +v) * k)).join(",");
+/** Portal: "Girdap" (Harun'un seçimi 12.12). İçe dönen beş spiral kol, karanlık merkez, parlak kenar ve dış hale.
+ *  (x, y) merkez, R dikey yarıçap, renk gidilecek haritanın, t zaman, p görünürlük (0–1; yankıyla). */
+function portalGirdap(c: CanvasRenderingContext2D, x: number, y: number, R: number, renk: string, t: number, p: number) {
+  const a = (r: string, v: number) => `rgba(${r},${Math.max(0, Math.min(1, v))})`;
+  c.save();
+  c.translate(x, y); c.scale(0.78, 1);   // biraz dik oval
+  const hale = c.createRadialGradient(0, 0, 0, 0, 0, R * 1.35);
+  hale.addColorStop(0, a(renk, 0)); hale.addColorStop(0.7, a(renk, 0.25 * p)); hale.addColorStop(1, a(renk, 0));
+  c.fillStyle = hale; c.beginPath(); c.arc(0, 0, R * 1.35, 0, Math.PI * 2); c.fill();
+  const ic = c.createRadialGradient(0, 0, 0, 0, 0, R);
+  ic.addColorStop(0, `rgba(4,3,10,${0.95 * p})`); ic.addColorStop(0.6, a(renk, 0.25 * p)); ic.addColorStop(1, a(acikRenk(renk, 0.3), 0.6 * p));
+  c.fillStyle = ic; c.beginPath(); c.arc(0, 0, R, 0, Math.PI * 2); c.fill();
+  c.lineCap = "round"; c.lineWidth = 3.5; c.strokeStyle = a(acikRenk(renk, 0.5), 0.75 * p);
+  for (let k = 0; k < 5; k++) {
+    const a0 = -t * 3 + k * (Math.PI * 2 / 5);
+    c.beginPath();
+    for (let s = 0; s <= 1.0001; s += 0.05) {
+      const r = R * (0.12 + 0.88 * s), aci = a0 + (1 - s) * 3.2;
+      if (s === 0) c.moveTo(Math.cos(aci) * r, Math.sin(aci) * r); else c.lineTo(Math.cos(aci) * r, Math.sin(aci) * r);
+    }
+    c.stroke();
+  }
+  c.strokeStyle = a(acikRenk(renk, 0.6), 0.95 * p); c.lineWidth = 4;
+  c.beginPath(); c.arc(0, 0, R, 0, Math.PI * 2); c.stroke();
+  c.restore();
+}
+
 /** Yarasa nişanı: kendi tasarımımız altın renkli yarasa silüeti (sivri kulaklar, üç oyuklu kanat) ve amber parıltı.
  *  Bir kez 120×80'lik küçük resme çizilir (pil dostu). */
 let nisanResmi: HTMLCanvasElement | null = null;
@@ -334,7 +363,7 @@ export function ciz(c: CanvasRenderingContext2D, o: Oyun, olcek: number, ox: num
     }
   }
 
-  // portallar: yankı değince görünen, dönen ışık halkası; rengi gideceği haritanın (buz mavi, çıkış mor)
+  // portallar: yankı değince görünen girdap; rengi gideceği haritanın (buz mavi, çıkış mor)
   for (const pt of o.portallar) {
     const px = pt.x - kx;
     if (px < -100 || px > W + 100) continue;
@@ -342,15 +371,7 @@ export function ciz(c: CanvasRenderingContext2D, o: Oyun, olcek: number, ox: num
     if (p < 0.03) continue;
     const renk = PORTAL_RENGI[pt.hedef] || "201,184,255";
     const R = AYAR.portalYaricap;
-    const ic = c.createRadialGradient(px, pt.y, R * 0.2, px, pt.y, R);
-    ic.addColorStop(0, `rgba(${renk},${0.05 * p})`); ic.addColorStop(1, `rgba(${renk},${0.32 * p})`);
-    c.fillStyle = ic;
-    c.beginPath(); c.ellipse(px, pt.y, R * 0.75, R, 0, 0, Math.PI * 2); c.fill();
-    c.lineWidth = 3;
-    for (let k = 0; k < 3; k++) {
-      c.strokeStyle = `rgba(${renk},${(0.85 - k * 0.22) * p})`;
-      c.beginPath(); c.ellipse(px, pt.y, R * (0.75 - k * 0.12), R * (1 - k * 0.12), 0, o.t * (2 + k) , o.t * (2 + k) + Math.PI * 1.4); c.stroke();
-    }
+    portalGirdap(c, px, pt.y, R, renk, o.t, p);
     c.fillStyle = `rgba(${renk},${0.9 * p})`;
     c.textAlign = "center";
     sigdir(c, pt.hedef === "standart" ? "Çıkış" : HARITA_ADLARI[pt.hedef].split(" ")[0], px, pt.y - R - 12, 20, 600, 160);
@@ -724,10 +745,7 @@ export function tanitimCizimi(c: CanvasRenderingContext2D, w: number, h: number,
     case "portal": {
       duvar(() => 0.35);
       const px = w * 0.68, py = h / 2, R = 34;
-      for (let k = 0; k < 3; k++) {
-        c.strokeStyle = `rgba(150,220,255,${0.85 - k * 0.22})`; c.lineWidth = 3;
-        c.beginPath(); c.ellipse(px, py, R * (0.75 - k * 0.12), R * (1 - k * 0.12), 0, t * (2 + k), t * (2 + k) + Math.PI * 1.4); c.stroke();
-      }
+      portalGirdap(c, px, py, R, PORTAL_RENGI.buz, t, 1);
       c.fillStyle = "rgba(150,220,255,0.9)"; sigdir(c, "Buz", px, py - R - 8, 15, 600, 80);
       break;
     }
