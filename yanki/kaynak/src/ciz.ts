@@ -53,6 +53,8 @@ export function nisanYolu(g: CanvasRenderingContext2D, ox: number, oy: number, k
   for (const [x, y] of [[55.5, 17], [53, 7], [50, 15]] as const) { const [a, b] = S(x, y); g.lineTo(a, b); }
   g.closePath();
 }
+/** Mağaradaki nişanın boyu (simge resminin bu oranı): ateş böceğinden biraz büyük (Harun 12.12). */
+const NISAN_OLCEK = 0.6;
 function nisanSimgesi(): HTMLCanvasElement {
   if (nisanResmi) return nisanResmi;
   const c = document.createElement("canvas");
@@ -420,7 +422,7 @@ export function ciz(c: CanvasRenderingContext2D, o: Oyun, olcek: number, ox: num
   for (const n of o.nisanlar) {
     const nx = n.x - kx;
     if (nx < -80 || nx > W + 80 || n.isik < 0.03) continue;
-    const boy = 1 + 0.06 * Math.sin(n.faz * 5);
+    const boy = NISAN_OLCEK * (1 + 0.06 * Math.sin(n.faz * 5));
     c.globalAlpha = Math.min(1, n.isik * 1.2);
     c.drawImage(nr, nx - 60 * boy, n.y - 40 * boy, 120 * boy, 80 * boy);
   }
@@ -667,10 +669,10 @@ export function tanitimCizimi(c: CanvasRenderingContext2D, w: number, h: number,
     }
     case "nisan": {
       duvar(() => 0.35);
-      const nx = w * 0.6, ny = h / 2 + Math.sin(t * 1.6) * 10, k = 1 + 0.06 * Math.sin(t * 5);
+      const nx = w * 0.6, ny = h / 2 + Math.sin(t * 1.6) * 10, k = NISAN_OLCEK * (1 + 0.06 * Math.sin(t * 5));
       c.drawImage(nisanSimgesi(), nx - 60 * k, ny - 40 * k, 120 * k, 80 * k);
       c.fillStyle = `rgba(255,217,138,${0.6 + 0.4 * Math.sin(t * 3)})`;
-      sigdir(c, "+1", nx + 62, ny - 30, 24, 700, 80);
+      sigdir(c, "+1", nx + 44, ny - 22, 22, 700, 80);
       break;
     }
     case "bocek": {

@@ -39,7 +39,7 @@ export const AYAR = {
   // yarasa nişanı (Harun'un isteği 12.12): ara ara çıkan ödül; birikir (kayıtta saklanır), ölünce harcanıp kalınan yerden canlanılır
   nisanBaslangic: 2000,     // ilk nişanın çıktığı yol
   nisanAraligi: [3000, 5000] as [number, number],
-  nisanYaricap: 30,
+  nisanYaricap: 26,
   canlanmaBedeli: { ilk: 1, ikinci: 3, ucuncu: 5, sonraki: 7 },   // aynı uçuşta 1., 2., 3. canlanmanın bedeli; 4. ve sonrakiler "sonraki"
   canlanmaKoruma: 2,        // canlanınca bu kadar sn kalkan (etkiler ve alev işlemez)
   canlanmaTemizlik: 450,    // canlanınca yarasanın önünde bu kadar yol engelsiz bırakılır

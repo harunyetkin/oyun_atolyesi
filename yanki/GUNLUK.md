@@ -2,6 +2,10 @@
 
 En yeni girdi en üsttedir.
 
+## 2026-12-12 (gündüz, 4) — Yarasa nişanı küçüldü
+**Senin isteğinle.** Mağaradaki nişan eskisinin yaklaşık %60'ı boyunda; ateş böceğinden biraz büyük. Toplama alanı da buna göre biraz daraldı
+(`nisanYaricap` 30 → 26). Üstteki sayaç simgesi aynı kaldı. Testler: birim 70/70, oynanış 160/160.
+
 ## 2026-12-12 (gündüz, 3) — Yarasa nişanı ve canlanma
 **Senin isteğinle.** Mağarada ara ara **altın renkli bir yarasa nişanı** çıkıyor.
 - **Görünüş:** Kendi tasarımımız, parıldayan altın bir yarasa silüeti. Batman logosunun kendisini kullanmadım; o tescilli bir marka.
