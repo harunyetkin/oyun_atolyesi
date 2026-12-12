@@ -2,6 +2,34 @@
 
 En yeni girdi en üsttedir.
 
+## 2026-12-12 (gündüz, 3) — Yarasa nişanı ve canlanma
+**Senin isteğinle.** Mağarada ara ara **altın renkli bir yarasa nişanı** çıkıyor.
+- **Görünüş:** Kendi tasarımımız, parıldayan altın bir yarasa silüeti. Batman logosunun kendisini kullanmadım; o tescilli bir marka.
+  Ateş böcekleri gibi yalnız yankı değince görünür.
+- **Toplama:** Topladıkça birikiyor. Sayısı ekranın en üstünde, ortada, simgesiyle yazıyor. Her ekranda görünüyor.
+  Biriken nişanlar telefonda saklanıyor; oyunu kapatsan da yeni uçuşa başlasan da kaybolmuyor.
+- **Canlanma:** Çarpınca, yeterli nişanın varsa altın renkli **"Canlan · 1 nişan"** düğmesi çıkıyor. Basınca:
+  - kaldığın yerden, puanın ve mesafen korunarak devam ediyorsun;
+  - yarasa geçidin ortasına konuyor, önündeki engeller temizleniyor;
+  - 3-2-1 geri sayım ve 2 saniyelik kalkan geliyor.
+- **Bedel:** Aynı uçuşta 1., 2., 3., 4. canlanma sırasıyla **1, 3, 5, 7** nişan. Yeni uçuşta yine 1'den başlıyor.
+- **Küçük kararlar (istersen değiştiririm):**
+  - 4. canlanmadan sonra her canlanma 7 nişan.
+  - Canlanabilecekken ekrana yanlışlıkla dokunmak oyunu yeniden başlatmıyor; seçim düğmelerle yapılıyor.
+  - Nişan yetmiyorsa ekranda "Canlanmak için 3 yarasa nişanı gerekli (sende 2)" yazıyor.
+  - Nişan bütün mağaralarda çıkıyor: ilki 2000 birim yolda, sonra her 3000–5000 birimde bir (başta yaklaşık 12–18 saniyede bir).
+  - Giriş tanıtımına "Yarasa nişanı" sayfası eklendi.
+  - İlerleme ekranındaki "sıfırla" düğmesi nişanları da siliyor.
+
+**Nasıl denenir:**
+1. Oyunu aç ve uç. 10–15 saniye içinde yankınla altın bir yarasa görmelisin. İçinden geçince "+1 yarasa nişanı" yazmalı ve üstteki sayı artmalı.
+2. Çarp: "Canlan · 1 nişan" düğmesi çıkmalı. Basınca 3-2-1 sayımından sonra aynı yerden devam etmelisin.
+3. Yine çarp: bu kez bedel 3 nişan olmalı.
+
+![Nişan](gunluk/2026-12-12/nisan.png) ![Canlan](gunluk/2026-12-12/canlan.png)
+
+**Test:** birim testleri 70/70 (2 yeni: nişan, canlanma bedelleri 1-3-5-7 ve kalınan yerden devam), oynanış testi 160/160 (8 yeni kontrol).
+
 ## 2026-12-12 (gündüz, 2) — Başlarken 3 saniye geri sayım
 **Senin isteğinle.** Oyun artık dokununca hemen başlamıyor: ekranda büyük **3 – 2 – 1** ve "Hazır ol…" yazısı çıkıyor, her saniye kısa bir bip
 çalıyor; sonunda daha tiz bir bip ile uçuş başlıyor.

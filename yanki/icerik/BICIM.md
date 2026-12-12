@@ -53,6 +53,12 @@ Aralıklar `[en az, en çok]` iki sayıdır.
 | `bocekYaricap` | 34 | Ateş böceğini toplama yakınlığı. |
 | `yenidenBaslamaBeklemesi` | 0.7 | Çarpınca ya da bölüm bitince dokunuşun kabul edilmesine kadar bekleme (sn). |
 | `geriSayim` | 3 | Oyun başlarken (ve çarptıktan sonra yeniden başlarken) 3-2-1 geri sayımı (sn). Bu sürede mağara durur, yarasa yerinde süzülür, dokunuşlar sayılmaz; her saniye bir yankı önü gösterir. 0 = hemen başlar. |
+| `nisanBaslangic` | 2000 | İlk yarasa nişanının çıktığı yol (birim). Nişan ödüldür: toplanınca birikir (oyuncunun kaydında saklanır), ölünce canlanmak için harcanır. Bölümlerde çıkmaz. |
+| `nisanAraligi` | [3000, 5000] | İki yarasa nişanı arasındaki yol (en az, en çok). Bütün haritalarda çıkar; yalnız yankıyla görünür. |
+| `nisanYaricap` | 30 | Nişanın toplanma yarıçapı (birim). |
+| `canlanmaBedeli` | {ilk 1, ikinci 3, ucuncu 5, sonraki 7} | Aynı uçuşta 1., 2., 3. canlanmanın nişan bedeli; 4. ve sonrakiler `sonraki`. Yeni uçuşta baştan başlar. |
+| `canlanmaKoruma` | 2 | Canlanınca açılan kalkanın süresi (sn; etkiler ve alev işlemez). |
+| `canlanmaTemizlik` | 450 | Canlanınca yarasanın önünde engelsiz bırakılan yol (birim). |
 | `isinma` | 6000 | Sonsuz mağarada zorluğun yumuşak arttığı ilk yol. |
 | `sivriBaslangic` | 1200 | Sonsuz mağarada sarkıt/dikitlerin başladığı yer. |
 | `sivriAraligi` | [650, 1300] | İki sivri arası (sonsuz mağara; ilerledikçe sıklaşır). |
@@ -154,6 +160,7 @@ Rekor (en yüksek puan) yalnız sonsuz mağaranındır; bölümlerde **en kısa 
 (`gecitDenetimi`, `kaynak/src/oyun/icerik.ts`; testler örnek bölümlerde dar yer olmadığını denetler). Atölye bu yerleri kırmızı gösterecek.
 
 ## Değişiklikler
+- 2026-12-12 — Sürüm aynı (ekleme): **yarasa nişanı ve canlanma** (`nisanBaslangic`, `nisanAraligi`, `nisanYaricap`, `canlanmaBedeli` {ilk, ikinci, ucuncu, sonraki}, `canlanmaKoruma`, `canlanmaTemizlik`; Harun'un isteği). Atölye'nin Yankı ayarları şemasına eklenecek.
 - 2026-12-12 — Sürüm aynı (ekleme): ayarlarda `geriSayim` (başlangıç geri sayımı, varsayılan 3 sn; Harun'un isteği). Eksik alan varsayılana döner. Atölye'nin Yankı ayarları şemasına eklenecek.
 - 2026-12-12 (gündüz, Harun'un isteğiyle) — Sürüm aynı (eklemeler): **Ateş, Rüzgâr, Şimşek, Toprak** mağaraları (`ates*`, `ruzgar*`, `simsek*`,
   `hortum*`, `toprak*`); portallar artık beş haritaya açılır. Atölye'ye eklenecek: bu dört haritanın ayar kartları.

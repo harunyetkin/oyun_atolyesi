@@ -524,3 +524,66 @@ describe("başlangıç geri sayımı (Harun'un isteği 12.12)", () => {
     expect(o.geriSayim).toBe(3);
   });
 });
+
+describe("yarasa nişanı ve canlanma (Harun'un isteği 12.12)", () => {
+  it("nişanlar ara ara çıkar, yalnız yankıyla görünür, toplanınca birikir; yeni uçuşta sıfırlanmaz", () => {
+    AYAR.suruBaslangic = Infinity; AYAR.portalBaslangic = Infinity;
+    // yeterince ilerleyince ilk nişan nisanBaslangic'ta belirir
+    const o2 = new Oyun(3);
+    o2.dokun(); o2.birak();
+    o2.kam = AYAR.nisanBaslangic;
+    o2.adim(1 / 120);
+    expect(o2.nisanlar.length).toBeGreaterThan(0);
+    const n = o2.nisanlar[0];
+    expect(n.x).toBeGreaterThanOrEqual(AYAR.nisanBaslangic);
+    expect(n.isik).toBe(0);                          // yankı değmeden görünmez
+    o2.y = n.y; o2.kam = n.x - (o2.yarasaX - o2.kam); // yarasayı nişanın üstüne getir
+    o2.adim(1 / 120);
+    expect(o2.nisan).toBe(1);
+    expect(o2.olaylariAl()).toContain("nisan");
+    o2.sonsuzBaslat();
+    expect(o2.nisan).toBe(1);                        // cüzdan uçuşlar arasında kalır
+    AYAR.suruBaslangic = 2000; AYAR.portalBaslangic = 3500;
+  });
+
+  it("canlanma bedeli uçuş içinde 1-3-5-7 artar; yetmezse canlanılmaz; canlanınca kalınan yerden ve geri sayımla devam", () => {
+    AYAR.geriSayim = 3;
+    const o = new Oyun(5);
+    o.nisan = 20;
+    o.dokun(); o.birak();
+    for (let i = 0; i < 400; i++) o.adim(1 / 120);   // geri sayım biter, uçuş başlar
+    const bedeller: number[] = [];
+    for (let tur = 0; tur < 5; tur++) {
+      for (let i = 0; i < 20 * 120 && o.durum === "oyun"; i++) o.adim(1 / 120);   // dokunmayınca düşer
+      expect(o.durum).toBe("bitti");
+      for (let i = 0; i < 120; i++) o.adim(1 / 120);
+      o.dokun(); o.birak();
+      if (!o.canlanabilir) break;
+      expect(o.durum).toBe("bitti");                  // canlanılabilirken ekrana dokunmak yeniden başlatmaz
+      const kam = o.kam, skor = o.skor;
+      bedeller.push(o.canlanmaBedeli);
+      expect(o.canlan()).toBe(true);
+      expect(o.durum).toBe("oyun");
+      expect(o.geriSayim).toBe(3);
+      expect(o.kam).toBe(kam);                        // kaldığı yerden
+      expect(o.skor).toBe(skor);
+      const [u, a] = o.serbestAralik(o.yarasaX);
+      expect(o.y).toBeGreaterThan(u); expect(o.y).toBeLessThan(a);
+      expect(o.kalkan).toBeGreaterThan(0);
+      expect(o.sivriler.some(s => s.x > o.kam && s.x < o.yarasaX + AYAR.canlanmaTemizlik)).toBe(false);
+      const ol = o.olaylariAl();
+      expect(ol).toContain("canlan");
+      for (let i = 0; i < 3.1 * 120; i++) o.adim(1 / 120);
+      const ol2 = o.olaylariAl();
+      expect(ol2).toContain("canlandi");
+      expect(ol2).not.toContain("basla");             // uçuş sayaçları sıfırlanmasın
+    }
+    expect(bedeller).toEqual([1, 3, 5, 7]);           // 20 nişan: 1+3+5+7 = 16; beşinci (7) yetmez
+    expect(o.nisan).toBe(4);
+    expect(o.canlanabilir).toBe(false);
+    expect(o.canlan()).toBe(false);
+    o.dokun(); o.birak();                              // artık dokununca yeni uçuş
+    expect(o.geriSayim).toBe(3);
+    expect(o.canlanmaBedeli).toBe(1);                  // bedel yeni uçuşta baştan
+  });
+});

@@ -88,6 +88,9 @@ export function olayiCal(olay: Olay): void {
     case "simsek_carpti": for (let k = 0; k < 6; k++) ton(1800 - k * 200, 600, 0.05, 0.06, "square", k * 0.05); break;
     case "hortum_yakin": ton(140, 220, 1.0, 0.05, "sawtooth"); break;   // yaklaşan uğultu
     case "hortum": ton(260, 90, 0.7, 0.1, "sawtooth"); ton(500, 120, 0.5, 0.05, "triangle", 0.1); break;
+    case "nisan": [880, 1175, 1568].forEach((f, i) => ton(f, f, 0.18, 0.06, "triangle", i * 0.07)); break;   // nişan: parlak üç nota
+    case "canlan": ton(400, 1600, 0.7, 0.07, "sine"); [1047, 1319, 1568].forEach((f, i) => ton(f, f, 0.25, 0.04, "triangle", 0.2 + i * 0.08)); break;
+    case "canlandi": ton(990, 990, 0.2, 0.07, "triangle"); break;
     case "geri_sayim": case "sayac": ton(660, 660, 0.12, 0.06, "triangle"); break;   // geri sayım bipi
     case "basla": ton(990, 990, 0.2, 0.07, "triangle"); break;   // "başla!": daha tiz son bip
   }

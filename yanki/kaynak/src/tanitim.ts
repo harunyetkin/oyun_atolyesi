@@ -4,7 +4,7 @@
 // Sayfa metinleri ayarlardan (AYAR) sayı alır: ayar değişince tanıtım da doğru kalır. DOM'suz (birim testli).
 import { AYAR } from "./oyun/dunya";
 
-export type TanitimCizimi = "yanki" | "sonik" | "bocek" | "sivri" | "ag" | "damla" | "yosun" | "suru" | "portal" | "buz" | "ates" | "ruzgar" | "simsek" | "toprak" | "tek_etki";
+export type TanitimCizimi = "yanki" | "sonik" | "bocek" | "nisan" | "sivri" | "ag" | "damla" | "yosun" | "suru" | "portal" | "buz" | "ates" | "ruzgar" | "simsek" | "toprak" | "tek_etki";
 export interface TanitimSayfasi { cizim: TanitimCizimi; baslik: string; metin: string }
 
 const sn = (v: number) => (Math.round(v * 10) / 10).toString().replace(".", ",");
@@ -19,6 +19,8 @@ export function tanitimSayfalari(): TanitimSayfasi[] {
       metin: `Çok uzağı aydınlatır ve yarasa sürülerini dağıtır. Kullanırken yarasa havada durur. Boş başlar; ${bocekSayisi} ateş böceği bir dalgayı doldurur.` },
     { cizim: "bocek", baslik: "Ateş böceği",
       metin: `Topla: +${AYAR.bocekPuani} puan ve sonik dalgaya enerji. Onları da yalnız yankı gösterir.` },
+    { cizim: "nisan", baslik: "Yarasa nişanı",
+      metin: `Ara ara çıkan altın yarasa. Topladıkların birikir, sayısı ekranın üstünde yazar. Çarpınca nişan harcayıp kaldığın yerden devam edebilirsin: aynı uçuşta 1. canlanma ${AYAR.canlanmaBedeli.ilk}, 2. ${AYAR.canlanmaBedeli.ikinci}, 3. ${AYAR.canlanmaBedeli.ucuncu}, sonrakiler ${AYAR.canlanmaBedeli.sonraki} nişan.` },
     { cizim: "sivri", baslik: "Sarkıt ve dikit",
       metin: "Tavandan ve tabandan uzanan sivri kayalar. Duvarlar gibi bunlara da çarparsan oyun biter." },
     { cizim: "ag", baslik: "Örümcek ağı",

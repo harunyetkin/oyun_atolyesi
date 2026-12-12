@@ -30,7 +30,10 @@ describe("ilerleme kaydı", () => {
   it("kaydedip yeniden okuyunca aynı; bozuk alanlar sıfıra döner", () => {
     const il = bosIlerleme();
     ucusuIsle(il, ucus({ bolumId: "x", son: "tamam", sure: 30, mesafe: 7000 }));
+    il.nisan = 6;
     expect(ilerlemeCoz(JSON.stringify(il))).toEqual(il);
+    expect(ilerlemeCoz(JSON.stringify({ rekor: 5 })).nisan).toBe(0);   // eski kayıtta nişan yok: 0
+    expect(ilerlemeCoz(JSON.stringify({ nisan: -2 })).nisan).toBe(0);
     const bozuk = ilerlemeCoz(JSON.stringify({ rekor: "çok", bolumler: { y: { enIyi: -3, bitirme: 2 }, z: 5 }, toplam: { ucus: NaN, bocek: 4 } }));
     expect(bozuk.rekor).toBe(0);
     expect(bozuk.bolumler).toEqual({ y: { enIyi: 0, bitirme: 2, deneme: 0 } });

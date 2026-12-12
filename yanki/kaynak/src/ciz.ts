@@ -26,6 +26,57 @@ const palet = (h: string) => PALETLER[h] || PALETLER.standart;
 /** Portalın rengi (gideceği haritaya göre). */
 const PORTAL_RENGI: Record<string, string> = { standart: "201,184,255", buz: "150,220,255", ates: "255,140,70", ruzgar: "170,240,215", simsek: "255,240,140", toprak: "230,190,120" };
 
+/** Yarasa nişanı: kendi tasarımımız altın renkli yarasa silüeti (sivri kulaklar, üç oyuklu kanat) ve amber parıltı.
+ *  Bir kez 120×80'lik küçük resme çizilir (pil dostu). */
+let nisanResmi: HTMLCanvasElement | null = null;
+export function nisanYolu(g: CanvasRenderingContext2D, ox: number, oy: number, k: number) {
+  // 100×60'lık kutuda, (50,30) ortada; sağ yarı çizilir, sol yarı aynası
+  const P = (x: number, y: number): [number, number] => [ox + (x - 50) * k, oy + (y - 30) * k];
+  const yari = (s: 1 | -1) => {
+    const X = (x: number) => 50 + (x - 50) * s;
+    const q = (cx: number, cy: number, x: number, y: number) => { const [a, b] = P(X(cx), cy), [d, e] = P(X(x), y); g.quadraticCurveTo(a, b, d, e); };
+    const l = (x: number, y: number) => { const [a, b] = P(X(x), y); g.lineTo(a, b); };
+    l(53, 7); l(55.5, 17); l(59, 20);       // kulak ve omuz
+    q(76, 6, 97, 13);                       // kanadın üst kenarı, uca kadar
+    q(87, 21, 85, 35);                      // kanat altında üç oyuk
+    q(77, 27, 70, 37);
+    q(63, 31, 58, 43);
+    q(55, 48, 50, 52);                      // gövdenin altı
+  };
+  g.beginPath();
+  const [sx, sy] = P(50, 15); g.moveTo(sx, sy);
+  yari(1);
+  // sol yarı: alttan yukarı geri (aynı noktaları ters sırada)
+  const S = (x: number, y: number): [number, number] => P(100 - x, y);
+  const q2 = (cx: number, cy: number, x: number, y: number) => { const [a, b] = S(cx, cy), [d, e] = S(x, y); g.quadraticCurveTo(a, b, d, e); };
+  q2(55, 48, 58, 43); q2(63, 31, 70, 37); q2(77, 27, 85, 35); q2(87, 21, 97, 13); q2(76, 6, 59, 20);
+  for (const [x, y] of [[55.5, 17], [53, 7], [50, 15]] as const) { const [a, b] = S(x, y); g.lineTo(a, b); }
+  g.closePath();
+}
+function nisanSimgesi(): HTMLCanvasElement {
+  if (nisanResmi) return nisanResmi;
+  const c = document.createElement("canvas");
+  c.width = 120; c.height = 80;
+  const g = c.getContext("2d")!;
+  const isik = g.createRadialGradient(60, 40, 0, 60, 40, 58);
+  isik.addColorStop(0, "rgba(255,200,90,0.45)");
+  isik.addColorStop(1, "rgba(255,170,50,0)");
+  g.fillStyle = isik;
+  g.fillRect(0, 0, 120, 80);
+  nisanYolu(g, 60, 40, 1);
+  const alti = g.createLinearGradient(0, 14, 0, 70);
+  alti.addColorStop(0, "#ffe7a3");
+  alti.addColorStop(0.5, "#ffc24a");
+  alti.addColorStop(1, "#c98a1c");
+  g.fillStyle = alti;
+  g.fill();
+  g.strokeStyle = "rgba(255,240,200,0.9)";
+  g.lineWidth = 1.5;
+  g.stroke();
+  nisanResmi = c;
+  return c;
+}
+
 /** Ateş böceği ışığı: bir kez çizilip tekrar kullanılan küçük resim (pil dostu). */
 let bocekResmi: HTMLCanvasElement | null = null;
 function bocekIsigi(): HTMLCanvasElement {
@@ -364,6 +415,17 @@ export function ciz(c: CanvasRenderingContext2D, o: Oyun, olcek: number, ox: num
     c.stroke();
   }
 
+  // yarasa nişanları (yalnız yankı değince görünür; hafifçe parıldar)
+  const nr = nisanSimgesi();
+  for (const n of o.nisanlar) {
+    const nx = n.x - kx;
+    if (nx < -80 || nx > W + 80 || n.isik < 0.03) continue;
+    const boy = 1 + 0.06 * Math.sin(n.faz * 5);
+    c.globalAlpha = Math.min(1, n.isik * 1.2);
+    c.drawImage(nr, nx - 60 * boy, n.y - 40 * boy, 120 * boy, 80 * boy);
+  }
+  c.globalAlpha = 1;
+
   // ateş böcekleri
   const resim = bocekIsigi();
   for (const b of o.bocekler) {
@@ -534,10 +596,28 @@ export function ciz(c: CanvasRenderingContext2D, o: Oyun, olcek: number, ox: num
     c.fillStyle = enIyi.yeniRekor ? "#ffd86b" : RENK.soluk;
     if (o.bolum) c.fillText(`${o.bolum.ad}: yolun %${Math.round(o.bolumIlerleme * 100)}'i`, W / 2, H * 0.52);
     else c.fillText(enIyi.yeniRekor ? "Yeni rekor!" : `En iyi: ${o.rekor}`, W / 2, H * 0.52);
+    if (!o.bolum && o.nisan > 0 && !o.canlanabilir) {   // nişan var ama yetmiyor
+      c.fillStyle = "#d9b56a";
+      sigdir(c, `Canlanmak için ${o.canlanmaBedeli} yarasa nişanı gerekli (sende ${o.nisan})`, W / 2, H * 0.58, 24, 500, W - 40);
+    }
     if (o.bitisT >= AYAR.yenidenBaslamaBeklemesi) {
       c.fillStyle = `rgba(236,232,247,${0.55 + 0.45 * Math.sin(o.t * 3)})`;
-      sigdir(c, "Yeniden başlamak için dokun", W / 2, H * 0.68, 36, 600, W - 40);
+      sigdir(c, o.canlanabilir ? "Canlan ya da yeniden başla" : "Yeniden başlamak için dokun", W / 2, H * 0.66, 34, 600, W - 40);
     }
+  }
+  // biriken yarasa nişanı: üstte ortada simge ve sayı (her ekranda)
+  if (!(o.durum === "oyun" && o.duraklatildi)) {
+    const ny = 34;
+    const yazi = String(o.nisan);
+    c.font = "700 30px system-ui, sans-serif";
+    const gw = 54 + 8 + c.measureText(yazi).width;
+    const sx = W / 2 - gw / 2;
+    c.drawImage(nisanSimgesi(), sx - 3, ny - 24, 60, 40);
+    c.fillStyle = "#ffd98a";
+    c.textAlign = "left";
+    c.textBaseline = "middle";
+    c.fillText(yazi, sx + 62, ny + 1);
+    c.textAlign = "center";
   }
   c.restore();
 }
@@ -583,6 +663,14 @@ export function tanitimCizimi(c: CanvasRenderingContext2D, w: number, h: number,
       const r = ((t % 2.2) / 2.2) * w * 1.4;
       duvar(x => (Math.hypot(x - yx, h * 0.34) < r ? 1 : 0));
       halka(r, RENK.buyukDalga, 0.6 * (1 - r / (w * 1.4)), 4);
+      break;
+    }
+    case "nisan": {
+      duvar(() => 0.35);
+      const nx = w * 0.6, ny = h / 2 + Math.sin(t * 1.6) * 10, k = 1 + 0.06 * Math.sin(t * 5);
+      c.drawImage(nisanSimgesi(), nx - 60 * k, ny - 40 * k, 120 * k, 80 * k);
+      c.fillStyle = `rgba(255,217,138,${0.6 + 0.4 * Math.sin(t * 3)})`;
+      sigdir(c, "+1", nx + 62, ny - 30, 24, 700, 80);
       break;
     }
     case "bocek": {

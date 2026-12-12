@@ -339,6 +339,50 @@ with sync_playwright() as p:
     kontrol("geri sayımda konsol hatası yok", not konsol, str(konsol))
     ctx.close()
 
+    print("\n== Yarasa nişanı ve canlanma ==")
+    ctx = tarayici.new_context(**{k: v for k, v in p.devices["Pixel 7"].items() if k != "default_browser_type"})
+    s = ctx.new_page()
+    konsol = []
+    s.on("pageerror", lambda e: konsol.append(str(e)))
+    s.goto(ADRES + "?test=1&tohum=7")
+    s.wait_for_function("!!window.__yanki")
+    time.sleep(0.4)
+    g = s.viewport_size
+    kayit = lambda yol: s.evaluate(f"JSON.parse(localStorage.getItem('yanki.ilerleme') || '{{}}').{yol}")
+    s.touchscreen.tap(g["width"] / 2, g["height"] * 0.86)
+    time.sleep(0.2)
+    oyun(s, "o.nisanlar.push({ x: o.yarasaX + 4, y0: o.y, y: o.y, faz: 0, alindi: false, isik: 1 })")
+    time.sleep(0.15)
+    kontrol("nişan toplandı: sayı arttı, yazı çıktı, kayda yazıldı", oyun(s, "o.nisan") == 1 and oyun(s, "o.yazilar.some(y => y.metin.includes('nişan'))") and kayit("nisan") == 1)
+    oyun(s, "o.nisanlar.push({ x: o.yarasaX + 260, y0: o.y, y: o.y, faz: 0, alindi: false, isik: 1 })")
+    time.sleep(0.05)
+    s.screenshot(path=f"{CIKTI}/nisan.png")
+    oyun(s, "o.nisanlar = []")
+    ucus0 = kayit("toplam.ucus") or 0
+    oyun(s, "o.nisan = 3")
+    s.wait_for_function("window.__yanki.durum === 'bitti'", timeout=8000)
+    time.sleep(1.0)
+    kontrol("çarpınca 'Canlan · 1 nişan' düğmesi çıktı", s.is_visible("#canlan") and "1 nişan" in s.inner_text("#canlan"), s.inner_text("#canlan"))
+    kontrol("canlanılabilirken uçuş henüz kaydedilmedi", (kayit("toplam.ucus") or 0) == ucus0)
+    s.screenshot(path=f"{CIKTI}/canlan.png")
+    s.touchscreen.tap(g["width"] / 2, g["height"] * 0.4)
+    time.sleep(0.15)
+    kontrol("ekrana dokunmak yeniden başlatmadı (nişan kaybolmasın)", oyun(s, "o.durum") == "bitti")
+    kam = oyun(s, "o.kam")
+    s.tap("#canlan")
+    time.sleep(0.1)
+    kontrol("Canlan: kaldığı yerden devam, 1 nişan harcandı, kayda yazıldı", oyun(s, "o.durum") == "oyun" and oyun(s, "o.kam") >= kam and oyun(s, "o.kam") < kam + 200
+            and oyun(s, "o.nisan") == 2 and kayit("nisan") == 2 and oyun(s, "o.kalkan") > 0)
+    s.wait_for_function("window.__yanki.durum === 'bitti'", timeout=8000)
+    time.sleep(1.0)
+    kontrol("ikinci canlanma 3 nişan: yetmeyince düğme yok, uçuş kaydedildi", not s.is_visible("#canlan") and oyun(s, "o.canlanmaBedeli") == 3 and kayit("toplam.ucus") == ucus0 + 1,
+            f"{s.is_visible('#canlan')} {oyun(s, 'o.canlanmaBedeli')} {oyun(s, 'o.nisan')} {kayit('toplam.ucus')} {ucus0} {oyun(s, 'o.durum')}")
+    s.tap("#tekrar")
+    time.sleep(0.1)
+    kontrol("yeni uçuşta nişan korunuyor, bedel baştan (1)", oyun(s, "o.nisan") == 2 and oyun(s, "o.canlanmaBedeli") == 1 and oyun(s, "o.durum") == "oyun")
+    kontrol("nişan bölümünde konsol hatası yok", not konsol, str(konsol))
+    ctx.close()
+
     print("\n== Giriş tanıtımı ==")
     for cihaz in ["Pixel 7", "iPhone 14"]:
         ctx = tarayici.new_context(**{k: v for k, v in p.devices[cihaz].items() if k != "default_browser_type"})
@@ -358,15 +402,15 @@ with sync_playwright() as p:
         cizildi = s.evaluate("(() => { const c = document.getElementById('tanitim-cizim'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 0; i < d.length; i += 16) if (d[i] + d[i + 1] + d[i + 2] > 180) n++; return n; })()")
         kontrol(f"{cihaz}: sayfanın canlı çizimi var", cizildi > 20, str(cizildi))
         if cihaz == "Pixel 7":
-            for _ in range(5): s.tap("#tanitim-ileri")
+            for _ in range(6): s.tap("#tanitim-ileri")
             time.sleep(0.3)
             s.screenshot(path=f"{CIKTI}/tanitim_suru.png")
             s.tap("#tanitim-geri")
-            kontrol("Geri bir önceki sayfaya döndü", s.get_attribute("#tanitim-paneli", "data-sayfa") == "6")
+            kontrol("Geri bir önceki sayfaya döndü", s.get_attribute("#tanitim-paneli", "data-sayfa") == "7")
             for _ in range(12):
                 if s.inner_text("#tanitim-ileri") == "Başla": break
                 s.tap("#tanitim-ileri")
-            kontrol("son sayfada düğme 'Başla' (portal ve Buz sayfaları dahil)", s.inner_text("#tanitim-ileri") == "Başla" and s.get_attribute("#tanitim-paneli", "data-sayfa") == "14")
+            kontrol("son sayfada düğme 'Başla' (portal ve Buz sayfaları dahil)", s.inner_text("#tanitim-ileri") == "Başla" and s.get_attribute("#tanitim-paneli", "data-sayfa") == "15")
             s.tap("#tanitim-ileri")
         else:
             s.tap("#tanitim-atla")

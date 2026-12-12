@@ -2,6 +2,7 @@
 
 En yeni girdi en üsttedir.
 
+- Yankı (12.12 gündüz, 3): yarasa nişanı ve canlanma (6 yeni ayar `nisan*`, `canlanma*`; Atölye bu gece şemaya ekleyecek).
 - Yankı (12.12 gündüz, 2): başlarken 3 sn geri sayım (yeni ayar `geriSayim`; Atölye bu gece şemaya ekleyecek).
 - Yankı (12.12 gündüz): Ateş, Rüzgâr, Şimşek, Toprak mağaraları (ayrıntı yanki/GUNLUK.md). Not: 27 yeni ayar; Atölye bu gece kartlarını ekleyecek.
 

@@ -28,6 +28,8 @@ export interface Ilerleme {
   surum: 1;
   /** Sonsuz mağaranın en yüksek puanı. */
   rekor: number;
+  /** Biriken yarasa nişanı (canlanmak için harcanır; Harun'un isteği 12.12). Eski kayıtlarda yoksa 0. */
+  nisan: number;
   bolumler: Record<string, BolumKaydi>;
   toplam: Toplamlar;
 }
@@ -49,7 +51,7 @@ export interface UcusSonucu {
 export const ANAHTAR = "yanki.ilerleme";
 
 export function bosIlerleme(): Ilerleme {
-  return { surum: 1, rekor: 0, bolumler: {}, toplam: { ucus: 0, mesafe: 0, bocek: 0, carpma: 0, buyukYanki: 0, sure: 0 } };
+  return { surum: 1, rekor: 0, nisan: 0, bolumler: {}, toplam: { ucus: 0, mesafe: 0, bocek: 0, carpma: 0, buyukYanki: 0, sure: 0 } };
 }
 
 const sayi = (v: unknown) => (typeof v === "number" && isFinite(v) && v >= 0 ? v : 0);
@@ -61,6 +63,7 @@ export function ilerlemeCoz(metin: string | null, eski?: { rekor?: string | null
   try { h = metin ? JSON.parse(metin) : null; } catch { h = null; }
   if (h && typeof h === "object") {
     il.rekor = Math.floor(sayi(h.rekor));
+    il.nisan = Math.floor(sayi(h.nisan));
     if (h.bolumler && typeof h.bolumler === "object")
       for (const [id, k] of Object.entries<any>(h.bolumler)) {
         if (!k || typeof k !== "object") continue;

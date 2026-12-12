@@ -41,6 +41,12 @@
   "bocekYaricap": 34,
   "yenidenBaslamaBeklemesi": 0.7,
   "geriSayim": 3,
+  "nisanBaslangic": 2000,
+  "nisanAraligi": [3000, 5000],
+  "nisanYaricap": 30,
+  "canlanmaBedeli": { "ilk": 1, "ikinci": 3, "ucuncu": 5, "sonraki": 7 },
+  "canlanmaKoruma": 2,
+  "canlanmaTemizlik": 450,
   "isinma": 6000,
   "sivriBaslangic": 1200,
   "sivriAraligi": [

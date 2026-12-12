@@ -36,6 +36,7 @@ Google Play / App Store'a gönderilmez (hesaplar henüz açılmadı; açmak ve �
 - [ ] Yatay ekranda menü yazılarının yerleşimi
 
 ## Tamamlandı
+- [x] 2026-12-12 — Yarasa nişanı (ödül, birikir, üstte sayaç) ve nişanla canlanma (bedel 1-3-5-7; kalınan yerden, geri sayım + kalkan). Harun'un isteği.
 - [x] 2026-12-12 — Başlangıçta 3 sn geri sayım (Harun'un isteği; `geriSayim` ayarı; yeniden başlarken de).
 - [x] 2026-12-12 (gündüz, Harun'un isteği: "söylediklerimin hepsini şimdi yap") — **Ateş, Rüzgâr, Şimşek, Toprak mağaraları**: Ateş (tabandan/
       tavandan püskürme: titreşen uyarı ışığı → alev; aleve giren yanar; alevli büyük sürüler; biraz hızlı; ×2), Rüzgâr (önden/arkadan rastgele

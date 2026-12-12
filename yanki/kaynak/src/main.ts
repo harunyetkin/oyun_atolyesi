@@ -5,7 +5,7 @@ import { icerigiUygula, type Icerik } from "./oyun/icerik";
 import { ciz, tanitimCizimi } from "./ciz";
 import { arkaPlan, muzikDuzeyiAyarla, muzikDurumu, muzikHarita, muzikNesnesi, olayiCal, sesDuzeyi, sesiAc, sessizMi, sessizYap } from "./ses";
 import { HASSASIYET_CARPANI, tercihleriOku, tercihleriYaz, type Tercihler } from "./tercihler";
-import { bitirilenSayisi, bosIlerleme, ilerlemeOku, ilerlemeYaz, mesafeYaz, sureYaz, ucusuIsle } from "./ilerleme";
+import { bitirilenSayisi, bosIlerleme, ilerlemeOku, ilerlemeYaz, mesafeYaz, sureYaz, ucusuIsle, type UcusSonucu } from "./ilerleme";
 import { tanitimAtla, tanitimBaslat, tanitimGeri, tanitimIleri, tanitimSayfalari, type Tanitim } from "./tanitim";
 import { ogreticiBaslat, ogreticiIlerle, OGRETICI_BITTI, type Ogretici } from "./ogretici";
 
@@ -27,6 +27,7 @@ const oyun = new Oyun(tohum);
 let ilerleme = ilerlemeOku();
 ilerlemeYaz(ilerleme);   // eski ayrı anahtarlardan taşındıysa yeni biçimde sakla
 oyun.rekor = ilerleme.rekor;
+oyun.nisan = ilerleme.nisan;
 /** Süren uçuşta toplananlar (olaylardan sayılır; uçuş bitince kayda işlenir). */
 const ucusSayac = { bocek: 0, buyukYanki: 0 };
 /** Çizime giden ek bilgiler: yeni rekor ve bölüm sonucu. */
@@ -69,13 +70,25 @@ async function icerigiYukle() {
 
 /** Bir bölümün en iyi süresi (sn; küçük daha iyi; 0 = henüz bitirilmedi). */
 function enIyiSure(id: string): number { return ilerleme.bolumler[id]?.enIyi || 0; }
+/** Şu anki uçuşun sonucu (kayda işlenecek hâli). */
+function ucusSonucu(son: "tamam" | "carpma"): UcusSonucu {
+  return { bolumId: oyun.bolum ? oyun.bolum.id : null, son, mesafe: oyun.kam, bocek: ucusSayac.bocek,
+    buyukYanki: ucusSayac.buyukYanki, sure: oyun.sure, skor: oyun.skor };
+}
 /** Biten uçuşu ilerleme kaydına işler ve saklar. */
-function ucusuKaydet(son: "tamam" | "carpma") {
-  const r = ucusuIsle(ilerleme, { bolumId: oyun.bolum ? oyun.bolum.id : null, son, mesafe: oyun.kam, bocek: ucusSayac.bocek,
-    buyukYanki: ucusSayac.buyukYanki, sure: oyun.sure, skor: oyun.skor });
+function ucusuKaydet(son: "tamam" | "carpma", u: UcusSonucu = ucusSonucu(son)) {
+  const r = ucusuIsle(ilerleme, u);
+  ilerleme.nisan = oyun.nisan;
   ilerlemeYaz(ilerleme);
   return r;
 }
+/** Çarpınca canlanılabiliyorsa uçuş hemen kaydedilmez (canlanırsa sürer); oyuncu yeniden başlarsa ya da menüye dönerse kaydedilir. */
+let bekleyenUcus: UcusSonucu | null = null;
+function bekleyeniKaydet() {
+  if (bekleyenUcus) { ucusuKaydet("carpma", bekleyenUcus); bekleyenUcus = null; }
+}
+/** Nişan sayısını hemen saklar (toplanınca ve harcanınca). */
+function nisaniSakla() { ilerleme.nisan = oyun.nisan; ilerlemeYaz(ilerleme); }
 
 // ---------------------------------------------------------------- ekran boyutu
 let olcek = 1, ox = 0, oy = 0;
@@ -134,9 +147,14 @@ for (const el of [menuPaneli, sonPaneli]) el.addEventListener("pointerdown", e =
 (document.getElementById("sonsuz") as HTMLButtonElement).addEventListener("click", () => { sesiAc(); oyun.sonsuzBaslat(); });
 (document.getElementById("tekrar") as HTMLButtonElement).addEventListener("click", () => {
   sesiAc();
+  bekleyeniKaydet();
   if (oyun.bolum) oyun.bolumBaslat(oyun.bolum); else oyun.sonsuzBaslat();
 });
-(document.getElementById("son-menu") as HTMLButtonElement).addEventListener("click", () => { oyun.menuyeDon(); menuyuKur(); });
+(document.getElementById("son-menu") as HTMLButtonElement).addEventListener("click", () => { bekleyeniKaydet(); oyun.menuyeDon(); menuyuKur(); });
+// canlan: biriken yarasa nişanından harcayıp kalınan yerden devam (bedel uçuş içinde artar)
+const canlanDugmesi = document.getElementById("canlan") as HTMLButtonElement;
+canlanDugmesi.addEventListener("click", () => { sesiAc(); if (oyun.canlan()) { bekleyenUcus = null; nisaniSakla(); } });
+window.addEventListener("pagehide", bekleyeniKaydet);   // uygulama kapanırken bekleyen uçuş kaybolmasın
 /** Bölüm düğmelerini (ad ve en iyi süre) yeniden yazar. */
 function menuyuKur() {
   bolumListesi.replaceChildren();
@@ -205,7 +223,7 @@ document.querySelectorAll<HTMLButtonElement>("#el button").forEach(b =>
 (document.getElementById("ogretici-tekrar") as HTMLButtonElement).addEventListener("click", () => {
   tercih.ogreticiGoruldu = false; tercihleriYaz(tercih); durum.ogretici = null;
   ayarlarPaneli.hidden = true;
-  if (oyun.durum !== "menu") { oyun.menuyeDon(); menuyuKur(); }   // sonraki oyunda baştan gösterilir
+  if (oyun.durum !== "menu") { bekleyeniKaydet(); oyun.menuyeDon(); menuyuKur(); }   // sonraki oyunda baştan gösterilir
 });
 
 // ---------------------------------------------------------------- ilerleme ekranı (istatistikler)
@@ -259,6 +277,7 @@ sifirlaDugmesi.addEventListener("click", () => {
   ilerleme = bosIlerleme();
   ilerlemeYaz(ilerleme);
   oyun.rekor = 0;
+  oyun.nisan = 0;
   ilerlemeyiGoster();
   menuyuKur();
 });
@@ -330,6 +349,11 @@ function dugmeleriGuncelle() {
   ilerlemeDugmesi.hidden = ayarlarDugmesi.hidden;
   if (oyun.durum !== "menu") ilerlemePaneli.hidden = true;
   sonPaneli.hidden = !((oyun.durum === "tamam" || oyun.durum === "bitti") && oyun.bitisT >= AYAR.yenidenBaslamaBeklemesi);
+  canlanDugmesi.hidden = !oyun.canlanabilir;
+  if (oyun.canlanabilir) {
+    const yazi = `Canlan · ${oyun.canlanmaBedeli} nişan`;
+    if (canlanDugmesi.textContent !== yazi) canlanDugmesi.textContent = yazi;
+  }
 }
 
 // ---------------------------------------------------------------- döngü (sabit adım: her cihazda aynı fizik)
@@ -348,8 +372,12 @@ function olaylariIsle(dt: number) {
     olayiCal(olay);
     if (olay === "carpma") {
       titret(70);
-      durum.yeniRekor = ucusuKaydet("carpma").yeniRekor;
+      if (oyun.canlanabilir) {
+        bekleyenUcus = ucusSonucu("carpma");   // canlanırsa uçuş sürer; yoksa yeniden başlarken kaydedilir
+        durum.yeniRekor = !oyun.bolum && oyun.skor > ilerleme.rekor;
+      } else durum.yeniRekor = ucusuKaydet("carpma").yeniRekor;
     }
+    if (olay === "nisan") { nisaniSakla(); titret([10, 30, 10]); }
     if (olay === "basla") { durum.yeniRekor = false; durum.bolumYeniEnIyi = false; ucusSayac.bocek = 0; ucusSayac.buyukYanki = 0; }
     if (olay === "tamam" && oyun.bolum) {
       const r = ucusuKaydet("tamam");

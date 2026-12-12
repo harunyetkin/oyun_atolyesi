@@ -36,6 +36,13 @@ export const AYAR = {
   yenidenBaslamaBeklemesi: 0.7,
   /** Oyun başlarken geri sayım (sn; 0 = hemen başlar). Harun'un isteği 12.12. */
   geriSayim: 3,
+  // yarasa nişanı (Harun'un isteği 12.12): ara ara çıkan ödül; birikir (kayıtta saklanır), ölünce harcanıp kalınan yerden canlanılır
+  nisanBaslangic: 2000,     // ilk nişanın çıktığı yol
+  nisanAraligi: [3000, 5000] as [number, number],
+  nisanYaricap: 30,
+  canlanmaBedeli: { ilk: 1, ikinci: 3, ucuncu: 5, sonraki: 7 },   // aynı uçuşta 1., 2., 3. canlanmanın bedeli; 4. ve sonrakiler "sonraki"
+  canlanmaKoruma: 2,        // canlanınca bu kadar sn kalkan (etkiler ve alev işlemez)
+  canlanmaTemizlik: 450,    // canlanınca yarasanın önünde bu kadar yol engelsiz bırakılır
   isinma: 6000,             // zorluk bu kadar yol boyunca yavaş yavaş artar (ilk ~25 sn yumuşak başlangıç)
   sivriBaslangic: 1200,     // sarkıt ve dikitler bu noktadan sonra başlar (Harun 05.12: daha erken)
   sivriAraligi: [650, 1300] as [number, number],   // iki sivri arası (ilerledikçe sıklaşır)
@@ -167,7 +174,7 @@ const PUS_TOPLAM = PUS.reduce((a, b) => a + b, 0);
 
 /** menu: başlangıç ekranı · oyun: uçuyor · bitti: çarptı · tamam: el yapımı bölümün sonuna vardı. */
 export type Durum = "menu" | "oyun" | "bitti" | "tamam";
-export type Olay = "basla" | "geri_sayim" | "sayac" | "cirp" | "buyuk_sonar" | "bocek" | "sonik_hazir" | "carpma" | "ag" | "damla" | "tamam" | "suru_yakin" | "suru" | "suru_dagildi" | "portal_yakin" | "portal" | "kalkan" | "ates" | "ruzgar" | "simsek_uyari" | "simsek" | "simsek_carpti" | "hortum_yakin" | "hortum";
+export type Olay = "basla" | "geri_sayim" | "sayac" | "nisan" | "canlan" | "canlandi" | "cirp" | "buyuk_sonar" | "bocek" | "sonik_hazir" | "carpma" | "ag" | "damla" | "tamam" | "suru_yakin" | "suru" | "suru_dagildi" | "portal_yakin" | "portal" | "kalkan" | "ates" | "ruzgar" | "simsek_uyari" | "simsek" | "simsek_carpti" | "hortum_yakin" | "hortum";
 
 /** Sürüdeyken yarasayı iten düzensiz kuvvetin yönü (-1..1): üst üste binen üç dalga; rastgele görünür ama hep aynıdır. */
 export function suruItmesi(t: number): number {
@@ -193,6 +200,8 @@ export interface Yosun { x: number; uzunluk: number; kenar: "ust" | "alt" | "iki
 /** Ekranda kısa süre görünen yazı (ör. "Ağa takıldın!"). */
 export interface Yazi { metin: string; renk: string; x: number; y: number; omur: number }
 /** Ateş böceği. `isik`: yankıyla görünürlük (0–1); kendi kendine parlamaz, yalnız yankı değince görünür (Harun'un kararı 2026-11-25). */
+/** Yarasa nişanı: toplanınca birikir; yalnız yankıyla görünür. */
+export interface Nisan { x: number; y0: number; y: number; faz: number; alindi: boolean; isik: number }
 export interface Bocek { x: number; y0: number; y: number; faz: number; alindi: boolean; isik: number }
 
 /** El yapımı bölüm (yanki/icerik/yanki.json → bolumler; biçim yanki/icerik/BICIM.md).
@@ -240,6 +249,11 @@ export class Oyun {
   buyukKullanildi = false;
   dalgalar: Dalga[] = [];
   bocekler: Bocek[] = [];
+  nisanlar: Nisan[] = [];
+  /** Biriken yarasa nişanı (cüzdan; main.ts ilerleme kaydından yükler ve saklar). Yeni uçuşta sıfırlanmaz. */
+  nisan = 0;
+  /** Bu uçuşta kaç kez canlanıldı (bedel buna göre artar). */
+  canlanmaSayisi = 0;
   sivriler: Sivri[] = [];
   tehlikeler: Tehlike[] = [];
   yosunlar: Yosun[] = [];
@@ -276,6 +290,11 @@ export class Oyun {
   duraklatildi = false;
   /** Başlangıç geri sayımında kalan süre (sn); > 0 iken mağara durur, yarasa süzülür, dokunuşlar sayılmaz. */
   geriSayim = 0;
+  /** Geri sayımda yarasanın süzüldüğü yükseklik. */
+  private sayimY = H / 2;
+  /** Geri sayım bitince gönderilecek olay ("basla" yeni uçuşta, "canlandi" canlanmada). */
+  private sayimSonu: Olay = "basla";
+  private sonrakiNisan = 0;
   /** Duvar örneklerinin ışığı: örnek sırası → [tavan, taban, tavan hedefi, taban hedefi] (0–1).
    *  Yankı değince hedef yükselir; görünen parlaklık hedefe kısa sürede yumuşakça yaklaşır, hedef zamanla söner. */
   isik = new Map<number, [number, number, number, number]>();
@@ -290,6 +309,8 @@ export class Oyun {
   /** Bölümün çıkışının yankıyla görünürlüğü (0–1). */
   cikisIsik = 0;
   private rnd: () => number;
+  /** Nişanların kendi rastgele üreticisi: mağaranın geri kalanını (aynı tohumla aynı mağara) değiştirmesin. */
+  private nisanRnd: () => number = Math.random;
   private faz: number[] = [];
   private sonrakiBocek = 0;
   private sonrakiSivri = 0;
@@ -331,6 +352,8 @@ export class Oyun {
     this.sonrakiYosun = AYAR.yosunBaslangic;
     this.yosunlar = [];
     this.duraklatildi = false; this.geriSayim = 0;
+    this.nisanlar = []; this.sonrakiNisan = AYAR.nisanBaslangic; this.canlanmaSayisi = 0;
+    this.nisanRnd = rastgeleUretici((this.tohum ^ 0x5bd1e995) >>> 0);
     this.sonrakiBocek = AYAR.guvenliBaslangic * 0.6;
     this.sonrakiSivri = AYAR.sivriBaslangic;
     this.menuDalga = 0.4;
@@ -339,6 +362,7 @@ export class Oyun {
     if (b) {
       // el yapımı bölüm: her şey listeden gelir, hiçbir şey rastgele üretilmez
       if (b.duvar.tohum !== undefined) { const r = rastgeleUretici(b.duvar.tohum); this.faz = [0, 0, 0, 0].map(() => r() * Math.PI * 2); }
+      this.sonrakiNisan = Infinity;   // bölümlerde nişan çıkmaz
       this.sonrakiBocek = this.sonrakiSivri = this.sonrakiTehlike = this.sonrakiYosun = this.sonrakiSuru = this.sonrakiPortal = Infinity;
       this.yosunlar = (b.yosunlar || []).map(y => ({ ...y }));
       this.sivriler = b.sivriler.map(sv => ({ ...sv }));
@@ -356,17 +380,53 @@ export class Oyun {
   }
 
   /** Uçuşu başlatır: ayar varsa önce geri sayım (3-2-1), sonra "basla" ve ilk kanat çırpışı. */
-  private ucusuBaslat(): void {
+  private ucusuBaslat(sonOlay: Olay = "basla"): void {
     this.durum = "oyun";
+    this.sayimSonu = sonOlay;
+    this.sayimY = sonOlay === "basla" ? H / 2 : this.y;
     if (AYAR.geriSayim > 0) {
       this.geriSayim = AYAR.geriSayim;
       this.basili = false;
       this.olaylar.push("geri_sayim");
       this.sonar(false);   // önü görülsün diye bir yankı
     } else {
-      this.olaylar.push("basla");
+      this.olaylar.push(sonOlay);
       this.cirp();
     }
+  }
+
+  /** Bu uçuştaki bir sonraki canlanmanın bedeli (nişan). */
+  get canlanmaBedeli(): number {
+    const b = AYAR.canlanmaBedeli;
+    return [b.ilk, b.ikinci, b.ucuncu][this.canlanmaSayisi] ?? b.sonraki;
+  }
+  /** Çarptıktan sonra canlanılabilir mi (sonsuz mağarada, yeterli nişan varsa). */
+  get canlanabilir(): boolean { return this.durum === "bitti" && !this.bolum && this.nisan >= this.canlanmaBedeli; }
+
+  /** Nişan harcayıp kalınan yerden devam eder: yarasa geçidin ortasına konur, önü temizlenir, kısa bir kalkan açılır, geri sayımla sürer. */
+  canlan(): boolean {
+    if (!this.canlanabilir) return false;
+    this.nisan -= this.canlanmaBedeli;
+    this.canlanmaSayisi++;
+    const x = this.yarasaX, on = x + AYAR.canlanmaTemizlik, arka = this.kam - 100;
+    const temizle = <T extends { x: number }>(l: T[]) => l.filter(e => e.x < arka || e.x > on);
+    this.sivriler = temizle(this.sivriler);
+    this.tehlikeler = temizle(this.tehlikeler);
+    this.suruler = temizle(this.suruler);
+    this.puskurmeler = temizle(this.puskurmeler);
+    this.hortumlar = temizle(this.hortumlar);
+    this.simsekler = temizle(this.simsekler);
+    this.engelXler = this.engelXler.filter(e => e < arka || e > on);
+    this.ruzgar = null;
+    this.etkiler = { ag: 0, islak: 0, suru: 0, simsek: 0, kum: 0 };
+    this.bekleyenCirp = 0;
+    const [u, a] = this.serbestAralik(x);
+    this.y = (u + a) / 2; this.vy = 0;
+    this.kalkan = AYAR.canlanmaKoruma;
+    this.carpmaNedeni = "";
+    this.olaylar.push("canlan");
+    this.ucusuBaslat("canlandi");
+    return true;
   }
 
   /** El yapımı bir bölümü baştan başlatır. */
@@ -423,7 +483,8 @@ export class Oyun {
       this.cirp();
     } else if (this.durum === "tamam" && this.bitisT >= AYAR.yenidenBaslamaBeklemesi) {
       this.menuyeDon();   // bölüm bitti ekranından dokununca başlangıç ekranına
-    } else if (this.durum === "bitti" && this.bitisT >= AYAR.yenidenBaslamaBeklemesi) {
+    } else if (this.durum === "bitti" && this.bitisT >= AYAR.yenidenBaslamaBeklemesi && !this.canlanabilir) {
+      // canlanılabiliyorsa ekrana dokunmak yeniden başlatmaz (yanlışlıkla nişan kaybı olmasın); seçim düğmelerle
       // bölümde çarptıysan aynı bölüm baştan, sonsuz mağarada yeni bir mağara
       if (this.bolum) this.sifirla(); else this.sifirla((this.rnd() * 1e9) | 0);
       this.ucusuBaslat();
@@ -510,10 +571,10 @@ export class Oyun {
       // geri sayım: mağara durur, yarasa yerinde süzülür; her saniye bir "bip" ve bir yankı (önü görünsün)
       const once = Math.ceil(this.geriSayim);
       this.geriSayim = Math.max(0, this.geriSayim - dt);
-      this.y = H / 2 + Math.sin(this.t * 2.4) * 14;
+      this.y = this.sayimY + Math.sin(this.t * 2.4) * 14;
       this.vy = 0;
       if (this.kanatT > 0.55) this.kanatT = 0;
-      if (this.geriSayim <= 0) { this.olaylar.push("basla"); this.cirp(); }
+      if (this.geriSayim <= 0) { this.olaylar.push(this.sayimSonu); this.cirp(); }
       else if (Math.ceil(this.geriSayim) < once) { this.olaylar.push("sayac"); this.sonar(false); }
       return;
     }
@@ -577,6 +638,7 @@ export class Oyun {
     this.tehlikeleriGuncelle(dt);
     this.yosunlariUret();
     this.bocekleriGuncelle(dt);
+    this.nisanlariGuncelle(dt);
     this.carpismalar();
     if (this.bolum && this.durum === "oyun") {
       const b = this.bolum;
@@ -849,6 +911,7 @@ export class Oyun {
           for (const v of this.isik.values()) { v[2] = Math.max(v[2], 0.9); v[3] = Math.max(v[3], 0.9); }
           for (const t of this.tehlikeler) t.isik = Math.max(t.isik, 0.9);
           for (const b of this.bocekler) b.isik = Math.max(b.isik, 0.9);
+          for (const n of this.nisanlar) n.isik = Math.max(n.isik, 0.9);
           for (const sv of this.suruler) sv.isik = Math.max(sv.isik, 0.9);
           for (const ho of this.hortumlar) ho.isik = Math.max(ho.isik, 0.9);
           for (const pt of this.portallar) pt.isik = Math.max(pt.isik, 0.9);
@@ -933,6 +996,25 @@ export class Oyun {
     this.bocekler = this.bocekler.filter(b => !b.alindi && b.x > this.kam - 60);
   }
 
+  private nisanlariGuncelle(dt: number): void {
+    while (this.sonrakiNisan < this.kam + this.W + 100) {
+      const x = this.sonrakiNisan;
+      const [ust, alt] = this.serbestAralik(x);
+      const pay = 80;
+      const y0 = ust + pay + this.nisanRnd() * Math.max(1, alt - ust - 2 * pay);
+      this.nisanlar.push({ x, y0, y: y0, faz: this.nisanRnd() * Math.PI * 2, alindi: false, isik: 0 });
+      const [a, b] = AYAR.nisanAraligi;
+      this.sonrakiNisan += a + this.nisanRnd() * (b - a);
+    }
+    const son = Math.exp(-dt / AYAR.sonmeSuresi);
+    for (const n of this.nisanlar) {
+      n.faz += dt;
+      n.y = n.y0 + Math.sin(n.faz * 1.6) * 10;
+      n.isik = this.yankiIsigi(n.x, n.y, n.isik * son);
+    }
+    this.nisanlar = this.nisanlar.filter(n => !n.alindi && n.x > this.kam - 60);
+  }
+
   private carpismalar(): void {
     const r = AYAR.yarasaYaricap, x = this.yarasaX;
     // kanat ucu da çarpabilsin diye yarasanın önü, ortası ve arkası denetlenir
@@ -989,6 +1071,14 @@ export class Oyun {
         s.carpti = true;
         this.yazilar.push({ metin: "Sürüye daldın!", renk: "#c9b8ff", x: x + 30, y: this.y - 40, omur: 1.2 });
         this.olaylar.push("suru");
+      }
+    }
+    for (const n of this.nisanlar) {
+      if (!n.alindi && Math.hypot(n.x - x, n.y - this.y) < AYAR.nisanYaricap + r) {
+        n.alindi = true;
+        this.nisan++;
+        this.yazilar.push({ metin: "+1 yarasa nişanı", renk: "#ffc24a", x: x + 30, y: this.y - 50, omur: 1.3 });
+        this.olaylar.push("nisan");
       }
     }
     for (const b of this.bocekler) {
