@@ -445,6 +445,17 @@ export function ciz(c: CanvasRenderingContext2D, o: Oyun, olcek: number, ox: num
     sigdir(c, `Skor: ${o.skor}`, W / 2, H * 0.38, 32, 500, W - 40);
     c.fillStyle = `rgba(236,232,247,${0.55 + 0.45 * Math.sin(performance.now() / 333)})`;
     sigdir(c, "Devam etmek için dokun", W / 2, H * 0.48, 36, 600, W - 40);
+  } else if (o.durum === "oyun" && o.geriSayim > 0) {
+    // başlangıç geri sayımı: 3-2-1, her sayı büyükten küçülerek belirir
+    const sayi = Math.ceil(o.geriSayim), kesir = o.geriSayim - Math.floor(o.geriSayim) || 1;
+    c.fillStyle = "rgba(7,6,12,0.35)";
+    c.fillRect(0, 0, W, H);
+    c.globalAlpha = Math.min(1, kesir * 1.6);
+    c.fillStyle = RENK.yazi;
+    sigdir(c, String(sayi), W / 2, H * 0.36, 150 + 70 * kesir, 800, W - 40);
+    c.globalAlpha = 1;
+    c.fillStyle = RENK.soluk;
+    sigdir(c, "Hazır ol…", W / 2, H * 0.64, 34, 600, W - 40);
   } else if (o.durum === "oyun") {
     c.fillStyle = RENK.yazi;
     sigdir(c, String(o.skor), W / 2, 90, 64, 600, W - 40);

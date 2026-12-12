@@ -476,3 +476,51 @@ describe("Yankı oyun mantığı", () => {
     o.boyutla(5); expect(o.W).toBe(3200);
   });
 });
+
+describe("başlangıç geri sayımı (Harun'un isteği 12.12)", () => {
+  it("dokununca 3 sn geri sayım: mağara durur, dokunuş sayılmaz, sonra uçuş başlar", () => {
+    AYAR.geriSayim = 3;
+    const o = new Oyun(7);
+    o.dokun(); o.birak();
+    expect(o.durum).toBe("oyun");
+    expect(o.geriSayim).toBe(3);
+    const ilk = o.olaylariAl();
+    expect(ilk).toContain("geri_sayim");
+    expect(ilk).not.toContain("basla");
+    const kam0 = o.kam;
+    let sayac = 0;
+    for (let i = 0; i < 2.9 * 120; i++) {
+      if (i % 30 === 0) { o.dokun(); o.birak(); }   // geri sayımda dokunmak bir şey değiştirmez
+      o.adim(1 / 120);
+      sayac += o.olaylariAl().filter(x => x === "sayac").length;
+      expect(o.durum).toBe("oyun");
+    }
+    expect(o.kam).toBe(kam0);                  // mağara akmadı
+    expect(Math.abs(o.y - H / 2)).toBeLessThan(20);   // yarasa yerinde süzülüyor, düşmedi
+    expect(sayac).toBe(2);                     // 3 → 2 → 1 geçişlerinde bip
+    for (let i = 0; i < 0.2 * 120; i++) o.adim(1 / 120);
+    expect(o.geriSayim).toBe(0);
+    expect(o.olaylariAl()).toContain("basla");
+    for (let i = 0; i < 60; i++) o.adim(1 / 120);
+    expect(o.kam).toBeGreaterThan(kam0);       // uçuş başladı
+  });
+
+  it("çarpıp yeniden başlarken de geri sayım olur; duraklatma geri sayımı da durdurur", () => {
+    AYAR.geriSayim = 3;
+    const o = new Oyun(7);
+    o.dokun(); o.birak();
+    for (let i = 0; i < 120; i++) o.adim(1 / 120);
+    o.duraklat();
+    const kalan = o.geriSayim;
+    for (let i = 0; i < 240; i++) o.adim(1 / 120);
+    expect(o.geriSayim).toBe(kalan);
+    o.devam();
+    for (let i = 0; i < 4 * 120; i++) o.adim(1 / 120);
+    for (let i = 0; i < 30 * 120 && o.durum === "oyun"; i++) o.adim(1 / 120);   // dokunmayınca düşer
+    expect(o.durum).toBe("bitti");
+    for (let i = 0; i < 120; i++) o.adim(1 / 120);
+    o.dokun(); o.birak();
+    expect(o.durum).toBe("oyun");
+    expect(o.geriSayim).toBe(3);
+  });
+});

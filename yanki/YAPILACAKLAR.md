@@ -36,6 +36,7 @@ Google Play / App Store'a gönderilmez (hesaplar henüz açılmadı; açmak ve �
 - [ ] Yatay ekranda menü yazılarının yerleşimi
 
 ## Tamamlandı
+- [x] 2026-12-12 — Başlangıçta 3 sn geri sayım (Harun'un isteği; `geriSayim` ayarı; yeniden başlarken de).
 - [x] 2026-12-12 (gündüz, Harun'un isteği: "söylediklerimin hepsini şimdi yap") — **Ateş, Rüzgâr, Şimşek, Toprak mağaraları**: Ateş (tabandan/
       tavandan püskürme: titreşen uyarı ışığı → alev; aleve giren yanar; alevli büyük sürüler; biraz hızlı; ×2), Rüzgâr (önden/arkadan rastgele
       şiddette, önce çizgiler; hızlandırır, yavaşlatır, geri savurur → puan düşer; ×1,8), Şimşek (ışıltı → çakma, her şey bir an aydınlanır;

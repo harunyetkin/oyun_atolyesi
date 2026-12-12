@@ -52,6 +52,7 @@ Aralıklar `[en az, en çok]` iki sayıdır.
 | `bocekPuani` | 5 | Bir ateş böceğinin puanı. |
 | `bocekYaricap` | 34 | Ateş böceğini toplama yakınlığı. |
 | `yenidenBaslamaBeklemesi` | 0.7 | Çarpınca ya da bölüm bitince dokunuşun kabul edilmesine kadar bekleme (sn). |
+| `geriSayim` | 3 | Oyun başlarken (ve çarptıktan sonra yeniden başlarken) 3-2-1 geri sayımı (sn). Bu sürede mağara durur, yarasa yerinde süzülür, dokunuşlar sayılmaz; her saniye bir yankı önü gösterir. 0 = hemen başlar. |
 | `isinma` | 6000 | Sonsuz mağarada zorluğun yumuşak arttığı ilk yol. |
 | `sivriBaslangic` | 1200 | Sonsuz mağarada sarkıt/dikitlerin başladığı yer. |
 | `sivriAraligi` | [650, 1300] | İki sivri arası (sonsuz mağara; ilerledikçe sıklaşır). |
@@ -153,6 +154,7 @@ Rekor (en yüksek puan) yalnız sonsuz mağaranındır; bölümlerde **en kısa 
 (`gecitDenetimi`, `kaynak/src/oyun/icerik.ts`; testler örnek bölümlerde dar yer olmadığını denetler). Atölye bu yerleri kırmızı gösterecek.
 
 ## Değişiklikler
+- 2026-12-12 — Sürüm aynı (ekleme): ayarlarda `geriSayim` (başlangıç geri sayımı, varsayılan 3 sn; Harun'un isteği). Eksik alan varsayılana döner. Atölye'nin Yankı ayarları şemasına eklenecek.
 - 2026-12-12 (gündüz, Harun'un isteğiyle) — Sürüm aynı (eklemeler): **Ateş, Rüzgâr, Şimşek, Toprak** mağaraları (`ates*`, `ruzgar*`, `simsek*`,
   `hortum*`, `toprak*`); portallar artık beş haritaya açılır. Atölye'ye eklenecek: bu dört haritanın ayar kartları.
 - 2026-12-12 — Sürüm aynı (eklemeler): **element haritaları** altyapısı ve **Buz mağarası** (`portal*`, `cikisAraligi`, `sonikKendiliginden`,

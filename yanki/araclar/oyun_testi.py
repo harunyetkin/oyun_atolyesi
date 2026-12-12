@@ -317,6 +317,28 @@ with sync_playwright() as p:
         ctx.close()
 
     # giriş tanıtımı: ilk açılışta (testte ?tanitim=1) sayfalar; İleri / Geri / Atla; görüldüğü saklanır, Ayarlar'dan yeniden açılır
+    print("\n== Başlangıç geri sayımı ==")
+    ctx = tarayici.new_context(**{k: v for k, v in p.devices["Pixel 7"].items() if k != "default_browser_type"})
+    s = ctx.new_page()
+    konsol = []
+    s.on("pageerror", lambda e: konsol.append(str(e)))
+    s.goto(ADRES + "?test=1&tohum=7&geriSayim=1")
+    s.wait_for_function("!!window.__yanki")
+    time.sleep(0.4)
+    g = s.viewport_size
+    s.touchscreen.tap(g["width"] / 2, g["height"] * 0.86)
+    time.sleep(0.5)
+    k0 = oyun(s, "o.kam")
+    kontrol("dokununca geri sayım başladı (oyun hemen başlamadı)", oyun(s, "o.durum") == "oyun" and 2.0 < oyun(s, "o.geriSayim") <= 3)
+    s.screenshot(path=f"{CIKTI}/geri_sayim.png")
+    s.touchscreen.tap(g["width"] / 2, g["height"] / 2)
+    time.sleep(1.0)
+    kontrol("geri sayımda mağara durdu, yarasa düşmedi", oyun(s, "o.kam") == k0 and abs(oyun(s, "o.y") - 500) < 20)
+    time.sleep(2.0)
+    kontrol("3 sn sonra uçuş başladı", oyun(s, "o.geriSayim") == 0 and oyun(s, "o.kam") > k0)
+    kontrol("geri sayımda konsol hatası yok", not konsol, str(konsol))
+    ctx.close()
+
     print("\n== Giriş tanıtımı ==")
     for cihaz in ["Pixel 7", "iPhone 14"]:
         ctx = tarayici.new_context(**{k: v for k, v in p.devices[cihaz].items() if k != "default_browser_type"})

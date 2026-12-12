@@ -36,5 +36,5 @@ export default defineConfig({
   base: "./",
   plugins: [icerikDosyasi(), cevrimdisiListe()],
   build: { outDir: "../oyun", emptyOutDir: true, assetsInlineLimit: 0 },
-  test: { environment: "node" },
+  test: { environment: "node", setupFiles: ["src/test_kurulum.ts"] },
 });

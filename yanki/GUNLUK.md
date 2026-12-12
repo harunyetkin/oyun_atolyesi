@@ -2,6 +2,20 @@
 
 En yeni girdi en üsttedir.
 
+## 2026-12-12 (gündüz, 2) — Başlarken 3 saniye geri sayım
+**Senin isteğinle.** Oyun artık dokununca hemen başlamıyor: ekranda büyük **3 – 2 – 1** ve "Hazır ol…" yazısı çıkıyor, her saniye kısa bir bip
+çalıyor; sonunda daha tiz bir bip ile uçuş başlıyor.
+- Geri sayımda mağara durur, yarasa yerinde süzülür (düşmez); bu sırada ekrana dokunmak bir şey yapmaz (yanlışlıkla çırpış olmaz).
+- Her saniye küçük bir yankı gider, böylece başlamadan önünü biraz görürsün.
+- Çarpıp yeniden başlarken ve duraklatma ekranındaki "Yeniden başla"da da geri sayım var. Duraklatırsan geri sayım da durur.
+- Süre bir ayar (`geriSayim`, 3 sn); 0 yapılırsa eskisi gibi hemen başlar. (Küçük karar: duraklatmadan **devam ederken** geri sayım koymadım; istersen eklerim.)
+
+**Nasıl denenir:** Oyunu aç, ekrana dokun → 3-2-1 görmelisin, yarasa yerinde durmalı; sonra oyun başlamalı. Çarp ve tekrar dokun → yine geri sayım.
+
+![Geri sayım](gunluk/2026-12-12/geri_sayim.png)
+
+**Test:** birim testleri 68/68 (2 yeni: geri sayım, yeniden başlarken ve duraklatınca), oynanış testi 152/152 (4 yeni kontrol).
+
 ## 2026-12-12 (gündüz) — Dört element haritası daha: Ateş, Rüzgâr, Şimşek, Toprak
 **Senin isteğinle hemen yapıldı** ("söylediklerimin hepsini şimdi yap"). Portallar artık beş haritaya rastgele açılıyor.
 - **Ateş mağarası** (kızıl, kor renkli): tabandan ve tavandan **alev püskürüyor**. Önce duvarda kor gibi titreyen bir **uyarı ışığı** yanıyor,

@@ -34,6 +34,8 @@ export const AYAR = {
   bocekPuani: 5,
   bocekYaricap: 34,
   yenidenBaslamaBeklemesi: 0.7,
+  /** Oyun başlarken geri sayım (sn; 0 = hemen başlar). Harun'un isteği 12.12. */
+  geriSayim: 3,
   isinma: 6000,             // zorluk bu kadar yol boyunca yavaş yavaş artar (ilk ~25 sn yumuşak başlangıç)
   sivriBaslangic: 1200,     // sarkıt ve dikitler bu noktadan sonra başlar (Harun 05.12: daha erken)
   sivriAraligi: [650, 1300] as [number, number],   // iki sivri arası (ilerledikçe sıklaşır)
@@ -165,7 +167,7 @@ const PUS_TOPLAM = PUS.reduce((a, b) => a + b, 0);
 
 /** menu: başlangıç ekranı · oyun: uçuyor · bitti: çarptı · tamam: el yapımı bölümün sonuna vardı. */
 export type Durum = "menu" | "oyun" | "bitti" | "tamam";
-export type Olay = "basla" | "cirp" | "buyuk_sonar" | "bocek" | "sonik_hazir" | "carpma" | "ag" | "damla" | "tamam" | "suru_yakin" | "suru" | "suru_dagildi" | "portal_yakin" | "portal" | "kalkan" | "ates" | "ruzgar" | "simsek_uyari" | "simsek" | "simsek_carpti" | "hortum_yakin" | "hortum";
+export type Olay = "basla" | "geri_sayim" | "sayac" | "cirp" | "buyuk_sonar" | "bocek" | "sonik_hazir" | "carpma" | "ag" | "damla" | "tamam" | "suru_yakin" | "suru" | "suru_dagildi" | "portal_yakin" | "portal" | "kalkan" | "ates" | "ruzgar" | "simsek_uyari" | "simsek" | "simsek_carpti" | "hortum_yakin" | "hortum";
 
 /** Sürüdeyken yarasayı iten düzensiz kuvvetin yönü (-1..1): üst üste binen üç dalga; rastgele görünür ama hep aynıdır. */
 export function suruItmesi(t: number): number {
@@ -272,6 +274,8 @@ export class Oyun {
   private engelXler: number[] = [];
   /** Duraklatıldıysa zaman durur; dokununca devam eder (kanat çırpmadan). */
   duraklatildi = false;
+  /** Başlangıç geri sayımında kalan süre (sn); > 0 iken mağara durur, yarasa süzülür, dokunuşlar sayılmaz. */
+  geriSayim = 0;
   /** Duvar örneklerinin ışığı: örnek sırası → [tavan, taban, tavan hedefi, taban hedefi] (0–1).
    *  Yankı değince hedef yükselir; görünen parlaklık hedefe kısa sürede yumuşakça yaklaşır, hedef zamanla söner. */
   isik = new Map<number, [number, number, number, number]>();
@@ -326,7 +330,7 @@ export class Oyun {
     this.harita = "standart"; this.portallar = []; this.kalkan = 0; this.mesafePuani = 0; this.sonrakiPortal = AYAR.portalBaslangic;
     this.sonrakiYosun = AYAR.yosunBaslangic;
     this.yosunlar = [];
-    this.duraklatildi = false;
+    this.duraklatildi = false; this.geriSayim = 0;
     this.sonrakiBocek = AYAR.guvenliBaslangic * 0.6;
     this.sonrakiSivri = AYAR.sivriBaslangic;
     this.menuDalga = 0.4;
@@ -351,22 +355,32 @@ export class Oyun {
     }
   }
 
+  /** Uçuşu başlatır: ayar varsa önce geri sayım (3-2-1), sonra "basla" ve ilk kanat çırpışı. */
+  private ucusuBaslat(): void {
+    this.durum = "oyun";
+    if (AYAR.geriSayim > 0) {
+      this.geriSayim = AYAR.geriSayim;
+      this.basili = false;
+      this.olaylar.push("geri_sayim");
+      this.sonar(false);   // önü görülsün diye bir yankı
+    } else {
+      this.olaylar.push("basla");
+      this.cirp();
+    }
+  }
+
   /** El yapımı bir bölümü baştan başlatır. */
   bolumBaslat(b: Bolum): void {
     this.bolum = b;
     this.sifirla();
-    this.durum = "oyun";
-    this.olaylar.push("basla");
-    this.cirp();
+    this.ucusuBaslat();
   }
 
   /** Sonsuz (rastgele) mağarayı yeni bir tohumla başlatır. */
   sonsuzBaslat(): void {
     this.bolum = null;
     this.sifirla((this.rnd() * 1e9) | 0);
-    this.durum = "oyun";
-    this.olaylar.push("basla");
-    this.cirp();
+    this.ucusuBaslat();
   }
 
   /** Başlangıç ekranına döner (arkada yine sonsuz mağara akar). */
@@ -398,14 +412,13 @@ export class Oyun {
   /** Ekrana dokunma / tuşa basma. */
   dokun(): void {
     if (this.duraklatildi) { this.devam(); return; }
+    if (this.durum === "oyun" && this.geriSayim > 0) return;   // geri sayımda dokunuş sayılmaz
     this.basili = true;
     this.basiliSure = 0;
     this.buyukKullanildi = false;
     if (this.durum === "menu") {
-      this.durum = "oyun";
       this.dalgalar = [];
-      this.olaylar.push("basla");
-      this.cirp();
+      this.ucusuBaslat();
     } else if (this.durum === "oyun") {
       this.cirp();
     } else if (this.durum === "tamam" && this.bitisT >= AYAR.yenidenBaslamaBeklemesi) {
@@ -413,9 +426,7 @@ export class Oyun {
     } else if (this.durum === "bitti" && this.bitisT >= AYAR.yenidenBaslamaBeklemesi) {
       // bölümde çarptıysan aynı bölüm baştan, sonsuz mağarada yeni bir mağara
       if (this.bolum) this.sifirla(); else this.sifirla((this.rnd() * 1e9) | 0);
-      this.durum = "oyun";
-      this.olaylar.push("basla");
-      this.cirp();
+      this.ucusuBaslat();
     }
   }
 
@@ -429,9 +440,7 @@ export class Oyun {
   /** Duraklatma ekranından "yeniden başla": yeni mağara, menüye dönmeden hemen başlar. */
   yenidenBasla(): void {
     if (this.bolum) this.sifirla(); else this.sifirla((this.rnd() * 1e9) | 0);
-    this.durum = "oyun";
-    this.olaylar.push("basla");
-    this.cirp();
+    this.ucusuBaslat();
   }
 
   /** x'teki serbest geçit: duvarlar ve o noktadaki sivrilerin ucu çıkarılmış [üst, alt]. */
@@ -495,6 +504,17 @@ export class Oyun {
       if (this.kanatT > 0.55) this.kanatT = 0;
       this.menuDalga -= dt;
       if (this.menuDalga <= 0) { this.sonar(false); this.menuDalga = 1.3; }
+      return;
+    }
+    if (this.durum === "oyun" && this.geriSayim > 0) {
+      // geri sayım: mağara durur, yarasa yerinde süzülür; her saniye bir "bip" ve bir yankı (önü görünsün)
+      const once = Math.ceil(this.geriSayim);
+      this.geriSayim = Math.max(0, this.geriSayim - dt);
+      this.y = H / 2 + Math.sin(this.t * 2.4) * 14;
+      this.vy = 0;
+      if (this.kanatT > 0.55) this.kanatT = 0;
+      if (this.geriSayim <= 0) { this.olaylar.push("basla"); this.cirp(); }
+      else if (Math.ceil(this.geriSayim) < once) { this.olaylar.push("sayac"); this.sonar(false); }
       return;
     }
     if (this.durum === "tamam") { this.bitisT += dt; this.kam += this.hiz * 0.5 * dt; return; }

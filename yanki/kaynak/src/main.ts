@@ -14,6 +14,9 @@ const testKipi = parametre.has("test");
 /** Bölüm modu (el yapımı bölümler). Harun'un kararı 05.12: şimdilik yalnız sonsuz mağara; bölümler menüde ve ilerleme ekranında görünmez.
  *  Bölümler dosyada saklanır; `?bolum=<kimlik>` (Oyun Atölyesi'nin "bu bölümü oyna"sı) yine çalışır. Geri açmak için true yap. */
 const BOLUM_MODU = false;
+/** Testlerde geri sayım kapalıdır (dokununca hemen başlasın); `?geriSayim=1` ile açılır. */
+function testGeriSayimi() { if (testKipi && !parametre.has("geriSayim")) AYAR.geriSayim = 0; }
+testGeriSayimi();
 const tohum = parametre.has("tohum") ? Number(parametre.get("tohum")) : undefined;
 
 const tuval = document.getElementById("oyun") as HTMLCanvasElement;
@@ -55,6 +58,7 @@ async function icerigiYukle() {
   }
   const sonuc = icerigiUygula(ic);
   bolumler = sonuc.bolumler;
+  testGeriSayimi();
   if (sonuc.uyarilar.length) console.warn("Yankı içerik uyarıları:", sonuc.uyarilar);
   if (oyun.durum === "menu") oyun.sifirla(oyun.tohum);   // yeni ayarlarla menüdeki mağara
   menuyuKur();
