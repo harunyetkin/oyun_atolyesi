@@ -474,6 +474,7 @@ Yarasanın hissi: ne kadar çabuk düştüğü, kanat çırpınca ne kadar yüks
 | **Hız artışı** | Her 1000 birim yolda hızın ne kadar arttığı. | sayı (/1000 birim) | `ayarlar.hizArtisi` |
 | **En yüksek hız** | Hızın üst sınırı. | sayı (birim/sn) | `ayarlar.enFazlaHiz` |
 | **Yeniden başlama beklemesi** | Çarpınca ya da bölüm bitince dokunuşun kabul edilmesine kadar geçen süre (yanlışlıkla hemen başlamasın). | sayı (sn) | `ayarlar.yenidenBaslamaBeklemesi` |
+| **Başlangıç geri sayımı** | Oyun başlarken (ve yeniden başlarken, canlanırken) ekranda 3-2-1 sayılır; bu sürede mağara durur, yarasa süzülür, dokunuş sayılmaz. 0 = hemen başlar (Harun'un isteği 12.12). | sayı (sn) | `ayarlar.geriSayim` |
 
 #### Yankı (sonar)
 
@@ -503,6 +504,22 @@ Dokununca küçük, basılı tutunca sonik dalga (büyük yankı) çıkar; yank�
 | **Puanı** | Bir ateş böceğinin puanı. | sayı | `ayarlar.bocekPuani` |
 | **Toplama yakınlığı** | Yarasa bu kadar yaklaşınca böcek toplanır. | sayı (birim) | `ayarlar.bocekYaricap` |
 | **Aralık (sonsuz mağara)** | Sonsuz mağarada iki ateş böceği arasındaki yol. Bölümlerde böcekler elle konur. | En az, En çok (birim) | `ayarlar.bocekAraligi` |
+
+#### Yarasa nişanı ve canlanma
+
+Ara ara altın bir yarasa nişanı çıkar (yalnız yankıyla görünür). Toplananlar o oyun boyunca birikir ve ekranın üstünde sayılır; yeni oyunda sıfırlanır. Çarpınca nişan harcayıp kalınan yerden devam edilir (Harun'un isteği 12.12). Bölümlerde nişan çıkmaz.
+
+| Alan | Ne işe yarar | Tür / birim | Dosyadaki adı |
+|---|---|---|---|
+| **İlk nişanın yeri** | Sonsuz mağarada ilk yarasa nişanının çıktığı yol (2000 ≈ 7. saniye). | sayı (birim) | `ayarlar.nisanBaslangic` |
+| **Aralık** | İki yarasa nişanı arasındaki yol. Bütün haritalarda çıkar. | En az, En çok (birim) | `ayarlar.nisanAraligi` |
+| **Toplama yakınlığı** | Yarasa bu kadar yaklaşınca nişan toplanır. | sayı (birim) | `ayarlar.nisanYaricap` |
+| **1. canlanmanın bedeli** | Aynı oyunda ilk canlanma için harcanan nişan. | sayı (nişan) | `ayarlar.canlanmaBedeli.ilk` |
+| **2. canlanmanın bedeli** | Aynı oyunda ikinci canlanma için harcanan nişan. | sayı (nişan) | `ayarlar.canlanmaBedeli.ikinci` |
+| **3. canlanmanın bedeli** | Aynı oyunda üçüncü canlanma için harcanan nişan. | sayı (nişan) | `ayarlar.canlanmaBedeli.ucuncu` |
+| **Sonraki canlanmaların bedeli** | Dördüncü ve daha sonraki her canlanmanın bedeli. | sayı (nişan) | `ayarlar.canlanmaBedeli.sonraki` |
+| **Canlanınca kalkan** | Canlanınca açılan kalkanın süresi; bu sürede engel etkileri ve alev işlemez. | sayı (sn) | `ayarlar.canlanmaKoruma` |
+| **Canlanınca temiz yol** | Canlanınca yarasanın önünde engelsiz bırakılan yol (sivri, ağ, sürü, alev vb. kaldırılır). | sayı (birim) | `ayarlar.canlanmaTemizlik` |
 
 #### Örümcek ağı ve su damlası
 
@@ -539,7 +556,7 @@ Karşıdan uçan küçük yarasalardan bir bulut. Yalnız yankıyla görünür, 
 
 #### Element haritaları (portallar)
 
-Standart mağarada rastgele bir element portalı gelir; içinden geçen o haritaya girer (girmek isteğe bağlı). Element haritasında ara ara çıkış portalı gelir. Orada ateş böceği yoktur; sonik dalga kendiliğinden dolar ve ışık kalkanı da açar (Harun'un kararları 09.12). Şimdilik yalnız Buz mağarası oynanıyor.
+Standart mağarada rastgele bir element portalı gelir; içinden geçen o haritaya girer (girmek isteğe bağlı). Element haritasında ara ara çıkış portalı gelir. Orada ateş böceği yoktur; sonik dalga kendiliğinden dolar ve ışık kalkanı da açar (Harun'un kararları 09.12). Beş harita oynanıyor: Buz, Ateş, Rüzgâr, Şimşek, Toprak.
 
 | Alan | Ne işe yarar | Tür / birim | Dosyadaki adı |
 |---|---|---|---|
@@ -561,6 +578,61 @@ Her şey yavaşlar: mağaranın akışı, düşüş, kanat ve yankı. Uçmak kol
 | **Kanat gücü** | Buz mağarasında kanat gücü bu oranla çarpılır (düşüş azaldığı için kanat da yumuşar). | sayı (×) | `ayarlar.buzKanatCarpani` |
 | **Yankı hızı** | Buz mağarasında yankı dalgalarının yayılma hızı bu oranla çarpılır. | sayı (×) | `ayarlar.buzDalgaCarpani` |
 | **Puan çarpanı** | Buz mağarasında mesafe puanı bu oranla çarpılır (ekranda '×0,5' yazar). | sayı (×) | `ayarlar.buzPuanCarpani` |
+
+#### Ateş mağarası
+
+Tabandan ve tavandan alev püskürür: önce duvarda kor gibi titreyen bir uyarı, sonra alev sütunu, sonra dinlenme. Aleve giren yanar, oyun biter (Harun'un kararı; kalkan korur). Alev kendi ışığıyla görünür. Alevli sürüler daha büyüktür.
+
+| Alan | Ne işe yarar | Tür / birim | Dosyadaki adı |
+|---|---|---|---|
+| **İlerleme hızı** | Ateş mağarasında ilerleme hızı bu oranla çarpılır (1,1 = %10 hızlı). | sayı (×) | `ayarlar.atesHizCarpani` |
+| **Puan çarpanı** | Ateş mağarasında mesafe puanı bu oranla çarpılır. | sayı (×) | `ayarlar.atesPuanCarpani` |
+| **Püskürme aralığı** | İki alev püskürmesi arasındaki yol. | En az, En çok (birim) | `ayarlar.atesAraligi` |
+| **Uyarı süresi** | Alev çıkmadan önce duvardaki titreşen korun süresi. | sayı (sn) | `ayarlar.atesUyari` |
+| **Alev süresi** | Alev sütununun yanık kaldığı süre. | sayı (sn) | `ayarlar.atesAlevSuresi` |
+| **Dinlenme süresi** | Alev söndükten sonra yeniden uyarıya geçene kadar geçen süre. | sayı (sn) | `ayarlar.atesDinlenme` |
+| **Alev boyu** | Alevin geçidin ne kadarına uzandığı (0,55 = geçidin %55'i). | sayı 0–1 | `ayarlar.atesBoy` |
+| **Alev genişliği** | Alev sütununun genişliği. | sayı (birim) | `ayarlar.atesGenislik` |
+| **Alevli sürü büyüklüğü** | Ateş mağarasında yarasa sürülerinin büyüklüğü bu oranla çarpılır. | sayı (×) | `ayarlar.atesSuruBuyukluk` |
+
+#### Rüzgâr mağarası
+
+Önden ya da arkadan, rastgele şiddette rüzgâr eser; gelmeden önce çizgiler ve uğultu uyarır. Arkadan rüzgâr hızlandırır, önden rüzgâr yavaşlatır, güçlüyse geri savurur (geri gidince puan düşer); ayrıca yukarı/aşağı savurur.
+
+| Alan | Ne işe yarar | Tür / birim | Dosyadaki adı |
+|---|---|---|---|
+| **Puan çarpanı** | Rüzgâr mağarasında mesafe puanı bu oranla çarpılır. | sayı (×) | `ayarlar.ruzgarPuanCarpani` |
+| **Rüzgârlar arası** | Bir rüzgâr bittikten sonra yenisinin gelmesine kadar geçen süre (sn). | En az, En çok (sn) | `ayarlar.ruzgarAraligi` |
+| **Esme süresi** | Bir rüzgârın esme süresi (sn). | En az, En çok (sn) | `ayarlar.ruzgarSuresi` |
+| **Uyarı süresi** | Rüzgâr esmeden önce çizgilerin göründüğü süre. | sayı (sn) | `ayarlar.ruzgarUyari` |
+| **Arkadan rüzgâr gücü** | En güçlü arkadan rüzgârın eklediği hız (oyunun hızına oranla; 0,9 = neredeyse iki kat hızlı). | sayı (× hız) | `ayarlar.ruzgarIleri` |
+| **Önden rüzgâr gücü** | En güçlü önden rüzgârın düşürdüğü hız (1'den büyükse geri savurur). | sayı (× hız) | `ayarlar.ruzgarGeri` |
+| **Yukarı/aşağı savurma** | Rüzgâr eserken yarasayı düzensizce yukarı/aşağı iten güç. | sayı (birim/sn²) | `ayarlar.ruzgarSavurma` |
+
+#### Şimşek mağarası
+
+Tavanda ve tabanda ışıltı görünce oraya şimşek çakar; çakınca bir an bütün mağara aydınlanır. Şimşeğe yakalanan yarasanın kontrolü bir süre zorlaşır (ölmez).
+
+| Alan | Ne işe yarar | Tür / birim | Dosyadaki adı |
+|---|---|---|---|
+| **Puan çarpanı** | Şimşek mağarasında mesafe puanı bu oranla çarpılır. | sayı (×) | `ayarlar.simsekPuanCarpani` |
+| **Çakmalar arası** | İki şimşek arasındaki süre (sn). | En az, En çok (sn) | `ayarlar.simsekAraligi` |
+| **Uyarı süresi** | Çakmadan önce ışıltının göründüğü süre. | sayı (sn) | `ayarlar.simsekUyari` |
+| **Çakma genişliği** | Şimşeğin merkezinden bu kadar yatay mesafedeki yarasa yakalanır (yarı genişlik). | sayı (birim) | `ayarlar.simsekGenislik` |
+| **Etki süresi** | Şimşeğe yakalanınca kontrolün zor kaldığı süre. | sayı (sn) | `ayarlar.simsekSuresi` |
+
+#### Toprak mağarası
+
+Döne döne gelen kum hortumları yalnız yankıyla görünür; yakalanan yarasa geri fırlatılır ve puan kaybeder.
+
+| Alan | Ne işe yarar | Tür / birim | Dosyadaki adı |
+|---|---|---|---|
+| **Puan çarpanı** | Toprak mağarasında mesafe puanı bu oranla çarpılır. | sayı (×) | `ayarlar.toprakPuanCarpani` |
+| **Hortum aralığı** | İki kum hortumu arasındaki yol. | En az, En çok (birim) | `ayarlar.hortumAraligi` |
+| **Hortum büyüklüğü** | Kum hortumunun yarıçapı: yarasa bu kadar yaklaşınca yakalanır. | sayı (birim) | `ayarlar.hortumYaricap` |
+| **Hortum hızı** | Hortumun yarasaya doğru ilerleme hızı. | sayı (birim/sn) | `ayarlar.hortumHizi` |
+| **Geri fırlatma gücü** | Hortuma yakalanınca yarasayı geriye iten hız (geri gidince puan düşer). | sayı (birim/sn) | `ayarlar.toprakGeriItme` |
+| **Savrulma süresi** | Geri fırlatmanın ve kontrol zorluğunun sürdüğü süre. | sayı (sn) | `ayarlar.toprakSavrulmaSuresi` |
 
 #### Yankıyı yutan yosun
 
@@ -818,6 +890,17 @@ Haritanın şekli (il sınırları, arazi) üreticinin `harita.json`'undadır; A
 | **Maliyet** | Araştırma puanı. |
 | **Gerekli** | Bunların hepsi bilinmeden araştırılamaz. Yalnız aynı ya da önceki çağlardan seçilir. |
 | **Etkiler** | Bilinince ülkeye kazandırdığı: vergi, asker gücü, nüfus artışı, kuşatma, ikmal, ticaret, araştırma, borç faizi (oran; 0,05 = %5), memnuniyet (puan), inşa maliyeti indirimi (oran, en çok 0,5), doğrudan yönetilen il (sayı), kale erzakı (ay). |
+
+## 15. Yerleşim → Halk → Günlük programlar (`yerlesim/halk.json` → `programlar`)
+
+| Alan | Ne işe yarar |
+|---|---|
+| **Program adı** | Rollerin `program` alanında yazan ad. Değişince onu kullanan roller de güncellenir. |
+| **Başlangıç saati** | Adımın başladığı saat (0–24; 7,5 = 07:30). Adım bir sonraki adımın saatine kadar sürer; herkesin programı `zaman_kaymasi` kadar kayar. |
+| **İş** | `ev` evine girer (görünmez), `calis` o yerde çalışır (rolün işleri), `dolas` yerin çevresinde dolaşır, `bekle` bekler, `devriye` devriye gezer. |
+| **Yer** | `ev` evin kapısı, `ev_onu` kapının önü, `is` iş binasının önü, `meydan` en yakın meydan, `kuyu` en yakın kuyu, `tarla` en yakın tarla. Yeri olmayan adım meydana döner. |
+| **Dolaşma yarıçapı** | Yalnız "Dolaşır"da: yerin çevresinde ne kadar uzağa gittiği (m). |
+| **Ek çalışma ayarları** (`calisma`) | O adımda yapılan işler, baktığı yön vb.; **Bütün alanlar**'da düzenlenir. |
 
 ## 11. Kroki (haritanın kuşbakışı çizimi)
 

@@ -534,6 +534,23 @@ Harita ızgaraları ve ölçülmüş ekipman gibi araçlarla üretilen büyük v
 - Kaydetmeden **Başlangıç**'a basarsan düğme "Kaydetmeden çık?" olur; ikinci basışta çıkar.
 - Kaydettikten sonra değişiklikler oyun klasöründedir; GitHub Desktop'ta görünür, oradan commit edebilirsin.
 
+### Yerleşim → Halk: günlük programlar (v0.19)
+
+**Oyun içeriği → Yerleşim → Halk** iki sekmeyle açılır: **Günlük programlar** ve **Bütün alanlar** (dosyanın geri kalanı, genel form).
+
+- Her satır bir **program** (ör. `isci`, `ciftci`, `sehirli`). Yanındaki yazı onu kaç rolün kullandığını söyler.
+- Sağdaki **şerit** günün 24 saatidir (üstte 00, 03, 06… saat cetveli). Her renkli **dilim** bir adımdır ve bir sonraki adımın saatine kadar
+  sürer; son adım gece yarısına kadar. Renk gidilen yeri gösterir (üstteki açıklama: Ev, Evin önü, İş yeri, Meydan, Kuyu, Tarla); dilimin
+  üstünde çalışırken nerede çalıştığı (İş yeri, Kuyu, Tarla…), değilse işin adı (Evde, Dolaşır, Devriye) yazar.
+- Bir **dilime tıkla**: altta düzenleme kartı açılır.
+  - **Başlangıç saati** (7,5 = 07:30; çeyrek saat adımlarla). Saat sonraki adımı geçerse adımlar kendiliğinden yeniden sıralanır.
+  - **İş** (Evde, Çalışır, Dolaşır, Bekler, Devriye) ve **Yer**. İş "Dolaşır" ise **Dolaşma yarıçapı** (m) da görünür.
+  - Adımın ek çalışma ayarları varsa (kuyuda sohbet gibi) bir not çıkar; onlar **Bütün alanlar → programlar**'da.
+  - **Böl**: dilimi ortasından ikiye ayırır (aynı iş ve yerle yeni adım). **Çöp kutusu**: adımı siler (önceki adım o saatleri de kaplar).
+- **Program ekle**: Evde → İş yeri (08:00) → Evde (20:00) taslağıyla yeni program. Programın adını soldaki kutudan değiştirebilirsin; onu
+  kullanan rollerin programı da yeni adı alır. Bir rolün kullandığı program silinemez (önce rolü başka programa geçir).
+- Üstteki **Dikkat** kutusu: adımsız program, gece yarısında (00:00) başlamayan gün, aynı saatte iki adım, rolün tanımsız programı.
+
 ## 16b. Yankı düzenleyicisi
 
 Yarasa oyunu **Yankı**'nın his ayarları ve el yapımı bölümleri (`yanki/icerik/yanki.json`). Başlangıç ekranında **Yankı'yı düzenle**
@@ -585,6 +602,7 @@ Her satır bir çalışma oturumudur; ayrıntılar GUNLUK.md'de.
 | 2026-12-08 gece | **v0.15** — Harita senaryosu | Hazır strateji haritalarında **illere tıklayarak** ülke, kültür ve din değiştirme (Boya), il kartı (başkent, nüfus, kaynaklar, ana ürün), ülkeler listesi (renk, kimlik, kültür, din), uyarılar. Yankı'nın yeni ayarı "ateş böceği başına dolum" (kırılan test önce onarıldı). |
 | 2026-12-10 gece | **v0.16** — Yankı: yarasa sürüsü | Yankı → Ayarlar'da **Yarasa sürüsü** kartı (başlangıç, aralık, büyüklük, hız, etki süresi, kanat gücü, savrulma, kanat gecikmesi), **sonik dalgada süzülme** ve **engeller arası en az yol**. Bu geceden itibaren Atölye, Yankı'nın yeniliklerini aynı gece alıyor. |
 | 2026-12-11 gece | **v0.17** — Yenilik ağacı | Strateji → Kurallar'da **Yenilik ağacı** sekmesi: çağ sütunları, öncül/ardıl vurgusu, yenilik ekleme/silme, gereklilik ve etki düzenleme, uyarılar. |
+| 2026-12-13 gece | **v0.19** — Halkın günlük programları; Yankı'nın yenileri | **Yerleşim → Halk** iki sekmeli: **Günlük programlar** (her program 24 saatlik renkli bir şerit; dilime tıkla → başlangıç saati, iş, yer, dolaşma yarıçapı; **Böl**, sil; program ekle, adını değiştir — rolleri de güncellenir; kullanılan program silinemez; uyarılar) ve **Bütün alanlar**. Yankı → Ayarlar'a **Ateş / Rüzgâr / Şimşek / Toprak mağarası** kartları, **Yarasa nişanı ve canlanma** kartı ve **başlangıç geri sayımı**. |
 | 2026-12-12 gece | **v0.18** — Yankı: element haritaları | Yankı → Ayarlar'da **Element haritaları (portallar)** kartı (ilk portal, portal ve çıkış aralığı, portal büyüklüğü, kendiliğinden dolum, kalkan süresi) ve **Buz mağarası** kartı (hız, düşüş, kanat, yankı hızı, puan çarpanı). |
 
 **Sıradaki adımlar:** Aşama 2 — 3D görünüm (3D Harita sekmesi, yörünge kamerası, glTF modeller,

@@ -2,6 +2,61 @@
 
 En yeni girdi en üsttedir.
 
+## 2026-12-13 (gece) — Halkın günlük programları; Yankı'nın yenileri Atölye'de
+**Bu geceden itibaren** gece çalışması yalnız Atölye'yi geliştiriyor (senin kararın, 12.12). Yankı'ya gündüz eklettiklerin her gece ilk iş
+Atölye'ye alınıyor.
+
+**Yankı'dan gelenler (12.12 gündüz eklenenler)**
+- **Yankı → Ayarlar**'a dört yeni kart: **Ateş mağarası** (püskürme aralığı, uyarı/alev/dinlenme süreleri, alev boyu ve genişliği, alevli sürü
+  büyüklüğü, hız ve puan çarpanı), **Rüzgâr mağarası** (rüzgârlar arası, esme süresi, uyarı, arkadan/önden güç, savurma, puan), **Şimşek mağarası**
+  (çakmalar arası, uyarı, genişlik, etki süresi, puan), **Toprak mağarası** (hortum aralığı, büyüklüğü, hızı, geri fırlatma, savrulma, puan).
+- Yeni kart **Yarasa nişanı ve canlanma**: ilk nişanın yeri, aralık, toplama yakınlığı, 1./2./3./sonraki canlanmanın bedeli (1-3-5-7),
+  canlanınca kalkan ve temiz yol. **Uçuş** kartına **başlangıç geri sayımı** (3 sn).
+- Atölye'nin "her Yankı ayarı formda" testi dün geceden beri kırıktı; bu kartlarla onarıldı.
+
+**Yeni ekran: Yerleşim → Halk → Günlük programlar** (stratejide sıradaki ekran sorusuna cevap gelmediği için (a)'yı seçtim)
+- Her program (işçi, nöbetçi, çiftçi, köylü, evde, şehirli) 24 saatlik renkli bir şerit. Renk kişinin gittiği yer: ev, evin önü, iş yeri, meydan, kuyu, tarla.
+- Bir dilime tıkla: başlangıç saatini, işi ve yeri değiştir; "Dolaşır"da dolaşma yarıçapı. **Böl** dilimi ortadan ikiye ayırır; çöp kutusu siler.
+- Program ekleyebilir, adını değiştirebilirsin (onu kullanan roller de yeni adı alır). Bir rolün kullandığı program silinemez.
+- Sorunları üstteki uyarı kutusu gösteriyor (adımsız program, gece yarısında başlamayan gün, aynı saatte iki adım, tanımsız program).
+  Oyunun gerçek halk dosyasında hiç uyarı çıkmadı.
+- Dosyanın geri kalanı (roller, adlar, işler…) **Bütün alanlar** sekmesinde.
+
+**Ekran görüntüleri:** `gunluk/2026-12-13/halk_programlar.png`, `gunluk/2026-12-13/yanki_nisan_ayarlari.png`
+
+**Testler:** 77 birim testi (4'ü yeni) + Chrome'da 220 otomatik kontrol (12'si yeni) + dosya işleri testi; hepsi geçiyor.
+
+**Nasıl denenir**
+1. GitHub Desktop: **Fetch origin → Pull origin** (`oyun_atolyesi`), sonra `exe_yap.bat`, sonra `OyunAtolyesi.exe`.
+2. **Oyun içeriği → Yerleşim → Halk**. "isci" satırında 12:00'deki kuyu dilimine tıkla, saatini 11,5 yap, **Kaydet**. Oyunda köyde işçiler
+   öğle kuyusuna yarım saat erken gitmeli.
+3. **Yankı'yı düzenle → Ayarlar → Yarasa nişanı ve canlanma**: "2. canlanmanın bedeli"ni 2 yap, **Kaydet**, **Oyna**: ikinci canlanmada 2 nişan istemeli.
+
+**Senin kararın gereken konular**
+- Stratejide sıradaki ekran: (b) kale parçaları için üstten çizim mi, yoksa (c) kimlik alanlarında açılır listeler mi (bina, model, eşya kimliklerini
+  yazmak yerine listeden seçmek)? Cevap gelmezse (c) ile devam edeceğim; daha küçük ve her ekranda işe yarıyor.
+
+**Sıradaki adım:** Gündüz Yankı'ya eklenenler (varsa), sonra kimlik alanlarında açılır listeler.
+
+### Haftalık inceleme (07.12 – 13.12)
+**Bu hafta Atölye'ye eklenenler**
+- v0.16 (10.12) Yankı'nın yarasa sürüsü kartı, sonik dalgada süzülme, engeller arası yol.
+- v0.17 (11.12) Strateji → Kurallar → **Yenilik ağacı** (çağ sütunları, gereklilikler, etkiler, uyarılar).
+- v0.18 (12.12) Yankı'nın **element haritaları** ve **Buz mağarası** kartları.
+- v0.19 (13.12) **Halkın günlük programları** şeridi; Yankı'nın Ateş/Rüzgâr/Şimşek/Toprak, yarasa nişanı ve geri sayım ayarları.
+
+**Denemen için 4 şey**
+1. Yenilik ağacı: Strateji → Kurallar → "Zırhlı süvari"ye tıkla (gerektirdikleri mavi). Yeni bir yenilik ekle, bir etki ver, kaydet, oyunda araştırma ekranına bak.
+2. Halk programları: köylünün akşam eve dönüşünü 21:00'den 22:00'ye çek (son "Evde" dilimi), kaydet, oyunda köyde akşamı izle.
+3. Yankı ayarları: Ateş mağarası → "Uyarı süresi"ni 1,5 yap; oyunda alev uyarısı daha uzun sürmeli.
+4. Yankı ayarları: Element haritaları → "İlk portalın yeri"ni 1000 yap; portal birkaç saniyede gelmeli.
+
+**Tasarım/yön soruları**
+- Strateji ekranları: sıradaki (b) kale krokisi mi, (c) açılır kimlik listeleri mi?
+- Yankı ayarları uzadı (17 kart). Kartları "Temel / Engeller / Mağaralar / Ödüller" diye sekmelere ayırayım mı, yoksa böyle tek liste mi kalsın?
+
+**Gelecek haftanın planı:** gündüz Yankı eklemelerini her gece almak; açılır kimlik listeleri; ardından kale krokisi; Yankı ayar sekmeleri (onaylarsan).
+
 - Yankı (12.12 gündüz, 3): yarasa nişanı ve canlanma (6 yeni ayar `nisan*`, `canlanma*`; Atölye bu gece şemaya ekleyecek).
 - Yankı (12.12 gündüz, 2): başlarken 3 sn geri sayım (yeni ayar `geriSayim`; Atölye bu gece şemaya ekleyecek).
 - Yankı (12.12 gündüz): Ateş, Rüzgâr, Şimşek, Toprak mağaraları (ayrıntı yanki/GUNLUK.md). Not: 27 yeni ayar; Atölye bu gece kartlarını ekleyecek.

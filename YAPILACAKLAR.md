@@ -5,15 +5,15 @@ Her madde yaklaşık bir günlük çalışmadır. Sıra önemlidir; üstten baş
 > Not (2026-11-15): Oyun Unreal Engine 5.8'e geçti (`hikaye_oyun/unreal`). İçerik biçimi aynı (`icerik/*.json`, BICIM.md); araç yine bu dosyaları düzenler. Godot'ya özel alanları (ör. `tur: mh` görünüm parçaları) yeni iş olarak ekleme; MetaHuman görünüm alanları BICIM.md'ye eklenince araca taşı.
 
 ## Sırada
-- [ ] **Yankı'nın yenilikleri her gece Atölye'ye (Harun'un kararı 09.12: önce Yankı, sonra Atölye aynı gece çalışır):** Yankı o gece yeni ayar
-      ya da içerik türü eklediyse Atölye bölümünün ilk işi onu almaktır. Sıradakiler: ~~yarasa sürüsü ayar kartı, sonik dalga süzülmesi, engel aralığı~~ (2026-12-10), giriş tanıtımı (gerekirse metinleri), **element haritaları** (~~altyapı ve Buz kartları~~ 2026-12-12; sırada Ateş, Rüzgâr, Şimşek, Toprak geldikçe kartları; harita türleri,
-      portal sıklığı, puan çarpanları, her haritanın engel ayarları: Yankı → Ayarlar'da harita başına kart).
+- [ ] **Yankı'nın yenilikleri Atölye'ye (Harun'un kararı 12.12: gece ajanı yalnız Atölye'yi geliştirir; Yankı'ya eklemeleri Harun gündüz yaptırır):**
+      Her gece ilk iş, gündüz Yankı'ya eklenen ayar ya da içerik türlerini (yanki/icerik/BICIM.md "Değişiklikler") almaktır. ~~Yarasa sürüsü,
+      süzülme, engel aralığı~~ (12-10), ~~element haritaları + Buz~~ (12-12), ~~Ateş, Rüzgâr, Şimşek, Toprak; geri sayım; yarasa nişanı ve canlanma~~ (12-13).
 - [ ] **Yankı'nın 05.12 değişiklikleri Atölye'ye** (Yankı gecesinde oyuna eklenince): ~~`bocekBasinaEnerji` ayarı~~ (2026-12-08), yarasa sürüsü ayar kartı (ve bölüm düzenleyicisinde sürü aracı, bölüm modu geri açılırsa), bölüm modu kapalıyken
       Bölümler sekmesinin davranışı. "Büyük yankı" → "Sonik dalga" adı ve "bölümler şimdilik kapalı" notu 2026-12-06'da yapıldı.
 - [ ] **Strateji ve yerleşim için özel görünümler** (genel form 2026-12-02'de geldi; her alan şimdiden düzenlenebilir). Sıradaki özel
       görünümler, aşağıdaki uzun maddedeki "en kullanışlısı" notlarına göre: ~~(1) `olaylar.json` olay düzenleyicisi~~ (2026-12-06'da geldi), ~~(2) `devlet.yenilikler` çağ sütunlu yenilik ağacı~~ (2026-12-11), ~~(3) hazır haritalarda illere tıklayıp ülke/kültür/din değiştirme~~ (2026-12-08'de geldi; harita.json ızgarasından çizim), (3 eski not) `onizleme.jpg` üstünde
-      illere tıklayıp ülke/kültür/din değiştirme, (4) `harita3d.json` kale parçaları için üstten sürükle-bırak kroki, (5) `halk.json`
-      programlarının günlük saat şeridi, (6) kimlik alanlarında açılır listeler (yerlesim bina kimlikleri, modeller.json, esyalar.json).
+      illere tıklayıp ülke/kültür/din değiştirme, (4) `harita3d.json` kale parçaları için üstten sürükle-bırak kroki, ~~(5) `halk.json`
+      programlarının günlük saat şeridi~~ (2026-12-13), (6) kimlik alanlarında açılır listeler (yerlesim bina kimlikleri, modeller.json, esyalar.json).
 - [ ] (Ayrıntılı istek listesi) **Strateji içeriği (hikaye_oyun 2026-11-29, oyunun yeni ana yönü):** yeni klasör `icerik/strateji/` — `kurallar.json`
       (harita üretim ayarları, arazi türleri ve renkleri, takvim, görünüm, kamera) ve `isimler.json` (ad heceleri, ülke ad kalıpları)
       için form düzenleyicisi; renkler renk seçiciyle, `[en az, en çok]` alanları iki kutuyla. Biçim: hikaye_oyun/icerik/BICIM.md
@@ -87,7 +87,7 @@ Her madde yaklaşık bir günlük çalışmadır. Sıra önemlidir; üstten baş
       `ciftci_orani` (kaydırıcı), `roller` (kimlik, ad, bina türleri çoklu seçici — yerlesim.json bina kimlikleri, en çok, program
       açılır listesi, tercih edilen bedenler — MetaHuman listesi), `programlar` (ad → adımlar: saat, iş açılır listesi ev/bekle/dolas,
       yer açılır listesi ev/ev_onu/is/meydan/kuyu/tarla, yarıçap) ve `selamlar` (rol → ÖRNEK sözler). En kullanışlısı: bir programın
-      günlük çizelgesi (saat şeridi). Kişide yeni alan: program adımında `rota` (oyun üretir; araçta salt okunur).
+      günlük çizelgesi (saat şeridi) — **2026-12-13'te geldi** (Yerleşim → Halk → Günlük programlar); kalanlar genel formda. Kişide yeni alan: program adımında `rota` (oyun üretir; araçta salt okunur).
       (124) `modeller.json` modelinde `arka_kaydir_m` (sayı kutusu, m) ve `not`.
       (125) Diyalog düzenleyicide: düğümde `metinler` (çeşit listesi), seçenekte `degisken_var` (açılır liste), metinde `{değişken}`
       ekleme düğmesi (il, ulke, hukumdar, bey, din, kultur, yerlesim, yer_<grup>); `halk.json` → `diyalog_ortak`, `yol_tarifi`
@@ -168,6 +168,9 @@ Oyun 2026-11-15'te bu içerik türleriyle oynanabilir oldu; araçta her biri iç
 - [ ] Kabul testi: Kanat Çırp'ı araçta sıfırdan kur, `ornekler/kanat_cirp.json` olarak kaydet, otomatik testle oynat
 
 ## Tamamlandı
+- [x] 2026-12-13 (gece) — **Halkın günlük programları** (Yerleşim → Halk, ilk sekme): 24 saatlik şerit, dilim düzenleme (saat, iş, yer, yarıçap),
+      böl/sil, program ekle/adlandır (roller güncellenir), kullanılan program silinemez, uyarılar. **Yankı'nın 12.12 gündüz eklenenleri**: Ateş, Rüzgâr,
+      Şimşek, Toprak mağarası kartları (27 alan), Yarasa nişanı ve canlanma kartı (9 alan), başlangıç geri sayımı. Testler: 77 birim + 220 arayüz + API.
 - [x] 2026-12-12 (gece) — **Yankı'nın element haritaları Atölye'de:** "Element haritaları (portallar)" kartı (6 alan) ve "Buz mağarası" kartı (5 alan),
       açıklamalı; alan rehberi yenilendi. Testler: 73 birim + 208 arayüz + API.
 - [x] 2026-12-11 (gece) — **Yenilik ağacı** (Strateji → Kurallar, ilk sekme): çağ sütunları (ad düzenlenir, çağ eklenir), kartlarda puan/gerekli/etkiler,

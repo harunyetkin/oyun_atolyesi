@@ -263,8 +263,8 @@ with sync_playwright() as p:
     s.wait_for_selector("[data-testid=oyun-icerigi]")
     time.sleep(0.3)
     kontrol("oyun içeriği açıldı", durum(s, "d.ekran") == "oyun")
-    kontrol("dosya listesi: karakterler + harita + 3 diyalog + arayüz + eşyalar + strateji kuralları, olaylar, meslekler, kültürler, deneme senaryosu (üretilmiş harita gizli)",
-            s.locator("[data-testid=oyun-dosyalari] .satir").count() == 13 and "1 üretilmiş" in s.inner_text("[data-testid=gizlenen-dosyalar]"))
+    kontrol("dosya listesi: karakterler + harita + 3 diyalog + arayüz + eşyalar + strateji kuralları, olaylar, meslekler, kültürler, deneme senaryosu, yerleşim halkı (üretilmiş harita gizli)",
+            s.locator("[data-testid=oyun-dosyalari] .satir").count() == 14 and "1 üretilmiş" in s.inner_text("[data-testid=gizlenen-dosyalar]"))
     kontrol("karakterler sayfası açık", s.locator(".kart-baslik:has-text('Kontrol biçimi')").count() == 1)
     kontrol("oyuncunun can ve dayanıklılık kartı var", s.locator(".kart-baslik:has-text('Can ve dayanıklılık')").count() == 1)
     # kontrol biçimi anahtarı 1 → 0 (sayı olarak kalmalı)
@@ -693,6 +693,39 @@ with sync_playwright() as p:
             and oyun(f"{K}.yenilikler.length") == 6)
     s.click("[data-testid=yenilik-medreseler]")
     s.screenshot(path=f"{CIKTI}/10c_yenilik_agaci.png")
+    # yerleşim halkı: günlük program şeridi (24 saat); dilime tıkla, düzenle, böl, sil; program adı değişince roller de
+    s.click("[data-testid='dosya-yerlesim/halk.json']")
+    s.wait_for_selector("[data-testid=halk-programlar]")
+    H = "o.veri['yerlesim/halk.json']"
+    kontrol("halk: 6 program satırı, şeritte dilimler, uyarı yok", s.locator("[data-testid^=halk-program-]").count() == 7  # 6 satır + "Program ekle"
+            and s.locator("[data-testid^=halk-dilim-isci-]").count() == 6 and s.locator("[data-testid=halk-uyarilari]").count() == 0)
+    s.click("[data-testid=halk-dilim-isci-1]")
+    kontrol("dilim seçildi: 07:00–12:00 düzenleme kartı", s.locator("[data-testid=halk-adim]").count() == 1 and "07:00–12:00" in s.inner_text("[data-testid=halk-adim]"))
+    s.fill("[data-testid=halk-saat]", "8"); s.keyboard.press("Enter")
+    s.select_option("[data-testid=halk-yer]", "meydan")
+    kontrol("saat ve yer yazıldı", oyun(f"[{H}.programlar.isci[1].saat, {H}.programlar.isci[1].yer]") == [8, "meydan"])
+    s.fill("[data-testid=halk-saat]", "12.5"); s.keyboard.press("Enter")
+    kontrol("saat sonraki adımı geçince adımlar yeniden sıralandı, seçim adımı izledi", oyun(f"{H}.programlar.isci.map(a => a.saat).join(',')") == "0,12,12.5,13,18.5,20.5"
+            and oyun(f"{H}.programlar.isci[2].yer") == "meydan" and "12:30–13:00" in s.inner_text("[data-testid=halk-adim]"))
+    s.click("[data-testid=halk-dilim-isci-4]")   # 18:30–20:30 kuyu
+    kontrol("kuyu adımında ek çalışma notu var", s.locator("[data-testid=halk-calisma-notu]").count() == 1)
+    s.click("[data-testid=halk-bol]")
+    kontrol("Böl: 18:30–20:30 ortadan bölündü (19:30)", oyun(f"{H}.programlar.isci.map(a => a.saat).join(',')") == "0,12,12.5,13,18.5,19.5,20.5")
+    s.click("[data-testid=halk-adim-sil]")
+    kontrol("adım silindi", oyun(f"{H}.programlar.isci.length") == 6)
+    kontrol("kullanılan program silinemez", s.is_disabled("[data-testid=halk-sil-isci]"))
+    s.fill("[data-testid=halk-ad-koylu]", "koy_halki"); s.keyboard.press("Enter")
+    kontrol("program adı değişince rol de yeni adı aldı", oyun(f"{H}.roller.find(r => r.id === 'koylu').program") == "koy_halki"
+            and oyun(f"'koylu' in {H}.programlar") is False)
+    s.click("[data-testid=halk-program-ekle]")
+    kontrol("yeni program eklendi (kullanılmıyor, silinebilir)", oyun(f"{H}.programlar.program_1.length") == 3 and not s.is_disabled("[data-testid=halk-sil-program_1]"))
+    s.click("[data-testid=halk-dilim-isci-2]")
+    s.screenshot(path=f"{CIKTI}/10d_halk_programlar.png")
+    s.click("[data-testid=halk-sil-program_1]")
+    s.click("[data-testid=halk-sekme-form]")
+    kontrol("halk 'Bütün alanlar' sekmesi açıldı", s.locator("[data-testid=genel-sayfa]").count() == 1)
+    s.click("[data-testid='dosya-strateji/kurallar.json']")
+    s.wait_for_selector("[data-testid=yenilik-agaci]")
     s.click("[data-testid=kurallar-sekme-form]")
     s.wait_for_selector("[data-testid=genel-sayfa]")
     K = "o.veri['strateji/kurallar.json']"
@@ -910,7 +943,7 @@ with sync_playwright() as p:
     s.fill("[data-testid='alan-ayarlar.kanatGucu']", "760"); s.keyboard.press("Enter")
     s.fill("[data-testid='alan-ayarlar.kucukSonar.menzil']", "480"); s.keyboard.press("Enter")
     kontrol("Yankı ayarları yazıldı (iç içe ayar dahil)", oyun(f"[{Y}.ayarlar.kanatGucu, {Y}.ayarlar.kucukSonar.menzil, {Y}.ayarlar.kucukSonar.hiz]") == [760, 480, 950])
-    for baslik in ["Yarasa sürüsü", "Örümcek ağı ve su damlası", "Buz mağarası", "Element haritaları"]:
+    for baslik in ["Yarasa sürüsü", "Örümcek ağı ve su damlası", "Buz mağarası", "Element haritaları", "Ateş mağarası", "Rüzgâr mağarası", "Şimşek mağarası", "Toprak mağarası", "Yarasa nişanı"]:
         s.locator(f".kart-baslik:has-text('{baslik}')").first.click()
     s.fill("[data-testid='alan-ayarlar.buzPuanCarpani']", "0.4"); s.keyboard.press("Enter")
     kontrol("Buz mağarası ve Element haritaları kartları: puan çarpanı yazıldı, portal alanları var", oyun(f"{Y}.ayarlar.buzPuanCarpani") == 0.4
@@ -918,6 +951,12 @@ with sync_playwright() as p:
     s.fill("[data-testid='alan-ayarlar.suruItme']", "3000"); s.keyboard.press("Enter")
     kontrol("Yarasa sürüsü kartı: savrulma yazıldı; süzülme ve engel aralığı alanları var", oyun(f"{Y}.ayarlar.suruItme") == 3000
             and s.locator("[data-testid='alan-ayarlar.sonikSuzulme']").count() == 1 and s.locator("[data-testid='alan-ayarlar.engelAraligi']").count() == 1)
+    s.fill("[data-testid='alan-ayarlar.atesPuanCarpani']", "2.5"); s.keyboard.press("Enter")
+    s.fill("[data-testid='alan-ayarlar.canlanmaBedeli.ikinci']", "2"); s.keyboard.press("Enter")
+    kontrol("Ateş/Rüzgâr/Şimşek/Toprak ve Yarasa nişanı kartları: değerler yazıldı, alanlar var", oyun(f"{Y}.ayarlar.atesPuanCarpani") == 2.5
+            and oyun(f"{Y}.ayarlar.canlanmaBedeli.ikinci") == 2 and oyun(f"{Y}.ayarlar.canlanmaBedeli.ilk") == 1
+            and all(s.locator(f"[data-testid^='alan-ayarlar.{a}']").count() >= 1 for a in ["ruzgarGeri", "simsekUyari", "hortumHizi", "toprakGeriItme", "nisanYaricap", "geriSayim"]),
+            str([oyun(f"{Y}.ayarlar.atesPuanCarpani"), oyun(f"{Y}.ayarlar.canlanmaBedeli"), [s.locator(f"[data-testid^='alan-ayarlar.{a}']").count() for a in ["ruzgarGeri", "simsekUyari", "hortumHizi", "toprakGeriItme", "nisanYaricap", "geriSayim"]]]))
     kontrol("ayarlarda 'yeni' rozetli (açıklamasız) alan yok", s.locator("[data-testid=oyun-icerigi] .rozet:has-text('yeni')").count() == 0)
     s.screenshot(path=f"{CIKTI}/14_yanki_ayarlar.png")
     s.click("[data-testid=yanki-oyna]")
@@ -936,7 +975,7 @@ with sync_playwright() as p:
     kontrol("'Bu bölümü oyna' bölümün kimliğiyle açtı", s.evaluate("window.__yankiBolum") == "dar_gecit")
     s.click("[data-testid=yanki-sekme-ayarlar]")
     s.keyboard.press("Control+z")
-    kontrol("Yankı'da geri al çalışıyor (son değişiklik: sürü savrulması)", oyun(f"{Y}.ayarlar.suruItme") == 2600)
+    kontrol("Yankı'da geri al çalışıyor (son değişiklik: 2. canlanmanın bedeli)", oyun(f"{Y}.ayarlar.canlanmaBedeli.ikinci") == 3)
     s.click("[data-testid=oyun-at]")
     s.click("[data-testid=oyun-cik]")
     tarayici.close()
