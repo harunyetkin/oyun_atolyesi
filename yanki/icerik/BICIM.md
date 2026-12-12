@@ -53,7 +53,7 @@ Aralıklar `[en az, en çok]` iki sayıdır.
 | `bocekYaricap` | 34 | Ateş böceğini toplama yakınlığı. |
 | `yenidenBaslamaBeklemesi` | 0.7 | Çarpınca ya da bölüm bitince dokunuşun kabul edilmesine kadar bekleme (sn). |
 | `geriSayim` | 3 | Oyun başlarken (ve çarptıktan sonra yeniden başlarken) 3-2-1 geri sayımı (sn). Bu sürede mağara durur, yarasa yerinde süzülür, dokunuşlar sayılmaz; her saniye bir yankı önü gösterir. 0 = hemen başlar. |
-| `nisanBaslangic` | 2000 | İlk yarasa nişanının çıktığı yol (birim). Nişan ödüldür: toplanınca birikir (oyuncunun kaydında saklanır), ölünce canlanmak için harcanır. Bölümlerde çıkmaz. |
+| `nisanBaslangic` | 2000 | İlk yarasa nişanının çıktığı yol (birim). Nişan ödüldür: o oyun boyunca birikir, ölünce canlanmak için harcanır; her yeni oyunda sıfırlanır (saklanmaz). Bölümlerde çıkmaz. |
 | `nisanAraligi` | [3000, 5000] | İki yarasa nişanı arasındaki yol (en az, en çok). Bütün haritalarda çıkar; yalnız yankıyla görünür. |
 | `nisanYaricap` | 26 | Nişanın toplanma yarıçapı (birim). |
 | `canlanmaBedeli` | {ilk 1, ikinci 3, ucuncu 5, sonraki 7} | Aynı uçuşta 1., 2., 3. canlanmanın nişan bedeli; 4. ve sonrakiler `sonraki`. Yeni uçuşta baştan başlar. |

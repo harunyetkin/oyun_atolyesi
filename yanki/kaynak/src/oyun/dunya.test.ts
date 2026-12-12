@@ -526,7 +526,7 @@ describe("başlangıç geri sayımı (Harun'un isteği 12.12)", () => {
 });
 
 describe("yarasa nişanı ve canlanma (Harun'un isteği 12.12)", () => {
-  it("nişanlar ara ara çıkar, yalnız yankıyla görünür, toplanınca birikir; yeni uçuşta sıfırlanmaz", () => {
+  it("nişanlar ara ara çıkar, yalnız yankıyla görünür, toplanınca birikir; yeni oyunda sıfırlanır", () => {
     AYAR.suruBaslangic = Infinity; AYAR.portalBaslangic = Infinity;
     // yeterince ilerleyince ilk nişan nisanBaslangic'ta belirir
     const o2 = new Oyun(3);
@@ -542,7 +542,7 @@ describe("yarasa nişanı ve canlanma (Harun'un isteği 12.12)", () => {
     expect(o2.nisan).toBe(1);
     expect(o2.olaylariAl()).toContain("nisan");
     o2.sonsuzBaslat();
-    expect(o2.nisan).toBe(1);                        // cüzdan uçuşlar arasında kalır
+    expect(o2.nisan).toBe(0);                        // her yeni oyunda sıfırlanır (Harun 12.12)
     AYAR.suruBaslangic = 2000; AYAR.portalBaslangic = 3500;
   });
 
@@ -557,8 +557,8 @@ describe("yarasa nişanı ve canlanma (Harun'un isteği 12.12)", () => {
       for (let i = 0; i < 20 * 120 && o.durum === "oyun"; i++) o.adim(1 / 120);   // dokunmayınca düşer
       expect(o.durum).toBe("bitti");
       for (let i = 0; i < 120; i++) o.adim(1 / 120);
-      o.dokun(); o.birak();
       if (!o.canlanabilir) break;
+      o.dokun(); o.birak();
       expect(o.durum).toBe("bitti");                  // canlanılabilirken ekrana dokunmak yeniden başlatmaz
       const kam = o.kam, skor = o.skor;
       bedeller.push(o.canlanmaBedeli);
@@ -585,5 +585,6 @@ describe("yarasa nişanı ve canlanma (Harun'un isteği 12.12)", () => {
     o.dokun(); o.birak();                              // artık dokununca yeni uçuş
     expect(o.geriSayim).toBe(3);
     expect(o.canlanmaBedeli).toBe(1);                  // bedel yeni uçuşta baştan
+    expect(o.nisan).toBe(0);                           // kalan nişanlar da sıfırlandı
   });
 });

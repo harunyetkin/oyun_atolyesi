@@ -27,7 +27,6 @@ const oyun = new Oyun(tohum);
 let ilerleme = ilerlemeOku();
 ilerlemeYaz(ilerleme);   // eski ayrı anahtarlardan taşındıysa yeni biçimde sakla
 oyun.rekor = ilerleme.rekor;
-oyun.nisan = ilerleme.nisan;
 /** Süren uçuşta toplananlar (olaylardan sayılır; uçuş bitince kayda işlenir). */
 const ucusSayac = { bocek: 0, buyukYanki: 0 };
 /** Çizime giden ek bilgiler: yeni rekor ve bölüm sonucu. */
@@ -78,7 +77,6 @@ function ucusSonucu(son: "tamam" | "carpma"): UcusSonucu {
 /** Biten uçuşu ilerleme kaydına işler ve saklar. */
 function ucusuKaydet(son: "tamam" | "carpma", u: UcusSonucu = ucusSonucu(son)) {
   const r = ucusuIsle(ilerleme, u);
-  ilerleme.nisan = oyun.nisan;
   ilerlemeYaz(ilerleme);
   return r;
 }
@@ -87,8 +85,7 @@ let bekleyenUcus: UcusSonucu | null = null;
 function bekleyeniKaydet() {
   if (bekleyenUcus) { ucusuKaydet("carpma", bekleyenUcus); bekleyenUcus = null; }
 }
-/** Nişan sayısını hemen saklar (toplanınca ve harcanınca). */
-function nisaniSakla() { ilerleme.nisan = oyun.nisan; ilerlemeYaz(ilerleme); }
+
 
 // ---------------------------------------------------------------- ekran boyutu
 let olcek = 1, ox = 0, oy = 0;
@@ -153,7 +150,7 @@ for (const el of [menuPaneli, sonPaneli]) el.addEventListener("pointerdown", e =
 (document.getElementById("son-menu") as HTMLButtonElement).addEventListener("click", () => { bekleyeniKaydet(); oyun.menuyeDon(); menuyuKur(); });
 // canlan: biriken yarasa nişanından harcayıp kalınan yerden devam (bedel uçuş içinde artar)
 const canlanDugmesi = document.getElementById("canlan") as HTMLButtonElement;
-canlanDugmesi.addEventListener("click", () => { sesiAc(); if (oyun.canlan()) { bekleyenUcus = null; nisaniSakla(); } });
+canlanDugmesi.addEventListener("click", () => { sesiAc(); if (oyun.canlan()) bekleyenUcus = null; });
 window.addEventListener("pagehide", bekleyeniKaydet);   // uygulama kapanırken bekleyen uçuş kaybolmasın
 /** Bölüm düğmelerini (ad ve en iyi süre) yeniden yazar. */
 function menuyuKur() {
@@ -277,7 +274,6 @@ sifirlaDugmesi.addEventListener("click", () => {
   ilerleme = bosIlerleme();
   ilerlemeYaz(ilerleme);
   oyun.rekor = 0;
-  oyun.nisan = 0;
   ilerlemeyiGoster();
   menuyuKur();
 });
@@ -377,7 +373,7 @@ function olaylariIsle(dt: number) {
         durum.yeniRekor = !oyun.bolum && oyun.skor > ilerleme.rekor;
       } else durum.yeniRekor = ucusuKaydet("carpma").yeniRekor;
     }
-    if (olay === "nisan") { nisaniSakla(); titret([10, 30, 10]); }
+    if (olay === "nisan") titret([10, 30, 10]);
     if (olay === "basla") { durum.yeniRekor = false; durum.bolumYeniEnIyi = false; ucusSayac.bocek = 0; ucusSayac.buyukYanki = 0; }
     if (olay === "tamam" && oyun.bolum) {
       const r = ucusuKaydet("tamam");

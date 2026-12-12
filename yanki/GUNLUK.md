@@ -2,6 +2,11 @@
 
 En yeni girdi en üsttedir.
 
+## 2026-12-12 (gündüz, 6) — Yarasa nişanları her oyunda sıfırlanıyor
+**Senin isteğinle.** Nişanlar artık yalnız o oyun içinde birikiyor. Çarptığında harcamayıp "Tekrar oyna" ya da "Menü"ye basarsan kalan
+nişanlar siliniyor; yeni oyun 0 nişanla başlıyor. Canlanınca oyun sürdüğü için kalan nişanlar duruyor. Nişanlar artık telefona kaydedilmiyor.
+Tanıtım sayfası da buna göre düzeltildi. Testler: birim 70/70, oynanış 160/160.
+
 ## 2026-12-12 (gündüz, 5) — Portallar artık "Girdap"
 **Senin seçiminle.** Dört seçenek çizdim (Girdap, Işık kapısı, Rün halkası, Ufuk geçidi). Sen **A · Girdap**'ı seçtin.
 Portallar artık içe doğru dönen beş spiral kollu, ortası karanlık, kenarı parlak bir girdap. Rengi yine gidilecek mağaranın rengi

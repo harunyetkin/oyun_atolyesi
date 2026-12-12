@@ -20,7 +20,7 @@ export function tanitimSayfalari(): TanitimSayfasi[] {
     { cizim: "bocek", baslik: "Ateş böceği",
       metin: `Topla: +${AYAR.bocekPuani} puan ve sonik dalgaya enerji. Onları da yalnız yankı gösterir.` },
     { cizim: "nisan", baslik: "Yarasa nişanı",
-      metin: `Ara ara çıkan altın yarasa. Topladıkların birikir, sayısı ekranın üstünde yazar. Çarpınca nişan harcayıp kaldığın yerden devam edebilirsin: aynı uçuşta 1. canlanma ${AYAR.canlanmaBedeli.ilk}, 2. ${AYAR.canlanmaBedeli.ikinci}, 3. ${AYAR.canlanmaBedeli.ucuncu}, sonrakiler ${AYAR.canlanmaBedeli.sonraki} nişan.` },
+      metin: `Ara ara çıkan altın yarasa. Topladıkların o oyun boyunca birikir (sayısı ekranın üstünde yazar), yeni oyunda sıfırlanır. Çarpınca nişan harcayıp kaldığın yerden devam edebilirsin: aynı uçuşta 1. canlanma ${AYAR.canlanmaBedeli.ilk}, 2. ${AYAR.canlanmaBedeli.ikinci}, 3. ${AYAR.canlanmaBedeli.ucuncu}, sonrakiler ${AYAR.canlanmaBedeli.sonraki} nişan.` },
     { cizim: "sivri", baslik: "Sarkıt ve dikit",
       metin: "Tavandan ve tabandan uzanan sivri kayalar. Duvarlar gibi bunlara da çarparsan oyun biter." },
     { cizim: "ag", baslik: "Örümcek ağı",

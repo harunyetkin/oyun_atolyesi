@@ -250,7 +250,7 @@ export class Oyun {
   dalgalar: Dalga[] = [];
   bocekler: Bocek[] = [];
   nisanlar: Nisan[] = [];
-  /** Biriken yarasa nişanı (cüzdan; main.ts ilerleme kaydından yükler ve saklar). Yeni uçuşta sıfırlanmaz. */
+  /** Bu oyunda toplanan yarasa nişanı. Her yeni oyunda sıfırlanır (Harun 12.12); canlanınca harcanan düşer. */
   nisan = 0;
   /** Bu uçuşta kaç kez canlanıldı (bedel buna göre artar). */
   canlanmaSayisi = 0;
@@ -352,7 +352,7 @@ export class Oyun {
     this.sonrakiYosun = AYAR.yosunBaslangic;
     this.yosunlar = [];
     this.duraklatildi = false; this.geriSayim = 0;
-    this.nisanlar = []; this.sonrakiNisan = AYAR.nisanBaslangic; this.canlanmaSayisi = 0;
+    this.nisanlar = []; this.sonrakiNisan = AYAR.nisanBaslangic; this.canlanmaSayisi = 0; this.nisan = 0;
     this.nisanRnd = rastgeleUretici((this.tohum ^ 0x5bd1e995) >>> 0);
     this.sonrakiBocek = AYAR.guvenliBaslangic * 0.6;
     this.sonrakiSivri = AYAR.sivriBaslangic;

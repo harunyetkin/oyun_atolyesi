@@ -353,7 +353,7 @@ with sync_playwright() as p:
     time.sleep(0.2)
     oyun(s, "o.nisanlar.push({ x: o.yarasaX + 4, y0: o.y, y: o.y, faz: 0, alindi: false, isik: 1 })")
     time.sleep(0.15)
-    kontrol("nişan toplandı: sayı arttı, yazı çıktı, kayda yazıldı", oyun(s, "o.nisan") == 1 and oyun(s, "o.yazilar.some(y => y.metin.includes('nişan'))") and kayit("nisan") == 1)
+    kontrol("nişan toplandı: sayı arttı, yazı çıktı", oyun(s, "o.nisan") == 1 and oyun(s, "o.yazilar.some(y => y.metin.includes('nişan'))"))
     oyun(s, "o.nisanlar.push({ x: o.yarasaX + 260, y0: o.y, y: o.y, faz: 0, alindi: false, isik: 1 })")
     time.sleep(0.05)
     s.screenshot(path=f"{CIKTI}/nisan.png")
@@ -371,15 +371,15 @@ with sync_playwright() as p:
     kam = oyun(s, "o.kam")
     s.tap("#canlan")
     time.sleep(0.1)
-    kontrol("Canlan: kaldığı yerden devam, 1 nişan harcandı, kayda yazıldı", oyun(s, "o.durum") == "oyun" and oyun(s, "o.kam") >= kam and oyun(s, "o.kam") < kam + 200
-            and oyun(s, "o.nisan") == 2 and kayit("nisan") == 2 and oyun(s, "o.kalkan") > 0)
+    kontrol("Canlan: kaldığı yerden devam, 1 nişan harcandı", oyun(s, "o.durum") == "oyun" and oyun(s, "o.kam") >= kam and oyun(s, "o.kam") < kam + 200
+            and oyun(s, "o.nisan") == 2 and oyun(s, "o.kalkan") > 0)
     s.wait_for_function("window.__yanki.durum === 'bitti'", timeout=8000)
     time.sleep(1.0)
     kontrol("ikinci canlanma 3 nişan: yetmeyince düğme yok, uçuş kaydedildi", not s.is_visible("#canlan") and oyun(s, "o.canlanmaBedeli") == 3 and kayit("toplam.ucus") == ucus0 + 1,
             f"{s.is_visible('#canlan')} {oyun(s, 'o.canlanmaBedeli')} {oyun(s, 'o.nisan')} {kayit('toplam.ucus')} {ucus0} {oyun(s, 'o.durum')}")
     s.tap("#tekrar")
     time.sleep(0.1)
-    kontrol("yeni uçuşta nişan korunuyor, bedel baştan (1)", oyun(s, "o.nisan") == 2 and oyun(s, "o.canlanmaBedeli") == 1 and oyun(s, "o.durum") == "oyun")
+    kontrol("yeni oyunda nişanlar sıfırlandı, bedel baştan (1)", oyun(s, "o.nisan") == 0 and oyun(s, "o.canlanmaBedeli") == 1 and oyun(s, "o.durum") == "oyun")
     kontrol("nişan bölümünde konsol hatası yok", not konsol, str(konsol))
     ctx.close()
 
