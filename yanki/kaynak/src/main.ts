@@ -3,7 +3,7 @@ import "./stil.css";
 import { AYAR, H, Oyun, type Bolum } from "./oyun/dunya";
 import { icerigiUygula, type Icerik } from "./oyun/icerik";
 import { ciz, tanitimCizimi } from "./ciz";
-import { arkaPlan, muzikDuzeyiAyarla, muzikDurumu, muzikNesnesi, olayiCal, sesDuzeyi, sesiAc, sessizMi, sessizYap } from "./ses";
+import { arkaPlan, muzikDuzeyiAyarla, muzikDurumu, muzikHarita, muzikNesnesi, olayiCal, sesDuzeyi, sesiAc, sessizMi, sessizYap } from "./ses";
 import { HASSASIYET_CARPANI, tercihleriOku, tercihleriYaz, type Tercihler } from "./tercihler";
 import { bitirilenSayisi, bosIlerleme, ilerlemeOku, ilerlemeYaz, mesafeYaz, sureYaz, ucusuIsle } from "./ilerleme";
 import { tanitimAtla, tanitimBaslat, tanitimGeri, tanitimIleri, tanitimSayfalari, type Tanitim } from "./tanitim";
@@ -359,6 +359,8 @@ function olaylariIsle(dt: number) {
     if (olay === "suru") titret([25, 30, 25, 30, 25]);
     if (olay === "suru_dagildi") titret(20);
     if (olay === "portal") titret([20, 40, 60]);
+    if (olay === "simsek_carpti" || olay === "hortum") titret([30, 30, 30, 30, 30]);
+    if (olay === "simsek") titret(15);
     if (olay === "ag" || olay === "damla") titret(30);
   }
 }
@@ -370,6 +372,7 @@ function kare(simdi: number) {
     while (birikim >= ADIM) { oyun.adim(ADIM); birikim -= ADIM; }
     olaylariIsle(dt);
   }
+  muzikHarita(oyun.harita);
   muzikDurumu(oyun.durum === "oyun" && !oyun.duraklatildi ? "oyun" : oyun.duraklatildi ? "durakli" : "menu");
   ciz(c, oyun, olcek, ox, oy, durum);
   tanitimKaresi(simdi);

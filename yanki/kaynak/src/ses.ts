@@ -15,6 +15,9 @@ export const muzikNesnesi = () => muzik;
 export function muzikDuzeyiAyarla(v: number): void { muzikDuzeyi = Math.max(0, Math.min(1, v)); muzik?.duzeyAyarla(muzikDuzeyi); }
 /** Oyunun durumu müziğe söylenir: oyunda daha canlı, menüde ve duraklatınca kısık. */
 export function muzikDurumu(d: "menu" | "oyun" | "durakli"): void { muzik?.durumAyarla(d); }
+/** Haritaya göre müzik (element haritaları). */
+let sonHarita = "";
+export function muzikHarita(h: string): void { if (!muzik || h === sonHarita) return; sonHarita = h; muzik.haritaAyarla(h); }
 
 /** Ses efektlerinin düzeyi (0–1; ayarlar ekranı). */
 export function sesDuzeyi(v: number): void {
@@ -78,6 +81,13 @@ export function olayiCal(olay: Olay): void {
     case "portal_yakin": [520, 660, 780].forEach((f, i) => ton(f, f * 1.02, 0.5, 0.025, "sine", i * 0.12)); break;   // uzaktan çınlayan portal
     case "portal": ton(300, 1500, 0.6, 0.07, "sine"); ton(450, 2200, 0.5, 0.04, "triangle", 0.08); break;   // portaldan geçiş: yükselen süzülme
     case "kalkan": ton(700, 1100, 0.35, 0.05, "triangle"); ton(1100, 1400, 0.4, 0.03, "sine", 0.1); break;
+    case "ates": ton(160, 90, 0.5, 0.09, "sawtooth"); ton(320, 180, 0.4, 0.05, "square", 0.05); break;   // alevin gürlemesi
+    case "ruzgar": ton(220, 180, 1.2, 0.05, "sawtooth"); ton(330, 260, 1.1, 0.03, "triangle", 0.15); break;   // uğuldayan rüzgâr
+    case "simsek_uyari": for (let k = 0; k < 4; k++) ton(2400 + k * 300, 2600, 0.04, 0.025, "square", k * 0.12); break;   // çıtırtı
+    case "simsek": ton(120, 40, 0.8, 0.16, "sawtooth"); ton(900, 60, 0.3, 0.1, "square"); break;   // gök gürültüsü
+    case "simsek_carpti": for (let k = 0; k < 6; k++) ton(1800 - k * 200, 600, 0.05, 0.06, "square", k * 0.05); break;
+    case "hortum_yakin": ton(140, 220, 1.0, 0.05, "sawtooth"); break;   // yaklaşan uğultu
+    case "hortum": ton(260, 90, 0.7, 0.1, "sawtooth"); ton(500, 120, 0.5, 0.05, "triangle", 0.1); break;
     case "basla": break;
   }
 }

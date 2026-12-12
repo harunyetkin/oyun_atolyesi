@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { AKORLAR, AKOR_SURESI, akorSirasi, damlaAraligi, DAMLA_NOTALARI, frekans, muzikKazanci } from "./muzik";
+import { AKORLAR, AKOR_SURESI, akorSirasi, damlaAraligi, DAMLA_NOTALARI, frekans, haritaMuzigi, muzikKazanci } from "./muzik";
 import { tercihleriCoz, VARSAYILAN_TERCIH } from "./tercihler";
 
 describe("mağara müziği", () => {
@@ -28,5 +28,11 @@ describe("mağara müziği", () => {
     expect(tercihleriCoz(JSON.stringify({ ses: 0.3 })).muzik).toBe(0.5);
     expect(tercihleriCoz(JSON.stringify({ muzik: 0.2 })).muzik).toBe(0.2);
     expect(tercihleriCoz(JSON.stringify({ muzik: 5 })).muzik).toBe(0.5);
+  });
+  it("haritaya göre müzik: buz yüksek ve seyrek, ateş pes ve sık, standart değişmez", () => {
+    expect(haritaMuzigi("standart")).toEqual({ perde: 1, damla: 1, dalga: "sine" });
+    expect(haritaMuzigi("buz").perde).toBeGreaterThan(1);
+    expect(haritaMuzigi("ates").perde).toBeLessThan(1);
+    expect(haritaMuzigi("ates").damla).toBeGreaterThan(haritaMuzigi("buz").damla);
   });
 });

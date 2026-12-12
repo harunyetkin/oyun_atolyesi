@@ -23,7 +23,7 @@ ADRES = f"http://127.0.0.1:{sunucu.server_port}/"
 
 PILOT = """() => { const o = window.__yanki; clearInterval(window.__pilot);
   window.__pilot = setInterval(() => {
-    if (o.durum !== 'oyun') return;
+    if (o.durum !== 'oyun' || o.duraklatildi) return;   // duraklatılmışken pilot dokunup oyunu sürdürmesin
     let u = -1e9, a = 1e9;
     for (let dx = 0; dx <= 160; dx += 20) { const [uu, aa] = o.serbestAralik(o.yarasaX + dx); u = Math.max(u, uu); a = Math.min(a, aa); }
     if (o.y > (u + a) / 2 + 10 && o.vy > -100) { o.dokun(); o.birak(); }
@@ -122,6 +122,21 @@ with sync_playwright() as p:
         oyun(s, "(o.enerji = 1, o.sonar(true))"); time.sleep(0.3)
         kontrol("Buz'da sonik dalga kalkan açtı", oyun(s, "o.kalkan") > 1)
         if cihaz == "Pixel 7": s.screenshot(path=f"{CIKTI}/{on}_3e_buz.png")
+        # diğer element haritaları: her birine geç, kendi engeli üretiliyor/çalışıyor mu (kalkan açık: test sırasında ölmesin)
+        oyun(s, "(o.haritayaGec('ates'), o.kalkan = 60)"); time.sleep(1.6)
+        kontrol("Ateş mağarası: püskürmeler var, puan ×2", oyun(s, "o.puskurmeler.length") > 0 and oyun(s, "o.harita") == "ates")
+        oyun(s, "(() => { const p = o.puskurmeler.find(x => x.x > o.kam && x.x < o.kam + o.W) || o.puskurmeler[0]; p.x = o.yarasaX + 120; p.t = 1.2; })()"); time.sleep(0.15)
+        if cihaz == "Pixel 7": s.screenshot(path=f"{CIKTI}/{on}_3f_ates.png")
+        oyun(s, "(o.haritayaGec('ruzgar'), o.kalkan = 0, o.ruzgar = { yon: 1, guc: 1, uyari: 0, kalan: 3 })"); k0 = oyun(s, "o.kam"); time.sleep(0.5)
+        kontrol("Rüzgâr mağarası: arkadan rüzgâr esiyor", oyun(s, "o.ruzgar !== null") and oyun(s, "o.kam") > k0)
+        if cihaz == "Pixel 7": s.screenshot(path=f"{CIKTI}/{on}_3g_ruzgar.png")
+        oyun(s, "(o.haritayaGec('simsek'), o.simsekler.push({ x: o.yarasaX + 100, uyari: 0.2, cakma: 0.2, vurdu: false }))"); time.sleep(0.3)
+        kontrol("Şimşek mağarası: çakma her şeyi bir an aydınlattı", oyun(s, "o.flas") > 0 or oyun(s, "[...o.isik.values()].filter(v => v[0] > 0.5).length") > 20)
+        if cihaz == "Pixel 7": s.screenshot(path=f"{CIKTI}/{on}_3h_simsek.png")
+        oyun(s, "(o.haritayaGec('toprak'), o.hortumlar.push({ x: o.yarasaX + 240, y: o.y, faz: 0, isik: 0, yakaladi: false, duyuldu: false }), o.sonar(false))"); time.sleep(0.3)
+        kontrol("Toprak mağarası: kum hortumu yankıyla göründü", oyun(s, "o.hortumlar.some(h => h.isik > 0.3)"))
+        if cihaz == "Pixel 7": s.screenshot(path=f"{CIKTI}/{on}_3i_toprak.png")
+        kontrol("element haritalarında oyun sürüyor", oyun(s, "o.durum") == "oyun")
         oyun(s, "o.haritayaGec('standart')")
         kontrol("öğretici çırpışlarla ilerledi", (s.evaluate("window.__durum.ogretici ? window.__durum.ogretici.adim : 3") or 0) >= 1)
         if cihaz == "Pixel 7":
@@ -145,7 +160,7 @@ with sync_playwright() as p:
         kontrol("duraklat düğmesi oyun sırasında görünüyor", s.is_visible("#duraklat"))
         s.click("#duraklat")
         k1 = oyun(s, "o.kam"); time.sleep(0.4)
-        kontrol("duraklatınca oyun durdu", oyun(s, "o.duraklatildi") and oyun(s, "o.kam") == k1 and s.is_visible("#yeniden") and not s.is_visible("#duraklat"))
+        kontrol("duraklatınca oyun durdu", oyun(s, "o.duraklatildi") and oyun(s, "o.kam") == k1 and s.is_visible("#yeniden") and not s.is_visible("#duraklat"), str([oyun(s, "o.duraklatildi"), k1, oyun(s, "o.kam"), oyun(s, "o.durum"), oyun(s, "o.harita"), s.is_visible("#yeniden")]))
         s.screenshot(path=f"{CIKTI}/{on}_4_duraklat.png")
         s.touchscreen.tap(g["width"] / 2, g["height"] / 3)
         time.sleep(0.15)
@@ -329,7 +344,7 @@ with sync_playwright() as p:
             for _ in range(12):
                 if s.inner_text("#tanitim-ileri") == "Başla": break
                 s.tap("#tanitim-ileri")
-            kontrol("son sayfada düğme 'Başla' (portal ve Buz sayfaları dahil)", s.inner_text("#tanitim-ileri") == "Başla" and s.get_attribute("#tanitim-paneli", "data-sayfa") == "10")
+            kontrol("son sayfada düğme 'Başla' (portal ve Buz sayfaları dahil)", s.inner_text("#tanitim-ileri") == "Başla" and s.get_attribute("#tanitim-paneli", "data-sayfa") == "14")
             s.tap("#tanitim-ileri")
         else:
             s.tap("#tanitim-atla")

@@ -32,6 +32,19 @@ export function muzikKazanci(duzey: number, durum: "menu" | "oyun" | "durakli"):
   return d * (durum === "oyun" ? 0.55 : durum === "menu" ? 0.45 : 0.25);
 }
 
+/** Haritaya göre müzik: perde (frekans çarpanı), damla sıklığı çarpanı ve akor rengi. Buz yüksek ve seyrek, Ateş pes ve sık,
+ *  Rüzgâr hafif yüksek, Şimşek gergin (pes), Toprak sıcak ve pes. */
+export function haritaMuzigi(h: string): { perde: number; damla: number; dalga: OscillatorType } {
+  switch (h) {
+    case "buz": return { perde: 1.5, damla: 0.6, dalga: "sine" };
+    case "ates": return { perde: 0.75, damla: 1.8, dalga: "triangle" };
+    case "ruzgar": return { perde: 1.12, damla: 1.2, dalga: "sine" };
+    case "simsek": return { perde: 0.84, damla: 1.5, dalga: "triangle" };
+    case "toprak": return { perde: 0.89, damla: 1.1, dalga: "triangle" };
+    default: return { perde: 1, damla: 1, dalga: "sine" };
+  }
+}
+
 // ------------------------------------------------------------------ çalma (yalnız tarayıcı)
 export class Muzik {
   private cikis: GainNode;
@@ -42,6 +55,8 @@ export class Muzik {
   private baslangic: number;
   private durum: "menu" | "oyun" | "durakli" = "menu";
   private duzey = 0.5;
+  /** Şu anki haritanın müzik ayarı. */
+  harita = haritaMuzigi("standart");
   /** Testler için: çalan akor sayısı ve damla sayısı. */
   sayac = { akor: 0, damla: 0 };
 
@@ -67,6 +82,8 @@ export class Muzik {
   duzeyAyarla(v: number): void { this.duzey = v; this.kazanciGuncelle(); }
   /** Oyunun durumu: oyunda daha canlı, menüde/duraklatınca kısık. */
   durumAyarla(d: "menu" | "oyun" | "durakli"): void { if (d !== this.durum) { this.durum = d; this.kazanciGuncelle(); } }
+  /** Harita değişince müziğin perdesi ve damla sıklığı değişir (sonraki akordan itibaren). */
+  haritaAyarla(h: string): void { this.harita = haritaMuzigi(h); }
   get kazanc(): number { return muzikKazanci(this.duzey, this.durum); }
 
   private kazanciGuncelle(): void {
@@ -102,7 +119,7 @@ export class Muzik {
     }
     while (this.sonrakiDamla < ileri) {
       if (this.durum !== "durakli") this.damla(this.sonrakiDamla);
-      this.sonrakiDamla += damlaAraligi(this.durum === "oyun", Math.random());
+      this.sonrakiDamla += damlaAraligi(this.durum === "oyun", Math.random()) / this.harita.damla;
     }
   }
 
@@ -117,7 +134,7 @@ export class Muzik {
     g.connect(filtre).connect(this.cikis);
     filtre.connect(this.yanki);
     for (const n of notalar) for (const sapma of [-4, 4]) {   // iki hafif ayrık ses: koro gibi yumuşak
-      const o = c.createOscillator(); o.type = "sine"; o.frequency.value = frekans(n); o.detune.value = sapma;
+      const o = c.createOscillator(); o.type = this.harita.dalga; o.frequency.value = frekans(n) * this.harita.perde; o.detune.value = sapma;
       o.connect(g); o.start(t); o.stop(t + AKOR_SURESI + 1.6);
     }
     this.sayac.akor++;
@@ -125,7 +142,7 @@ export class Muzik {
 
   private damla(t: number): void {
     const c = this.ctx;
-    const f = frekans(DAMLA_NOTALARI[Math.floor(Math.random() * DAMLA_NOTALARI.length)]);
+    const f = frekans(DAMLA_NOTALARI[Math.floor(Math.random() * DAMLA_NOTALARI.length)]) * this.harita.perde;
     const o = c.createOscillator(); o.type = "sine";
     o.frequency.setValueAtTime(f * 1.25, t);
     o.frequency.exponentialRampToValueAtTime(f, t + 0.05);       // damlanın "tıp" düşüşü

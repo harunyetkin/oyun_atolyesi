@@ -2,6 +2,33 @@
 
 En yeni girdi en üsttedir.
 
+## 2026-12-12 (gündüz) — Dört element haritası daha: Ateş, Rüzgâr, Şimşek, Toprak
+**Senin isteğinle hemen yapıldı** ("söylediklerimin hepsini şimdi yap"). Portallar artık beş haritaya rastgele açılıyor.
+- **Ateş mağarası** (kızıl, kor renkli): tabandan ve tavandan **alev püskürüyor**. Önce duvarda kor gibi titreyen bir **uyarı ışığı** yanıyor,
+  sonra alev sütunu çıkıyor; **aleve girersen oyun biter** (senin kararın). Alev kendi ışığını verdiği için yankısız da görünüyor (yoksa adil
+  olmazdı). **Alevli yaratık sürüleri** daha büyük ve turuncu. Mağara biraz daha hızlı; puan **×2**.
+- **Rüzgâr mağarası** (yeşilimsi): önden ya da arkadan, rastgele şiddette rüzgârlar esiyor. Gelmeden önce ekranda çizgiler ve uğultu var.
+  Arkadan rüzgâr çok hızlandırıyor; önden rüzgâr yavaşlatıyor, güçlüyse **geri savuruyor** ve **puan düşüyor**; ayrıca yukarı aşağı savuruyor. Puan **×1,8**.
+- **Şimşek mağarası** (mor): tavanda ve tabanda ışıltı görünce oraya **şimşek çakıyor**; çakınca bir an bütün mağara aydınlanıyor (ileriyi
+  görmek için fırsat!). Denk gelirsen 2 saniye kontrol zorlaşıyor (sürüdeki gibi). Puan **×1,4**.
+- **Toprak mağarası** (kum rengi): dönen **kum hortumları** geliyor (uğultusu duyuluyor, yankı gösteriyor). Yakalanırsan savruluyor, **geri
+  gidiyorsun ve puanın düşüyor**. Puan **×1,6**.
+- Her haritanın kendi renkleri, sesleri ve **müziği** var (Buz yüksek ve seyrek, Ateş pes ve sık…). Sonik dalganın **ışık kalkanı** bütün bu
+  engellere karşı koruyor; "aynı anda tek etki" kuralı yeni etkilere de geçerli.
+- **Tanıtım**a dört sayfa eklendi (toplam 15).
+- Testler: 66 birim testi (6'sı yeni) + 148 oynanış kontrolü (yeni: dört haritanın her biri); hepsi geçiyor.
+
+**Ekran görüntüsü:** `gunluk/2026-12-12/dort_harita.png` (soldan: Ateş, Rüzgâr, Şimşek, Toprak)
+
+**Telefonda nasıl denenir**
+- `https://harunyetkin.github.io/oyun_atolyesi/yanki/oyun/` (birkaç dakikada güncellenir). Portallar ~15. saniyeden sonra gelir; rengi gideceği
+  haritayı gösterir (mavi Buz, turuncu Ateş, yeşil Rüzgâr, sarı Şimşek, kum rengi Toprak). Tanıtımda hepsi var: ⚙ → Tanıtımı yeniden göster.
+
+**Senin kararın gereken konular**
+- Her haritanın zorluğu ve puan çarpanları denedikten sonra uygun mu? (Hepsi Atölye'den değişebilecek.)
+
+**Sıradaki adım:** Planlı işler: his ayarı (senin geri bildiriminle) ve mobil liste (başarımlar, Android paketi…).
+
 ## 2026-12-12 (gece) — Portallar ve ilk element haritası: Buz mağarası
 **Bu gece yapılanlar** (senin 9 Aralık tarifin ve kararların)
 - **Portallar:** standart mağarada ilk ~15 saniyeden sonra ara ara bir **element portalı** çıkıyor (dönen ışık halkası; önü kör kuralı

@@ -3,14 +3,6 @@
 Her madde yaklaşık bir gecelik çalışmadır. Sıra önemlidir; üstten başla.
 
 ## Sırada
-- [ ] **Element haritaları 3 — Ateş:** ateş mağarası görünümü, tabandan/tavandan ateş püskürmesi (uyarı ışığı → alev sütunu), daha büyük alevli
-      yaratık sürüleri; zorluk ve puan ×2 (ÖRNEK). Püskürmeye çarpınca **oyun biter** (Harun'un kararı 09.12); uyarı ışığı mutlaka önceden görünsün.
-- [ ] **Element haritaları 4 — Rüzgâr:** önden/arkadan rastgele ve farklı şiddette rüzgârlar (önceden görünen çizgiler + uğultu); hızlandırır,
-      yavaşlatır, savurur; geri savrulunca puan düşer; puan ×1,8 (ÖRNEK).
-- [ ] **Element haritaları 5 — Şimşek:** rastgele çakmalar (uyarı ışıltısı → çakma, bir an her şeyi aydınlatır); denk gelirse kontrol zorlaşır;
-      puan ×1,4 (ÖRNEK).
-- [ ] **Element haritaları 6 — Toprak:** dönen kum hortumları; yakalanınca savrulur, geri gider, puan düşer; puan ×1,6 (ÖRNEK).
-- [ ] Element haritalarının müzikleri ve sesleri; tanıtıma her haritanın sayfası.
 - [ ] Harun'un telefonda deneme geri bildirimine göre his ayarı (kanat gücü, yerçekimi, mağara genişliği, yankının görünme süresi,
       sarkıt/dikit sıklığı). Geri bildirim gelene kadar bu madde bekler; sıradakine geç.
 - [ ] Bölüm sistemi: Mor → Buz → Lav (renk, ses, fizik farkı) — Harun'un onayından sonra.
@@ -44,6 +36,12 @@ Google Play / App Store'a gönderilmez (hesaplar henüz açılmadı; açmak ve �
 - [ ] Yatay ekranda menü yazılarının yerleşimi
 
 ## Tamamlandı
+- [x] 2026-12-12 (gündüz, Harun'un isteği: "söylediklerimin hepsini şimdi yap") — **Ateş, Rüzgâr, Şimşek, Toprak mağaraları**: Ateş (tabandan/
+      tavandan püskürme: titreşen uyarı ışığı → alev; aleve giren yanar; alevli büyük sürüler; biraz hızlı; ×2), Rüzgâr (önden/arkadan rastgele
+      şiddette, önce çizgiler; hızlandırır, yavaşlatır, geri savurur → puan düşer; ×1,8), Şimşek (ışıltı → çakma, her şey bir an aydınlanır;
+      denk gelirse kontrol zor; ×1,4), Toprak (dönen kum hortumları, yankıyla görünür; yakalanınca geri savrulma, puan düşer; ×1,6). Her haritanın
+      rengi, sesleri ve müziği (perde/ritim), tanıtıma 4 sayfa; kalkan hepsine karşı korur; tek etki kuralı yeni etkilere de geçerli.
+      Testler: 66 birim + 148 oynanış. Atölye'ye eklenecek: 4 haritanın ayar kartları (bu gece Atölye bölümü).
 - [x] 2026-12-12 (gece) — **Element haritaları altyapısı + Buz mağarası:** standart mağarada ~3500'den sonra rastgele element portalı (yalnız yankıyla
       görünür, yaklaşınca çınlama sesi, içinden geçen girer), element haritasında ara ara çıkış portalı; tek skor + harita çarpanı (ekranda
       "Buz mağarası · puan ×0,5"); element haritalarında ateş böceği yok, sonik dalga kendiliğinden dolar (~25 sn) ve 3 sn ışık kalkanı açar

@@ -2,6 +2,8 @@
 
 En yeni girdi en üsttedir.
 
+- Yankı (12.12 gündüz): Ateş, Rüzgâr, Şimşek, Toprak mağaraları (ayrıntı yanki/GUNLUK.md). Not: 27 yeni ayar; Atölye bu gece kartlarını ekleyecek.
+
 ## 2026-12-12 (gece) — Yankı'nın portalları ve Buz mağarası Atölye'de
 **Yankı'dan gelen:** Yankı bu gece element haritalarının altyapısını (portallar, puan çarpanı, kendiliğinden dolan sonik dalga, ışık kalkanı)
 ve ilk haritası **Buz mağarası**nı ekledi. Yeni ayarları hemen Atölye'ye aldım.

@@ -92,6 +92,33 @@ Aralıklar `[en az, en çok]` iki sayıdır.
 | `buzKanatCarpani` | 0.78 | Buz: kanat gücü çarpanı. |
 | `buzDalgaCarpani` | 0.7 | Buz: yankı dalgalarının yayılma hızı çarpanı. |
 | `buzPuanCarpani` | 0.5 | Buz: mesafe puanı çarpanı (ekranda "×0,5"). |
+| `atesHizCarpani` | 1.1 | **Ateş mağarası:** ilerleme hızı çarpanı (zorluk). |
+| `atesPuanCarpani` | 2 | Ateş: puan çarpanı. |
+| `atesAraligi` | [700, 1300] | Ateş: iki püskürme yeri arası. |
+| `atesUyari` | 0.9 | Ateş: alevden önce titreşen uyarı ışığı (sn). Alev ve uyarı kendi ışığıyla görünür. |
+| `atesAlevSuresi` | 0.8 | Ateş: alev sütununun süresi (sn). Alevin içine giren yarasa yanar (oyun biter); kalkan korur. |
+| `atesDinlenme` | 1.6 | Ateş: alev söndükten sonra yeniden uyarıya kadar (sn). |
+| `atesBoy` | 0.55 | Ateş: alev sütununun boyu (geçidin oranı). |
+| `atesGenislik` | 44 | Ateş: alev sütununun genişliği. |
+| `atesSuruBuyukluk` | 1.4 | Ateş: alevli yaratık sürülerinin büyüklük çarpanı. |
+| `ruzgarPuanCarpani` | 1.8 | **Rüzgâr mağarası:** puan çarpanı. Geri savrulunca puan düşer. |
+| `ruzgarAraligi` | [2.5, 5] | Rüzgâr: iki rüzgâr arası (sn). |
+| `ruzgarSuresi` | [1.5, 3] | Rüzgâr: bir rüzgârın süresi (sn). |
+| `ruzgarUyari` | 1 | Rüzgâr: esmeden önce çizgilerin göründüğü süre (sn). |
+| `ruzgarIleri` | 0.9 | Rüzgâr: arkadan rüzgâr hızı en çok bu oranda artırır. |
+| `ruzgarGeri` | 1.6 | Rüzgâr: önden rüzgâr hızı en çok bu katı kadar azaltır (1'den büyükse geri savurur). |
+| `ruzgarSavurma` | 1600 | Rüzgâr: yukarı/aşağı savurma gücü. |
+| `simsekPuanCarpani` | 1.4 | **Şimşek mağarası:** puan çarpanı. |
+| `simsekAraligi` | [1.6, 3.4] | Şimşek: iki çakma arası (sn). |
+| `simsekUyari` | 0.7 | Şimşek: çakmadan önce tavanda/tabanda ışıltı (sn). Çakma bir an her şeyi aydınlatır. |
+| `simsekGenislik` | 45 | Şimşek: çakmanın vurduğu yarı genişlik. |
+| `simsekSuresi` | 2 | Şimşek: çarpılınca kontrolün zor kaldığı süre (sn; sürü gibi). |
+| `toprakPuanCarpani` | 1.6 | **Toprak mağarası:** puan çarpanı. Geri savrulunca puan düşer. |
+| `hortumAraligi` | [1200, 2200] | Toprak: iki kum hortumu arası. |
+| `hortumYaricap` | 60 | Toprak: hortumun büyüklüğü. |
+| `hortumHizi` | 70 | Toprak: hortumun yarasaya doğru ilerleme hızı. |
+| `toprakGeriItme` | 900 | Toprak: yakalanınca geri savrulma hızı (zamanla azalır). |
+| `toprakSavrulmaSuresi` | 1.1 | Toprak: savrulmanın süresi (sn). |
 
 Sonsuz mağaraya özgü ayarlar (`bosluk`, `sivri*`, `tehlikeAraligi`…) el yapımı bölümleri etkilemez; fizik, yankı, hız ve tehlike etkileri
 her ikisinde de geçerlidir.
@@ -126,6 +153,8 @@ Rekor (en yüksek puan) yalnız sonsuz mağaranındır; bölümlerde **en kısa 
 (`gecitDenetimi`, `kaynak/src/oyun/icerik.ts`; testler örnek bölümlerde dar yer olmadığını denetler). Atölye bu yerleri kırmızı gösterecek.
 
 ## Değişiklikler
+- 2026-12-12 (gündüz, Harun'un isteğiyle) — Sürüm aynı (eklemeler): **Ateş, Rüzgâr, Şimşek, Toprak** mağaraları (`ates*`, `ruzgar*`, `simsek*`,
+  `hortum*`, `toprak*`); portallar artık beş haritaya açılır. Atölye'ye eklenecek: bu dört haritanın ayar kartları.
 - 2026-12-12 — Sürüm aynı (eklemeler): **element haritaları** altyapısı ve **Buz mağarası** (`portal*`, `cikisAraligi`, `sonikKendiliginden`,
   `kalkanSuresi`, `buz*`). Puan artık harita çarpanıyla birikir. Atölye'ye eklenecek: "Element haritaları" ve "Buz mağarası" ayar kartları.
 - 2026-12-10 — Sürüm aynı: yeni ayarlar `sonikSuzulme`, `engelAraligi`; `buyukSonar` örnek değerleri büyüdü (menzil 2600, güç 1,8).

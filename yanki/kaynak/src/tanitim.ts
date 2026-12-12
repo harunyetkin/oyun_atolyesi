@@ -4,7 +4,7 @@
 // Sayfa metinleri ayarlardan (AYAR) sayı alır: ayar değişince tanıtım da doğru kalır. DOM'suz (birim testli).
 import { AYAR } from "./oyun/dunya";
 
-export type TanitimCizimi = "yanki" | "sonik" | "bocek" | "sivri" | "ag" | "damla" | "yosun" | "suru" | "portal" | "buz" | "tek_etki";
+export type TanitimCizimi = "yanki" | "sonik" | "bocek" | "sivri" | "ag" | "damla" | "yosun" | "suru" | "portal" | "buz" | "ates" | "ruzgar" | "simsek" | "toprak" | "tek_etki";
 export interface TanitimSayfasi { cizim: TanitimCizimi; baslik: string; metin: string }
 
 const sn = (v: number) => (Math.round(v * 10) / 10).toString().replace(".", ",");
@@ -33,6 +33,14 @@ export function tanitimSayfalari(): TanitimSayfasi[] {
       metin: "Yolda ara ara bir element portalı çıkar: içinden geçersen başka bir mağaraya geçersin, istemezsen yanından geç. Orada ateş böceği yoktur; sonik dalga kendiliğinden dolar ve seni koruyan bir ışık kalkanı da açar. Çıkış portalı seni geri getirir." },
     { cizim: "buz", baslik: "Buz mağarası",
       metin: `Her şey yavaşlar: mağara, düşüşün, yankın. Uçmak kolaylaşır ama puan da yavaş gelir (×${String(AYAR.buzPuanCarpani).replace(".", ",")}).` },
+    { cizim: "ates", baslik: "Ateş mağarası",
+      metin: `Tabandan ve tavandan alev püskürür: önce kor gibi titreyen bir ışık uyarır, sonra alev çıkar. Aleve girersen oyun biter. Alevli yaratık sürüleri daha büyüktür. Puan ×${String(AYAR.atesPuanCarpani).replace(".", ",")}.` },
+    { cizim: "ruzgar", baslik: "Rüzgâr mağarası",
+      metin: `Önden ya da arkadan rüzgâr eser; gelmeden önce çizgileri görünür. Arkadan rüzgâr hızlandırır, önden rüzgâr yavaşlatır ve geri savurabilir: geri gidersen puan kaybedersin. Puan ×${String(AYAR.ruzgarPuanCarpani).replace(".", ",")}.` },
+    { cizim: "simsek", baslik: "Şimşek mağarası",
+      metin: `Tavanda ve tabanda ışıltı görünce oraya şimşek çakar ve bir an her yer aydınlanır. Denk gelirsen ${sn(AYAR.simsekSuresi)} saniye kontrol zorlaşır. Puan ×${String(AYAR.simsekPuanCarpani).replace(".", ",")}.` },
+    { cizim: "toprak", baslik: "Toprak mağarası",
+      metin: `Dönen kum hortumları gelir (uğultusunu duyarsın, yankı gösterir). Yakalanırsan savrulur, geri gidersin ve puanın düşer. Puan ×${String(AYAR.toprakPuanCarpani).replace(".", ",")}.` },
     { cizim: "tek_etki", baslik: "Aynı anda tek etki",
       metin: "Bir etki sürerken başka bir engel sana bir şey yapmaz. Engeller arasında hep biraz yol vardır. Hazırsan başlayalım!" },
   ];

@@ -81,17 +81,66 @@ export const AYAR = {
   buzKanatCarpani: 0.78,    // kanat gücü (yerçekimi azaldığı için kanat da yumuşar)
   buzDalgaCarpani: 0.7,     // yankı dalgalarının yayılma hızı
   buzPuanCarpani: 0.5,      // mesafe puanı çarpanı
+  // Ateş mağarası: tabandan/tavandan ateş püskürmesi (önce uyarı ışığı; alevin içine girersen oyun biter — Harun'un kararı 09.12),
+  // daha büyük alevli yaratık sürüleri; biraz daha hızlı, puan ×2. Alev kendi ışığını verir: uyarı ve alev yankısız da görünür.
+  atesHizCarpani: 1.1,
+  atesPuanCarpani: 2,
+  atesAraligi: [700, 1300] as [number, number],   // iki püskürme yeri arası
+  atesUyari: 0.9,           // alevden önce titreşen uyarı ışığının süresi (sn)
+  atesAlevSuresi: 0.8,      // alev sütununun süresi (sn)
+  atesDinlenme: 1.6,        // alev söndükten sonra yeniden uyarıya kadar (sn)
+  atesBoy: 0.55,            // alev sütununun boyu (geçidin oranı)
+  atesGenislik: 44,         // alev sütununun genişliği
+  atesSuruBuyukluk: 1.4,    // ateş mağarasında yaratık sürülerinin büyüklük çarpanı
+  // Rüzgâr mağarası: önden ya da arkadan, rastgele şiddette rüzgârlar (önce uyarı çizgileri); geri savrulursan puan düşer
+  ruzgarPuanCarpani: 1.8,
+  ruzgarAraligi: [2.5, 5] as [number, number],    // iki rüzgâr arası (sn)
+  ruzgarSuresi: [1.5, 3] as [number, number],     // bir rüzgârın süresi (sn)
+  ruzgarUyari: 1,           // rüzgârdan önce görünen çizgilerin süresi (sn)
+  ruzgarIleri: 0.9,         // arkadan rüzgâr ilerleme hızını en çok bu oranda artırır
+  ruzgarGeri: 1.6,          // önden rüzgâr ilerleme hızını en çok bu katı kadar azaltır (1'den büyükse geri savrulursun)
+  ruzgarSavurma: 1600,      // rüzgârın yarasayı yukarı/aşağı savurma gücü (birim/sn²)
+  // Şimşek mağarası: rastgele çakmalar (önce uyarı ışıltısı); çakma denk gelirse kontrol zorlaşır (sürü gibi)
+  simsekPuanCarpani: 1.4,
+  simsekAraligi: [1.6, 3.4] as [number, number],  // iki çakma arası (sn)
+  simsekUyari: 0.7,         // çakmadan önce tavanda ve tabanda ışıltı (sn)
+  simsekGenislik: 45,       // çakmanın vurduğu yarı genişlik
+  simsekSuresi: 2,          // çarpılınca kontrolün zor kaldığı süre (sn)
+  // Toprak mağarası: dönen kum hortumları; yakalanırsan savrulur, geri gidersin, puan düşer
+  toprakPuanCarpani: 1.6,
+  hortumAraligi: [1200, 2200] as [number, number],
+  hortumYaricap: 60,
+  hortumHizi: 70,           // hortum yarasaya doğru ilerler (birim/sn)
+  toprakGeriItme: 900,      // yakalanınca geri savrulma hızı (birim/sn; zamanla azalır)
+  toprakSavrulmaSuresi: 1.1,
 };
 
 /** Harita türleri. "standart" ana mağara; diğerleri element haritaları (şimdilik yalnız Buz oynanır, diğerleri sırada). */
 export type HaritaTuru = "standart" | "buz" | "ates" | "ruzgar" | "simsek" | "toprak";
 /** Portalla gidilebilen (yapılmış) element haritaları. Yeni harita yapıldıkça buraya eklenir. */
-export const OYNANAN_HARITALAR: HaritaTuru[] = ["buz"];
+export const OYNANAN_HARITALAR: HaritaTuru[] = ["buz", "ates", "ruzgar", "simsek", "toprak"];
 export const HARITA_ADLARI: Record<HaritaTuru, string> = { standart: "Mağara", buz: "Buz mağarası", ates: "Ateş mağarası", ruzgar: "Rüzgâr mağarası", simsek: "Şimşek mağarası", toprak: "Toprak mağarası" };
+/** Haritanın yazı rengi (ekranda adı). */
+export const HARITA_RENGI: Record<HaritaTuru, string> = { standart: "#e8e4f2", buz: "#a8e4ff", ates: "#ffb070", ruzgar: "#c8f0e0", simsek: "#fff3a0", toprak: "#e8c890" };
 /** Haritanın puan çarpanı. */
 export function puanCarpani(h: HaritaTuru): number {
-  return h === "buz" ? AYAR.buzPuanCarpani : 1;
+  return h === "buz" ? AYAR.buzPuanCarpani : h === "ates" ? AYAR.atesPuanCarpani : h === "ruzgar" ? AYAR.ruzgarPuanCarpani
+    : h === "simsek" ? AYAR.simsekPuanCarpani : h === "toprak" ? AYAR.toprakPuanCarpani : 1;
 }
+/** Ateş püskürmesi: x'te tavandan (ust) ya da tabandan; faz döngüsü uyarı → alev → dinlenme. */
+export interface Puskurme { x: number; ust: boolean; t: number }
+/** Püskürmenin şu anki evresi ve ilerleyişi (0–1). */
+export function puskurmeEvresi(p: Puskurme): { evre: "uyari" | "alev" | "dinlen"; oran: number } {
+  const u = AYAR.atesUyari, a = AYAR.atesAlevSuresi, d = AYAR.atesDinlenme, dongu = u + a + d;
+  const z = ((p.t % dongu) + dongu) % dongu;
+  return z < u ? { evre: "uyari", oran: z / u } : z < u + a ? { evre: "alev", oran: (z - u) / a } : { evre: "dinlen", oran: (z - u - a) / d };
+}
+/** Rüzgâr: yon +1 arkadan (hızlandırır), -1 önden (yavaşlatır/geri savurur); guc 0–1; uyari > 0 iken henüz esmiyor. */
+export interface Ruzgar { yon: 1 | -1; guc: number; uyari: number; kalan: number }
+/** Şimşek: x'te; uyari > 0 iken ışıltı, sonra kısa çakma (cakma süresi). */
+export interface Simsek { x: number; uyari: number; cakma: number; vurdu: boolean }
+/** Kum hortumu: yarasaya doğru döne döne ilerler; yalnız yankıyla görünür. */
+export interface Hortum { x: number; y: number; faz: number; isik: number; yakaladi: boolean; duyuldu: boolean }
 /** Portal: `hedef` gidilecek harita ("standart" = çıkış portalı). Yalnız yankıyla görünür; içinden geçen girer. */
 export interface Portal { x: number; y: number; hedef: HaritaTuru; isik: number; gecildi: boolean; duyuldu: boolean }
 
@@ -116,7 +165,7 @@ const PUS_TOPLAM = PUS.reduce((a, b) => a + b, 0);
 
 /** menu: başlangıç ekranı · oyun: uçuyor · bitti: çarptı · tamam: el yapımı bölümün sonuna vardı. */
 export type Durum = "menu" | "oyun" | "bitti" | "tamam";
-export type Olay = "basla" | "cirp" | "buyuk_sonar" | "bocek" | "sonik_hazir" | "carpma" | "ag" | "damla" | "tamam" | "suru_yakin" | "suru" | "suru_dagildi" | "portal_yakin" | "portal" | "kalkan";
+export type Olay = "basla" | "cirp" | "buyuk_sonar" | "bocek" | "sonik_hazir" | "carpma" | "ag" | "damla" | "tamam" | "suru_yakin" | "suru" | "suru_dagildi" | "portal_yakin" | "portal" | "kalkan" | "ates" | "ruzgar" | "simsek_uyari" | "simsek" | "simsek_carpti" | "hortum_yakin" | "hortum";
 
 /** Sürüdeyken yarasayı iten düzensiz kuvvetin yönü (-1..1): üst üste binen üç dalga; rastgele görünür ama hep aynıdır. */
 export function suruItmesi(t: number): number {
@@ -194,7 +243,18 @@ export class Oyun {
   yosunlar: Yosun[] = [];
   yazilar: Yazi[] = [];
   /** Süren etkiler (kalan saniye): ağa takılma (kanat zayıf) ve ıslanma (ağırlaşma). */
-  etkiler = { ag: 0, islak: 0, suru: 0 };
+  etkiler = { ag: 0, islak: 0, suru: 0, simsek: 0, kum: 0 };
+  /** Element haritalarının engelleri. */
+  puskurmeler: Puskurme[] = [];
+  ruzgar: Ruzgar | null = null;
+  simsekler: Simsek[] = [];
+  hortumlar: Hortum[] = [];
+  /** Şimşek çakınca bütün mağara bir an aydınlanır (0–1). */
+  flas = 0;
+  private sonrakiAtes = 0;
+  private sonrakiRuzgar = 0;
+  private sonrakiSimsek = 0;
+  private sonrakiHortum = 0;
   suruler: Suru[] = [];
   /** Sürüdeyken geciken kanat çırpışının kalan süresi (sn; 0 = bekleyen yok). */
   bekleyenCirp = 0;
@@ -243,7 +303,8 @@ export class Oyun {
   get yarasaX(): number { return this.kam + this.W * AYAR.yarasaKonumu; }
   get hiz(): number {
     const h = Math.min(AYAR.enFazlaHiz, AYAR.hiz + AYAR.hizArtisi * (isinmaEgrisi(this.kam) / 1000));
-    return (this.etkiler.ag > 0 ? h * AYAR.agHizCarpani : h) * (this.harita === "buz" ? AYAR.buzHizCarpani : 1);
+    const harita = this.harita === "buz" ? AYAR.buzHizCarpani : this.harita === "ates" ? AYAR.atesHizCarpani : 1;
+    return (this.etkiler.ag > 0 ? h * AYAR.agHizCarpani : h) * harita;
   }
 
   /** Ekran oranı (genişlik / yükseklik) değişince çağrılır. */
@@ -258,7 +319,8 @@ export class Oyun {
     this.kam = 0; this.y = H / 2; this.vy = 0; this.t = 0; this.kanatT = 1;
     this.bonus = 0; this.enerji = 0; this.bitisT = 0;   // sonik dalga boş başlar (Harun'un kararı 07.12) this.basiliSure = 0; this.buyukKullanildi = false;
     this.dalgalar = []; this.bocekler = []; this.sivriler = []; this.isik.clear(); this.carpmaNedeni = "";
-    this.tehlikeler = []; this.yazilar = []; this.etkiler = { ag: 0, islak: 0, suru: 0 };
+    this.tehlikeler = []; this.yazilar = []; this.etkiler = { ag: 0, islak: 0, suru: 0, simsek: 0, kum: 0 };
+    this.puskurmeler = []; this.ruzgar = null; this.simsekler = []; this.hortumlar = []; this.flas = 0;
     this.sonrakiTehlike = AYAR.tehlikeBaslangic;
     this.suruler = []; this.sonrakiSuru = AYAR.suruBaslangic; this.bekleyenCirp = 0; this.suzulmeKalan = 0; this.engelXler = [];
     this.harita = "standart"; this.portallar = []; this.kalkan = 0; this.mesafePuani = 0; this.sonrakiPortal = AYAR.portalBaslangic;
@@ -391,13 +453,13 @@ export class Oyun {
   /** Kanat çırp: yukarı it ve küçük bir yankı gönder. */
   cirp(): void {
     // sürüdeyken çırpış gecikir (dokunuş kaybolmaz; bekleyen tek çırpış vardır)
-    if (this.etkiler.suru > 0 && this.durum === "oyun") { if (this.bekleyenCirp <= 0) this.bekleyenCirp = AYAR.suruGecikme; return; }
+    if ((this.etkiler.suru > 0 || this.etkiler.simsek > 0) && this.durum === "oyun") { if (this.bekleyenCirp <= 0) this.bekleyenCirp = AYAR.suruGecikme; return; }
     this.kanatCirp();
   }
 
   /** Kanat çırpışının kendisi: yukarı it, küçük yankı gönder. */
   private kanatCirp(): void {
-    const carpan = (this.etkiler.ag > 0 ? AYAR.agKanatCarpani : 1) * (this.etkiler.suru > 0 ? AYAR.suruKanatCarpani : 1);
+    const carpan = (this.etkiler.ag > 0 ? AYAR.agKanatCarpani : 1) * (this.etkiler.suru > 0 || this.etkiler.simsek > 0 ? AYAR.suruKanatCarpani : 1);
     this.vy = -AYAR.kanatGucu * carpan * (this.harita === "buz" ? AYAR.buzKanatCarpani : 1);
     this.kanatT = 0;
     this.sonar(false);
@@ -463,24 +525,35 @@ export class Oyun {
     this.etkiler.ag = Math.max(0, this.etkiler.ag - dt);
     this.etkiler.islak = Math.max(0, this.etkiler.islak - dt);
     this.etkiler.suru = Math.max(0, this.etkiler.suru - dt);
+    this.etkiler.simsek = Math.max(0, this.etkiler.simsek - dt);
+    this.etkiler.kum = Math.max(0, this.etkiler.kum - dt);
+    this.flas = Math.max(0, this.flas - dt * 3);
     if (this.bekleyenCirp > 0) { this.bekleyenCirp -= dt; if (this.bekleyenCirp <= 0) { this.bekleyenCirp = 0; this.kanatCirp(); } }
     for (const y of this.yazilar) { y.y -= 50 * dt; y.omur -= dt; }
     this.yazilar = this.yazilar.filter(y => y.omur > 0);
 
     this.sure += dt;
-    const ilerle = this.hiz * dt;
+    // rüzgâr ve kum savrulması ilerlemeyi değiştirir (geri savrulunca kam geri gider, puan düşer)
+    let hizEk = 0;
+    const rz = this.ruzgar;
+    if (rz && rz.uyari <= 0 && this.kalkan <= 0) hizEk += this.hiz * rz.guc * (rz.yon > 0 ? AYAR.ruzgarIleri : -AYAR.ruzgarGeri);
+    if (this.etkiler.kum > 0) hizEk -= AYAR.toprakGeriItme * (this.etkiler.kum / AYAR.toprakSavrulmaSuresi) + this.hiz;
+    const ilerle = (this.hiz + hizEk) * dt;
     this.kam += ilerle;
-    this.mesafePuani += (ilerle / 100) * puanCarpani(this.harita);
+    this.mesafePuani = Math.max(0, this.mesafePuani + (ilerle / 100) * puanCarpani(this.harita));
     const g = AYAR.yercekimi * (this.etkiler.islak > 0 ? AYAR.damlaYercekimiCarpani : 1) * (this.harita === "buz" ? AYAR.buzYercekimiCarpani : 1);
     if (suzul) this.vy *= Math.exp(-dt * 14);   // süzülürken hız hızla sıfırlanır, yerçekimi işlemez
     else this.vy = Math.min(this.vy + g * dt, AYAR.enFazlaDusus);
     // sürüdeyken yarasa düzensizce yukarı/aşağı itilir (rastgele görünen ama tekrarlanabilir dalgalanma)
-    if (this.etkiler.suru > 0) this.vy += AYAR.suruItme * suruItmesi(this.t) * Math.min(1, this.etkiler.suru) * dt;
+    const zor = Math.max(this.etkiler.suru, this.etkiler.simsek, this.etkiler.kum);
+    if (zor > 0) this.vy += AYAR.suruItme * suruItmesi(this.t) * Math.min(1, zor) * dt;
+    if (rz && rz.uyari <= 0 && this.kalkan <= 0) this.vy += AYAR.ruzgarSavurma * rz.guc * suruItmesi(this.t * 0.6 + 3) * dt;
     this.y += this.vy * dt;
 
     this.sivrileriUret();
     this.suruleriGuncelle(dt);
     this.portallariGuncelle(dt);
+    this.elementEngelleri(dt);
     this.tehlikeleriGuncelle(dt);
     this.yosunlariUret();
     this.bocekleriGuncelle(dt);
@@ -601,8 +674,11 @@ export class Oyun {
   }
 
   /** Yarasa sürülerini üretir, yarasaya doğru uçurur, yankıyla görünür kılar; sonik dalga değince dağıtır. */
+  /** Sürünün yarıçapı (ateş mağarasında alevli yaratıklar daha büyük). */
+  get suruYaricapi(): number { return AYAR.suruYaricap * (this.harita === "ates" ? AYAR.atesSuruBuyukluk : 1); }
+
   private suruleriGuncelle(dt: number): void {
-    const R = AYAR.suruYaricap;
+    const R = this.suruYaricapi;
     while (this.sonrakiSuru < this.kam + this.W + 300) {
       const x = this.sonrakiSuru = this.engelYeri(this.sonrakiSuru, AYAR.suruYaricap * 2);
       this.engelXler.push(x);
@@ -669,11 +745,13 @@ export class Oyun {
     this.harita = h;
     this.portallar = [];
     this.kalkan = 0;
+    this.puskurmeler = []; this.ruzgar = null; this.simsekler = []; this.hortumlar = [];
+    this.sonrakiAtes = this.sonrakiHortum = this.yarasaX + 500; this.sonrakiRuzgar = this.sonrakiSimsek = 1.5;
     const [p0, p1] = h === "standart" ? AYAR.portalAraligi : AYAR.cikisAraligi;
     this.sonrakiPortal = this.yarasaX + p0 + this.rnd() * (p1 - p0);
     const c = puanCarpani(h);
     this.yazilar.push({ metin: h === "standart" ? "Mağaraya döndün" : `${HARITA_ADLARI[h]} · puan ×${String(c).replace(".", ",")}`,
-      renk: h === "buz" ? "#a8e4ff" : "#e8e4f2", x: this.yarasaX + 20, y: this.y - 70, omur: 2 });
+      renk: HARITA_RENGI[h], x: this.yarasaX + 20, y: this.y - 70, omur: 2 });
     this.olaylar.push("portal");
   }
 
@@ -690,8 +768,120 @@ export class Oyun {
   }
 
   /** Şu an süren olumsuz etki var mı (`haric` sayılmaz). Aynı anda yalnız bir etki olur (Harun 09.12). */
-  etkiVar(haric?: "ag" | "islak" | "suru"): boolean {
-    return (["ag", "islak", "suru"] as const).some(k => k !== haric && this.etkiler[k] > 0);
+  etkiVar(haric?: "ag" | "islak" | "suru" | "simsek" | "kum"): boolean {
+    return (["ag", "islak", "suru", "simsek", "kum"] as const).some(k => k !== haric && this.etkiler[k] > 0);
+  }
+
+  /** Element haritalarının kendi engelleri: ateş püskürmesi, rüzgâr, şimşek, kum hortumu. Yalnız o haritadayken üretilir. */
+  private elementEngelleri(dt: number): void {
+    const bx = this.yarasaX, h = this.harita;
+    // --- Ateş püskürmeleri (alev kendi ışığını verir)
+    if (h === "ates") {
+      if (this.sonrakiAtes < this.kam) this.sonrakiAtes = this.kam + this.W;
+      while (this.sonrakiAtes < this.kam + this.W + 300) {
+        const x = this.sonrakiAtes;
+        if (!this.sivriler.some(sv => Math.abs(sv.x - x) < 90)) this.puskurmeler.push({ x, ust: this.rnd() < 0.5, t: -this.rnd() * (AYAR.atesUyari + AYAR.atesAlevSuresi + AYAR.atesDinlenme) });
+        const [a0, a1] = AYAR.atesAraligi;
+        this.sonrakiAtes += a0 + this.rnd() * (a1 - a0);
+      }
+    }
+    for (const p of this.puskurmeler) {
+      const once = puskurmeEvresi(p).evre;
+      p.t += dt;
+      if (once !== "alev" && puskurmeEvresi(p).evre === "alev" && Math.abs(p.x - bx) < this.W) this.olaylar.push("ates");
+    }
+    this.puskurmeler = this.puskurmeler.filter(p => p.x > this.kam - 100);
+    // --- Rüzgâr
+    if (h === "ruzgar") {
+      if (!this.ruzgar) {
+        if (this.sonrakiRuzgar <= 0) this.sonrakiRuzgar = AYAR.ruzgarAraligi[0];
+        this.sonrakiRuzgar -= dt;
+        if (this.sonrakiRuzgar <= 0) {
+          const [s0, s1] = AYAR.ruzgarSuresi, [a0, a1] = AYAR.ruzgarAraligi;
+          this.ruzgar = { yon: this.rnd() < 0.5 ? 1 : -1, guc: 0.4 + this.rnd() * 0.6, uyari: AYAR.ruzgarUyari, kalan: s0 + this.rnd() * (s1 - s0) };
+          this.sonrakiRuzgar = a0 + this.rnd() * (a1 - a0);
+          this.olaylar.push("ruzgar");
+        }
+      } else {
+        const r = this.ruzgar;
+        if (r.uyari > 0) r.uyari -= dt; else { r.kalan -= dt; if (r.kalan <= 0) this.ruzgar = null; }
+      }
+    } else this.ruzgar = null;
+    // --- Şimşek (uyarı ışıltısı ve çakma kendi ışığıyla görünür; çakma bütün mağarayı bir an aydınlatır)
+    if (h === "simsek") {
+      if (this.sonrakiSimsek <= 0) this.sonrakiSimsek = AYAR.simsekAraligi[0];
+      this.sonrakiSimsek -= dt;
+      if (this.sonrakiSimsek <= 0) {
+        const x = bx + this.hiz * AYAR.simsekUyari * (0.5 + this.rnd() * 1.2);
+        this.simsekler.push({ x, uyari: AYAR.simsekUyari, cakma: 0.18, vurdu: false });
+        const [a0, a1] = AYAR.simsekAraligi;
+        this.sonrakiSimsek = a0 + this.rnd() * (a1 - a0);
+        this.olaylar.push("simsek_uyari");
+      }
+    }
+    for (const sm of this.simsekler) {
+      if (sm.uyari > 0) {
+        sm.uyari -= dt;
+        if (sm.uyari <= 0) {
+          this.olaylar.push("simsek");
+          this.flas = 1;
+          // bir an her şey görünür: duvar ışığı ve nesneler
+          for (const v of this.isik.values()) { v[2] = Math.max(v[2], 0.9); v[3] = Math.max(v[3], 0.9); }
+          for (const t of this.tehlikeler) t.isik = Math.max(t.isik, 0.9);
+          for (const b of this.bocekler) b.isik = Math.max(b.isik, 0.9);
+          for (const sv of this.suruler) sv.isik = Math.max(sv.isik, 0.9);
+          for (const ho of this.hortumlar) ho.isik = Math.max(ho.isik, 0.9);
+          for (const pt of this.portallar) pt.isik = Math.max(pt.isik, 0.9);
+          // ışık kaydı olmayan duvar örneklerini de ekrana kadar aydınlat
+          const ara = AYAR.ornekAraligi;
+          for (let i = Math.floor(this.kam / ara); i <= Math.ceil((this.kam + this.W) / ara); i++) { const v = this.isik.get(i) || [0, 0, 0, 0]; v[2] = Math.max(v[2], 0.9); v[3] = Math.max(v[3], 0.9); this.isik.set(i, v as [number, number, number, number]); }
+        }
+      } else {
+        if (!sm.vurdu && Math.abs(sm.x - bx) < AYAR.simsekGenislik + AYAR.yarasaYaricap) {
+          sm.vurdu = true;
+          if (!this.etkiVar("simsek") && this.kalkan <= 0) {
+            this.etkiler.simsek = AYAR.simsekSuresi;
+            this.yazilar.push({ metin: "Şimşek çarptı!", renk: "#fff3a0", x: bx + 30, y: this.y - 40, omur: 1.2 });
+            this.olaylar.push("simsek_carpti");
+          }
+        }
+        sm.cakma -= dt;
+      }
+    }
+    this.simsekler = this.simsekler.filter(sm => sm.uyari > 0 || sm.cakma > 0);
+    // --- Kum hortumları (yalnız yankıyla görünür; yaklaşınca uğultu duyulur)
+    if (h === "toprak") {
+      if (this.sonrakiHortum < this.kam) this.sonrakiHortum = this.kam + this.W;
+      while (this.sonrakiHortum < this.kam + this.W + 300) {
+        const x = this.sonrakiHortum = this.engelYeri(this.sonrakiHortum);
+        this.engelXler.push(x);
+        const [u, a] = this.sinir(x);
+        this.hortumlar.push({ x, y: (u + a) / 2, faz: this.rnd() * 6.28, isik: 0, yakaladi: false, duyuldu: false });
+        const [a0, a1] = AYAR.hortumAraligi;
+        this.sonrakiHortum += a0 + this.rnd() * (a1 - a0);
+      }
+    }
+    const son = Math.exp(-dt / AYAR.sonmeSuresi), R = AYAR.hortumYaricap;
+    for (const ho of this.hortumlar) {
+      ho.faz += dt;
+      ho.x -= AYAR.hortumHizi * dt;
+      const [u, a] = this.sinir(ho.x);
+      ho.y = (u + a) / 2 + Math.sin(ho.faz * 0.9) * Math.max(0, (a - u) / 2 - R);
+      let v = ho.isik * son;
+      for (const d of this.dalgalar) if (Math.abs(Math.hypot(ho.x - d.x, ho.y - d.y) - d.r) < AYAR.dalgaKalinligi + R) v = Math.max(v, d.guc);
+      ho.isik = v;
+      if (!ho.duyuldu && ho.x - bx < 700) { ho.duyuldu = true; this.olaylar.push("hortum_yakin"); }
+      if (!ho.yakaladi && Math.hypot(ho.x - bx, ho.y - this.y) < R + AYAR.yarasaYaricap * 0.5) {
+        ho.yakaladi = true;
+        if (!this.etkiVar("kum") && this.kalkan <= 0) {
+          this.etkiler.kum = AYAR.toprakSavrulmaSuresi;
+          this.vy = (this.rnd() < 0.5 ? -1 : 1) * 500;
+          this.yazilar.push({ metin: "Kum hortumu! Geri savruldun", renk: "#e8c890", x: bx + 30, y: this.y - 40, omur: 1.4 });
+          this.olaylar.push("hortum");
+        }
+      }
+    }
+    this.hortumlar = this.hortumlar.filter(ho => ho.x > this.kam - 150 && !ho.yakaladi);
   }
 
   /** Bir noktanın yankı ışığı: bir dalganın cephesi o noktadan geçiyorsa dalganın gücü, yoksa verilen (sönmekte olan) değer.
@@ -747,6 +937,14 @@ export class Oyun {
         }
       }
     }
+    // ateş püskürmesi: alevin içine giren yarasa yanar (kalkan korur)
+    for (const p of this.puskurmeler) {
+      if (this.kalkan > 0 || Math.abs(p.x - x) > AYAR.atesGenislik / 2 + r * 0.6) continue;
+      const ev = puskurmeEvresi(p);
+      if (ev.evre !== "alev") continue;
+      const [u, a] = this.sinir(p.x), boy = (a - u) * AYAR.atesBoy * Math.min(1, ev.oran * 4);
+      if (p.ust ? this.y - r * 0.6 < u + boy : this.y + r * 0.6 > a - boy) { this.ol("Ateşe yakalandın"); return; }
+    }
     for (const t of this.tehlikeler) {
       if (t.alindi) continue;
       const yar = t.tur === "ag" ? AYAR.agYaricap * 0.85 : AYAR.damlaYaricap;
@@ -764,7 +962,7 @@ export class Oyun {
       }
     }
     for (const s of this.suruler) {
-      if (s.dagildi || Math.hypot(s.x - x, s.y - this.y) >= AYAR.suruYaricap + r * 0.5) continue;
+      if (s.dagildi || Math.hypot(s.x - x, s.y - this.y) >= this.suruYaricapi + r * 0.5) continue;
       if (this.etkiVar("suru") || this.kalkan > 0) continue;   // ağ ya da ıslaklık sürerken ya da kalkan açıkken sürü etkilemez
       this.etkiler.suru = AYAR.suruSuresi;   // içindeyken sürekli tazelenir
       if (!s.carpti) {
