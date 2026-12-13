@@ -2,6 +2,31 @@
 
 En yeni girdi en üsttedir.
 
+## 2026-12-14 (gece) — Kimlik alanlarında açılır listeler
+**Yankı'dan gelen:** Dün gündüzden beri Yankı'ya yeni ayar eklenmedi; Atölye'de alınacak bir şey yoktu.
+
+**Bu gece yapılanlar** (stratejide sıradaki ekran sorusuna cevap gelmediği için duyurduğum gibi (c)'yi yaptım)
+- Bazı kutular başka bir dosyadaki bir kimliği tutuyor (bir rolün programı, çalıştığı binalar, sattığı eşyalar…). Bunlara artık elle doğru
+  yazmayı hatırlamak gerekmiyor: kutuya tıklayınca ya da yazarken **açılır liste** geçerli adları öneriyor.
+- Listede olmayan bir şey yazılırsa değer kaydediliyor ama altında sarı uyarı çıkıyor (ör. "gece_bekcisi halkın programları içinde yok").
+- Şimdilik bağlı alanlar: Halk'ta rolün **programı**, **binaları**, **satılan eşyaları** (kültüre göre olanlar dahil), **genel rol**; Eşya kataloğunda
+  **başlangıç eşyaları**. Oyunun gerçek dosyalarında hiç uyarı çıkmadı (hepsi doğru bağlı).
+- Modeller şimdilik bağlanmadı: oyundaki model alanlarının çoğu kimlik değil, Unreal yolu.
+- Testler: 78 birim testi (1'i yeni) + Chrome'da 224 otomatik kontrol (4'ü yeni) + dosya işleri testi; hepsi geçiyor.
+
+**Ekran görüntüsü:** `gunluk/2026-12-14/kimlik_listesi.png`
+
+**Nasıl denenir**
+1. GitHub Desktop: **Fetch origin → Pull origin** (`oyun_atolyesi`), sonra `exe_yap.bat`, sonra `OyunAtolyesi.exe`.
+2. **Oyun içeriği → Yerleşim → Halk → Bütün alanlar → Roller →** bir rolü aç, **Program** kutusuna tıkla: programlar listesi açılmalı.
+   Rastgele bir ad yaz: sarı uyarı çıkmalı. Geri al (Ctrl+Z).
+
+**Senin kararın gereken konular**
+- Stratejide sıradaki ekran: (b) kale parçaları için üstten çizim. Başka bir önceliğin varsa yaz.
+- Yankı ayarları 17 kart: "Temel / Engeller / Mağaralar / Ödüller" sekmelerine ayırayım mı? (cevap gelmezse yarın gece ayırırım; geri almak kolay)
+
+**Sıradaki adım:** Gündüz Yankı'ya eklenenler (varsa), Yankı ayarlarını sekmelere ayırmak, ardından kale krokisi.
+
 ## 2026-12-13 (gece) — Halkın günlük programları; Yankı'nın yenileri Atölye'de
 **Bu geceden itibaren** gece çalışması yalnız Atölye'yi geliştiriyor (senin kararın, 12.12). Yankı'ya gündüz eklettiklerin her gece ilk iş
 Atölye'ye alınıyor.

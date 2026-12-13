@@ -902,6 +902,19 @@ Haritanın şekli (il sınırları, arazi) üreticinin `harita.json`'undadır; A
 | **Dolaşma yarıçapı** | Yalnız "Dolaşır"da: yerin çevresinde ne kadar uzağa gittiği (m). |
 | **Ek çalışma ayarları** (`calisma`) | O adımda yapılan işler, baktığı yön vb.; **Bütün alanlar**'da düzenlenir. |
 
+## 16. Genel form: kimlik alanları (açılır liste)
+
+Bu alanlar başka bir dosyadaki bir kimliği tutar; formda açılır liste önerir, listede olmayan değeri uyarır.
+
+| Alan | Ne işe yarar | Öneriler |
+|---|---|---|
+| `yerlesim/halk.json` → `roller[].program` | Rolün günlük programı. | `programlar`'ın adları |
+| `roller[].binalar` | Rolün çalıştığı bina türleri (yerleşimde bu binalardan biri varsa rol atanır). | `yerlesim/yerlesim.json` → `binalar` |
+| `roller[].satici.urunler` | Satıcının sattığı eşyalar. | `esyalar.json` → `esyalar` |
+| `roller[].satici.kultur_urunleri.<kültür grubu>` | O kültürde ek olarak satılan eşyalar. | `esyalar.json` → `esyalar` |
+| `genel_rol.<yerleşim türü>` | Mesleği olmayan halkın o yerleşim türündeki rolü. | `roller[].id` |
+| `esyalar.json` → `ekonomi.baslangic_esyalari` | Oyuncunun başlangıçta taşıdığı eşyalar. | `esyalar` |
+
 ## 11. Kroki (haritanın kuşbakışı çizimi)
 
 Kişiler, Eşyalar, Sandıklar ve Mekânlar sekmelerinin üstünde durur. Fare tekerleği yakınlaştırır, boş yeri sürüklemek kaydırır,

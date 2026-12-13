@@ -62,3 +62,45 @@ export function aramaUyar(arama: string, yol: (string | number)[], v: unknown, d
 /** Atölye'de açılmayan (üretilmiş, çok büyük) dosyalar: harita ızgaraları ve ölçülmüş ekipman/yüzey verisi. Elle düzenlenmez. */
 export const URETILMIS_VERI = [/^strateji\/haritalar\/[^/]+\/harita\.json$/, /^ekipman\//, /^yuzey\//];
 export const uretilmisMi = (yol: string) => URETILMIS_VERI.some(r => r.test(yol));
+
+// ------------------------------------------------------------------ kimlik alanlarında açılır listeler
+// Bazı yazı alanları başka bir dosyadaki bir kimliği tutar (rolün programı, binaları, satılan eşyalar…). Genel form bu alanlarda yazarken
+// açılır liste önerir ve listede olmayan değeri uyarır. Kaynak dosya açık değilse (araçta yüklenmemişse) öneri de uyarı da yoktur.
+// Yeni bir bağlantı eklemek için KIMLIK_KURALLARI'na bir satır ekle (yol: sayılar "*" yazılır).
+
+/** Bir nesnenin "not" ve "_…" dışındaki anahtarları (sözlük biçimli kataloglar için: { "ekmek": {...}, ... }). */
+const anahtarlar = (o: unknown): string[] | undefined =>
+  o && typeof o === "object" && !Array.isArray(o) ? Object.keys(o).filter(k => !notMu(k)) : undefined;
+/** Nesne listesindeki `id`'ler. */
+const kimlikler = (l: unknown): string[] | undefined =>
+  Array.isArray(l) ? l.map(x => (x && typeof x === "object" ? (x as any).id : undefined)).filter((x): x is string => typeof x === "string") : undefined;
+
+export interface KimlikKaynagi { ad: string; liste: (veri: Record<string, any>) => string[] | undefined }
+export const KIMLIK_KAYNAKLARI = {
+  halkProgrami: { ad: "halkın programları", liste: v => anahtarlar(v["yerlesim/halk.json"]?.programlar) },
+  halkRolu: { ad: "halkın rolleri", liste: v => kimlikler(v["yerlesim/halk.json"]?.roller) },
+  bina: { ad: "yerleşim binaları", liste: v => anahtarlar(v["yerlesim/yerlesim.json"]?.binalar) },
+  esya: { ad: "eşya kataloğu", liste: v => anahtarlar(v["esyalar.json"]?.esyalar) },
+} satisfies Record<string, KimlikKaynagi>;
+
+export const KIMLIK_KURALLARI: { dosya: string; yol: RegExp; kaynak: keyof typeof KIMLIK_KAYNAKLARI }[] = [
+  { dosya: "yerlesim/halk.json", yol: /^roller\.\*\.program$/, kaynak: "halkProgrami" },
+  { dosya: "yerlesim/halk.json", yol: /^roller\.\*\.binalar$/, kaynak: "bina" },
+  { dosya: "yerlesim/halk.json", yol: /^roller\.\*\.satici\.urunler$/, kaynak: "esya" },
+  { dosya: "yerlesim/halk.json", yol: /^roller\.\*\.satici\.kultur_urunleri\.[^.]+$/, kaynak: "esya" },
+  { dosya: "yerlesim/halk.json", yol: /^genel_rol\.[^.]+$/, kaynak: "halkRolu" },
+  { dosya: "esyalar.json", yol: /^ekonomi\.baslangic_esyalari$/, kaynak: "esya" },
+];
+
+/** Alanın (dosya + yol) kimlik kaynağı; yoksa null. Liste yollarında (yazı listesi) yol listenin kendisidir. */
+export function kimlikKaynagi(dosya: string, yol: (string | number)[]): KimlikKaynagi | null {
+  const y = yol.map(p => (typeof p === "number" ? "*" : p)).join(".");
+  const k = KIMLIK_KURALLARI.find(r => r.dosya === dosya && r.yol.test(y));
+  return k ? KIMLIK_KAYNAKLARI[k.kaynak] : null;
+}
+
+/** Değer listede yoksa uyarı metni (boş değer ve yüklenmemiş kaynak uyarı vermez). */
+export function kimlikUyarisi(kaynak: KimlikKaynagi, liste: string[] | undefined, deger: string): string | undefined {
+  if (!liste || !deger || liste.includes(deger)) return undefined;
+  return `"${deger}" ${kaynak.ad} içinde yok`;
+}

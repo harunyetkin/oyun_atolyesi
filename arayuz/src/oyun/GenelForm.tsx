@@ -3,13 +3,15 @@
 //   sayı → sayı kutusu · doğru/yanlış → anahtar · "#rrggbb" → renk · yazı → yazı kutusu · [en az, en çok] → iki kutu
 //   sayı listesi → kutular · yazı listesi → satır listesi · nesne listesi → sıralanabilir kartlar · iç içe nesne → açılır kart
 // `not`, `…_not` ve `_…` alanları oyunun açıklama notlarıdır: düzenlenmez, alanın üstünde soluk yazı olarak görünür.
-import { useState, type ReactNode } from "react";
+import { createContext, useContext, useState, type ReactNode } from "react";
 import { ArrowDown, ArrowUp, ChevronDown, ChevronRight, Copy, Plus, Search, Trash2 } from "lucide-react";
 import { useOyun } from "./durum";
 import { Anahtar, MetinListesi, RenkAlani, SayiAlani, SayiKutusu, YaziAlani } from "./girisler";
-import { alanAdi, ARAMA_ESIK, aramaUyar, notMu, ogeBasligi, tur } from "./genelForm";
+import { alanAdi, ARAMA_ESIK, aramaUyar, kimlikKaynagi, kimlikUyarisi, notMu, ogeBasligi, tur } from "./genelForm";
 
 type Yol = (string | number)[];
+/** Açık dosyanın yolu (kimlik alanlarının kaynağını bulmak için). */
+const DosyaBaglami = createContext("");
 
 export function GenelSayfa({ dosya }: { dosya: string }) {
   const veri = useOyun(o => o.veri[dosya]);
@@ -31,9 +33,9 @@ export function GenelSayfa({ dosya }: { dosya: string }) {
       </div>
       {veri === undefined ? <div className="uyari-kutusu"><b>Bu dosya okunamadı (JSON bozuk olabilir).</b></div>
         : ham ? <pre className="ham-json" data-testid="ham-json">{JSON.stringify(veri, null, 2)}</pre>
-        : <div className="kartlar">
+        : <DosyaBaglami.Provider value={dosya}><div className="kartlar">
           <Deger deger={veri} yol={[]} ad="" yaz={yaz} derinlik={0} arama={arama.trim().toLocaleLowerCase("tr")} />
-        </div>}
+        </div></DosyaBaglami.Provider>}
     </div>
   );
 }
@@ -60,6 +62,16 @@ function Deger({ deger, yol, ad, yaz, derinlik, arama }: DegerOz): ReactNode {
 function Yaprak({ deger, yol, yaz }: { deger: unknown; yol: Yol; yaz: (yol: Yol, v: unknown) => void }) {
   const id = "genel-" + yol.join(".");
   const t = tur(deger);
+  const dosya = useContext(DosyaBaglami);
+  const kaynak = kimlikKaynagi(dosya, yol);
+  // yalnız kaynak listesi değişince yeniden çizilsin diye metin olarak seçilir (null = kaynak dosya yüklü değil)
+  const listeMetni = useOyun(o => { if (!kaynak) return null; const l = kaynak.liste(o.veri); return l ? l.join("\n") : null; });
+  const oneriler = listeMetni === null ? undefined : listeMetni ? listeMetni.split("\n") : [];
+  if (kaynak && t === "yazi")
+    return <YaziAlani deger={deger} testId={id} liste={oneriler} uyari={kimlikUyarisi(kaynak, oneriler, String(deger ?? ""))} degisti={v => yaz(yol, v)} />;
+  if (kaynak && t === "yaziListesi")
+    return <MetinListesi liste={deger as string[]} degisti={l => yaz(yol, l)} ekleYazisi="Ekle" testId={id} oneriler={oneriler}
+      uyari={v => kimlikUyarisi(kaynak, oneriler, v)} />;
   switch (t) {
     case "sayi": return <SayiAlani alan={{ tur: "sayi", ad: "" }} deger={deger} testId={id} ipucu="0" degisti={v => yaz(yol, v ?? 0)} />;
     case "mantik": return <Anahtar alan={{ tur: "anahtar", ad: "", mantik: true, acik: "Evet", kapali: "Hayır" }} deger={deger} testId={id} degisti={v => yaz(yol, !!v)} />;

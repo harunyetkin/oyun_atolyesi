@@ -30,3 +30,29 @@ describe("genel form düzenleyicisi", () => {
     expect(uretilmisMi("strateji/kurallar.json")).toBe(false);
   });
 });
+
+describe("kimlik alanlarında açılır listeler", () => {
+  it("halk rollerinin programı, binaları, satılan eşyaları ve genel rol kaynaklarını bulur; bilinmeyeni uyarır", async () => {
+    const { kimlikKaynagi, kimlikUyarisi } = await import("./genelForm");
+    const { ORNEK_ICERIK } = await import("./ornekIcerik");
+    const v = ORNEK_ICERIK;
+    const p = kimlikKaynagi("yerlesim/halk.json", ["roller", 2, "program"])!;
+    expect(p.liste(v)).toContain("isci");
+    expect(kimlikKaynagi("yerlesim/halk.json", ["roller", 0, "binalar"])!.liste(v)).toContain("kisla");
+    const e = kimlikKaynagi("yerlesim/halk.json", ["roller", 1, "satici", "urunler"])!;
+    expect(e.liste(v)).toEqual(expect.arrayContaining(["ekmek", "sifa_otu"]));
+    expect(kimlikKaynagi("yerlesim/halk.json", ["genel_rol", "koy"])!.liste(v)).toContain("koylu");
+    expect(kimlikKaynagi("esyalar.json", ["ekonomi", "baslangic_esyalari"])).not.toBeNull();
+    expect(kimlikKaynagi("yerlesim/halk.json", ["roller", 0, "ad"])).toBeNull();
+    expect(kimlikKaynagi("strateji/kurallar.json", ["roller", 0, "program"])).toBeNull();
+    // örnek dosyalarda her bağlantı geçerli; bilinmeyen değer uyarılır, kaynak yüklü değilse uyarı yok
+    const h = v["yerlesim/halk.json"];
+    for (const r of h.roller) {
+      expect(kimlikUyarisi(p, p.liste(v), r.program)).toBeUndefined();
+      for (const b of r.binalar || []) expect(kimlikUyarisi(p, kimlikKaynagi("yerlesim/halk.json", ["roller", 0, "binalar"])!.liste(v), b)).toBeUndefined();
+    }
+    expect(kimlikUyarisi(p, p.liste(v), "yok_boyle")).toContain("yok");
+    expect(kimlikUyarisi(p, undefined, "yok_boyle")).toBeUndefined();
+    expect(kimlikUyarisi(p, p.liste(v), "")).toBeUndefined();
+  });
+});

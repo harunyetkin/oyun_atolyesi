@@ -534,6 +534,21 @@ Harita ızgaraları ve ölçülmüş ekipman gibi araçlarla üretilen büyük v
 - Kaydetmeden **Başlangıç**'a basarsan düğme "Kaydetmeden çık?" olur; ikinci basışta çıkar.
 - Kaydettikten sonra değişiklikler oyun klasöründedir; GitHub Desktop'ta görünür, oradan commit edebilirsin.
 
+### Kimlik alanlarında açılır listeler (v0.20)
+
+Genel formda (Bütün alanlar) bazı kutular başka bir dosyadaki bir kimliği tutar. Bu kutulara tıklayınca ya da yazarken **açılır liste**
+geçerli kimlikleri önerir; listede olmayan bir değer yazarsan değer yine kaydedilir ama altında sarı bir uyarı çıkar ("… içinde yok").
+
+| Dosya → alan | Öneriler nereden |
+|---|---|
+| Halk → roller → **program** | Halkın günlük programları (aynı dosya) |
+| Halk → roller → **binalar** | Yerleşim → binalar (`yerlesim/yerlesim.json`) |
+| Halk → roller → satıcı → **ürünler** ve **kültür ürünleri** | Eşya kataloğu (`esyalar.json`) |
+| Halk → **genel rol** (yerleşim türüne göre) | Halkın rolleri |
+| Eşya kataloğu → ekonomi → **başlangıç eşyaları** | Eşya kataloğu |
+
+Kaynak dosya klasörde yoksa öneri ve uyarı da çıkmaz.
+
 ### Yerleşim → Halk: günlük programlar (v0.19)
 
 **Oyun içeriği → Yerleşim → Halk** iki sekmeyle açılır: **Günlük programlar** ve **Bütün alanlar** (dosyanın geri kalanı, genel form).
@@ -602,6 +617,7 @@ Her satır bir çalışma oturumudur; ayrıntılar GUNLUK.md'de.
 | 2026-12-08 gece | **v0.15** — Harita senaryosu | Hazır strateji haritalarında **illere tıklayarak** ülke, kültür ve din değiştirme (Boya), il kartı (başkent, nüfus, kaynaklar, ana ürün), ülkeler listesi (renk, kimlik, kültür, din), uyarılar. Yankı'nın yeni ayarı "ateş böceği başına dolum" (kırılan test önce onarıldı). |
 | 2026-12-10 gece | **v0.16** — Yankı: yarasa sürüsü | Yankı → Ayarlar'da **Yarasa sürüsü** kartı (başlangıç, aralık, büyüklük, hız, etki süresi, kanat gücü, savrulma, kanat gecikmesi), **sonik dalgada süzülme** ve **engeller arası en az yol**. Bu geceden itibaren Atölye, Yankı'nın yeniliklerini aynı gece alıyor. |
 | 2026-12-11 gece | **v0.17** — Yenilik ağacı | Strateji → Kurallar'da **Yenilik ağacı** sekmesi: çağ sütunları, öncül/ardıl vurgusu, yenilik ekleme/silme, gereklilik ve etki düzenleme, uyarılar. |
+| 2026-12-14 gece | **v0.20** — Kimlik alanlarında açılır listeler | Genel formda başka bir dosyadaki kimliği tutan kutular yazarken **açılır liste** önerir ve listede olmayan değeri sarı uyarıyla gösterir: halkta rolün **programı**, **binaları**, **satılan eşyalar** (kültüre göre olanlar dahil), **genel rol**; eşya kataloğunda **başlangıç eşyaları**. |
 | 2026-12-13 gece | **v0.19** — Halkın günlük programları; Yankı'nın yenileri | **Yerleşim → Halk** iki sekmeli: **Günlük programlar** (her program 24 saatlik renkli bir şerit; dilime tıkla → başlangıç saati, iş, yer, dolaşma yarıçapı; **Böl**, sil; program ekle, adını değiştir — rolleri de güncellenir; kullanılan program silinemez; uyarılar) ve **Bütün alanlar**. Yankı → Ayarlar'a **Ateş / Rüzgâr / Şimşek / Toprak mağarası** kartları, **Yarasa nişanı ve canlanma** kartı ve **başlangıç geri sayımı**. |
 | 2026-12-12 gece | **v0.18** — Yankı: element haritaları | Yankı → Ayarlar'da **Element haritaları (portallar)** kartı (ilk portal, portal ve çıkış aralığı, portal büyüklüğü, kendiliğinden dolum, kalkan süresi) ve **Buz mağarası** kartı (hız, düşüş, kanat, yankı hızı, puan çarpanı). |
 

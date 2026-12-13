@@ -263,8 +263,8 @@ with sync_playwright() as p:
     s.wait_for_selector("[data-testid=oyun-icerigi]")
     time.sleep(0.3)
     kontrol("oyun içeriği açıldı", durum(s, "d.ekran") == "oyun")
-    kontrol("dosya listesi: karakterler + harita + 3 diyalog + arayüz + eşyalar + strateji kuralları, olaylar, meslekler, kültürler, deneme senaryosu, yerleşim halkı (üretilmiş harita gizli)",
-            s.locator("[data-testid=oyun-dosyalari] .satir").count() == 14 and "1 üretilmiş" in s.inner_text("[data-testid=gizlenen-dosyalar]"))
+    kontrol("dosya listesi: karakterler + harita + 3 diyalog + arayüz + eşyalar + strateji kuralları, olaylar, meslekler, kültürler, deneme senaryosu, yerleşim halkı ve binaları (üretilmiş harita gizli)",
+            s.locator("[data-testid=oyun-dosyalari] .satir").count() == 15 and "1 üretilmiş" in s.inner_text("[data-testid=gizlenen-dosyalar]"))
     kontrol("karakterler sayfası açık", s.locator(".kart-baslik:has-text('Kontrol biçimi')").count() == 1)
     kontrol("oyuncunun can ve dayanıklılık kartı var", s.locator(".kart-baslik:has-text('Can ve dayanıklılık')").count() == 1)
     # kontrol biçimi anahtarı 1 → 0 (sayı olarak kalmalı)
@@ -724,6 +724,20 @@ with sync_playwright() as p:
     s.click("[data-testid=halk-sil-program_1]")
     s.click("[data-testid=halk-sekme-form]")
     kontrol("halk 'Bütün alanlar' sekmesi açıldı", s.locator("[data-testid=genel-sayfa]").count() == 1)
+    # kimlik alanlarında açılır liste: rolün programı, binaları ve sattığı eşyalar başka dosyalardan önerilir; bilinmeyen uyarılır
+    s.click("[data-testid='genel-kart-roller.1'] .kart-baslik")
+    s.click("[data-testid='genel-kart-roller.1.satici'] .kart-baslik")
+    kontrol("rolün programında öneri listesi (halkın programları)", s.evaluate("""(() => { const i = document.querySelector("[data-testid='genel-roller.1.program']");
+        const l = i && i.list; return l ? [...l.options].map(o => o.value).join(',') : ''; })()""") == "isci,nobet,ciftci,koy_halki,evde,sehirli")
+    kontrol("binalar ve satılan eşyalar satırlarında öneri listesi", s.evaluate("""(() => { const b = document.querySelector("[data-testid='genel-roller.1.binalar-0']");
+        const e = document.querySelector("[data-testid='genel-roller.1.satici.urunler-0']");
+        return !!(b && b.list && [...b.list.options].some(o => o.value === 'mabet_buyuk') && e && e.list && [...e.list.options].some(o => o.value === 'kandil')); })()"""))
+    kontrol("geçerli kimliklerde uyarı yok", s.locator("[data-testid='genel-kart-roller.1'] .alan-uyari").count() == 0)
+    s.fill("[data-testid='genel-roller.1.program']", "gece_bekcisi"); s.keyboard.press("Enter")
+    kontrol("bilinmeyen program yazılınca uyarı çıktı (değer yine yazıldı)", oyun(f"{H}.roller[1].program") == "gece_bekcisi"
+            and "halkın programları içinde yok" in s.inner_text("[data-testid='genel-kart-roller.1']"))
+    s.screenshot(path=f"{CIKTI}/10d2_kimlik_listesi.png")
+    s.fill("[data-testid='genel-roller.1.program']", "isci"); s.keyboard.press("Enter")
     s.click("[data-testid='dosya-strateji/kurallar.json']")
     s.wait_for_selector("[data-testid=yenilik-agaci]")
     s.click("[data-testid=kurallar-sekme-form]")

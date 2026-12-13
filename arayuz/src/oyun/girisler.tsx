@@ -44,8 +44,13 @@ export function SayiAlani({ deger, degisti, alan, testId, ipucu = "varsayılan" 
 }
 
 /** Yazı kutusu: her tuşta değil, kutudan çıkınca (ya da Enter'da) yazar; geri al adımları temiz kalır. */
-export function YaziAlani({ deger, degisti, ipucu, cokSatir, uyari, testId }: { deger: unknown; degisti: (v: string) => void; ipucu?: string; cokSatir?: boolean; uyari?: string; testId?: string }) {
+export function YaziAlani({ deger, degisti, ipucu, cokSatir, uyari, testId, liste }: {
+  deger: unknown; degisti: (v: string) => void; ipucu?: string; cokSatir?: boolean; uyari?: string; testId?: string;
+  /** Önerilen değerler (yazarken açılır liste; ör. başka dosyadaki kimlikler). */
+  liste?: string[];
+}) {
   const [metin, setMetin] = useState(typeof deger === "string" ? deger : "");
+  const listeId = useRef("oneriler-" + Math.random().toString(36).slice(2)).current;
   useEffect(() => setMetin(typeof deger === "string" ? deger : ""), [deger]);
   const uygula = () => { if (metin !== (deger ?? "")) degisti(metin); };
   const ortak = {
@@ -55,7 +60,8 @@ export function YaziAlani({ deger, degisti, ipucu, cokSatir, uyari, testId }: { 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 3 }}>
       {cokSatir ? <textarea rows={2} {...ortak} />
-        : <input {...ortak} onKeyDown={e => e.key === "Enter" && (e.target as HTMLInputElement).blur()} />}
+        : <input {...ortak} list={liste ? listeId : undefined} onKeyDown={e => e.key === "Enter" && (e.target as HTMLInputElement).blur()} />}
+      {liste && !cokSatir && <datalist id={listeId}>{liste.map(x => <option key={x} value={x} />)}</datalist>}
       {uyari && <span className="alan-uyari"><AlertTriangle size={12} /> {uyari}</span>}
     </div>
   );
@@ -221,8 +227,12 @@ export function SecimAlani({ deger, degisti, secenekler, varsayilan, testId }: {
 }
 
 /** Yazı listesi (ör. kişinin söyledikleri): her satır bir söz; satır eklenir, silinir. */
-export function MetinListesi({ liste, degisti, ipucu, ekleYazisi = "Söz ekle", testId }: {
+export function MetinListesi({ liste, degisti, ipucu, ekleYazisi = "Söz ekle", testId, oneriler, uyari }: {
   liste: string[] | undefined; degisti: (l: string[]) => void; ipucu?: string; ekleYazisi?: string; testId?: string;
+  /** Satırlarda önerilen değerler (açılır liste). */
+  oneriler?: string[];
+  /** Satırın değeri için uyarı (ör. bilinmeyen kimlik); boşsa uyarı yok. */
+  uyari?: (v: string) => string | undefined;
 }) {
   const l = Array.isArray(liste) ? liste : [];
   return (
@@ -230,7 +240,7 @@ export function MetinListesi({ liste, degisti, ipucu, ekleYazisi = "Söz ekle", 
       {l.map((m, i) => (
         <div key={i} className="puan-satiri">
           <div style={{ flex: 1 }}>
-            <YaziAlani deger={m} ipucu={ipucu} testId={testId && `${testId}-${i}`} degisti={v => { const y = [...l]; y[i] = v; degisti(y); }} />
+            <YaziAlani deger={m} ipucu={ipucu} testId={testId && `${testId}-${i}`} liste={oneriler} uyari={uyari?.(m)} degisti={v => { const y = [...l]; y[i] = v; degisti(y); }} />
           </div>
           <button className="ikon-dugme" title="Kaldır" onClick={() => degisti(l.filter((_, j) => j !== i))}><Trash2 size={13} /></button>
         </div>
