@@ -352,3 +352,11 @@ svg.yanki-tuval.koyma { cursor: crosshair; }
 .halk-dilim:hover { opacity: 1; }
 .halk-dilim span { text-shadow: 0 1px 2px rgba(0,0,0,.6); }
 .halk-dilim.secili { opacity: 1; box-shadow: 0 0 0 2px var(--vurgu) inset; z-index: 1; }
+
+/* alt sekmeler (Yankı ayarları: Temel / Engeller / Mağaralar / Ödüller / Hepsi) */
+.alt-sekmeler { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 12px; }
+.alt-sekme { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 16px; border: 1px solid var(--cizgi2);
+  background: var(--z2); color: var(--yazi2); font: inherit; font-size: 13px; cursor: pointer; }
+.alt-sekme:hover { color: var(--yazi); }
+.alt-sekme.aktif { background: var(--vurgu-zemin); border-color: var(--vurgu); color: var(--yazi); }
+.alt-sekme .rozet { font-size: 11px; }

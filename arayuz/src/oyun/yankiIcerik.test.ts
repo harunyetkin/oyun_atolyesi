@@ -3,12 +3,16 @@ import ORNEK from "../../../yanki/icerik/yanki.json";
 import {
   araliklaraBol, ucusOnizlemesi, bolumCogalt, bolumDenetimi, bolumEkle, bolumOyunu, cizimBolumu, nesneY, noktaEkle, noktalaraCevir, varsayilanAyar, yeniKimlik, type HamBolum,
 } from "./yankiIcerik";
-import { YANKI_GRUPLARI } from "./sema";
+import { YANKI_GRUPLARI, YANKI_SEKMELERI } from "./sema";
 import { yolOku } from "./icerik";
 
 const kopya = () => structuredClone(ORNEK) as any;
 
 describe("Yankı düzenleyicisi hesapları", () => {
+  it("her Yankı ayar kartının bir alt sekmesi var (Temel, Engeller, Mağaralar, Ödüller) ve her sekmede kart var", () => {
+    for (const g of YANKI_GRUPLARI) expect(YANKI_SEKMELERI as readonly string[], g.baslik).toContain(g.sekme);
+    for (const s of YANKI_SEKMELERI) expect(YANKI_GRUPLARI.some(g => g.sekme === s), s).toBe(true);
+  });
   it("şemadaki her ayar Yankı'nın dosyasında ve kodunda var; dosyadaki her ayar şemada", () => {
     const v = kopya(), vars = varsayilanAyar();
     const sema = new Set(YANKI_GRUPLARI.flatMap(g => g.alanlar.map(([y]) => y)));

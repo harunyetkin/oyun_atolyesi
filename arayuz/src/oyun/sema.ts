@@ -13,6 +13,8 @@ export type Alan =
 
 export interface Grup {
   baslik: string;
+  /** Kartın görüneceği alt sekme (şimdilik Yankı ayarlarında: Temel, Engeller, Mağaralar, Ödüller). */
+  sekme?: string;
   aciklama?: string;
   /** [kök nesneye göre noktalı yol, alan tanımı] — ekrandaki sıra budur. */
   alanlar: [string, Alan][];
@@ -356,8 +358,10 @@ export const ARAYUZ_GRUPLARI: Grup[] = [
 // Biçimin tek kaynağı: yanki/icerik/BICIM.md. Dünya birimi: ekran yüksekliği 1000.
 const aralik = (ad: string, aciklama: string, birim = ""): Alan => ({ tur: "vektor", ad, birim, eksenler: ["En az", "En çok"], aciklama });
 const ys = (ad: string, birim: string, aciklama: string, ek: Partial<Extract<Alan, { tur: "sayi" }>> = {}): Alan => ({ tur: "sayi", ad, birim, aciklama, min: 0, ...ek });
+/** Yankı ayarlarının alt sekmeleri (sırayla). Her kartın `sekme`si bunlardan biri olmalı (test denetler). */
+export const YANKI_SEKMELERI = ["Temel", "Engeller", "Mağaralar", "Ödüller"] as const;
 export const YANKI_GRUPLARI: Grup[] = [
-  { baslik: "Uçuş", acikBaslar: true,
+  { baslik: "Uçuş", sekme: "Temel", acikBaslar: true,
     aciklama: "Yarasanın hissi: ne kadar çabuk düştüğü, kanat çırpınca ne kadar yükseldiği, ne kadar hızlı ilerlediği.",
     alanlar: [
       ["ayarlar.yercekimi", ys("Yerçekimi", "birim/sn²", "Yarasayı aşağı çeken güç. Büyük = daha çabuk düşer, daha sık kanat çırpmak gerekir.", { adim: 50 })],
@@ -371,7 +375,7 @@ export const YANKI_GRUPLARI: Grup[] = [
       ["ayarlar.yenidenBaslamaBeklemesi", ys("Yeniden başlama beklemesi", "sn", "Çarpınca ya da bölüm bitince dokunuşun kabul edilmesine kadar geçen süre (yanlışlıkla hemen başlamasın).", { adim: 0.1 })],
       ["ayarlar.geriSayim", ys("Başlangıç geri sayımı", "sn", "Oyun başlarken (ve yeniden başlarken, canlanırken) ekranda 3-2-1 sayılır; bu sürede mağara durur, yarasa süzülür, dokunuş sayılmaz. 0 = hemen başlar (Harun'un isteği 12.12).", { adim: 0.5 })],
     ] },
-  { baslik: "Yankı (sonar)", acikBaslar: true,
+  { baslik: "Yankı (sonar)", sekme: "Temel", acikBaslar: true,
     aciklama: "Dokununca küçük, basılı tutunca sonik dalga (büyük yankı) çıkar; yankı değen duvar bir süre parlar ve söner. Önü kör: yankı değmeyen hiçbir şey görünmez.",
     alanlar: [
       ["ayarlar.kucukSonar.hiz", ys("Küçük yankı: hız", "birim/sn", "Dalganın yayılma hızı.", { adim: 50 })],
@@ -389,13 +393,13 @@ export const YANKI_GRUPLARI: Grup[] = [
       ["ayarlar.dalgaKalinligi", ys("Dalga kalınlığı", "birim", "Yankı halkasının duvara değme kalınlığı.")],
       ["ayarlar.ornekAraligi", ys("Duvar ışığı aralığı", "birim", "Duvar ışığının hesaplandığı aralık. Küçük = daha akıcı ama telefonu daha çok yorar (10 önerilir).", { min: 4 })],
     ] },
-  { baslik: "Ateş böcekleri",
+  { baslik: "Ateş böcekleri", sekme: "Ödüller",
     alanlar: [
       ["ayarlar.bocekPuani", ys("Puanı", "", "Bir ateş böceğinin puanı.")],
       ["ayarlar.bocekYaricap", ys("Toplama yakınlığı", "birim", "Yarasa bu kadar yaklaşınca böcek toplanır.")],
       ["ayarlar.bocekAraligi", aralik("Aralık (sonsuz mağara)", "Sonsuz mağarada iki ateş böceği arasındaki yol. Bölümlerde böcekler elle konur.", "birim")],
     ] },
-  { baslik: "Yarasa nişanı ve canlanma",
+  { baslik: "Yarasa nişanı ve canlanma", sekme: "Ödüller",
     aciklama: "Ara ara altın bir yarasa nişanı çıkar (yalnız yankıyla görünür). Toplananlar o oyun boyunca birikir ve ekranın üstünde sayılır; yeni oyunda sıfırlanır. Çarpınca nişan harcayıp kalınan yerden devam edilir (Harun'un isteği 12.12). Bölümlerde nişan çıkmaz.",
     alanlar: [
       ["ayarlar.nisanBaslangic", ys("İlk nişanın yeri", "birim", "Sonsuz mağarada ilk yarasa nişanının çıktığı yol (2000 ≈ 7. saniye).", { adim: 100 })],
@@ -408,7 +412,7 @@ export const YANKI_GRUPLARI: Grup[] = [
       ["ayarlar.canlanmaKoruma", ys("Canlanınca kalkan", "sn", "Canlanınca açılan kalkanın süresi; bu sürede engel etkileri ve alev işlemez.", { adim: 0.5 })],
       ["ayarlar.canlanmaTemizlik", ys("Canlanınca temiz yol", "birim", "Canlanınca yarasanın önünde engelsiz bırakılan yol (sivri, ağ, sürü, alev vb. kaldırılır).", { adim: 50 })],
     ] },
-  { baslik: "Örümcek ağı ve su damlası",
+  { baslik: "Örümcek ağı ve su damlası", sekme: "Engeller",
     aciklama: "Öldürmeyen tehlikeler. Bölümlerde elle konur; sonsuz mağarada aşağıdaki aralıkla üretilir.",
     alanlar: [
       ["ayarlar.agYaricap", ys("Ağın büyüklüğü", "birim", "Örümcek ağının yarıçapı.")],
@@ -423,7 +427,7 @@ export const YANKI_GRUPLARI: Grup[] = [
       ["ayarlar.tehlikeAraligi", aralik("Aralık (sonsuz mağara)", "İki tehlike arasındaki yol.", "birim")],
       ["ayarlar.engelAraligi", ys("Engeller arası en az yol", "birim", "Ağ, damla ve yarasa sürüsü arasında en az bu kadar yol kalır (üst üste gelmesinler). Bir etki sürerken yeni engel etkisiz geçilir (Harun'un isteği 09.12).", { adim: 50 })],
     ] },
-  { baslik: "Yarasa sürüsü",
+  { baslik: "Yarasa sürüsü", sekme: "Engeller",
     aciklama: "Karşıdan uçan küçük yarasalardan bir bulut. Yalnız yankıyla görünür, yaklaşınca kanat sesi duyulur. Çarpınca oyun bitmez ama kontrol zorlaşır (Harun'un kararı 07.12); sonik dalga sürüyü dağıtır. Şimdilik yalnız sonsuz mağarada.",
     alanlar: [
       ["ayarlar.suruBaslangic", ys("Başladığı yer", "birim", "Sonsuz mağarada ilk sürünün çıktığı yol (2000 ≈ 7–8. saniye).", { adim: 100 })],
@@ -435,7 +439,7 @@ export const YANKI_GRUPLARI: Grup[] = [
       ["ayarlar.suruItme", ys("Savrulma", "birim/sn²", "Sürüdeyken yarasayı düzensizce yukarı/aşağı iten güç. Büyük = daha zor.", { adim: 100 })],
       ["ayarlar.suruGecikme", ys("Kanat gecikmesi", "sn", "Sürüdeyken dokunuştan sonra kanadın bu kadar geç çırpması.", { adim: 0.02 })],
     ] },
-  { baslik: "Element haritaları (portallar)",
+  { baslik: "Element haritaları (portallar)", sekme: "Mağaralar",
     aciklama: "Standart mağarada rastgele bir element portalı gelir; içinden geçen o haritaya girer (girmek isteğe bağlı). Element haritasında ara ara çıkış portalı gelir. Orada ateş böceği yoktur; sonik dalga kendiliğinden dolar ve ışık kalkanı da açar (Harun'un kararları 09.12). Beş harita oynanıyor: Buz, Ateş, Rüzgâr, Şimşek, Toprak.",
     alanlar: [
       ["ayarlar.portalBaslangic", ys("İlk portalın yeri", "birim", "Sonsuz mağarada ilk element portalının çıktığı yol (3500 ≈ 15. saniye).", { adim: 100 })],
@@ -445,7 +449,7 @@ export const YANKI_GRUPLARI: Grup[] = [
       ["ayarlar.sonikKendiliginden", ys("Sonik dalga kendiliğinden dolum", "/sn", "Element haritalarında sonik dalganın saniyede dolan payı (0,04 → 25 saniyede bir dalga).", { adim: 0.005 })],
       ["ayarlar.kalkanSuresi", ys("Işık kalkanı süresi", "sn", "Element haritalarında sonik dalganın açtığı kalkanın süresi; kalkan sürerken engellerin etkisi işlemez.", { adim: 0.5 })],
     ] },
-  { baslik: "Buz mağarası",
+  { baslik: "Buz mağarası", sekme: "Mağaralar",
     aciklama: "Her şey yavaşlar: mağaranın akışı, düşüş, kanat ve yankı. Uçmak kolaylaşır ama puan da yavaş kazanılır. Çarpanlar 1'den küçükse yavaşlatır.",
     alanlar: [
       ["ayarlar.buzHizCarpani", ys("İlerleme hızı", "×", "Buz mağarasında ilerleme hızı bu oranla çarpılır (0,6 = %40 yavaş).", { adim: 0.05 })],
@@ -454,7 +458,7 @@ export const YANKI_GRUPLARI: Grup[] = [
       ["ayarlar.buzDalgaCarpani", ys("Yankı hızı", "×", "Buz mağarasında yankı dalgalarının yayılma hızı bu oranla çarpılır.", { adim: 0.05 })],
       ["ayarlar.buzPuanCarpani", ys("Puan çarpanı", "×", "Buz mağarasında mesafe puanı bu oranla çarpılır (ekranda '×0,5' yazar).", { adim: 0.1 })],
     ] },
-  { baslik: "Ateş mağarası",
+  { baslik: "Ateş mağarası", sekme: "Mağaralar",
     aciklama: "Tabandan ve tavandan alev püskürür: önce duvarda kor gibi titreyen bir uyarı, sonra alev sütunu, sonra dinlenme. Aleve giren yanar, oyun biter (Harun'un kararı; kalkan korur). Alev kendi ışığıyla görünür. Alevli sürüler daha büyüktür.",
     alanlar: [
       ["ayarlar.atesHizCarpani", ys("İlerleme hızı", "×", "Ateş mağarasında ilerleme hızı bu oranla çarpılır (1,1 = %10 hızlı).", { adim: 0.05 })],
@@ -467,7 +471,7 @@ export const YANKI_GRUPLARI: Grup[] = [
       ["ayarlar.atesGenislik", ys("Alev genişliği", "birim", "Alev sütununun genişliği.", { adim: 2 })],
       ["ayarlar.atesSuruBuyukluk", ys("Alevli sürü büyüklüğü", "×", "Ateş mağarasında yarasa sürülerinin büyüklüğü bu oranla çarpılır.", { adim: 0.1 })],
     ] },
-  { baslik: "Rüzgâr mağarası",
+  { baslik: "Rüzgâr mağarası", sekme: "Mağaralar",
     aciklama: "Önden ya da arkadan, rastgele şiddette rüzgâr eser; gelmeden önce çizgiler ve uğultu uyarır. Arkadan rüzgâr hızlandırır, önden rüzgâr yavaşlatır, güçlüyse geri savurur (geri gidince puan düşer); ayrıca yukarı/aşağı savurur.",
     alanlar: [
       ["ayarlar.ruzgarPuanCarpani", ys("Puan çarpanı", "×", "Rüzgâr mağarasında mesafe puanı bu oranla çarpılır.", { adim: 0.1 })],
@@ -478,7 +482,7 @@ export const YANKI_GRUPLARI: Grup[] = [
       ["ayarlar.ruzgarGeri", ys("Önden rüzgâr gücü", "× hız", "En güçlü önden rüzgârın düşürdüğü hız (1'den büyükse geri savurur).", { adim: 0.1 })],
       ["ayarlar.ruzgarSavurma", ys("Yukarı/aşağı savurma", "birim/sn²", "Rüzgâr eserken yarasayı düzensizce yukarı/aşağı iten güç.", { adim: 100 })],
     ] },
-  { baslik: "Şimşek mağarası",
+  { baslik: "Şimşek mağarası", sekme: "Mağaralar",
     aciklama: "Tavanda ve tabanda ışıltı görünce oraya şimşek çakar; çakınca bir an bütün mağara aydınlanır. Şimşeğe yakalanan yarasanın kontrolü bir süre zorlaşır (ölmez).",
     alanlar: [
       ["ayarlar.simsekPuanCarpani", ys("Puan çarpanı", "×", "Şimşek mağarasında mesafe puanı bu oranla çarpılır.", { adim: 0.1 })],
@@ -487,7 +491,7 @@ export const YANKI_GRUPLARI: Grup[] = [
       ["ayarlar.simsekGenislik", ys("Çakma genişliği", "birim", "Şimşeğin merkezinden bu kadar yatay mesafedeki yarasa yakalanır (yarı genişlik).", { adim: 5 })],
       ["ayarlar.simsekSuresi", ys("Etki süresi", "sn", "Şimşeğe yakalanınca kontrolün zor kaldığı süre.", { adim: 0.1 })],
     ] },
-  { baslik: "Toprak mağarası",
+  { baslik: "Toprak mağarası", sekme: "Mağaralar",
     aciklama: "Döne döne gelen kum hortumları yalnız yankıyla görünür; yakalanan yarasa geri fırlatılır ve puan kaybeder.",
     alanlar: [
       ["ayarlar.toprakPuanCarpani", ys("Puan çarpanı", "×", "Toprak mağarasında mesafe puanı bu oranla çarpılır.", { adim: 0.1 })],
@@ -497,7 +501,7 @@ export const YANKI_GRUPLARI: Grup[] = [
       ["ayarlar.toprakGeriItme", ys("Geri fırlatma gücü", "birim/sn", "Hortuma yakalanınca yarasayı geriye iten hız (geri gidince puan düşer).", { adim: 50 })],
       ["ayarlar.toprakSavrulmaSuresi", ys("Savrulma süresi", "sn", "Geri fırlatmanın ve kontrol zorluğunun sürdüğü süre.", { adim: 0.1 })],
     ] },
-  { baslik: "Yankıyı yutan yosun",
+  { baslik: "Yankıyı yutan yosun", sekme: "Engeller",
     aciklama: "Yosunlu duvar yankıyı yutar: yankı değince çok soluk görünür (kenarı yeşil ve tüylü). Bölümlerde yosun elle konur (Bölümler → yosun aracı).",
     alanlar: [
       ["ayarlar.yosunYutma", ys("Yutma oranı", "", "0,85 → yosunlu duvar normalin %15'i kadar parlar; 1 → hiç görünmez; 0 → yosun etkisiz.", { max: 1, adim: 0.05 })],
@@ -505,7 +509,7 @@ export const YANKI_GRUPLARI: Grup[] = [
       ["ayarlar.yosunAraligi", aralik("Aralık (sonsuz mağara)", "İki yosun bölgesi arasındaki yol.", "birim")],
       ["ayarlar.yosunUzunlugu", aralik("Uzunluk (sonsuz mağara)", "Bir yosun bölgesinin uzunluğu.", "birim")],
     ] },
-  { baslik: "Sonsuz mağara",
+  { baslik: "Sonsuz mağara", sekme: "Temel",
     aciklama: "Yalnız rastgele (sonsuz) mağarayı etkiler: genişlik, daralma ve sarkıt/dikit üretimi. El yapımı bölümlerin duvarı ve sivrileri elle çizilir.",
     alanlar: [
       ["ayarlar.bosluk", ys("Başlangıç genişliği", "birim", "Mağaranın ilk geçit yüksekliği (ekran 1000).", { adim: 10 })],

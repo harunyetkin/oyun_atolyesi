@@ -10,7 +10,7 @@ import {
 import { useOyun } from "./durum";
 import { GrupKarti } from "./GrupKarti";
 import { KimlikGiris, SayiAlani, Uyarilar, YaziAlani } from "./girisler";
-import { YANKI_GRUPLARI, tanimliYollar } from "./sema";
+import { YANKI_GRUPLARI, YANKI_SEKMELERI, tanimliYollar } from "./sema";
 import { kimlikGecerli } from "./icerik";
 import { yankiOyna } from "./ac";
 import {
@@ -50,13 +50,27 @@ export function YankiSayfasi({ dosya }: { dosya: string }) {
   );
 }
 
+/** Yankı ayarlarının alt sekmesi (Temel, Engeller, Mağaralar, Ödüller ya da Hepsi); dosya yeniden açılınca da hatırlanır. */
+let sonAyarSekmesi = "Temel";
 function YankiAyarlari({ dosya, veri }: { dosya: string; veri: any }) {
   const tanimli = tanimliYollar(YANKI_GRUPLARI);
+  const [alt, setAlt] = useState(sonAyarSekmesi);
+  const sec = (s: string) => { sonAyarSekmesi = s; setAlt(s); };
+  const sekmeler = [...YANKI_SEKMELERI, "Hepsi"];
+  // sekmesi olmayan (yeni eklenmiş) kart kaybolmasın: Temel'de görünür
+  const gruplar = alt === "Hepsi" ? YANKI_GRUPLARI : YANKI_GRUPLARI.filter(g => (g.sekme || "Temel") === alt);
   return <>
     <p className="sayfa-aciklama">Yankı'nın his ayarları. Dünya birimi: ekran yüksekliği 1000. Bir kutuyu boşaltırsan oyun kendi varsayılanını kullanır.
       Kaydedince <b>Yanki.html</b> de yenilenir; <b>Oyna</b> ile hemen dene.</p>
+    <div className="alt-sekmeler" data-testid="yanki-ayar-sekmeleri">
+      {sekmeler.map(s => {
+        const n = s === "Hepsi" ? YANKI_GRUPLARI.length : YANKI_GRUPLARI.filter(g => (g.sekme || "Temel") === s).length;
+        return <button key={s} className={"alt-sekme" + (alt === s ? " aktif" : "")} onClick={() => sec(s)} data-testid={"yanki-ayar-sekme-" + s}>
+          {s}<span className="rozet">{n}</span></button>;
+      })}
+    </div>
     <div className="kartlar">
-      {YANKI_GRUPLARI.map(g => <GrupKarti key={g.baslik} grup={g} dosya={dosya} onEk="" kok={veri} tanimli={tanimli} />)}
+      {gruplar.map(g => <GrupKarti key={g.baslik} grup={g} dosya={dosya} onEk="" kok={veri} tanimli={tanimli} />)}
     </div>
   </>;
 }

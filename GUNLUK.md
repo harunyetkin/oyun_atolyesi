@@ -2,6 +2,32 @@
 
 En yeni girdi en üsttedir.
 
+## 2026-12-15 (gece) — Yankı ayarlarında alt sekmeler
+**Yankı'dan gelen:** Yankı'ya yeni ayar eklenmedi; Atölye'de alınacak bir şey yoktu.
+
+**Bu gece yapılanlar** (dün sorduğum soruya cevap gelmediği için duyurduğum gibi yaptım; istemezsen kolayca geri alınır)
+- **Yankı → Ayarlar**'daki 14 kart artık üstte beş alt sekmede:
+  - **Temel** (3): Uçuş, Yankı (sonar), Sonsuz mağara.
+  - **Engeller** (3): Örümcek ağı ve su damlası, Yarasa sürüsü, Yankıyı yutan yosun.
+  - **Mağaralar** (6): Element haritaları, Buz, Ateş, Rüzgâr, Şimşek, Toprak.
+  - **Ödüller** (2): Ateş böcekleri, Yarasa nişanı ve canlanma.
+  - **Hepsi**: eskisi gibi bütün kartlar alt alta.
+- Sekme düğmesinde kaç kart olduğu yazıyor; seçtiğin sekme Bölümler'e gidip dönünce de hatırlanıyor.
+- Yankı'ya ileride yeni bir kart eklenince hangi sekmede duracağı belirtilmezse test uyarıyor (kart kaybolmasın diye).
+- Testler: 79 birim testi (1'i yeni) + Chrome'da 226 otomatik kontrol (2'si yeni) + dosya işleri testi; hepsi geçiyor.
+
+**Ekran görüntüsü:** `gunluk/2026-12-15/yanki_ayar_sekmeleri.png`
+
+**Nasıl denenir**
+1. GitHub Desktop: **Fetch origin → Pull origin** (`oyun_atolyesi`), sonra `exe_yap.bat`, sonra `OyunAtolyesi.exe`.
+2. **Yankı'yı düzenle → Ayarlar**: üstte Temel, Engeller, Mağaralar, Ödüller, Hepsi düğmeleri olmalı. **Mağaralar**'a bas: altı kart görünmeli.
+
+**Senin kararın gereken konular**
+- Kartların sekmelere dağılımı uygun mu? Ateş böceklerini "Ödüller"e koydum (sonik dalgayı doldurdukları için "Temel"e de uyar).
+- Stratejide sıradaki ekran: kale parçaları için üstten çizim. Başka önceliğin varsa yaz.
+
+**Sıradaki adım:** Gündüz Yankı'ya eklenenler (varsa), sonra kale krokisi (`harita3d.json`).
+
 ## 2026-12-14 (gece) — Kimlik alanlarında açılır listeler
 **Yankı'dan gelen:** Dün gündüzden beri Yankı'ya yeni ayar eklenmedi; Atölye'de alınacak bir şey yoktu.
 

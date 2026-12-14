@@ -585,7 +585,13 @@ Ekran Oyun içeriğiyle aynıdır: solda tek dosya (**Yankı: ayarlar ve bölüm
     (kaydedilmiş oyunu bu bölümle açar). Seçili nesne **Delete** tuşuyla silinir.
   - Altta **Bölüm** kartı (ad, kimlik, açıklama, uzunluk, duvar türü; tohumlu duvarı "Noktalara çevir") ve **Seçili** kartı (seçili
     nesnenin sayıları, çöp kutusuyla silme). Kaydırıcı bölüm boyunca gezdirir; ⤢ bütün bölümü, ✋ gerçek oranı gösterir.
-- **Ayarlar sekmesi:** uçuş, yankı (sonik dalga, süzülme), ateş böcekleri, ağ ve damla (engeller arası en az yol), **yarasa sürüsü**, **element haritaları (portallar)**, **Buz mağarası**, sonsuz mağara, **yankıyı yutan yosun** kartları; her kutunun altında ne işe yaradığı yazar.
+- **Ayarlar sekmesi:** kartlar üstteki **alt sekmelerde** (v0.21; yanında kaç kart olduğu yazar, seçtiğin sekme hatırlanır):
+  - **Temel:** Uçuş (başlangıç geri sayımı dahil), Yankı (sonar; sonik dalga, süzülme), Sonsuz mağara.
+  - **Engeller:** Örümcek ağı ve su damlası (engeller arası en az yol), Yarasa sürüsü, Yankıyı yutan yosun.
+  - **Mağaralar:** Element haritaları (portallar), Buz, Ateş, Rüzgâr, Şimşek, Toprak mağarası.
+  - **Ödüller:** Ateş böcekleri, Yarasa nişanı ve canlanma.
+  - **Hepsi:** bütün kartlar alt alta.
+  Her kutunun altında ne işe yaradığı yazar.
 - **Kaydet (Ctrl+S)**: dosya yazılır, eski hâli yedeklenir ve bilgisayarda çift tıklanan **Yanki.html** de yenilenir.
   **Oyna (Yanki.html)** kaydedilmiş oyunu tarayıcıda açar (kaydedilmemiş değişiklik varsa önce kaydetmeni ister).
 - Telefonda görmek için değişikliği GitHub Desktop'ta Commit + Push yap; GitHub Pages bağlantısı birkaç dakikada güncellenir.
@@ -617,6 +623,7 @@ Her satır bir çalışma oturumudur; ayrıntılar GUNLUK.md'de.
 | 2026-12-08 gece | **v0.15** — Harita senaryosu | Hazır strateji haritalarında **illere tıklayarak** ülke, kültür ve din değiştirme (Boya), il kartı (başkent, nüfus, kaynaklar, ana ürün), ülkeler listesi (renk, kimlik, kültür, din), uyarılar. Yankı'nın yeni ayarı "ateş böceği başına dolum" (kırılan test önce onarıldı). |
 | 2026-12-10 gece | **v0.16** — Yankı: yarasa sürüsü | Yankı → Ayarlar'da **Yarasa sürüsü** kartı (başlangıç, aralık, büyüklük, hız, etki süresi, kanat gücü, savrulma, kanat gecikmesi), **sonik dalgada süzülme** ve **engeller arası en az yol**. Bu geceden itibaren Atölye, Yankı'nın yeniliklerini aynı gece alıyor. |
 | 2026-12-11 gece | **v0.17** — Yenilik ağacı | Strateji → Kurallar'da **Yenilik ağacı** sekmesi: çağ sütunları, öncül/ardıl vurgusu, yenilik ekleme/silme, gereklilik ve etki düzenleme, uyarılar. |
+| 2026-12-15 gece | **v0.21** — Yankı ayarlarında alt sekmeler | Yankı → Ayarlar'daki 14 kart **Temel / Engeller / Mağaralar / Ödüller / Hepsi** alt sekmelerine ayrıldı (kart sayısı rozetle; seçilen sekme hatırlanır). |
 | 2026-12-14 gece | **v0.20** — Kimlik alanlarında açılır listeler | Genel formda başka bir dosyadaki kimliği tutan kutular yazarken **açılır liste** önerir ve listede olmayan değeri sarı uyarıyla gösterir: halkta rolün **programı**, **binaları**, **satılan eşyalar** (kültüre göre olanlar dahil), **genel rol**; eşya kataloğunda **başlangıç eşyaları**. |
 | 2026-12-13 gece | **v0.19** — Halkın günlük programları; Yankı'nın yenileri | **Yerleşim → Halk** iki sekmeli: **Günlük programlar** (her program 24 saatlik renkli bir şerit; dilime tıkla → başlangıç saati, iş, yer, dolaşma yarıçapı; **Böl**, sil; program ekle, adını değiştir — rolleri de güncellenir; kullanılan program silinemez; uyarılar) ve **Bütün alanlar**. Yankı → Ayarlar'a **Ateş / Rüzgâr / Şimşek / Toprak mağarası** kartları, **Yarasa nişanı ve canlanma** kartı ve **başlangıç geri sayımı**. |
 | 2026-12-12 gece | **v0.18** — Yankı: element haritaları | Yankı → Ayarlar'da **Element haritaları (portallar)** kartı (ilk portal, portal ve çıkış aralığı, portal büyüklüğü, kendiliğinden dolum, kalkan süresi) ve **Buz mağarası** kartı (hız, düşüş, kanat, yankı hızı, puan çarpanı). |

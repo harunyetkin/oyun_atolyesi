@@ -168,6 +168,8 @@ Oyun 2026-11-15'te bu içerik türleriyle oynanabilir oldu; araçta her biri iç
 - [ ] Kabul testi: Kanat Çırp'ı araçta sıfırdan kur, `ornekler/kanat_cirp.json` olarak kaydet, otomatik testle oynat
 
 ## Tamamlandı
+- [x] 2026-12-15 (gece) — **Yankı ayarlarında alt sekmeler** (Temel / Engeller / Mağaralar / Ödüller / Hepsi; her kartın sekmesi sema.ts'de, test denetler).
+      Testler: 79 birim + 226 arayüz + API.
 - [x] 2026-12-14 (gece) — **Kimlik alanlarında açılır listeler** (genel form): halkta rolün programı, binaları (yerlesim.json), satılan ve kültüre göre
       satılan eşyalar (esyalar.json), genel rol; eşya kataloğunda başlangıç eşyaları. Yazarken öneri; listede olmayan değerde uyarı. Oyunun gerçek
       dosyalarında 0 uyarı. Testler: 78 birim + 224 arayüz + API.

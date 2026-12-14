@@ -957,6 +957,16 @@ with sync_playwright() as p:
     s.fill("[data-testid='alan-ayarlar.kanatGucu']", "760"); s.keyboard.press("Enter")
     s.fill("[data-testid='alan-ayarlar.kucukSonar.menzil']", "480"); s.keyboard.press("Enter")
     kontrol("Yankı ayarları yazıldı (iç içe ayar dahil)", oyun(f"[{Y}.ayarlar.kanatGucu, {Y}.ayarlar.kucukSonar.menzil, {Y}.ayarlar.kucukSonar.hiz]") == [760, 480, 950])
+    # ayar kartları alt sekmelerde: Temel / Engeller / Mağaralar / Ödüller / Hepsi
+    kontrol("Yankı ayarları alt sekmeli; ilk açılışta Temel (3 kart)", s.locator("[data-testid=yanki-ayar-sekme-Temel].aktif").count() == 1
+            and s.locator("[data-testid=oyun-icerigi] .kart-baslik:has-text('Uçuş')").count() == 1
+            and s.locator("[data-testid=oyun-icerigi] .kart-baslik:has-text('Buz mağarası')").count() == 0)
+    s.click("[data-testid=yanki-ayar-sekme-Mağaralar]")
+    kontrol("Mağaralar sekmesi: element haritaları ve beş mağara (6 kart)", s.locator("[data-testid=oyun-icerigi] .kartlar > .kart").count() == 6
+            and s.locator("[data-testid=oyun-icerigi] .kart-baslik:has-text('Uçuş')").count() == 0)
+    s.click("[data-testid=yanki-ayar-sekme-Ödüller]")
+    s.screenshot(path=f"{CIKTI}/14b_yanki_odul_sekmesi.png")
+    s.click("[data-testid=yanki-ayar-sekme-Hepsi]")
     for baslik in ["Yarasa sürüsü", "Örümcek ağı ve su damlası", "Buz mağarası", "Element haritaları", "Ateş mağarası", "Rüzgâr mağarası", "Şimşek mağarası", "Toprak mağarası", "Yarasa nişanı"]:
         s.locator(f".kart-baslik:has-text('{baslik}')").first.click()
     s.fill("[data-testid='alan-ayarlar.buzPuanCarpani']", "0.4"); s.keyboard.press("Enter")
