@@ -2,6 +2,32 @@
 
 En yeni girdi en üsttedir.
 
+## 2026-12-16 (gece) — Kale krokisi
+**Yankı'dan gelen:** Yankı'ya yeni ayar eklenmedi; Atölye'de alınacak bir şey yoktu.
+
+**Bu gece yapılanlar**
+- **Strateji → 3B harita (kaleler)** artık iki sekmeli: **Kale krokisi** ve **Bütün alanlar**.
+- Kale krokisi, başkentlerdeki kalenin parçalarını kuşbakışı gösteriyor: kuleler daire, taban ölçülü binalar kare, kapılar dikdörtgen; sarı kesik daire
+  kalenin yarıçapı (kentin evleri bunun dışında başlıyor). Aşağısı güney, yani oyunda kameraya bakan taraf.
+- Parçayı **sürükleyerek** yerini değiştirebiliyorsun; tıklayınca sağda model, ölçü, boy, konum ve dönüş düzenleniyor; **Çoğalt** ve **Sil** var.
+- Varsayılan kale ve kültür temalarının (Orman, Dağ, Bozkır, Çöl, Yayla) kaleleri ayrı ayrı seçiliyor; kalesi olmayan temaya varsayılanın kopyasıyla kale eklenebiliyor.
+- Sorunlar (modeli olmayan, Unreal yolu olmayan ya da yarıçapın dışına taşan parça) krokinin altında uyarılıyor. Oyunun 6 kalesinde hiç uyarı çıkmadı.
+- Testler: 82 birim testi (3'ü yeni) + Chrome'da 236 otomatik kontrol (10'u yeni) + dosya işleri testi; hepsi geçiyor.
+
+**Ekran görüntüsü:** `gunluk/2026-12-16/kale_krokisi.png`
+
+**Nasıl denenir**
+1. GitHub Desktop: **Fetch origin → Pull origin** (`oyun_atolyesi`), sonra `exe_yap.bat`, sonra `OyunAtolyesi.exe`.
+2. **Oyun içeriği → Strateji → 3B harita (kaleler) → Dağ**: ortadaki büyük kuleye (1) tıkla, **Boy**'u 320 yap, **Kaydet**. Oyunda dağ kültürlü
+   bir başkentin ortasındaki burç daha yüksek görünmeli. Köşe kulelerinden birini biraz dışarı sürükle: yarıçap dışına taşarsa uyarı çıkar.
+
+**Senin kararın gereken konular**
+- Strateji özel ekranları listesi bitti (olaylar, yenilik ağacı, il boyama, halk programları, açılır listeler, kale krokisi). Sırada ne olsun?
+  (a) Aşama 2: 3D önizleme (modelleri araçta görmek), (b) diyalog (konuşma ağacı) düzenleyicisi, (c) karakter oluşturma düzenleyicisi.
+  Cevap gelmezse (b) ile başlayacağım: şu an yalnız okunabilen tek büyük içerik türü o.
+
+**Sıradaki adım:** Gündüz Yankı'ya eklenenler (varsa), sonra seçtiğin ekran (cevap yoksa konuşma ağacı düzenleyicisi).
+
 ## 2026-12-15 (gece) — Yankı ayarlarında alt sekmeler
 **Yankı'dan gelen:** Yankı'ya yeni ayar eklenmedi; Atölye'de alınacak bir şey yoktu.
 

@@ -12,7 +12,7 @@ Her madde yaklaşık bir günlük çalışmadır. Sıra önemlidir; üstten baş
       Bölümler sekmesinin davranışı. "Büyük yankı" → "Sonik dalga" adı ve "bölümler şimdilik kapalı" notu 2026-12-06'da yapıldı.
 - [ ] **Strateji ve yerleşim için özel görünümler** (genel form 2026-12-02'de geldi; her alan şimdiden düzenlenebilir). Sıradaki özel
       görünümler, aşağıdaki uzun maddedeki "en kullanışlısı" notlarına göre: ~~(1) `olaylar.json` olay düzenleyicisi~~ (2026-12-06'da geldi), ~~(2) `devlet.yenilikler` çağ sütunlu yenilik ağacı~~ (2026-12-11), ~~(3) hazır haritalarda illere tıklayıp ülke/kültür/din değiştirme~~ (2026-12-08'de geldi; harita.json ızgarasından çizim), (3 eski not) `onizleme.jpg` üstünde
-      illere tıklayıp ülke/kültür/din değiştirme, (4) `harita3d.json` kale parçaları için üstten sürükle-bırak kroki, ~~(5) `halk.json`
+      illere tıklayıp ülke/kültür/din değiştirme, ~~(4) `harita3d.json` kale parçaları için üstten sürükle-bırak kroki~~ (2026-12-16), ~~(5) `halk.json`
       programlarının günlük saat şeridi~~ (2026-12-13), ~~(6) kimlik alanlarında açılır listeler~~ (2026-12-14: rol programı/binaları/satılan eşyalar, genel rol, başlangıç eşyaları; modeller çoğunlukla Unreal yolu olduğu için şimdilik yok — yeni bağlantı: genelForm.ts KIMLIK_KURALLARI).
 - [ ] (Ayrıntılı istek listesi) **Strateji içeriği (hikaye_oyun 2026-11-29, oyunun yeni ana yönü):** yeni klasör `icerik/strateji/` — `kurallar.json`
       (harita üretim ayarları, arazi türleri ve renkleri, takvim, görünüm, kamera) ve `isimler.json` (ad heceleri, ülke ad kalıpları)
@@ -168,6 +168,9 @@ Oyun 2026-11-15'te bu içerik türleriyle oynanabilir oldu; araçta her biri iç
 - [ ] Kabul testi: Kanat Çırp'ı araçta sıfırdan kur, `ornekler/kanat_cirp.json` olarak kaydet, otomatik testle oynat
 
 ## Tamamlandı
+- [x] 2026-12-16 (gece) — **Kale krokisi** (Strateji → 3B harita, ilk sekme): varsayılan ve tema kaleleri, parçalar kuşbakışı (kule daire, taban kare,
+      kapı dikdörtgen), sürükle (0,05 hücre), parça kartı (model, ölçü, boy, konum, dönüş), çoğalt/sil/ekle, tema için kale ekle, tek modelliyi
+      parçalara çevir, kale dönüşü/yarıçap/bayrak, uyarılar. Oyunun 6 kalesinde 0 uyarı. Testler: 82 birim + 236 arayüz + API.
 - [x] 2026-12-15 (gece) — **Yankı ayarlarında alt sekmeler** (Temel / Engeller / Mağaralar / Ödüller / Hepsi; her kartın sekmesi sema.ts'de, test denetler).
       Testler: 79 birim + 226 arayüz + API.
 - [x] 2026-12-14 (gece) — **Kimlik alanlarında açılır listeler** (genel form): halkta rolün programı, binaları (yerlesim.json), satılan ve kültüre göre

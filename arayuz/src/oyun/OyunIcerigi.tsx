@@ -28,6 +28,8 @@ import { KurallarSayfasi } from "./Yenilikler";
 import { KURALLAR_DOSYASI } from "./yenilikler";
 import { HalkSayfasi } from "./Halk";
 import { HALK_DOSYASI } from "./halk";
+import { Harita3dSayfasi } from "./Kale";
+import { HARITA3D_DOSYASI } from "./kale";
 import { senaryoMu } from "./senaryo";
 import { yankiAc } from "./ac";
 import { KisilerListesi as HaritaKisileri } from "./Kisiler";
@@ -256,6 +258,7 @@ const dosyaAdi = (yol: string, veri: any) => {
   if (t === "yanki") return "Yankı: ayarlar ve bölümler";
   if (yol === "esyalar.json") return "Eşya kataloğu";
   if (yol.startsWith("strateji/haritalar/")) return "Harita: " + yol.split("/")[2];
+  if (yol === "strateji/harita3d.json") return "3B harita (kaleler)";
   if (yol.startsWith("strateji/") || yol.startsWith("yerlesim/")) { const a = yol.split("/").pop()!.replace(/\.json$/, "").replace(/_/g, " "); return a.charAt(0).toLocaleUpperCase("tr") + a.slice(1); }
   return veri?.ad || veri?.id || yol.split("/").pop()!.replace(/\.json$/, "");
 };
@@ -362,6 +365,7 @@ export function OyunIcerigiEkrani() {
             : senaryoMu(acik) ? <SenaryoSayfasi key={acik} dosya={acik} />
             : acik === KURALLAR_DOSYASI ? <KurallarSayfasi key={acik} dosya={acik} />
             : acik === HALK_DOSYASI ? <HalkSayfasi key={acik} dosya={acik} />
+            : acik === HARITA3D_DOSYASI ? <Harita3dSayfasi key={acik} dosya={acik} />
             : <GenelSayfa key={acik} dosya={acik} />}
         </div>
       </div>

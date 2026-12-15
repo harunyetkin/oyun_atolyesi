@@ -915,6 +915,19 @@ Bu alanlar başka bir dosyadaki bir kimliği tutar; formda açılır liste öner
 | `genel_rol.<yerleşim türü>` | Mesleği olmayan halkın o yerleşim türündeki rolü. | `roller[].id` |
 | `esyalar.json` → `ekonomi.baslangic_esyalari` | Oyuncunun başlangıçta taşıdığı eşyalar. | `esyalar` |
 
+## 17. Strateji → 3B harita → Kale krokisi (`strateji/harita3d.json` → `yerlesim.kale`, `temalar.<tema>.kale`)
+
+| Alan | Ne işe yarar |
+|---|---|
+| **Dönüş (yaw)** | Kalenin bütün olarak dönüşü (derece). −1: her başkentte rastgele. 0'da kapı güneyde (kameraya dönük). |
+| **Yarıçap** (`yaricap_cm`) | Kentin evleri kale merkezinden bu kadar uzakta başlar. |
+| **Bayrak yüksekliği** (`bayrak_yukseklik_cm`) | Ülke bayrağının yerden yüksekliği. |
+| Parça: **Model** | Unreal içerik yolu (`/Game/...`). Yoksa parça oyunda görünmez. |
+| Parça: **Ölçü** (`olcu`) | `yukseklik`: boy modelin yüksekliği; `taban`: boy tabanın büyüklüğü. |
+| Parça: **Boy** (`boy_cm`) | Modelin o ölçüdeki boyu (cm). |
+| Parça: **Konum** (`konum` [x, y]) | Kale merkezine göre yer, hücre biriminde (1 hücre = 200 cm; +x doğu, +y güney). |
+| Parça: **Dönüş** (`yaw`) | Parçanın kendi dönüşü (derece). Kapı 0'da kuzey–güney uzanır (doğu/batı duvarı), 90'da doğu–batı. |
+
 ## 11. Kroki (haritanın kuşbakışı çizimi)
 
 Kişiler, Eşyalar, Sandıklar ve Mekânlar sekmelerinin üstünde durur. Fare tekerleği yakınlaştırır, boş yeri sürüklemek kaydırır,

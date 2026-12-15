@@ -534,6 +534,22 @@ Harita ızgaraları ve ölçülmüş ekipman gibi araçlarla üretilen büyük v
 - Kaydetmeden **Başlangıç**'a basarsan düğme "Kaydetmeden çık?" olur; ikinci basışta çıkar.
 - Kaydettikten sonra değişiklikler oyun klasöründedir; GitHub Desktop'ta görünür, oradan commit edebilirsin.
 
+### Strateji → 3B harita: kale krokisi (v0.22)
+
+**Oyun içeriği → Strateji → 3B harita (kaleler)** iki sekmeyle açılır: **Kale krokisi** ve **Bütün alanlar** (ağaçlar, su, evler… genel form).
+
+- Üstteki düğmeler dosyadaki kaleleri seçer: **Varsayılan (temasız)** ve kendi kalesi olan kültür temaları (Orman, Dağ…). Kalesi olmayan bir tema
+  varsayılan kaleyi kullanır; **+ tema için kale** listesinden seçince o temaya varsayılan kalenin kopyası eklenir.
+- **Kroki** kuşbakışıdır: bir kare yarım hücre (100 cm), aşağısı **güney** (oyunda kameraya bakan yön). Kule gibi yüksekliği verilen parçalar
+  daire, tabanı verilenler kare, kapılar dikdörtgen çizilir (büyüklükleri yaklaşık). Sarı kesik daire kalenin **yarıçapı**: kentin evleri bunun dışında başlar.
+- Parçayı **sürükle**: yeri 0,05 hücre adımla değişir (Ctrl+Z bir sürüklemeyi tek seferde geri alır). Parçaya **tıkla**: sağda parça kartı açılır —
+  **Model** (Unreal yolu, /Game/… ), **Ölçü** (boy yüksekliğin mi tabanın mı ölçüsü), **Boy** (cm), **Konum** (doğu–batı, güney–kuzey; hücre),
+  **Dönüş** (derece; kapı 0'da kuzey–güney, 90'da doğu–batı uzanır). Üstte **Çoğalt** ve **Sil**.
+- Kale kartı: **Dönüş** (bütün kale; −1 her başkentte rastgele), **Yarıçap** (cm), **Bayrak yüksekliği** (cm), **Parça ekle**. Tek modelli eski
+  biçimdeki kalede **Parçalara çevir** düğmesi çıkar.
+- Krokinin altındaki **Dikkat** kutusu: parçasız kale, modeli boş ya da Unreal yolu olmayan parça, boyu olmayan parça, yarıçapın dışına taşan parça.
+  Satıra tıklayınca o parça seçilir.
+
 ### Kimlik alanlarında açılır listeler (v0.20)
 
 Genel formda (Bütün alanlar) bazı kutular başka bir dosyadaki bir kimliği tutar. Bu kutulara tıklayınca ya da yazarken **açılır liste**
@@ -623,6 +639,7 @@ Her satır bir çalışma oturumudur; ayrıntılar GUNLUK.md'de.
 | 2026-12-08 gece | **v0.15** — Harita senaryosu | Hazır strateji haritalarında **illere tıklayarak** ülke, kültür ve din değiştirme (Boya), il kartı (başkent, nüfus, kaynaklar, ana ürün), ülkeler listesi (renk, kimlik, kültür, din), uyarılar. Yankı'nın yeni ayarı "ateş böceği başına dolum" (kırılan test önce onarıldı). |
 | 2026-12-10 gece | **v0.16** — Yankı: yarasa sürüsü | Yankı → Ayarlar'da **Yarasa sürüsü** kartı (başlangıç, aralık, büyüklük, hız, etki süresi, kanat gücü, savrulma, kanat gecikmesi), **sonik dalgada süzülme** ve **engeller arası en az yol**. Bu geceden itibaren Atölye, Yankı'nın yeniliklerini aynı gece alıyor. |
 | 2026-12-11 gece | **v0.17** — Yenilik ağacı | Strateji → Kurallar'da **Yenilik ağacı** sekmesi: çağ sütunları, öncül/ardıl vurgusu, yenilik ekleme/silme, gereklilik ve etki düzenleme, uyarılar. |
+| 2026-12-16 gece | **v0.22** — Kale krokisi | **Strateji → 3B harita (kaleler)** iki sekmeli: **Kale krokisi** (başkent kalesinin parçaları kuşbakışı; sürükleyerek taşı, tıklayıp model/ölçü/boy/konum/dönüş düzenle, çoğalt, sil, parça ekle; kültür teması için kale ekle; kalenin dönüşü, yarıçapı, bayrak yüksekliği; uyarılar) ve **Bütün alanlar**. |
 | 2026-12-15 gece | **v0.21** — Yankı ayarlarında alt sekmeler | Yankı → Ayarlar'daki 14 kart **Temel / Engeller / Mağaralar / Ödüller / Hepsi** alt sekmelerine ayrıldı (kart sayısı rozetle; seçilen sekme hatırlanır). |
 | 2026-12-14 gece | **v0.20** — Kimlik alanlarında açılır listeler | Genel formda başka bir dosyadaki kimliği tutan kutular yazarken **açılır liste** önerir ve listede olmayan değeri sarı uyarıyla gösterir: halkta rolün **programı**, **binaları**, **satılan eşyalar** (kültüre göre olanlar dahil), **genel rol**; eşya kataloğunda **başlangıç eşyaları**. |
 | 2026-12-13 gece | **v0.19** — Halkın günlük programları; Yankı'nın yenileri | **Yerleşim → Halk** iki sekmeli: **Günlük programlar** (her program 24 saatlik renkli bir şerit; dilime tıkla → başlangıç saati, iş, yer, dolaşma yarıçapı; **Böl**, sil; program ekle, adını değiştir — rolleri de güncellenir; kullanılan program silinemez; uyarılar) ve **Bütün alanlar**. Yankı → Ayarlar'a **Ateş / Rüzgâr / Şimşek / Toprak mağarası** kartları, **Yarasa nişanı ve canlanma** kartı ve **başlangıç geri sayımı**. |

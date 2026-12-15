@@ -263,8 +263,8 @@ with sync_playwright() as p:
     s.wait_for_selector("[data-testid=oyun-icerigi]")
     time.sleep(0.3)
     kontrol("oyun içeriği açıldı", durum(s, "d.ekran") == "oyun")
-    kontrol("dosya listesi: karakterler + harita + 3 diyalog + arayüz + eşyalar + strateji kuralları, olaylar, meslekler, kültürler, deneme senaryosu, yerleşim halkı ve binaları (üretilmiş harita gizli)",
-            s.locator("[data-testid=oyun-dosyalari] .satir").count() == 15 and "1 üretilmiş" in s.inner_text("[data-testid=gizlenen-dosyalar]"))
+    kontrol("dosya listesi: karakterler + harita + 3 diyalog + arayüz + eşyalar + strateji kuralları, olaylar, meslekler, kültürler, deneme senaryosu, 3B harita, yerleşim halkı ve binaları (üretilmiş harita gizli)",
+            s.locator("[data-testid=oyun-dosyalari] .satir").count() == 16 and "1 üretilmiş" in s.inner_text("[data-testid=gizlenen-dosyalar]"))
     kontrol("karakterler sayfası açık", s.locator(".kart-baslik:has-text('Kontrol biçimi')").count() == 1)
     kontrol("oyuncunun can ve dayanıklılık kartı var", s.locator(".kart-baslik:has-text('Can ve dayanıklılık')").count() == 1)
     # kontrol biçimi anahtarı 1 → 0 (sayı olarak kalmalı)
@@ -738,6 +738,42 @@ with sync_playwright() as p:
             and "halkın programları içinde yok" in s.inner_text("[data-testid='genel-kart-roller.1']"))
     s.screenshot(path=f"{CIKTI}/10d2_kimlik_listesi.png")
     s.fill("[data-testid='genel-roller.1.program']", "isci"); s.keyboard.press("Enter")
+    # 3B harita → kale krokisi: parçalar kuşbakışı; sürükle, düzenle, ekle/sil; tema için kale
+    s.click("[data-testid='dosya-strateji/harita3d.json']")
+    s.wait_for_selector("[data-testid=kale-krokisi]")
+    D = "o.veri['strateji/harita3d.json']"
+    kontrol("kale krokisi: 3 kale (varsayılan, orman, dağ), varsayılanda 9 parça, uyarı yok", s.locator("[data-testid^=kale-sec-]").count() == 3
+            and s.locator("[data-testid=kale-svg] [data-testid^=kale-parca-]").count() == 9 and s.locator("[data-testid=kale-uyarilari]").count() == 0)
+    s.click("[data-testid=kale-parca-1]")
+    kontrol("parça seçildi: düzenleme kartı açıldı", s.locator("[data-testid=kale-parca-karti]").count() == 1)
+    kutu = s.locator("[data-testid=kale-parca-1]").bounding_box()
+    sv = s.locator("[data-testid=kale-svg]").bounding_box()
+    hucre = sv["width"] / (2 * 1.6)   # görünen alan ±1,6 hücre
+    s.mouse.move(kutu["x"] + kutu["width"] / 2, kutu["y"] + kutu["height"] / 2); s.mouse.down()
+    s.mouse.move(kutu["x"] + kutu["width"] / 2 - hucre * 0.2, kutu["y"] + kutu["height"] / 2 - hucre * 0.2, steps=5); s.mouse.up()
+    k1 = oyun(f"{D}.yerlesim.kale.parcalar[1].konum")
+    kontrol("sürükleyince konum değişti (0,05 adımla)", abs(k1[0] + 0.8) < 0.08 and abs(k1[1] + 0.8) < 0.08 and all(abs(v * 20 - round(v * 20)) < 1e-9 for v in k1), str(k1))
+    kontrol("dışarı taşan parça uyarıldı", s.locator("[data-testid=kale-uyarilari]").count() == 1)
+    s.keyboard.press("Control+z")
+    kontrol("geri al: sürükleme tek adımda geri alındı", oyun(f"{D}.yerlesim.kale.parcalar[1].konum") == [-0.6, -0.6])
+    s.click("[data-testid=kale-parca-1]")
+    s.fill("[data-testid=kale-boy]", "160"); s.keyboard.press("Enter")
+    s.fill("[data-testid=kale-model]", "kule.fbx"); s.keyboard.press("Enter")
+    kontrol("boy yazıldı; Unreal dışı model uyarıldı", oyun(f"{D}.yerlesim.kale.parcalar[1].boy_cm") == 160 and "/Game/ ile başlamalı" in s.inner_text("[data-testid=kale-parca-karti]"))
+    s.fill("[data-testid=kale-model]", "/Game/Tasarim/Modeller/SM_SurKule.SM_SurKule"); s.keyboard.press("Enter")
+    s.click("[data-testid=kale-parca-cogalt]")
+    kontrol("çoğalt: 10. parça yanına kondu ve seçildi", oyun(f"{D}.yerlesim.kale.parcalar.length") == 10 and oyun(f"{D}.yerlesim.kale.parcalar[9].konum") == [-0.3, -0.6]
+            and "10. parça" in s.inner_text("[data-testid=kale-parca-karti]"))
+    s.click("[data-testid=kale-parca-sil]")
+    kontrol("parça silindi", oyun(f"{D}.yerlesim.kale.parcalar.length") == 9)
+    s.select_option("[data-testid=kale-tema-ekle]", "kiyi")
+    kontrol("Kıyı teması için kale eklendi (varsayılanın kopyası) ve seçildi", oyun(f"{D}.temalar.kiyi.kale.parcalar.length") == 9
+            and s.locator("[data-testid=kale-sec-kiyi].aktif").count() == 1)
+    s.click("[data-testid=kale-sec-dag]")
+    s.click("[data-testid=kale-parca-0]")
+    s.screenshot(path=f"{CIKTI}/10d3_kale_krokisi.png")
+    s.click("[data-testid=h3-sekme-form]")
+    kontrol("3B harita 'Bütün alanlar' sekmesi açıldı", s.locator("[data-testid=genel-sayfa]").count() == 1)
     s.click("[data-testid='dosya-strateji/kurallar.json']")
     s.wait_for_selector("[data-testid=yenilik-agaci]")
     s.click("[data-testid=kurallar-sekme-form]")
