@@ -928,6 +928,27 @@ Bu alanlar başka bir dosyadaki bir kimliği tutar; formda açılır liste öner
 | Parça: **Konum** (`konum` [x, y]) | Kale merkezine göre yer, hücre biriminde (1 hücre = 200 cm; +x doğu, +y güney). |
 | Parça: **Dönüş** (`yaw`) | Parçanın kendi dönüşü (derece). Kapı 0'da kuzey–güney uzanır (doğu/batı duvarı), 90'da doğu–batı. |
 
+## 18. Diyaloglar → konuşma ağacı (`diyaloglar/*.json`)
+
+| Alan | Ne işe yarar |
+|---|---|
+| **Başlangıç** (`baslangic`) | Konuşmanın başladığı düğüm. |
+| **Koşullu başlangıçlar** (`baslangiclar[] { kosul, dugum }`) | Koşulu tutan ilk satırın düğümünden başlar (ör. görev sürerken başka selam). |
+| Düğüm **Ad** | Düğümün kimliği; cevaplar `sonraki` ile buna bağlanır. |
+| **Kişinin sözü** (`metin`) | Kişinin söylediği. `{il}`, `{ulke}`, `{yer_han}` gibi değişkenler oyunda dolar. |
+| **Söz çeşitleri** (`metinler`) | Biri rastgele söylenir; ilki sözün kendisidir. |
+| Cevap **yazısı** (`metin`) | Oyuncunun seçtiği cevap. |
+| **Sonra** (`sonraki`) | Gideceği düğüm; boş = konuşma biter. |
+| **Puanlar** (`puanlar`) | Seçilince ölçeklere eklenen puanlar. |
+| **Koşul** (`kosul`) | `gorev_baslamadi` / `gorev_aktif` / `gorev_bitti`: görev kimliği; `esya` + `adet`: çantada o kadar eşya. Tutmazsa cevap görünmez. |
+| **Görev başlat** (`gorev_baslat`) | Kişi bu görevi verir. |
+| **Eşya ver** (`esya_ver`) / **Eşya al** (`esya_al`) + **Adet** | Oyuncu kişiye eşya verir / kişi oyuncuya verir. |
+| **Altın** (`odul_altin`) | Oyuncuya altın verir (eksi: alır). |
+| **Ödül (eski)** (`odul`) | Eski biçim ödül adı. |
+| **Görev olayı** (`olay`) | `"tur:hedef"` serbest görev olayı. |
+| **Değişken varsa** (`degisken_var`) | Bu değişken yoksa cevap görünmez. |
+| **Alım-satım açar** (`ticaret`) | Konuşma biter, alım-satım ekranı açılır. |
+
 ## 11. Kroki (haritanın kuşbakışı çizimi)
 
 Kişiler, Eşyalar, Sandıklar ve Mekânlar sekmelerinin üstünde durur. Fare tekerleği yakınlaştırır, boş yeri sürüklemek kaydırır,

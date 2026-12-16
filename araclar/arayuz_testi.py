@@ -896,9 +896,42 @@ with sync_playwright() as p:
     yazilan = s.evaluate("window.__oyun.getState().depo.icerik_oku('strateji/haritalar/deneme/senaryo.json')")
     kontrol("senaryo dosyaya yazıldı; harita.json'a dokunulmadı", yazilan["bolgeler"][1]["ulke"] == "guney" and len(yazilan["ulkeler"]) == 3
             and s.evaluate("window.__oyun.getState().depo.icerik_oku('strateji/haritalar/deneme/harita.json')")["iller"][0] == -1)
-    # diyalog dosyası salt okunur
+    # diyalog (konuşma ağacı) düzenleyicisi: düğümler, söz, cevaplar, gideceği düğüm, puan, koşul, ek alan; ad değişince bağlantılar
     s.click("[data-testid='dosya-diyaloglar/yolcu.json']")
-    kontrol("diyalog salt okunur gösteriliyor", s.locator("[data-testid=ham-json]").count() == 1)
+    s.wait_for_selector("[data-testid=diyalog-sayfasi]")
+    DY = "o.veri['diyaloglar/yolcu.json']"
+    kontrol("diyalog: 3 düğüm, başlangıç seçili ve açık, uyarı yok", s.locator(".diyalog-dugum").count() == 3 and s.locator("[data-testid=diyalog-dugum-karti]").count() == 1
+            and s.input_value("[data-testid=diyalog-dugum-ad]") == "selam" and s.locator("[data-testid=diyalog-uyarilari]").count() == 0
+            and s.locator("[data-testid=ham-json]").count() == 0)
+    s.fill("[data-testid=diyalog-metin]", "Selam yolcu! Nereye böyle?"); s.locator("[data-testid=diyalog-metin]").blur()
+    kontrol("kişinin sözü yazıldı", oyun(f"{DY}.dugumler.selam.metin") == "Selam yolcu! Nereye böyle?")
+    s.click("[data-testid=diyalog-cevap-2-yeni]")
+    kontrol("'Yeni düğüm': 3. cevap yeni düğüme bağlandı, yeni düğüm seçildi", oyun(f"{DY}.dugumler.selam.secenekler[2].sonraki") == "yeni_dugum"
+            and s.input_value("[data-testid=diyalog-dugum-ad]") == "yeni_dugum")
+    kontrol("yeni düğümün sözü boş: uyarı çıktı", "sözü boş" in s.inner_text("[data-testid=diyalog-uyarilari]"))
+    s.fill("[data-testid=diyalog-metin]", "Yolun açık olsun."); s.locator("[data-testid=diyalog-metin]").blur()
+    s.fill("[data-testid=diyalog-dugum-ad]", "ugurlama"); s.keyboard.press("Enter")
+    kontrol("düğüm adı değişince ona giden cevap da güncellendi; uyarı kalmadı", oyun(f"{DY}.dugumler.selam.secenekler[2].sonraki") == "ugurlama"
+            and s.locator("[data-testid=diyalog-uyarilari]").count() == 0)
+    s.click("[data-testid=diyalog-dugum-selam]")
+    s.select_option("[data-testid=diyalog-cevap-1-sonraki]", "")
+    s.select_option("[data-testid=diyalog-cevap-0-kosul]", "gorev_aktif")
+    s.select_option("[data-testid=diyalog-cevap-0-ek]", "odul_altin")
+    s.fill("[data-testid=diyalog-cevap-0-odul_altin]", "5"); s.keyboard.press("Enter")
+    s0 = oyun(f"{DY}.dugumler.selam.secenekler[0]")
+    kontrol("cevap: sonraki 'konuşma biter', koşul ve altın ek alanı yazıldı", oyun(f"{DY}.dugumler.selam.secenekler[1].sonraki") == ""
+            and list(s0["kosul"].keys()) == ["gorev_aktif"] and s0["odul_altin"] == 5, str(s0))
+    kontrol("'plan' düğümüne artık gelinmiyor: uyarı", "hiçbir yerden gelinmiyor" in s.inner_text("[data-testid=diyalog-uyarilari]"))
+    s.click("[data-testid=diyalog-cevap-0-git]")
+    kontrol("'Git' ile gideceği düğüme geçildi", s.input_value("[data-testid=diyalog-dugum-ad]") == "merak")
+    s.click("[data-testid=diyalog-cevap-ekle]")
+    kontrol("cevap eklendi", oyun(f"{DY}.dugumler.merak.secenekler.length") == 2)
+    s.click("[data-testid=diyalog-dugum-plan]")
+    s.click("[data-testid=diyalog-dugum-sil]")
+    kontrol("düğüm silindi; uyarı kalmadı (boş cevap dışında)", oyun(f"'plan' in {DY}.dugumler") is False
+            and "hiçbir yerden" not in (s.inner_text("[data-testid=diyalog-uyarilari]") if s.locator("[data-testid=diyalog-uyarilari]").count() else ""))
+    s.click("[data-testid=diyalog-dugum-selam]")
+    s.screenshot(path=f"{CIKTI}/10g_diyalog.png")
     # kaydedilmemiş değişiklikle çıkışta onay
     s.click("[data-testid='dosya-karakterler.json']")
     s.click("[data-testid=oyun-sekme-oyuncu]")

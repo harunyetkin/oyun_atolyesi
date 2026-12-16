@@ -119,7 +119,7 @@ Her madde yaklaşık bir günlük çalışmadır. Sıra önemlidir; üstten baş
       `unreal_ekipman[]`: `karisim`, `sarkac`, `dusunce_birak`…), yeni dosya **`modeller.json`** (model çarpışma silindirleri; okunur liste + düzenleme).
 - [ ] Dekor nesneleri (`nesneler`) düzenleyicisi: liste + krokide sürükleme; nesnede `zemine_oturt`, `"carpisma": "yok"`, `grup`,
       `oturak` (yön, derinlik, `tasinir`), `aktor`. (Köy meydanında şimdilik 0 nesne; dekor Unreal seviyesinde.)
-- [ ] Diyalog seçeneğinde `esya_ver` — konuşma ağacı düzenleyicisiyle birlikte (Aşama 4).
+- [x] Diyalog seçeneğinde `esya_ver` — konuşma ağacı düzenleyicisiyle geldi (2026-12-17).
 - [ ] Oyun içeriği ekranında **kapı seçimleri**: soru, kapılar (etiket, renk, puan, ödül, mesaj); krokide kapı çizgisini sürükleme
 (Aşama 2 — 3D görünüm)
 - [ ] Merkezde "3D Harita" sekmesi: three.js (npm paketi, lockfile commit), yörünge kamerası
@@ -148,7 +148,8 @@ Oyun 2026-11-15'te bu içerik türleriyle oynanabilir oldu; araçta her biri iç
 - [ ] Harita: ortam (gökyüzü, güneş, sis), yol, başlangıç/bitiş, dekor yerleştirme (3D görünümde)
 - [x] Kişiler (NPC): dolaşma alanı (krokide sürüklenir), hız, bağlı konuşma — 2026-11-17 yapıldı (görünüm: MetaHuman bedeni yolu)
 - [ ] Kapı seçimleri: konum, soru, kapılar (etiket, renk, puan, ödül, mesaj)
-- [ ] Konuşma ağacı düzenleyici: düğümler ve seçenekler, puanlar, ödüller (düğüm grafiği görünümü)
+- [x] Konuşma ağacı düzenleyici: düğümler ve seçenekler, puanlar, ödüller (2026-12-17, liste + düzenleme kartı).
+- [ ] Konuşma ağacının **düğüm grafiği** görünümü (kutular ve oklar; sürükle-bırak bağlama) — liste görünümünün üstüne.
 - [ ] Puan önizleme: bir haritadaki bütün kararların hangi ölçeklere ne verdiğini tek tabloda gösterme
 
 ## Daha sonra (Aşama 3 — Oyun projesine bağlanma)
@@ -168,6 +169,10 @@ Oyun 2026-11-15'te bu içerik türleriyle oynanabilir oldu; araçta her biri iç
 - [ ] Kabul testi: Kanat Çırp'ı araçta sıfırdan kur, `ornekler/kanat_cirp.json` olarak kaydet, otomatik testle oynat
 
 ## Tamamlandı
+- [x] 2026-12-17 (gece) — **Konuşma ağacı (diyalog) düzenleyicisi**: düğüm listesi (söz özeti, cevapların gittiği yerler, başlangıç rozeti, ulaşılamayan
+      soluk), düğüm kartı (ad — bağlantılar güncellenir —, söz, söz çeşitleri), cevaplar (yazı, sıra, sonra/Git/Yeni düğüm, puanlar, koşul, ek alanlar:
+      görev başlat, eşya ver/al, adet, altın, ödül, olay, değişken varsa, alım-satım), başlangıç ve koşullu başlangıçlar, uyarılar; yerleşim rollerinin
+      ortak düğümleri. Oyunun 33 konuşmasında 0 uyarı. Testler: 87 birim + 245 arayüz + API.
 - [x] 2026-12-16 (gece) — **Kale krokisi** (Strateji → 3B harita, ilk sekme): varsayılan ve tema kaleleri, parçalar kuşbakışı (kule daire, taban kare,
       kapı dikdörtgen), sürükle (0,05 hücre), parça kartı (model, ölçü, boy, konum, dönüş), çoğalt/sil/ekle, tema için kale ekle, tek modelliyi
       parçalara çevir, kale dönüşü/yarıçap/bayrak, uyarılar. Oyunun 6 kalesinde 0 uyarı. Testler: 82 birim + 236 arayüz + API.

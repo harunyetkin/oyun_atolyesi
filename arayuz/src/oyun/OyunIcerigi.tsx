@@ -27,6 +27,7 @@ import { SenaryoSayfasi } from "./Senaryo";
 import { KurallarSayfasi } from "./Yenilikler";
 import { KURALLAR_DOSYASI } from "./yenilikler";
 import { HalkSayfasi } from "./Halk";
+import { DiyalogSayfasi } from "./Diyalog";
 import { HALK_DOSYASI } from "./halk";
 import { Harita3dSayfasi } from "./Kale";
 import { HARITA3D_DOSYASI } from "./kale";
@@ -285,7 +286,7 @@ function DosyaListesi() {
       {gruplar.filter(([, l]) => l.length).map(([baslik, liste]) => <div key={baslik}>
         <div className="liste-baslik">{baslik}</div>
         {liste.map(d => {
-          const duzenlenir = dosyaTuru(d) !== "diyalog";
+          const duzenlenir = true;
           return (
             <div key={d} className={"satir" + (d === acik ? " secili" : "")} onClick={() => useOyun.getState().dosyaAc(d)} data-testid={"dosya-" + d} title={d}>
               {dosyaIkonu(d)}<span className="ad" style={duzenlenir ? undefined : { color: "var(--yazi3)" }}>{dosyaAdi(d, veri[d])}</span>
@@ -360,7 +361,7 @@ export function OyunIcerigiEkrani() {
             : tur === "harita" ? <HaritaSayfasi key={acik} dosya={acik} />
             : tur === "arayuz" ? <ArayuzSayfasi dosya={acik} />
             : tur === "yanki" ? <YankiSayfasi dosya={acik} />
-            : tur === "diyalog" ? <HamGorunum dosya={acik} />
+            : tur === "diyalog" ? <DiyalogSayfasi key={acik} dosya={acik} />
             : acik === OLAY_DOSYASI ? <OlaylarSayfasi key={acik} dosya={acik} />
             : senaryoMu(acik) ? <SenaryoSayfasi key={acik} dosya={acik} />
             : acik === KURALLAR_DOSYASI ? <KurallarSayfasi key={acik} dosya={acik} />

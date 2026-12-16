@@ -2,6 +2,35 @@
 
 En yeni girdi en üsttedir.
 
+## 2026-12-17 (gece) — Konuşma ağacı (diyalog) düzenleyicisi
+**Yankı'dan gelen:** Yankı'ya yeni ayar eklenmedi; Atölye'de alınacak bir şey yoktu.
+
+**Bu gece yapılanlar** (sıradaki ekran sorusuna cevap gelmediği için duyurduğum gibi (b)'yi yaptım)
+- **Diyaloglar** artık yalnız okunmuyor, düzenleniyor. Solda konuşmanın düğümleri (kişinin sözleri): her kartta sözün başı ve cevapların nereye
+  gittiği (→ düğüm, ■ biter). Başlangıç düğümü rozetli; hiçbir yerden gelinmeyen düğüm soluk.
+- Bir düğüme tıklayınca sağda: adı, kişinin sözü, söz çeşitleri (biri rastgele söylenir) ve **oyuncunun cevapları**. Her cevapta yazı, sırası,
+  gideceği düğüm (**Git** ile oraya geç; gidecek yeri yoksa **Yeni düğüm** açıp bağla), puanlar, koşul (görev sürüyorsa, çantada eşya varsa…) ve
+  ek alanlar: görev başlat, eşya ver/al, altın, alım-satım açar, değişken varsa…
+- Üstte başlangıç düğümü ve **koşullu başlangıçlar** (ör. görev sürerken kişi başka bir selamla başlasın).
+- Bir düğümün adını değiştirince ona giden bütün cevaplar da yeni adı alıyor; silinince o cevaplar konuşmayı bitiriyor.
+- Sorunlar üstte uyarılıyor (olmayan düğüme giden cevap, hiçbir yerden gelinmeyen düğüm, boş söz, cevapsız düğüm). Yerleşim rollerinin konuşmaları
+  ortak dosyanın düğümlerini de kullandığı için onlar "(ortak)" diye seçilebiliyor ve uyarı vermiyor. Oyunun 33 konuşmasında hiç uyarı çıkmadı.
+- Testler: 87 birim testi (5'i yeni) + Chrome'da 245 otomatik kontrol (9'u yeni) + dosya işleri testi; hepsi geçiyor.
+
+**Ekran görüntüsü:** `gunluk/2026-12-17/diyalog.png`
+
+**Nasıl denenir**
+1. GitHub Desktop: **Fetch origin → Pull origin** (`oyun_atolyesi`), sonra `exe_yap.bat`, sonra `OyunAtolyesi.exe`.
+2. **Oyun içeriği → Diyaloglar → nene**: "selam" düğümünde kişinin sözünü değiştir, bir cevaba "+ ek alan → Altın" ekleyip 2 yaz, **Kaydet**.
+   Oyunda neneyle konuşunca yeni söz görünmeli, o cevabı seçince 2 altın gelmeli.
+
+**Senin kararın gereken konular**
+- Konuşma ağacını şimdilik liste + düzenleme kartı olarak yaptım. Üstüne kutular ve oklarla bir **düğüm grafiği** görünümü ister misin
+  (konuşmanın şeklini bir bakışta görmek için)? Yoksa sıradaki büyük iş (a) 3D önizleme mi, (c) karakter oluşturma düzenleyicisi mi olsun?
+  Cevap gelmezse (c) ile devam edeceğim: şu an yalnız okunabilen son dosya o.
+
+**Sıradaki adım:** Gündüz Yankı'ya eklenenler (varsa), sonra karakter oluşturma düzenleyicisi (ya da seçtiğin iş).
+
 ## 2026-12-16 (gece) — Kale krokisi
 **Yankı'dan gelen:** Yankı'ya yeni ayar eklenmedi; Atölye'de alınacak bir şey yoktu.
 

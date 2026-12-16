@@ -377,3 +377,22 @@ svg.yanki-tuval.koyma { cursor: crosshair; }
 .kale-yan { display: flex; flex-direction: column; }
 .kale-yan .kart-icerik > * { min-width: 0; }
 .kale-yan .kart-icerik input { min-width: 0; width: 100%; box-sizing: border-box; }
+
+/* Diyalog (konuşma ağacı) düzenleyicisi */
+.diyalog-duzen { display: grid; grid-template-columns: minmax(240px, 320px) 1fr; gap: 12px; align-items: start; margin-top: 12px; }
+.diyalog-liste { display: flex; flex-direction: column; gap: 6px; }
+.diyalog-dugum { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; text-align: left; padding: 7px 9px; border-radius: var(--r);
+  border: 1px solid var(--cizgi2); background: var(--z2); color: var(--yazi); font: inherit; cursor: pointer; }
+.diyalog-dugum b { display: inline-flex; align-items: center; gap: 5px; }
+.diyalog-dugum .soluk { font-size: 12px; }
+.diyalog-dugum.secili { border-color: var(--vurgu); box-shadow: 0 0 0 1px var(--vurgu) inset; background: var(--vurgu-zemin); }
+.diyalog-dugum.uyarili { border-left: 3px solid var(--kirmizi); }
+.diyalog-dugum.ulasilmaz { opacity: .65; }
+.diyalog-oklar { display: flex; flex-wrap: wrap; gap: 4px; font-size: 11px; color: var(--vurgu); }
+.diyalog-oklar .bitis { color: var(--yazi3); }
+.diyalog-cevaplar { display: flex; flex-direction: column; gap: 8px; padding: 0 12px 12px; }
+.diyalog-cevap { border: 1px solid var(--cizgi); border-radius: var(--r); background: var(--z1); }
+.diyalog-cevap-ust { display: flex; align-items: center; gap: 6px; padding: 8px 10px 0; }
+.diyalog-kosul-satiri { display: flex; gap: 6px; align-items: center; }
+.diyalog-kosul-satiri > * { flex: 1; min-width: 0; }
+.diyalog-kosul-satiri > svg, .diyalog-kosul-satiri > .ikon-dugme { flex: none; }

@@ -495,7 +495,7 @@ sayılar kutu, evet/hayır anahtar, renkler renk seçici, `[en az, en çok]` iki
 konsey koltukları) sıralanabilir kartlar (oklar, **çoğalt**, **sil**, **Ekle** = son öğenin kopyası). İç içe bölümler başlığa tıklayınca açılır.
 Oyunun kendi açıklama notları soluk eğik yazıyla görünür. Üstte **arama** kutusu (alan adı ya da yazı içinde arar) ve **Ham JSON** görünümü.
 Harita ızgaraları ve ölçülmüş ekipman gibi araçlarla üretilen büyük veri dosyaları listede gizlidir (altta sayısı yazar).
-**Diyaloglar** şimdilik yalnızca okunur gösterilir
+**Diyaloglar** kendi düzenleyicisinde açılır (v0.23; aşağıda "Diyaloglar: konuşma ağacı").
 
 **Strateji → Harita: <ad>** (hazır haritanın `senaryo.json`'u) kendi ekranında açılır:
 - Üstte haritanın adı ve açıklaması; altında **Ülke / Kültür / Din** düğmeleri (harita o kipe göre boyanır) ve **Boya** listesi.
@@ -533,6 +533,23 @@ Harita ızgaraları ve ölçülmüş ekipman gibi araçlarla üretilen büyük v
 - **Ctrl+Z / Ctrl+Y** bu ekranda da çalışır (krokide bir sürükleme tek adım). **Değişiklikleri at** son kayda döner.
 - Kaydetmeden **Başlangıç**'a basarsan düğme "Kaydetmeden çık?" olur; ikinci basışta çıkar.
 - Kaydettikten sonra değişiklikler oyun klasöründedir; GitHub Desktop'ta görünür, oradan commit edebilirsin.
+
+### Diyaloglar: konuşma ağacı (v0.23)
+
+**Oyun içeriği → Diyaloglar → <konuşma>**. Kişinin konuşması bir ağaçtır: her **düğüm** kişinin bir sözü ve oyuncunun cevaplarıdır; her cevap başka bir
+düğüme götürür ya da konuşmayı bitirir.
+
+- Üst kart: **Kimlik** (görevlerde ve kişilerde bu adla anılır; değiştirilemez), **Başlangıç** düğümü ve **Koşullu başlangıçlar** (koşul türü:
+  görev başlamadıysa / sürüyorsa / bittiyse / çantada eşya varsa + görev ya da eşya kimliği → düğüm; koşulu tutan ilk satırdan başlar).
+- **Sol liste:** düğümler. Her kartta düğümün adı, kişinin sözünün başı ve cevapların nereye gittiği (→ düğüm, ■ biter). Başlangıç rozetli;
+  hiçbir yerden gelinmeyen düğüm soluk, sorunlu düğüm kırmızı kenarlı. **Düğüm ekle** en altta.
+- **Düğüm kartı:** **Ad** (değişince ona giden cevaplar ve başlangıçlar da güncellenir), **Kişinin sözü**, **Söz çeşitleri** (biri rastgele söylenir;
+  ilki sözün kendisi). Çöp kutusu düğümü siler (ona giden cevaplar konuşmayı bitirir).
+- **Oyuncunun cevapları:** her cevapta yazı, sıra okları ve sil; **Sonra** (gideceği düğüm ya da "konuşma biter"; **Git** o düğüme geçer, gidecek yeri
+  yoksa **Yeni düğüm** açıp bağlar), **Puanlar** (ölçeklere), **Koşul** (tutmazsa cevap görünmez) ve **+ ek alan**: Görev başlat, Eşya ver, Eşya al,
+  Adet, Altın, Ödül (eski), Görev olayı, Değişken varsa, Alım-satım açar. **Cevap ekle** en altta.
+- Yerleşim rollerinin konuşmaları (`diyaloglar/yerlesim/…`) ortak dosyanın düğümlerini de kullanır; bunlar **Sonra** listesinde "(ortak)" diye görünür.
+- Üstteki **Dikkat** kutusu: başlangıç yok, olmayan düğüme giden cevap, hiçbir yerden gelinmeyen düğüm, boş söz, cevapsız düğüm, boş cevap.
 
 ### Strateji → 3B harita: kale krokisi (v0.22)
 
@@ -639,6 +656,7 @@ Her satır bir çalışma oturumudur; ayrıntılar GUNLUK.md'de.
 | 2026-12-08 gece | **v0.15** — Harita senaryosu | Hazır strateji haritalarında **illere tıklayarak** ülke, kültür ve din değiştirme (Boya), il kartı (başkent, nüfus, kaynaklar, ana ürün), ülkeler listesi (renk, kimlik, kültür, din), uyarılar. Yankı'nın yeni ayarı "ateş böceği başına dolum" (kırılan test önce onarıldı). |
 | 2026-12-10 gece | **v0.16** — Yankı: yarasa sürüsü | Yankı → Ayarlar'da **Yarasa sürüsü** kartı (başlangıç, aralık, büyüklük, hız, etki süresi, kanat gücü, savrulma, kanat gecikmesi), **sonik dalgada süzülme** ve **engeller arası en az yol**. Bu geceden itibaren Atölye, Yankı'nın yeniliklerini aynı gece alıyor. |
 | 2026-12-11 gece | **v0.17** — Yenilik ağacı | Strateji → Kurallar'da **Yenilik ağacı** sekmesi: çağ sütunları, öncül/ardıl vurgusu, yenilik ekleme/silme, gereklilik ve etki düzenleme, uyarılar. |
+| 2026-12-17 gece | **v0.23** — Konuşma ağacı düzenleyicisi | **Diyaloglar** artık düzenleniyor: düğüm listesi, kişinin sözü ve çeşitleri, cevaplar (gideceği düğüm, Git / Yeni düğüm, puanlar, koşul, görev başlat, eşya ver/al, altın, alım-satım…), başlangıç ve koşullu başlangıçlar, ad değişince bağlantılar, uyarılar. |
 | 2026-12-16 gece | **v0.22** — Kale krokisi | **Strateji → 3B harita (kaleler)** iki sekmeli: **Kale krokisi** (başkent kalesinin parçaları kuşbakışı; sürükleyerek taşı, tıklayıp model/ölçü/boy/konum/dönüş düzenle, çoğalt, sil, parça ekle; kültür teması için kale ekle; kalenin dönüşü, yarıçapı, bayrak yüksekliği; uyarılar) ve **Bütün alanlar**. |
 | 2026-12-15 gece | **v0.21** — Yankı ayarlarında alt sekmeler | Yankı → Ayarlar'daki 14 kart **Temel / Engeller / Mağaralar / Ödüller / Hepsi** alt sekmelerine ayrıldı (kart sayısı rozetle; seçilen sekme hatırlanır). |
 | 2026-12-14 gece | **v0.20** — Kimlik alanlarında açılır listeler | Genel formda başka bir dosyadaki kimliği tutan kutular yazarken **açılır liste** önerir ve listede olmayan değeri sarı uyarıyla gösterir: halkta rolün **programı**, **binaları**, **satılan eşyalar** (kültüre göre olanlar dahil), **genel rol**; eşya kataloğunda **başlangıç eşyaları**. |
