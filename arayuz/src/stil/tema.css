@@ -396,3 +396,11 @@ svg.yanki-tuval.koyma { cursor: crosshair; }
 .diyalog-kosul-satiri { display: flex; gap: 6px; align-items: center; }
 .diyalog-kosul-satiri > * { flex: 1; min-width: 0; }
 .diyalog-kosul-satiri > svg, .diyalog-kosul-satiri > .ikon-dugme { flex: none; }
+
+/* Karakter oluşturma: görünüm seçenekleri */
+.ko-secenek-satiri { display: flex; gap: 6px; align-items: center; }
+.ko-secenek-satiri > div:nth-child(1) { flex: 1.3; min-width: 0; }
+.ko-secenek-satiri > div:nth-child(2) { flex: 1; min-width: 0; }
+.ko-secenek-satiri > select { width: 110px; flex: none; }
+.ko-renkler { display: flex; flex-direction: column; gap: 6px; }
+.kart.uyarili-kart { border-left: 3px solid var(--kirmizi); }

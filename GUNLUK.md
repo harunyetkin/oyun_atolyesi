@@ -2,6 +2,34 @@
 
 En yeni girdi en üsttedir.
 
+## 2026-12-18 (gece) — Karakter oluşturma düzenleyicisi
+**Yankı'dan gelen:** Yankı'ya yeni ayar eklenmedi; Atölye'de alınacak bir şey yoktu.
+
+**Bu gece yapılanlar** (sıradaki iş sorusuna cevap gelmediği için duyurduğum gibi (c)'yi yaptım)
+- **Karakter oluşturma** artık üç sekmeli:
+  - **Sorular:** oyuncunun karakter oluştururken cevapladığı kişilik soruları. Soru yazısı, cevaplar ve her cevabın **ölçek puanları**; soru ve cevap
+    ekleme, sıralama, silme. Puansız cevap, iki cevaptan az soru gibi sorunlar uyarılıyor. (Şimdiki sorular ÖRNEK; gerçekleri senin.)
+  - **Görünüm seçenekleri:** ekrandaki sekmeler (Kimlik, Beden, Yüz, Burun ve ağız, Gözler, Ten-saç-sakal, Kıyafet, Ayakkabı ve aksesuar) ve her
+    sekmenin ayarları. **Kaydırıcı** (yaş, boy, kas…: sınırlar, başlangıç değeri, uç yazıları), **seçim** (saç, kıyafet…: seçenek ekle, adını değiştir,
+    yalnız erkek/kadın), **renk** (saç rengi…: renk ekle). Yeni sekme ve yeni ayar eklenebiliyor.
+  - **Bütün alanlar:** dosyanın tamamı (başlangıç görünümleri dahil).
+- Oyundaki dosyada hiç uyarı çıkmadı.
+- Testler: 90 birim testi (3'ü yeni) + Chrome'da 255 otomatik kontrol (10'u yeni) + dosya işleri testi; hepsi geçiyor.
+
+**Ekran görüntüleri:** `gunluk/2026-12-18/karakter_sorular.png`, `gunluk/2026-12-18/karakter_gorunum.png`
+
+**Nasıl denenir**
+1. GitHub Desktop: **Fetch origin → Pull origin** (`oyun_atolyesi`), sonra `exe_yap.bat`, sonra `OyunAtolyesi.exe`.
+2. **Oyun içeriği → Karakter oluşturma → Görünüm seçenekleri → Kimlik → Boy**: "En çok"u 210 yap, **Kaydet**. Oyunda karakter oluştururken boy
+   kaydırıcısı 210 cm'ye kadar gitmeli. **Sorular**'da bir cevabın puanını değiştirip kaydet.
+
+**Senin kararın gereken konular**
+- Görünüm seçeneklerinde parça adlarını (saç, kıyafet) elle yazmak gerekiyor. Oyunun parça listesini (`bilgi.json`) Atölye'ye bağlayıp açılır listeden
+  seçtireyim mi? (Yarın gece bunu yapmayı düşünüyorum.)
+- Büyük iş sırası: (a) 3D önizleme, (b) konuşma ağacının kutu-ok görünümü. Hangisi önce?
+
+**Sıradaki adım:** Gündüz Yankı'ya eklenenler (varsa), sonra parça listesi açılır listesi; ardından seçtiğin büyük iş.
+
 ## 2026-12-17 (gece) — Konuşma ağacı (diyalog) düzenleyicisi
 **Yankı'dan gelen:** Yankı'ya yeni ayar eklenmedi; Atölye'de alınacak bir şey yoktu.
 

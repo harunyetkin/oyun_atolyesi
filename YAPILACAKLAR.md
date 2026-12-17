@@ -140,7 +140,7 @@ Her madde yaklaşık bir günlük çalışmadır. Sıra önemlidir; üstten baş
 ## Oyunun içerik türleri (hikaye_oyun/icerik/BICIM.md sürüm 1) — Aşama 3–4'te karşılıkları
 Oyun 2026-11-15'te bu içerik türleriyle oynanabilir oldu; araçta her biri için düzenleyici gerekecek:
 - [ ] Ölçekler (`oyun.json` → `olcekler`): ekle/sil/adlandır
-- [ ] Karakter oluşturma (biçim sürüm 3, oyundaki `icerik/BICIM.md`): `temel_erkek`/`temel_kadin`, kategoriler/sekmeler,
+- [ ] (2026-12-18: sorular ve görünüm seçenekleri geldi; kalan: parça listesinin `bilgi.json`'dan açılır liste olması, seçimlerde puan düzenleme, temel görünümlerin özel formu) Karakter oluşturma (biçim sürüm 3, oyundaki `icerik/BICIM.md`): `temel_erkek`/`temel_kadin`, kategoriler/sekmeler,
       kaydırıcılar (`gosterim`: yil/cm/kg/yuzde, `sol`/`sag` uç yazıları), seçimler (cinsiyete göre süzme, puanlar,
       `bos_olabilir`), renk listeleri, sorular (adimlar) ve puanları; parça listesi oyundaki
       `varliklar/insanlar_mh/bilgi.json`'dan; görünüm alanları yas_yil, boy_cm, kilo_kg, cilt, sakal, sakal_rengi,
@@ -169,6 +169,10 @@ Oyun 2026-11-15'te bu içerik türleriyle oynanabilir oldu; araçta her biri iç
 - [ ] Kabul testi: Kanat Çırp'ı araçta sıfırdan kur, `ornekler/kanat_cirp.json` olarak kaydet, otomatik testle oynat
 
 ## Tamamlandı
+- [x] 2026-12-18 (gece) — **Karakter oluşturma düzenleyicisi** (üç sekme): **Sorular** (soru, cevaplar, kimlik, ölçek puanları, sıra, ekle/sil),
+      **Görünüm seçenekleri** (sekmeler: ad, kamera, sıra, ekle/sil; ayarlar: kaydırıcı — gösterim, sınırlar, varsayılan, uç yazıları —, seçim —
+      seçenekler, cinsiyet, boş olabilir —, renk listesi; kimde görünür; ekle/sil/sırala), **Bütün alanlar**; uyarılar. Oyundaki dosyada 0 uyarı.
+      Testler: 90 birim + 255 arayüz + API.
 - [x] 2026-12-17 (gece) — **Konuşma ağacı (diyalog) düzenleyicisi**: düğüm listesi (söz özeti, cevapların gittiği yerler, başlangıç rozeti, ulaşılamayan
       soluk), düğüm kartı (ad — bağlantılar güncellenir —, söz, söz çeşitleri), cevaplar (yazı, sıra, sonra/Git/Yeni düğüm, puanlar, koşul, ek alanlar:
       görev başlat, eşya ver/al, adet, altın, ödül, olay, değişken varsa, alım-satım), başlangıç ve koşullu başlangıçlar, uyarılar; yerleşim rollerinin

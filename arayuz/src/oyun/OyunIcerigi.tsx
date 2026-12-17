@@ -28,6 +28,7 @@ import { KurallarSayfasi } from "./Yenilikler";
 import { KURALLAR_DOSYASI } from "./yenilikler";
 import { HalkSayfasi } from "./Halk";
 import { DiyalogSayfasi } from "./Diyalog";
+import { KarakterOlusturmaSayfasi } from "./KarakterOlusturma";
 import { HALK_DOSYASI } from "./halk";
 import { Harita3dSayfasi } from "./Kale";
 import { HARITA3D_DOSYASI } from "./kale";
@@ -362,6 +363,7 @@ export function OyunIcerigiEkrani() {
             : tur === "arayuz" ? <ArayuzSayfasi dosya={acik} />
             : tur === "yanki" ? <YankiSayfasi dosya={acik} />
             : tur === "diyalog" ? <DiyalogSayfasi key={acik} dosya={acik} />
+            : tur === "karakter_olusturma" ? <KarakterOlusturmaSayfasi key={acik} dosya={acik} />
             : acik === OLAY_DOSYASI ? <OlaylarSayfasi key={acik} dosya={acik} />
             : senaryoMu(acik) ? <SenaryoSayfasi key={acik} dosya={acik} />
             : acik === KURALLAR_DOSYASI ? <KurallarSayfasi key={acik} dosya={acik} />

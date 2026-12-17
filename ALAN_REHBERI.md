@@ -949,6 +949,24 @@ Bu alanlar başka bir dosyadaki bir kimliği tutar; formda açılır liste öner
 | **Değişken varsa** (`degisken_var`) | Bu değişken yoksa cevap görünmez. |
 | **Alım-satım açar** (`ticaret`) | Konuşma biter, alım-satım ekranı açılır. |
 
+## 19. Karakter oluşturma (`karakter_olusturma.json`)
+
+| Alan | Ne işe yarar |
+|---|---|
+| Soru **Kimlik** (`adimlar[].id`) | Sorunun kimliği; kararlar bununla kaydedilir. |
+| **Soru** (`soru`) | Ekranda sorulan yazı. |
+| Cevap **yazısı / kimliği** (`secenekler[].ad`, `id`) | Oyuncunun seçtiği cevap. |
+| Cevap **Puanlar** (`puanlar`) | Seçilince ölçeklere eklenen puanlar (oyun.json ölçekleri). |
+| Sekme **Ad / Kamera** (`kategoriler[].ad`, `kamera`) | Ekrandaki sekmenin adı; kameranın bütün bedene mi yüze mi baktığı. |
+| Ayar **Hedef** (`hedef`) | Görünümde değiştirdiği alan (noktalı yol olabilir: `ayarlar.kas`). |
+| **Kimde görünür** (`cinsiyet`) | Boş: herkeste; `erkek` / `kadin`: yalnız o cinsiyette. Seçeneklerde de aynı. |
+| Kaydırıcı **Gösterim** (`gosterim`) | `yuzde`: ekranda 0–100, dosyada −1…1; `yil` / `cm` / `kg`: değer doğrudan o birimde. |
+| **En az / En çok / Varsayılan** (`min`, `max`, `varsayilan`) | Kaydırıcının sınırları ve başlangıç değeri. |
+| **Sol uç / Sağ uç** (`sol`, `sag`) | Kaydırıcının iki ucundaki açıklama (ör. Zayıf / Kaslı). |
+| Seçim **Boş olabilir** (`bos_olabilir`) | Hiçbiri seçilmeyebilir (ör. takım seçiliyken üst/alt). |
+| Seçenek **değer / ad** (`deger`, `ad`) | Parça adı (`varliklar/insanlar_mh/bilgi.json`; boş = yok) ve ekrandaki adı. |
+| Renk **Renkler** (`secenekler`) | Seçilebilen renkler (`#rrggbb`). |
+
 ## 11. Kroki (haritanın kuşbakışı çizimi)
 
 Kişiler, Eşyalar, Sandıklar ve Mekânlar sekmelerinin üstünde durur. Fare tekerleği yakınlaştırır, boş yeri sürüklemek kaydırır,
