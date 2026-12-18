@@ -1,5 +1,5 @@
 """atolye.py'deki dosya işlemlerini geçici bir klasörde dener."""
-import os, sys, tempfile
+import json, os, sys, tempfile
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 import atolye
 
@@ -66,6 +66,11 @@ with tempfile.TemporaryDirectory() as tmp:
         a.icerik_yaz("../gizli.json", {"x": 1}); raise AssertionError("yazma kaçışı engellenmedi")
     except ValueError:
         pass
+    assert a.insan_parcalari() is None   # bilgi.json yoksa
+    os.makedirs(os.path.join(oyun, "varliklar", "insanlar_mh"))
+    with open(os.path.join(oyun, "varliklar", "insanlar_mh", "bilgi.json"), "w", encoding="utf-8") as f:
+        json.dump({"erkek": {"boy_m": 1.8, "parcalar": ["sac_short02", "ust_gomlek"]}, "kadin": {"parcalar": ["sac_uzun"]}}, f)
+    assert a.insan_parcalari() == {"erkek": ["sac_short02", "ust_gomlek"], "kadin": ["sac_uzun"]}, a.insan_parcalari()
     print("oyun içeriği:", a.icerik_listesi(), "yedek:", len(yedekler))
 # Yankı: klasör bulma, okuma, yazma (yedek, girinti), derlenmiş icerik.json ve Yanki.html'in yenilenmesi
 import shutil

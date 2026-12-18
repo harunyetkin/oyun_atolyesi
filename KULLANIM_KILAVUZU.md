@@ -546,6 +546,9 @@ Harita ızgaraları ve ölçülmüş ekipman gibi araçlarla üretilen büyük v
   - Hepsinde: **Ad**, **Kimlik**, **Hedef** (görünümde değiştirdiği alan: `sac`, `yas_yil`, `ayarlar.kas`…), **Kimde görünür** (herkeste / yalnız erkek / yalnız kadın).
   - **Kaydırıcı:** **Gösterim** (yüzde: dosyada −1…1; yıl / cm / kg: doğrudan değer), **En az / En çok**, **Varsayılan**, **Sol uç / Sağ uç** yazıları.
   - **Seçim:** **Boş olabilir** ve **Seçenekler** (parça adı — boşsa "yok" —, ekrandaki adı, kimde görünür; sırala, kaldır, **Seçenek ekle**).
+    Parça adı kutusu (v0.25) oyunun parça listesinden (`varliklar/insanlar_mh/bilgi.json`) o grubun parçalarını **açılır liste** olarak önerir
+    (seçenek yalnız erkek/kadınsa o bedeninkileri); listede olmayan parça sarı uyarıyla gösterilir ve üstteki Dikkat kutusuna düşer.
+    Oyun klasöründe parça listesi yoksa ad elle yazılır.
   - **Renk:** renk listesi (renk seçici; **Renk ekle**).
   - **+ ayar ekle** listesinden yeni kaydırıcı, seçim ya da renk. Uyarılar: hedefsiz ayar, aynı alanı değiştiren iki ayar, ters sınır, sınır dışı varsayılan,
     seçeneksiz seçim, geçersiz renk, aynı değer iki kez.
@@ -673,6 +676,7 @@ Her satır bir çalışma oturumudur; ayrıntılar GUNLUK.md'de.
 | 2026-12-08 gece | **v0.15** — Harita senaryosu | Hazır strateji haritalarında **illere tıklayarak** ülke, kültür ve din değiştirme (Boya), il kartı (başkent, nüfus, kaynaklar, ana ürün), ülkeler listesi (renk, kimlik, kültür, din), uyarılar. Yankı'nın yeni ayarı "ateş böceği başına dolum" (kırılan test önce onarıldı). |
 | 2026-12-10 gece | **v0.16** — Yankı: yarasa sürüsü | Yankı → Ayarlar'da **Yarasa sürüsü** kartı (başlangıç, aralık, büyüklük, hız, etki süresi, kanat gücü, savrulma, kanat gecikmesi), **sonik dalgada süzülme** ve **engeller arası en az yol**. Bu geceden itibaren Atölye, Yankı'nın yeniliklerini aynı gece alıyor. |
 | 2026-12-11 gece | **v0.17** — Yenilik ağacı | Strateji → Kurallar'da **Yenilik ağacı** sekmesi: çağ sütunları, öncül/ardıl vurgusu, yenilik ekleme/silme, gereklilik ve etki düzenleme, uyarılar. |
+| 2026-12-19 gece | **v0.25** — Karakter parçaları açılır listede | Karakter oluşturma → Görünüm seçenekleri'nde saç, kıyafet, ayakkabı, şapka… seçeneklerinin parça adı kutusu oyunun parça listesinden (`varliklar/insanlar_mh/bilgi.json`) **açılır liste** öneriyor; o bedende olmayan parça uyarılıyor. |
 | 2026-12-18 gece | **v0.24** — Karakter oluşturma düzenleyicisi | **Karakter oluşturma** üç sekmeli: **Sorular** (soru, cevaplar, ölçek puanları), **Görünüm seçenekleri** (ekrandaki sekmeler ve ayarları: kaydırıcı, seçim, renk; kimde görünür) ve **Bütün alanlar**; uyarılar. |
 | 2026-12-17 gece | **v0.23** — Konuşma ağacı düzenleyicisi | **Diyaloglar** artık düzenleniyor: düğüm listesi, kişinin sözü ve çeşitleri, cevaplar (gideceği düğüm, Git / Yeni düğüm, puanlar, koşul, görev başlat, eşya ver/al, altın, alım-satım…), başlangıç ve koşullu başlangıçlar, ad değişince bağlantılar, uyarılar. |
 | 2026-12-16 gece | **v0.22** — Kale krokisi | **Strateji → 3B harita (kaleler)** iki sekmeli: **Kale krokisi** (başkent kalesinin parçaları kuşbakışı; sürükleyerek taşı, tıklayıp model/ölçü/boy/konum/dönüş düzenle, çoğalt, sil, parça ekle; kültür teması için kale ekle; kalenin dönüşü, yarıçapı, bayrak yüksekliği; uyarılar) ve **Bütün alanlar**. |

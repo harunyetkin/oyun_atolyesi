@@ -140,7 +140,7 @@ Her madde yaklaşık bir günlük çalışmadır. Sıra önemlidir; üstten baş
 ## Oyunun içerik türleri (hikaye_oyun/icerik/BICIM.md sürüm 1) — Aşama 3–4'te karşılıkları
 Oyun 2026-11-15'te bu içerik türleriyle oynanabilir oldu; araçta her biri için düzenleyici gerekecek:
 - [ ] Ölçekler (`oyun.json` → `olcekler`): ekle/sil/adlandır
-- [ ] (2026-12-18: sorular ve görünüm seçenekleri geldi; kalan: parça listesinin `bilgi.json`'dan açılır liste olması, seçimlerde puan düzenleme, temel görünümlerin özel formu) Karakter oluşturma (biçim sürüm 3, oyundaki `icerik/BICIM.md`): `temel_erkek`/`temel_kadin`, kategoriler/sekmeler,
+- [ ] (2026-12-18: sorular ve görünüm seçenekleri geldi; 2026-12-19: parça listesi `bilgi.json`'dan açılır liste + uyarı; kalan: seçimlerde puan düzenleme, temel görünümlerin özel formu) Karakter oluşturma (biçim sürüm 3, oyundaki `icerik/BICIM.md`): `temel_erkek`/`temel_kadin`, kategoriler/sekmeler,
       kaydırıcılar (`gosterim`: yil/cm/kg/yuzde, `sol`/`sag` uç yazıları), seçimler (cinsiyete göre süzme, puanlar,
       `bos_olabilir`), renk listeleri, sorular (adimlar) ve puanları; parça listesi oyundaki
       `varliklar/insanlar_mh/bilgi.json`'dan; görünüm alanları yas_yil, boy_cm, kilo_kg, cilt, sakal, sakal_rengi,
@@ -169,6 +169,9 @@ Oyun 2026-11-15'te bu içerik türleriyle oynanabilir oldu; araçta her biri iç
 - [ ] Kabul testi: Kanat Çırp'ı araçta sıfırdan kur, `ornekler/kanat_cirp.json` olarak kaydet, otomatik testle oynat
 
 ## Tamamlandı
+- [x] 2026-12-19 (gece) — **Karakter parçaları açılır listede**: Atölye oyunun `varliklar/insanlar_mh/bilgi.json` parça listesini okuyor (yeni
+      masaüstü işlevi `insan_parcalari`); görünüm seçeneklerinde saç, kıyafet, ayakkabı, şapka… parça adı kutusu o grubun parçalarını öneriyor
+      (seçeneğin cinsiyetine göre), olmayan parça uyarılıyor. Oyundaki dosyada 0 uyarı. Testler: 91 birim + 256 arayüz + API.
 - [x] 2026-12-18 (gece) — **Karakter oluşturma düzenleyicisi** (üç sekme): **Sorular** (soru, cevaplar, kimlik, ölçek puanları, sıra, ekle/sil),
       **Görünüm seçenekleri** (sekmeler: ad, kamera, sıra, ekle/sil; ayarlar: kaydırıcı — gösterim, sınırlar, varsayılan, uç yazıları —, seçim —
       seçenekler, cinsiyet, boş olabilir —, renk listesi; kimde görünür; ekle/sil/sırala), **Bütün alanlar**; uyarılar. Oyundaki dosyada 0 uyarı.

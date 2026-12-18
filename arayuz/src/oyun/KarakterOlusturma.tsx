@@ -10,7 +10,7 @@ import { GenelSayfa } from "./GenelForm";
 import { Anahtar, KimlikGiris, PuanDuzenleyici, RenkAlani, SayiAlani, SecimAlani, YaziAlani } from "./girisler";
 import { kimlikGecerli } from "./icerik";
 import {
-  AYAR_TURLERI, CINSIYETLER, GOSTERIMLER, KAMERALAR, kategorileriAl, koUyarilari, sorulariAl, yeniAyar, yeniKimlik,
+  AYAR_TURLERI, CINSIYETLER, GOSTERIMLER, KAMERALAR, kategorileriAl, koUyarilari, parcaOnerileri, sorulariAl, yeniAyar, yeniKimlik,
   type Ayar, type GorunumSecenegi, type Kategori, type Soru,
 } from "./karakterOlusturma";
 
@@ -114,6 +114,7 @@ function Sorular({ dosya }: { dosya: string }) {
 // ================================================================== görünüm seçenekleri
 function Gorunum({ dosya }: { dosya: string }) {
   const veri = useOyun(o => o.veri[dosya]);
+  const parcalar = useOyun(o => o.insanParcalari);
   const yaz = useYaz(dosya);
   const [kat, setKat] = useState(0);
   const [acik, setAcik] = useState<string | null>(null);
@@ -121,14 +122,16 @@ function Gorunum({ dosya }: { dosya: string }) {
   const kategoriler = kategorileriAl(veri);
   const k: Kategori | undefined = kategoriler[Math.min(kat, kategoriler.length - 1)];
   const ki = Math.min(kat, kategoriler.length - 1);
-  const uyarilar = koUyarilari(veri).filter(u => u.yer === "gorunum");
+  const uyarilar = koUyarilari(veri, parcalar).filter(u => u.yer === "gorunum");
   const kYaz = (fn: (x: Kategori) => void, a?: string) => yaz(d => { const x = d.kategoriler?.[ki]; if (x) fn(x); }, a && `kat:${ki}:${a}`);
   const ayarlar = k?.ayarlar || [];
   return (
     <div className="icerik-sayfa" data-testid="ko-gorunum">
       <p className="sayfa-aciklama">Karakter oluşturma ekranındaki sekmeler ve her sekmedeki ayarlar. Bir ayar, görünümdeki bir alanı (<b>hedef</b>) değiştirir:
         <b> kaydırıcı</b> bir sayıyı, <b>seçim</b> bir parçayı (saç, kıyafet…), <b>renk</b> bir rengi. "Yalnız erkek / kadın" olan ayar ya da seçenek yalnız o
-        cinsiyette görünür. Başlangıç görünümleri (temel erkek / kadın) <b>Bütün alanlar</b>'da.</p>
+        cinsiyette görünür. Başlangıç görünümleri (temel erkek / kadın) <b>Bütün alanlar</b>'da.
+        {parcalar ? " Saç, kıyafet gibi seçeneklerin parça adı kutusu, oyunun parça listesinden açılır liste önerir."
+          : " (Oyun klasöründe parça listesi — varliklar/insanlar_mh/bilgi.json — bulunamadı; parça adları elle yazılır.)"}</p>
       {uyarilar.length > 0 && <div className="uyari-kutusu" data-testid="ko-gorunum-uyarilari"><b>Dikkat ({uyarilar.length})</b>
         {uyarilar.slice(0, 10).map((u, i) => <div key={i} className="tiklanir" onClick={() => { setKat(kategoriler.findIndex(x => x.id === u.kategori)); setAcik(u.ayar || null); }}>{u.metin}</div>)}</div>}
       <div className="alt-sekmeler" data-testid="ko-kategoriler">
@@ -154,7 +157,7 @@ function Gorunum({ dosya }: { dosya: string }) {
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 8, marginTop: 10 }}>
           {ayarlar.map((a, i) => <AyarKarti key={i} a={a} i={i} n={ayarlar.length} acik={acik === a.id} ac={() => setAcik(acik === a.id ? null : a.id)}
-            uyarili={uyarilar.some(u => u.kategori === k.id && u.ayar === a.id)} kimlikler={ayarlar.map(x => x.id)}
+            uyarili={uyarilar.some(u => u.kategori === k.id && u.ayar === a.id)} kimlikler={ayarlar.map(x => x.id)} parcalar={parcalar}
             yaz={(fn, an) => kYaz(x => { const y = x.ayarlar?.[i]; if (y) fn(y); }, an && `${i}:${an}`)}
             tasi={y => kYaz(x => tasi(x.ayarlar!, i, y))} sil={() => kYaz(x => { x.ayarlar!.splice(i, 1); })} />)}
           <div style={{ maxWidth: 260 }}>
@@ -167,8 +170,8 @@ function Gorunum({ dosya }: { dosya: string }) {
   );
 }
 
-function AyarKarti({ a, i, n, acik, ac, uyarili, kimlikler, yaz, tasi: tasiF, sil }: {
-  a: Ayar; i: number; n: number; acik: boolean; ac: () => void; uyarili: boolean; kimlikler: string[];
+function AyarKarti({ a, i, n, acik, ac, uyarili, kimlikler, parcalar, yaz, tasi: tasiF, sil }: {
+  a: Ayar; i: number; n: number; acik: boolean; ac: () => void; uyarili: boolean; kimlikler: string[]; parcalar: Record<string, string[]> | null;
   yaz: (fn: (a: Ayar) => void, anahtar?: string) => void; tasi: (y: -1 | 1) => void; sil: () => void;
 }) {
   const tur = AYAR_TURLERI.find(t => t[0] === a.tur)?.[1] || a.tur;
@@ -228,7 +231,9 @@ function AyarKarti({ a, i, n, acik, ac, uyarili, kimlikler, yaz, tasi: tasiF, si
               const s = (typeof s0 === "object" ? s0 : { deger: String(s0) }) as GorunumSecenegi;
               const sY = (fn: (x: GorunumSecenegi) => void) => yaz(x => { const y = x.secenekler?.[j]; if (y && typeof y === "object") fn(y); });
               return <div key={j} className="puan-satiri ko-secenek-satiri">
-                <YaziAlani deger={s.deger} ipucu="parça adı (boş = yok)" testId={`${id}-deger-${j}`} degisti={v => sY(x => { x.deger = v; })} />
+                <YaziAlani deger={s.deger} ipucu="parça adı (boş = yok)" testId={`${id}-deger-${j}`} degisti={v => sY(x => { x.deger = v; })}
+                  liste={parcaOnerileri(parcalar, a.hedef, s.cinsiyet || a.cinsiyet)}
+                  uyari={(() => { const l = parcaOnerileri(parcalar, a.hedef, s.cinsiyet || a.cinsiyet); return l && s.deger && !l.includes(s.deger) ? "bu bedende böyle bir parça yok" : undefined; })()} />
                 <YaziAlani deger={s.ad} ipucu="ekrandaki ad" testId={`${id}-sad-${j}`} degisti={v => sY(x => { x.ad = v; })} />
                 <SecimAlani deger={s.cinsiyet} varsayilan="Herkes" secenekler={[["erkek", "Erkek"], ["kadin", "Kadın"]]}
                   degisti={v => sY(x => { if (v) x.cinsiyet = v; else delete x.cinsiyet; })} />

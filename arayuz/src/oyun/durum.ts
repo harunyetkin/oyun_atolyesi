@@ -26,6 +26,8 @@ interface OyunDurum {
   /** Açık sayfada seçili öğe (ör. eşya kimliği, kişi kimliği). */
   secili: string | null;
   kaydediliyor: boolean;
+  /** Özelleştirilebilir insanların parça adları (cinsiyet → ["sac_short02", …]); oyun klasöründe yoksa null. */
+  insanParcalari: Record<string, string[]> | null;
   geri: Adim[];
   ileri: Adim[];
 
@@ -52,7 +54,7 @@ const SIRA: Record<string, number> = { yanki: -1, karakterler: 0, harita: 1, diy
 const sirala = (liste: string[]) => [...liste].sort((a, b) => SIRA[dosyaTuru(a)] - SIRA[dosyaTuru(b)] || a.localeCompare(b));
 
 export const useOyun = create<OyunDurum>((set, get) => ({
-  depo: null, kip: "oyun", klasor: "", dosyalar: [], gizlenen: [], veri: {}, kayitli: {}, acik: null, secili: null, kaydediliyor: false, geri: [], ileri: [],
+  depo: null, kip: "oyun", klasor: "", dosyalar: [], gizlenen: [], veri: {}, kayitli: {}, acik: null, secili: null, kaydediliyor: false, insanParcalari: null, geri: [], ileri: [],
 
   async yukle(depo, klasor, kip = get().kip) {
     const hepsi = await depo.icerik_listesi();
@@ -63,9 +65,11 @@ export const useOyun = create<OyunDurum>((set, get) => ({
       try { veri[yol] = await depo.icerik_oku(yol); kayitli[yol] = JSON.stringify(veri[yol]); }
       catch { /* bozuk JSON: listede kalır, açılınca uyarı gösterilir */ }
     }
+    let insanParcalari: Record<string, string[]> | null = null;
+    try { insanParcalari = (await depo.insan_parcalari?.()) ?? null; } catch { /* yok ya da okunamadı: açılır liste olmaz */ }
     const onceki = get().acik;
     const acik = onceki && onceki in veri ? onceki : ("karakterler.json" in veri ? "karakterler.json" : dosyalar.find(d => d in veri) || null);  // ilk açılışta Karakterler
-    set({ depo, kip, klasor, dosyalar, gizlenen, veri, kayitli, acik: acik ?? (dosyalar[0] in veri ? dosyalar[0] : null), secili: null, geri: [], ileri: [] });
+    set({ depo, kip, klasor, dosyalar, gizlenen, veri, kayitli, insanParcalari, acik: acik ?? (dosyalar[0] in veri ? dosyalar[0] : null), secili: null, geri: [], ileri: [] });
   },
 
   dosyaAc(yol) { set({ acik: yol, secili: null }); },

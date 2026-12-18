@@ -906,6 +906,7 @@ with sync_playwright() as p:
     s.fill("[data-testid=diyalog-metin]", "Selam yolcu! Nereye böyle?"); s.locator("[data-testid=diyalog-metin]").blur()
     kontrol("kişinin sözü yazıldı", oyun(f"{DY}.dugumler.selam.metin") == "Selam yolcu! Nereye böyle?")
     s.click("[data-testid=diyalog-cevap-2-yeni]")
+    time.sleep(0.15)
     kontrol("'Yeni düğüm': 3. cevap yeni düğüme bağlandı, yeni düğüm seçildi", oyun(f"{DY}.dugumler.selam.secenekler[2].sonraki") == "yeni_dugum"
             and s.input_value("[data-testid=diyalog-dugum-ad]") == "yeni_dugum")
     kontrol("yeni düğümün sözü boş: uyarı çıktı", "sözü boş" in s.inner_text("[data-testid=diyalog-uyarilari]"))
@@ -971,6 +972,11 @@ with sync_playwright() as p:
     s.fill(f"[data-testid=ko-ayar-sapka-deger-{sn}]", "fes_kirmizi"); s.keyboard.press("Enter")
     s.fill(f"[data-testid=ko-ayar-sapka-sad-{sn}]", "Kırmızı fes"); s.keyboard.press("Enter")
     kontrol("seçim: yeni seçenek (değer ve ad) yazıldı", oyun(f"{KO}.kategoriler[7].ayarlar.find(a => a.id === 'sapka').secenekler[{sn}]") == {"deger": "fes_kirmizi", "ad": "Kırmızı fes"})
+    kontrol("parça adı kutusunda oyunun parça listesi öneriliyor; olmayan parça uyarıldı", s.evaluate(f"""(() => {{ const i = document.querySelector("[data-testid='ko-ayar-sapka-deger-0']");
+        return !!(i && i.list && i.list.options.length >= 2); }})()""") and "bu bedende böyle bir parça yok" in s.inner_text("[data-testid=ko-ayar-sapka]")
+            and "parçası erkek bedeninde yok" in s.inner_text("[data-testid=ko-gorunum-uyarilari]"))
+    s.locator("[data-testid=ko-ayar-sapka]").scroll_into_view_if_needed()
+    s.screenshot(path=f"{CIKTI}/10j_karakter_parcalar.png")
     s.select_option("[data-testid=ko-ayar-ekle]", "kaydirici")
     kontrol("yeni kaydırıcı ayar eklendi ve açıldı", oyun(f"{KO}.kategoriler[7].ayarlar.at(-1).tur") == "kaydirici" and s.locator("[data-testid=ko-ayar-yeni_ayar_1-hedef]").count() == 1)
     s.screenshot(path=f"{CIKTI}/10i_karakter_gorunum.png")

@@ -2,6 +2,31 @@
 
 En yeni girdi en üsttedir.
 
+## 2026-12-19 (gece) — Karakter parçaları açılır listede
+**Yankı'dan gelen:** Yankı'ya yeni ayar eklenmedi; Atölye'de alınacak bir şey yoktu.
+
+**Bu gece yapılanlar** (dün sorduğum soruya cevap gelmediği için duyurduğum gibi yaptım)
+- Atölye artık oyunun **parça listesini** (hangi saç, kıyafet, ayakkabı, şapka, gözlük… parçaları var; `varliklar/insanlar_mh/bilgi.json`) okuyor.
+- **Karakter oluşturma → Görünüm seçenekleri**'nde bir seçim ayarının seçeneklerini düzenlerken **parça adı** kutusuna tıklayınca o grubun parçaları
+  açılır liste olarak çıkıyor (seçenek yalnız erkek ya da kadınsa yalnız o bedeninkiler). Artık parça adını ezbere yazmak gerekmiyor.
+- Listede olmayan bir parça yazılırsa kutunun altında "bu bedende böyle bir parça yok" uyarısı çıkıyor; üstteki Dikkat kutusu da hangi bedende
+  eksik olduğunu söylüyor. Oyundaki dosyada hiç uyarı çıkmadı (bütün seçenekler gerçek parçalara bağlı).
+- Bunun için Atölye'nin masaüstü kısmına küçük bir okuma işlevi eklendi; bu yüzden `exe_yap.bat` ile yeniden paketlemek gerekiyor.
+- Testler: 91 birim testi (1'i yeni) + Chrome'da 256 otomatik kontrol (1'i yeni) + dosya işleri testi (parça listesi okuma dahil); hepsi geçiyor.
+
+**Ekran görüntüsü:** `gunluk/2026-12-19/karakter_parcalar.png`
+
+**Nasıl denenir**
+1. GitHub Desktop: **Fetch origin → Pull origin** (`oyun_atolyesi`), sonra `exe_yap.bat` (bu sefer gerekli), sonra `OyunAtolyesi.exe`.
+2. **Oyun içeriği → Karakter oluşturma → Görünüm seçenekleri → Ten, saç ve sakal → Saç**'ı aç, **Seçenek ekle**, yeni satırın parça adı kutusuna tıkla:
+   saç parçalarının listesi açılmalı. Birini seç, ekrandaki adını yaz, **Kaydet**; oyunda karakter oluştururken o saç seçilebilmeli.
+
+**Senin kararın gereken konular**
+- Sıradaki büyük iş: (a) 3D önizleme (modelleri ve karakteri araçta görmek), (b) konuşma ağacının kutu-ok görünümü. Cevap gelmezse (b)'yi yapacağım
+  (daha küçük ve bir gecede biter); (a) birkaç gece sürer.
+
+**Sıradaki adım:** Gündüz Yankı'ya eklenenler (varsa), sonra konuşma ağacının kutu-ok görünümü (ya da seçtiğin iş).
+
 ## 2026-12-18 (gece) — Karakter oluşturma düzenleyicisi
 **Yankı'dan gelen:** Yankı'ya yeni ayar eklenmedi; Atölye'de alınacak bir şey yoktu.
 

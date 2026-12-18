@@ -45,11 +45,26 @@ export function yeniKimlik(taban: string, varOlan: string[]): string {
   return `${taban}_${n}`;
 }
 
+/** Bir seçim ayarı için parça önerileri: parça adları "<grup>_<ad>" biçimindedir (sac_short02); grup ayarın hedefidir (sac, ust, alt…).
+ *  `cinsiyet` verilirse yalnız o bedenin parçaları. Grubun hiç parçası yoksa (ten, göz rengi gibi) undefined: o ayar parçadan seçilmez. */
+export function parcaOnerileri(parcalar: Record<string, string[]> | null | undefined, hedef: string, cinsiyet?: string): string[] | undefined {
+  if (!parcalar || !hedef) return undefined;
+  const on = hedef + "_";
+  const kume = new Set<string>();
+  let grupVar = false;
+  for (const [c, l] of Object.entries(parcalar)) for (const p of l) {
+    if (!p.startsWith(on)) continue;
+    grupVar = true;
+    if (!cinsiyet || c === cinsiyet) kume.add(p.slice(on.length));
+  }
+  return grupVar ? [...kume].sort() : undefined;
+}
+
 export interface KoUyarisi { yer: "soru" | "gorunum"; kategori?: string; ayar?: string; soru?: string; metin: string }
 /** Olası sorunlar: sorusu boş ya da seçeneksiz soru, aynı kimlikli seçenekler, puansız soru seçeneği; görünümde aynı kimlikli iki ayar
  *  (kategori içinde), aynı alanı değiştiren iki ayar, hedefsiz ayar, seçeneksiz seçim/renk, aynı değerli iki seçenek (aynı cinsiyet),
  *  ters sınırlı ya da varsayılanı sınır dışı kaydırıcı, geçersiz renk. */
-export function koUyarilari(d: any): KoUyarisi[] {
+export function koUyarilari(d: any, parcalar?: Record<string, string[]> | null): KoUyarisi[] {
   const u: KoUyarisi[] = [];
   const sorular = sorulariAl(d);
   const soruIdleri = new Set<string>();
@@ -97,6 +112,12 @@ export function koUyarilari(d: any): KoUyarisi[] {
             const k2 = s.deger + "|" + (s.cinsiyet || "");
             if (gor.has(k2)) yaz(`"${s.deger || "(boş)"}" seçeneği iki kez var.`);
             gor.add(k2);
+            // parça listesi yüklüyse: seçenek, görüneceği her bedende bulunmalı
+            if (parcalar && s.deger && parcaOnerileri(parcalar, a.hedef)) {
+              const bedenler = s.cinsiyet ? [s.cinsiyet] : a.cinsiyet ? [a.cinsiyet] : Object.keys(parcalar);
+              for (const c of bedenler) if (!(parcaOnerileri(parcalar, a.hedef, c) || []).includes(s.deger))
+                yaz(`"${s.deger}" parçası ${c === "kadin" ? "kadın" : c === "erkek" ? "erkek" : c} bedeninde yok.`);
+            }
           });
         }
       }

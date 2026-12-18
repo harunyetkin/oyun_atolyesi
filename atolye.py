@@ -247,6 +247,16 @@ class Api:
         with open(icerik_yolu(self._oyun(), goreli), encoding="utf-8") as f:
             return json.load(f)
 
+    def insan_parcalari(self):
+        """Özelleştirilebilir insanların parça listesi (varliklar/insanlar_mh/bilgi.json → { cinsiyet: [grup_ad, ...] }); yoksa None.
+        Karakter oluşturma düzenleyicisinde saç, kıyafet gibi seçeneklerin açılır listesi için."""
+        yol = os.path.join(self._oyun(), "varliklar", "insanlar_mh", "bilgi.json")
+        if not os.path.isfile(yol):
+            return None
+        with open(yol, encoding="utf-8") as f:
+            b = json.load(f)
+        return {c: [p for p in b[c].get("parcalar", []) if isinstance(p, str)] for c in ("erkek", "kadin") if isinstance(b.get(c), dict)}
+
     def icerik_yaz(self, goreli, veri):
         """Dosyayı yazar; önce eski hâlini yedekler. Girinti ve son satır sonu eskisi gibi kalır."""
         yol = icerik_yolu(self._oyun(), goreli)

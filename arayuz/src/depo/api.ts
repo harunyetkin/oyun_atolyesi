@@ -1,7 +1,7 @@
 // Masaüstü kabuğuyla (atolye.py / pywebview) konuşan katman.
 // Tarayıcıda ?test=1 ile açılınca bellekte çalışan sahte depo kullanılır.
 
-import { ORNEK_ICERIK } from "../oyun/ornekIcerik";
+import { ORNEK_ICERIK, ORNEK_INSAN_PARCALARI } from "../oyun/ornekIcerik";
 import ORNEK_YANKI from "../../../yanki/icerik/yanki.json";
 
 export interface SurumBilgi { dosya: string; tarih: string; not: string }
@@ -24,6 +24,9 @@ export interface Depo {
   icerik_listesi(): Promise<string[]>;
   icerik_oku(yol: string): Promise<any>;
   icerik_yaz(yol: string, veri: any): Promise<boolean>;
+  /** Özelleştirilebilir insanların parça adları (varliklar/insanlar_mh/bilgi.json): { erkek: ["sac_short02", …], kadin: […] }; yoksa null.
+   *  Eski masaüstü kabuğunda olmayabilir (isteğe bağlı). */
+  insan_parcalari?(): Promise<Record<string, string[]> | null>;
   // ---- Yankı (bu deponun yanki/icerik/yanki.json dosyası: ayarlar ve bölümler)
   /** Yankı klasörü (hatırlanan ya da Atölye'nin yanındaki yanki/); yoksa "". */
   yanki_klasoru(): Promise<string>;
@@ -67,6 +70,7 @@ function bellekDepo(): Depo {
       return JSON.parse(icerik[yol]);
     },
     async icerik_yaz(yol, veri) { icerik[yol] = JSON.stringify(veri); return true; },
+    async insan_parcalari() { return ORNEK_INSAN_PARCALARI; },
     async yanki_klasoru() { return "(test) oyun_atolyesi/yanki"; },
     async yanki_klasoru_sec() { return "(test) oyun_atolyesi/yanki"; },
     async yanki_oku() { return JSON.parse(yanki); },

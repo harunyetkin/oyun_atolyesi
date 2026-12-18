@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { kaydiriciSiniri, kategorileriAl, koUyarilari, sorulariAl, yeniAyar, yeniKimlik } from "./karakterOlusturma";
-import { ORNEK_ICERIK } from "./ornekIcerik";
+import { kaydiriciSiniri, kategorileriAl, koUyarilari, parcaOnerileri, sorulariAl, yeniAyar, yeniKimlik } from "./karakterOlusturma";
+import { ORNEK_ICERIK, ORNEK_INSAN_PARCALARI } from "./ornekIcerik";
 
 const kopya = () => JSON.parse(JSON.stringify(ORNEK_ICERIK["karakter_olusturma.json"]));
 
@@ -34,5 +34,22 @@ describe("karakter oluşturma", () => {
     expect(kaydiriciSiniri({ id: "a", ad: "", tur: "kaydirici", hedef: "", gosterim: "yuzde" })).toEqual([-1, 1]);
     expect(kaydiriciSiniri({ id: "a", ad: "", tur: "kaydirici", hedef: "", gosterim: "cm", min: 145, max: 205 })).toEqual([145, 205]);
     expect(yeniKimlik("soru", ["soru", "soru_2"])).toBe("soru_3");
+  });
+
+  it("parça önerileri bedenin parça listesinden; oyundaki seçeneklerin hepsi listede; olmayan parça uyarılır", () => {
+    const P = ORNEK_INSAN_PARCALARI;
+    expect(parcaOnerileri(P, "sac")!.length).toBeGreaterThan(10);
+    expect(parcaOnerileri(P, "sac")).toContain("short02");
+    expect(parcaOnerileri(P, "sakal", "kadin")).toEqual([]);
+    expect(parcaOnerileri(P, "ten")).toBeUndefined();
+    expect(parcaOnerileri(null, "sac")).toBeUndefined();
+    const d = kopya();
+    expect(koUyarilari(d, P)).toEqual([]);
+    const sac = d.kategoriler.flatMap((k: any) => k.ayarlar).find((a: any) => a.id === "sac");
+    sac.secenekler.push({ deger: "yok_boyle_sac", ad: "X" });
+    sac.secenekler.push({ deger: "short02", ad: "Kısa", cinsiyet: "kadin" });
+    const m = koUyarilari(d, P).map(u => u.metin).join("\n");
+    expect(m).toContain("\"yok_boyle_sac\" parçası erkek bedeninde yok");
+    expect(m).toContain("\"yok_boyle_sac\" parçası kadın bedeninde yok");
   });
 });
