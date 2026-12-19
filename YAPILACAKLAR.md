@@ -149,7 +149,7 @@ Oyun 2026-11-15'te bu içerik türleriyle oynanabilir oldu; araçta her biri iç
 - [x] Kişiler (NPC): dolaşma alanı (krokide sürüklenir), hız, bağlı konuşma — 2026-11-17 yapıldı (görünüm: MetaHuman bedeni yolu)
 - [ ] Kapı seçimleri: konum, soru, kapılar (etiket, renk, puan, ödül, mesaj)
 - [x] Konuşma ağacı düzenleyici: düğümler ve seçenekler, puanlar, ödüller (2026-12-17, liste + düzenleme kartı).
-- [ ] Konuşma ağacının **düğüm grafiği** görünümü (kutular ve oklar; sürükle-bırak bağlama) — liste görünümünün üstüne.
+- [x] Konuşma ağacının **düğüm grafiği** görünümü (2026-12-20: Liste / Ağaç; kutular ve oklar). Kalan: oku sürükleyerek bağlama, kutuları elle yerleştirme.
 - [ ] Puan önizleme: bir haritadaki bütün kararların hangi ölçeklere ne verdiğini tek tabloda gösterme
 
 ## Daha sonra (Aşama 3 — Oyun projesine bağlanma)
@@ -169,6 +169,9 @@ Oyun 2026-11-15'te bu içerik türleriyle oynanabilir oldu; araçta her biri iç
 - [ ] Kabul testi: Kanat Çırp'ı araçta sıfırdan kur, `ornekler/kanat_cirp.json` olarak kaydet, otomatik testle oynat
 
 ## Tamamlandı
+- [x] 2026-12-20 (gece) — **Konuşma ağacının kutu-ok görünümü** (Diyaloglar → Liste / Ağaç): her düğüm bir kutu (ad, söz, cevap sayısı, başlangıç
+      ve uyarı renkleri), her cevap bir ok (geri dönenler kavisli), seçili düğümün okları numaralı ve vurgulu; kutuya tıklayınca altta düzenlenir.
+      Testler: 92 birim + 259 arayüz + API. Ayrıca aralıklı bozulan yenilik ağacı testi düzeltildi.
 - [x] 2026-12-19 (gece) — **Karakter parçaları açılır listede**: Atölye oyunun `varliklar/insanlar_mh/bilgi.json` parça listesini okuyor (yeni
       masaüstü işlevi `insan_parcalari`); görünüm seçeneklerinde saç, kıyafet, ayakkabı, şapka… parça adı kutusu o grubun parçalarını öneriyor
       (seçeneğin cinsiyetine göre), olmayan parça uyarılıyor. Oyundaki dosyada 0 uyarı. Testler: 91 birim + 256 arayüz + API.

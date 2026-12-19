@@ -63,3 +63,21 @@ describe("konuşma ağacı", () => {
     expect(ortakDugumler(tum, "diyaloglar/yolcu.json").adlar).toEqual([]);
   });
 });
+
+describe("konuşma ağacı yerleşimi", () => {
+  it("sütun başlangıçtan uzaklık; yetim düğüm en sağda; koşullu başlangıç 0. sütunda", async () => {
+    const { agacYerlesimi } = await import("./diyalog");
+    const d = kopya();
+    let y = agacYerlesimi(d);
+    expect(y.yer.selam).toEqual({ sutun: 0, satir: 0 });
+    expect(y.yer.merak).toEqual({ sutun: 1, satir: 0 });
+    expect(y.yer.plan).toEqual({ sutun: 1, satir: 1 });
+    expect([y.sutunSayisi, y.enCokSatir]).toEqual([2, 2]);
+    d.dugumler.yalniz = { metin: "x", secenekler: [] };
+    d.dugumler.gorevde = { metin: "y", secenekler: [{ metin: "a", sonraki: "plan" }] };
+    d.baslangiclar = [{ kosul: { gorev_aktif: "g" }, dugum: "gorevde" }];
+    y = agacYerlesimi(d);
+    expect(y.yer.gorevde).toEqual({ sutun: 0, satir: 1 });
+    expect(y.yer.yalniz).toEqual({ sutun: 2, satir: 0 });
+  });
+});

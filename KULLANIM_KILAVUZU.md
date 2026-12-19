@@ -561,6 +561,10 @@ düğüme götürür ya da konuşmayı bitirir.
 
 - Üst kart: **Kimlik** (görevlerde ve kişilerde bu adla anılır; değiştirilemez), **Başlangıç** düğümü ve **Koşullu başlangıçlar** (koşul türü:
   görev başlamadıysa / sürüyorsa / bittiyse / çantada eşya varsa + görev ya da eşya kimliği → düğüm; koşulu tutan ilk satırdan başlar).
+- **Liste / Ağaç** (v0.26): düğümleri liste ya da **ağaç** olarak gösterir (seçim hatırlanır). Ağaçta her düğüm bir kutudur (adı, sözünün başı, cevap
+  sayısı ve kaçının konuşmayı bitirdiği); her cevap bir oktur. Soldan sağa başlangıçtan uzaklaşır; hiçbir yerden gelinmeyen düğümler en sağdadır.
+  Başlangıç yeşil, sorunlu düğüm kırmızı, seçili düğüm mavi çerçevelidir; seçili düğüme giren ve çıkan oklar mavi ve cevap numaralıdır. Geri dönen
+  (döngü yapan) oklar kutuların altından kavisle çizilir. Kutuya tıklayınca düğüm altta düzenlenir; **Düğüm ekle** ağacın altında.
 - **Sol liste:** düğümler. Her kartta düğümün adı, kişinin sözünün başı ve cevapların nereye gittiği (→ düğüm, ■ biter). Başlangıç rozetli;
   hiçbir yerden gelinmeyen düğüm soluk, sorunlu düğüm kırmızı kenarlı. **Düğüm ekle** en altta.
 - **Düğüm kartı:** **Ad** (değişince ona giden cevaplar ve başlangıçlar da güncellenir), **Kişinin sözü**, **Söz çeşitleri** (biri rastgele söylenir;
@@ -676,6 +680,7 @@ Her satır bir çalışma oturumudur; ayrıntılar GUNLUK.md'de.
 | 2026-12-08 gece | **v0.15** — Harita senaryosu | Hazır strateji haritalarında **illere tıklayarak** ülke, kültür ve din değiştirme (Boya), il kartı (başkent, nüfus, kaynaklar, ana ürün), ülkeler listesi (renk, kimlik, kültür, din), uyarılar. Yankı'nın yeni ayarı "ateş böceği başına dolum" (kırılan test önce onarıldı). |
 | 2026-12-10 gece | **v0.16** — Yankı: yarasa sürüsü | Yankı → Ayarlar'da **Yarasa sürüsü** kartı (başlangıç, aralık, büyüklük, hız, etki süresi, kanat gücü, savrulma, kanat gecikmesi), **sonik dalgada süzülme** ve **engeller arası en az yol**. Bu geceden itibaren Atölye, Yankı'nın yeniliklerini aynı gece alıyor. |
 | 2026-12-11 gece | **v0.17** — Yenilik ağacı | Strateji → Kurallar'da **Yenilik ağacı** sekmesi: çağ sütunları, öncül/ardıl vurgusu, yenilik ekleme/silme, gereklilik ve etki düzenleme, uyarılar. |
+| 2026-12-20 gece | **v0.26** — Konuşma ağacının kutu-ok görünümü | Diyaloglarda **Liste / Ağaç** düğmeleri: Ağaç'ta her düğüm bir kutu, her cevap bir ok; başlangıç yeşil, sorunlu kırmızı, seçili mavi; seçili düğümün okları numaralı; kutuya tıklayınca altta düzenlenir. |
 | 2026-12-19 gece | **v0.25** — Karakter parçaları açılır listede | Karakter oluşturma → Görünüm seçenekleri'nde saç, kıyafet, ayakkabı, şapka… seçeneklerinin parça adı kutusu oyunun parça listesinden (`varliklar/insanlar_mh/bilgi.json`) **açılır liste** öneriyor; o bedende olmayan parça uyarılıyor. |
 | 2026-12-18 gece | **v0.24** — Karakter oluşturma düzenleyicisi | **Karakter oluşturma** üç sekmeli: **Sorular** (soru, cevaplar, ölçek puanları), **Görünüm seçenekleri** (ekrandaki sekmeler ve ayarları: kaydırıcı, seçim, renk; kimde görünür) ve **Bütün alanlar**; uyarılar. |
 | 2026-12-17 gece | **v0.23** — Konuşma ağacı düzenleyicisi | **Diyaloglar** artık düzenleniyor: düğüm listesi, kişinin sözü ve çeşitleri, cevaplar (gideceği düğüm, Git / Yeni düğüm, puanlar, koşul, görev başlat, eşya ver/al, altın, alım-satım…), başlangıç ve koşullu başlangıçlar, ad değişince bağlantılar, uyarılar. |

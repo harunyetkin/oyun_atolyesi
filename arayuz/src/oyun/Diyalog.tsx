@@ -3,22 +3,25 @@
 // Üstte başlangıç düğümü ve koşullu başlangıçlar. Yardımcılar diyalog.ts; biçim hikaye_oyun/icerik/BICIM.md "diyaloglar".
 // Konuşmaların metinleri ve puanları Harun'undur.
 import { useState } from "react";
-import { ArrowDown, ArrowRight, ArrowUp, CornerDownRight, MessageSquare, Plus, Trash2 } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUp, CornerDownRight, GitBranch, List, MessageSquare, Plus, Trash2 } from "lucide-react";
 import { useOyun } from "./durum";
 import { Anahtar, KimlikGiris, MetinListesi, PuanDuzenleyici, SayiAlani, SecimAlani, YaziAlani } from "./girisler";
 import { kimlikGecerli } from "./icerik";
 import {
   baslangiclariAl, diyalogUyarilari, dugumAdiDegistir, dugumEkle, dugumleriAl, dugumSil, gelenler, gorevKimlikleri, KOSUL_TURLERI, kosulCoz, kosulYap,
-  ortakDugumler, SECENEK_EKLERI, ulasilanlar, type Dugum, type Secenek,
+  agacYerlesimi, ortakDugumler, SECENEK_EKLERI, ulasilanlar, type Dugum, type Secenek,
 } from "./diyalog";
 
 const kisalt = (s: string, n = 70) => (s.length > n ? s.slice(0, n - 1) + "…" : s);
+/** Liste mi ağaç mı (dosyalar arasında hatırlanır). */
+let sonGorunum: "liste" | "agac" = "liste";
 
 export function DiyalogSayfasi({ dosya }: { dosya: string }) {
   const veri = useOyun(o => o.veri[dosya]);
   const tum = useOyun(o => o.veri);
   const degistir = useOyun.getState().degistir;
   const [secili, setSecili] = useState<string>(() => (veri?.baslangic && dugumleriAl(veri)[veri.baslangic] ? veri.baslangic : Object.keys(dugumleriAl(veri))[0] || ""));
+  const [gorunum, setGorunum] = useState(sonGorunum);
   if (!veri) return <div className="uyari-kutusu"><b>Bu dosya okunamadı (JSON bozuk olabilir).</b></div>;
   const dg = dugumleriAl(veri), adlar = Object.keys(dg);
   const ortak = ortakDugumler(tum, dosya);
@@ -72,8 +75,17 @@ export function DiyalogSayfasi({ dosya }: { dosya: string }) {
         </div>
       </div>
 
-      <div className="diyalog-duzen">
-        <div className="diyalog-liste" data-testid="diyalog-dugumler">
+      <div className="alt-sekmeler" style={{ marginTop: 12 }} data-testid="diyalog-gorunum">
+        <button className={"alt-sekme" + (gorunum === "liste" ? " aktif" : "")} data-testid="diyalog-gorunum-liste"
+          onClick={() => { sonGorunum = "liste"; setGorunum("liste"); }}><List size={13} /> Liste</button>
+        <button className={"alt-sekme" + (gorunum === "agac" ? " aktif" : "")} data-testid="diyalog-gorunum-agac"
+          onClick={() => { sonGorunum = "agac"; setGorunum("agac"); }}><GitBranch size={13} /> Ağaç</button>
+      </div>
+      {gorunum === "agac" && <DiyalogAgaci veri={veri} secili={secili} sec={setSecili} uyarili={new Set(uyarilar.map(u => u.dugum).filter((x): x is string => !!x))}
+        ekle={() => { let a = ""; yaz(d => { a = dugumEkle(d); }); setSecili(a); }} />}
+
+      <div className={"diyalog-duzen" + (gorunum === "agac" ? " tek" : "")}>
+        {gorunum === "liste" && <div className="diyalog-liste" data-testid="diyalog-dugumler">
           {adlar.map(a => {
             const x = dg[a], ss = x.secenekler || [];
             const uyarili = uyarilar.some(u => u.dugum === a);
@@ -86,7 +98,7 @@ export function DiyalogSayfasi({ dosya }: { dosya: string }) {
           })}
           <button className="dugme hayalet" data-testid="diyalog-dugum-ekle" onClick={() => { let a = ""; yaz(d => { a = dugumEkle(d); }); setSecili(a); }}>
             <Plus size={13} /> Düğüm ekle</button>
-        </div>
+        </div>}
 
         {n ? (
           <div className="liste-karti" data-testid="diyalog-dugum-karti">
@@ -188,4 +200,54 @@ function EkAlan({ a, ad, tur, aciklama, deger, liste, degisti, sil, testId }: {
       <button className="ikon-dugme" title={`${ad} alanını kaldır`} data-testid={testId + "-sil"} onClick={sil}><Trash2 size={12} /></button>
     </div>
   </>;
+}
+
+// ================================================================== ağaç (kutu-ok) görünümü
+const KUTU_G = 210, KUTU_Y = 70, ARA_X = 90, ARA_Y = 26, KENAR = 16;
+
+/** Konuşmanın şekli: her düğüm bir kutu, her cevap bir ok. Soldan sağa başlangıçtan uzaklaştıkça; hiçbir yerden gelinmeyenler en sağda.
+ *  Kutuya tıklayınca altta düzenlenir; seçili düğümün okları vurgulanır. Geri dönen (döngü yapan) oklar kavisli çizilir. */
+function DiyalogAgaci({ veri, secili, sec, uyarili, ekle }: { veri: any; secili: string; sec: (a: string) => void; uyarili: Set<string>; ekle: () => void }) {
+  const dg = dugumleriAl(veri);
+  const { yer, sutunSayisi, enCokSatir } = agacYerlesimi(veri);
+  const xy = (a: string) => ({ x: KENAR + yer[a].sutun * (KUTU_G + ARA_X), y: KENAR + yer[a].satir * (KUTU_Y + ARA_Y) });
+  const W = KENAR * 2 + Math.max(1, sutunSayisi) * (KUTU_G + ARA_X) - ARA_X, H = KENAR * 2 + Math.max(1, enCokSatir) * (KUTU_Y + ARA_Y) - ARA_Y + 30;
+  const oklar: { k: string; d: string; vurgu: boolean; no: number; lx: number; ly: number }[] = [];
+  for (const [a, n] of Object.entries(dg)) (n.secenekler || []).forEach((s, i) => {
+    if (!s.sonraki || !(s.sonraki in dg)) return;
+    const p = xy(a), q = xy(s.sonraki);
+    const say = (n.secenekler || []).length, oy = p.y + KUTU_Y * ((i + 1) / (say + 1));
+    let d: string, lx: number, ly: number;
+    if (yer[s.sonraki].sutun > yer[a].sutun) {
+      const x1 = p.x + KUTU_G, x2 = q.x, y2 = q.y + KUTU_Y / 2;
+      d = `M${x1},${oy} C${x1 + ARA_X / 2},${oy} ${x2 - ARA_X / 2},${y2} ${x2 - 6},${y2}`; lx = x1 + 8; ly = oy - 4;
+    } else {
+      // aynı ya da geri sütuna giden ok: kutuların altından kavis
+      const x1 = p.x + KUTU_G / 2 + (i - say / 2) * 10, y1 = p.y + KUTU_Y, x2 = q.x + KUTU_G / 2, y2 = q.y + KUTU_Y;
+      const alt = Math.max(y1, y2) + ARA_Y * 0.9 + 6;
+      d = `M${x1},${y1} C${x1},${alt} ${x2},${alt} ${x2},${y2 + 6}`; lx = x1 + 3; ly = y1 + 12;
+    }
+    oklar.push({ k: `${a}:${i}`, d, vurgu: a === secili || s.sonraki === secili, no: i + 1, lx, ly });
+  });
+  return (
+    <div className="diyalog-agac-kap" data-testid="diyalog-agac">
+      <svg width={W} height={H} className="diyalog-agac">
+        <defs><marker id="dy-ok" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" /></marker></defs>
+        {oklar.filter(o => !o.vurgu).map(o => <path key={o.k} d={o.d} className="dy-ok" markerEnd="url(#dy-ok)" />)}
+        {oklar.filter(o => o.vurgu).map(o => <path key={o.k} d={o.d} className="dy-ok vurgu" markerEnd="url(#dy-ok)" />)}
+        {oklar.filter(o => o.vurgu).map(o => <text key={o.k + "n"} x={o.lx} y={o.ly} className="dy-ok-no">{o.no}</text>)}
+        {Object.entries(dg).map(([a, n]) => {
+          const { x, y } = xy(a), ss = n.secenekler || [];
+          const biter = ss.filter(s => !s.sonraki).length;
+          return <g key={a} transform={`translate(${x} ${y})`} data-testid={"diyalog-kutu-" + a} onClick={() => sec(a)} className="dy-kutu-g">
+            <rect width={KUTU_G} height={KUTU_Y} rx={7} className={"dy-kutu" + (a === secili ? " dy-secili" : "") + (uyarili.has(a) ? " dy-uyarili" : "") + (a === veri.baslangic ? " dy-baslangic" : "")} />
+            <text x={10} y={19} className="dy-ad">{a}{a === veri.baslangic ? "  ▶ başlangıç" : ""}</text>
+            <text x={10} y={38} className="dy-soz">{kisalt(String(n.metin ?? ""), 30) || "(söz yok)"}</text>
+            <text x={10} y={58} className="dy-alt">{ss.length} cevap{biter ? ` · ${biter} biter` : ""}</text>
+          </g>;
+        })}
+      </svg>
+      <button className="dugme hayalet" style={{ marginTop: 6 }} data-testid="diyalog-agac-ekle" onClick={ekle}><Plus size={13} /> Düğüm ekle</button>
+    </div>
+  );
 }

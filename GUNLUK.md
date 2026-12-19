@@ -2,6 +2,57 @@
 
 En yeni girdi en üsttedir.
 
+## 2026-12-20 (gece) — Konuşma ağacının kutu-ok görünümü; haftalık inceleme
+**Yankı'dan gelen:** Yankı'ya yeni ayar eklenmedi; Atölye'de alınacak bir şey yoktu.
+
+**Bu gece yapılanlar** (sıradaki iş sorusuna cevap gelmediği için duyurduğum gibi (b)'yi yaptım)
+- **Diyaloglar**'da üstte **Liste / Ağaç** düğmeleri. **Ağaç**'ta konuşmanın şekli bir bakışta görünüyor: her düğüm bir kutu (adı, kişinin sözünün başı,
+  kaç cevabı olduğu ve kaçının konuşmayı bitirdiği), her cevap bir ok. Soldan sağa başlangıçtan uzaklaşıyor; hiçbir yere bağlı olmayan düğümler en sağda.
+- Başlangıç düğümü yeşil, sorunlu düğüm kırmızı, seçili düğüm mavi; seçili düğüme giren ve çıkan oklar mavi ve cevap numaralı. Geri dönen (döngü yapan)
+  oklar kutuların altından kavisle çiziliyor. Kutuya tıklayınca düğüm altta düzenleniyor.
+- Test sırasında ara ara bozulan bir yenilik ağacı testi vardı; nedenini bulup düzelttim (seçim değişmeden yazmaya çalışıyordu).
+- Testler: 92 birim testi (1'i yeni) + Chrome'da 259 otomatik kontrol (3'ü yeni) + dosya işleri testi; hepsi geçiyor.
+
+**Ekran görüntüsü:** `gunluk/2026-12-20/diyalog_agac.png`
+
+**Nasıl denenir**
+1. GitHub Desktop: **Fetch origin → Pull origin** (`oyun_atolyesi`), sonra `exe_yap.bat`, sonra `OyunAtolyesi.exe`.
+2. **Oyun içeriği → Diyaloglar → nene → Ağaç**: selam, iş, bekliyor, sonra… kutuları ve aralarındaki oklar görünmeli. Bir kutuya tıkla, altta sözünü değiştir.
+
+**Senin kararın gereken konular**
+- Sıradaki büyük iş: (a) **3D önizleme** (modelleri, kaleyi ve karakteri araçta döndürerek görmek; birkaç gece), (b) ağaçta okları **sürükleyerek bağlama**,
+  (c) **puan önizleme** (bir haritadaki ya da konuşmadaki bütün cevapların hangi ölçeğe ne kadar puan verdiğini tek tabloda görmek). Cevap gelmezse (c) ile devam
+  edeceğim: senaryolarını ve puanlarını gözden geçirirken işine yarar.
+
+**Sıradaki adım:** Gündüz Yankı'ya eklenenler (varsa), sonra puan önizleme (ya da seçtiğin iş).
+
+### Haftalık inceleme (14.12 – 20.12)
+**Bu hafta Atölye'ye eklenenler**
+- v0.20 (14.12) **Kimlik alanlarında açılır listeler** (rolün programı, binaları, satılan eşyalar…; bilinmeyen değere uyarı).
+- v0.21 (15.12) **Yankı ayarlarında alt sekmeler** (Temel / Engeller / Mağaralar / Ödüller / Hepsi).
+- v0.22 (16.12) **Kale krokisi** (başkent kalelerinin parçaları kuşbakışı; sürükle, düzenle, tema kalesi).
+- v0.23 (17.12) **Konuşma ağacı düzenleyicisi** (düğümler, sözler, cevaplar, puan, koşul, görev/eşya/altın).
+- v0.24 (18.12) **Karakter oluşturma düzenleyicisi** (sorular ve puanlar; görünüm seçenekleri).
+- v0.25 (19.12) **Karakter parçaları açılır listede** (oyunun parça listesinden; olmayan parçaya uyarı).
+- v0.26 (20.12) **Konuşma ağacının kutu-ok görünümü**.
+Artık oyunun içerik dosyalarının hiçbiri yalnız okunur değil: hepsi araçta düzenlenebiliyor.
+
+**Denemen için 5 şey**
+1. Konuşma: Diyaloglar → nene → Ağaç; "is" kutusuna tıkla, bir cevaba "+ ek alan → Altın" ekle, kaydet, oyunda dene.
+2. Karakter oluşturma: Sorular'da bir sorunun yazısını değiştir; Görünüm seçenekleri → Saç'a listeden yeni bir saç ekle; oyunda karakter oluşturma ekranına bak.
+3. Kale: Strateji → 3B harita (kaleler) → Dağ; ortadaki kulenin boyunu artır, oyunda dağ kültürlü bir başkente bak.
+4. Halk: Yerleşim → Halk → Bütün alanlar → Roller; bir rolün programına tıkla, açılır listeden başka program seç.
+5. Yankı: Yankı'yı düzenle → Ayarlar → Mağaralar; Ateş mağarasının puan çarpanını değiştir, Oyna ile dene.
+
+**Tasarım/yön soruları**
+- Sıradaki büyük iş: 3D önizleme mi, okları sürükleyerek bağlama mı, puan önizleme mi?
+- Konuşma ağacında kutuları elle yerleştirmek ister misin (yerleri dosyaya kaydedilir), yoksa otomatik dizilim yeterli mi?
+
+**Gelecek haftanın planı:** gündüz Yankı eklemelerini her gece almak; puan önizleme; ardından seçtiğin büyük iş (3D önizlemeye başlanırsa önce modellerin
+listesi ve tek modeli döndürerek görme).
+
+**Kısa görüntü serisi:** `gunluk/2026-12-20/hafta_kale.png`, `gunluk/2026-12-20/hafta_karakter.png`, `gunluk/2026-12-20/diyalog_agac.png`
+
 ## 2026-12-19 (gece) — Karakter parçaları açılır listede
 **Yankı'dan gelen:** Yankı'ya yeni ayar eklenmedi; Atölye'de alınacak bir şey yoktu.
 

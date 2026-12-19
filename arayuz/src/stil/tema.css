@@ -404,3 +404,21 @@ svg.yanki-tuval.koyma { cursor: crosshair; }
 .ko-secenek-satiri > select { width: 110px; flex: none; }
 .ko-renkler { display: flex; flex-direction: column; gap: 6px; }
 .kart.uyarili-kart { border-left: 3px solid var(--kirmizi); }
+
+/* Diyalog: ağaç (kutu-ok) görünümü */
+.diyalog-duzen.tek { grid-template-columns: 1fr; }
+.diyalog-agac-kap { overflow: auto; max-height: 460px; background: var(--z1); border: 1px solid var(--cizgi); border-radius: var(--r); padding: 6px; margin-top: 8px; }
+.diyalog-agac { display: block; }
+.diyalog-agac .dy-kutu-g { cursor: pointer; }
+.diyalog-agac .dy-kutu { fill: var(--z2); stroke: var(--cizgi2); stroke-width: 1.2; }
+.diyalog-agac .dy-kutu-g:hover .dy-kutu { stroke: var(--yazi3); }
+.diyalog-agac .dy-kutu.dy-baslangic { stroke: var(--yesil); }
+.diyalog-agac .dy-kutu.dy-uyarili { stroke: var(--kirmizi); }
+.diyalog-agac .dy-kutu.dy-secili { stroke: var(--vurgu); stroke-width: 2.4; fill: rgba(79,156,247,0.14); }
+.diyalog-agac .dy-ad { fill: var(--yazi); font-size: 12.5px; font-weight: 700; }
+.diyalog-agac .dy-soz { fill: var(--yazi2); font-size: 11.5px; }
+.diyalog-agac .dy-alt { fill: var(--yazi3); font-size: 10.5px; }
+.diyalog-agac .dy-ok { fill: none; stroke: var(--cizgi2); stroke-width: 1.4; }
+.diyalog-agac .dy-ok.vurgu { stroke: var(--vurgu); stroke-width: 2; }
+.diyalog-agac marker path { fill: var(--yazi3); }
+.diyalog-agac .dy-ok-no { fill: var(--vurgu); font-size: 10.5px; font-weight: 700; }

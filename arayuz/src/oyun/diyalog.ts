@@ -128,3 +128,27 @@ export function gorevKimlikleri(tum: Record<string, any>): string[] {
   for (const [y, v] of Object.entries(tum)) if (y.startsWith("haritalar/") && Array.isArray(v?.gorevler)) for (const g of v.gorevler) if (typeof g?.id === "string") l.add(g.id);
   return [...l];
 }
+
+// ------------------------------------------------------------------ ağaç (kutu-ok) görünümü yerleşimi
+/** Düğümlerin ağaçtaki yeri: sütun = başlangıçtan en kısa uzaklık (koşullu başlangıçlar da 0. sütun), satır = o sütundaki sırası.
+ *  Hiçbir yerden gelinmeyen düğümler en sağdaki ayrı sütunda. Sütun içindeki sıra, düğümlere gelen ilk bağlantının sırasını izler (oklar az kesişsin). */
+export function agacYerlesimi(d: any): { yer: Record<string, { sutun: number; satir: number }>; sutunSayisi: number; enCokSatir: number } {
+  const dg = dugumleriAl(d), adlar = Object.keys(dg);
+  const derinlik: Record<string, number> = {};
+  const kuyruk: string[] = [];
+  for (const b of [d?.baslangic, ...baslangiclariAl(d).map(x => x.dugum)])
+    if (typeof b === "string" && b in dg && !(b in derinlik)) { derinlik[b] = 0; kuyruk.push(b); }
+  for (let i = 0; i < kuyruk.length; i++) {
+    const k = kuyruk[i];
+    for (const s of dg[k].secenekler || [])
+      if (s.sonraki && s.sonraki in dg && !(s.sonraki in derinlik)) { derinlik[s.sonraki] = derinlik[k] + 1; kuyruk.push(s.sonraki); }
+  }
+  const enDerin = Math.max(-1, ...Object.values(derinlik));
+  const yetim = adlar.filter(a => !(a in derinlik));
+  const sutunlar: string[][] = [];
+  for (const a of kuyruk) (sutunlar[derinlik[a]] ||= []).push(a);   // keşif sırası = gelen ilk bağlantının sırası
+  if (yetim.length) sutunlar[enDerin + 1] = yetim;
+  const yer: Record<string, { sutun: number; satir: number }> = {};
+  sutunlar.forEach((l, s) => (l || []).forEach((a, r) => { yer[a] = { sutun: s, satir: r }; }));
+  return { yer, sutunSayisi: sutunlar.length, enCokSatir: Math.max(0, ...sutunlar.map(l => (l || []).length)) };
+}
