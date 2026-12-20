@@ -150,7 +150,7 @@ Oyun 2026-11-15'te bu içerik türleriyle oynanabilir oldu; araçta her biri iç
 - [ ] Kapı seçimleri: konum, soru, kapılar (etiket, renk, puan, ödül, mesaj)
 - [x] Konuşma ağacı düzenleyici: düğümler ve seçenekler, puanlar, ödüller (2026-12-17, liste + düzenleme kartı).
 - [x] Konuşma ağacının **düğüm grafiği** görünümü (2026-12-20: Liste / Ağaç; kutular ve oklar). Kalan: oku sürükleyerek bağlama, kutuları elle yerleştirme.
-- [ ] Puan önizleme: bir haritadaki bütün kararların hangi ölçeklere ne verdiğini tek tabloda gösterme
+- [x] Puan önizleme: bütün seçimlerin hangi ölçeklere ne verdiği tek tabloda (2026-12-21, Genel (ölçekler) → Puan önizleme).
 
 ## Daha sonra (Aşama 3 — Oyun projesine bağlanma)
 - [x] Oyun klasörünü seçme (atolye.py, yol güvenliği), `icerik/` okuma/yazma — 2026-11-16 yapıldı
@@ -169,6 +169,9 @@ Oyun 2026-11-15'te bu içerik türleriyle oynanabilir oldu; araçta her biri iç
 - [ ] Kabul testi: Kanat Çırp'ı araçta sıfırdan kur, `ornekler/kanat_cirp.json` olarak kaydet, otomatik testle oynat
 
 ## Tamamlandı
+- [x] 2026-12-21 (gece) — **Puan önizleme** (Genel (ölçekler), ilk sekme): bütün içerikteki `puanlar` (konuşma cevapları, karakter oluşturma soruları ve
+      görünüm seçenekleri, harita kapıları/eşyaları/sandıkları) tek tabloda; ölçek kartları (kaç seçim, toplam artı/eksi; tıklayınca süzer), tür süzgeci,
+      arama, puansız seçimler, toplam satırı, satıra tıklayınca dosya açılır; uyarılar (puan almayan ölçek, tanımsız ölçek). Testler: 94 birim + 264 arayüz + API.
 - [x] 2026-12-20 (gece) — **Konuşma ağacının kutu-ok görünümü** (Diyaloglar → Liste / Ağaç): her düğüm bir kutu (ad, söz, cevap sayısı, başlangıç
       ve uyarı renkleri), her cevap bir ok (geri dönenler kavisli), seçili düğümün okları numaralı ve vurgulu; kutuya tıklayınca altta düzenlenir.
       Testler: 92 birim + 259 arayüz + API. Ayrıca aralıklı bozulan yenilik ağacı testi düzeltildi.

@@ -2,6 +2,33 @@
 
 En yeni girdi en üsttedir.
 
+## 2026-12-21 (gece) — Puan önizleme
+**Yankı'dan gelen:** Yankı'ya yeni ayar eklenmedi; Atölye'de alınacak bir şey yoktu.
+
+**Bu gece yapılanlar** (sıradaki iş sorusuna cevap gelmediği için duyurduğum gibi (c)'yi yaptım)
+- **Genel (ölçekler)** artık iki sekmeli: **Puan önizleme** ve **Bütün alanlar**.
+- Puan önizleme, oyundaki **bütün seçimlerin** hangi ölçeğe ne kadar puan verdiğini tek tabloda gösteriyor: konuşma cevapları, karakter oluşturma
+  soruları ve görünüm seçenekleri, haritadaki kapılar, eşyalar ve sandıklar.
+- Üstte her ölçeğin kartı: kaç seçimin ona puan verdiği ve toplam puan. Karta tıklayınca yalnız o ölçeğe puan veren seçimler kalıyor. Dosya türüne göre
+  süzme, arama ve puansız seçimleri de gösterme var; altta toplam satırı.
+- Bir satıra tıklayınca o seçimin dosyası (ör. o konuşma) açılıyor; puanı orada değiştiriyorsun.
+- Hiçbir seçimin puan vermediği ölçek ya da oyun.json'da tanımlı olmayan bir ölçeğe verilen puan uyarılıyor. Senaryolarını ve ölçeklerini dengelerken
+  (her ölçeğe yeterince ve dengeli puan veriliyor mu) işine yarar diye düşündüm.
+- Testler: 94 birim testi (2'si yeni) + Chrome'da 264 otomatik kontrol (5'i yeni) + dosya işleri testi; hepsi geçiyor.
+
+**Ekran görüntüsü:** `gunluk/2026-12-21/puan_onizleme.png`
+
+**Nasıl denenir**
+1. GitHub Desktop: **Fetch origin → Pull origin** (`oyun_atolyesi`), sonra `exe_yap.bat`, sonra `OyunAtolyesi.exe`.
+2. **Oyun içeriği → Genel (ölçekler) → Puan önizleme**: ölçek kartlarından birine tıkla; tablo o ölçeğe puan veren seçimlere inmeli. Bir satıra tıkla:
+   o konuşma ya da dosya açılmalı.
+
+**Senin kararın gereken konular**
+- Sıradaki büyük iş: (a) **3D önizleme** (modelleri, kaleyi ve karakteri araçta döndürerek görmek; birkaç gece), (b) konuşma ağacında okları
+  **sürükleyerek bağlama**. Cevap gelmezse (a)'ya başlayacağım: önce modellerin listesi ve tek bir modeli araçta döndürerek görme.
+
+**Sıradaki adım:** Gündüz Yankı'ya eklenenler (varsa), sonra 3D önizlemenin ilk adımı (ya da seçtiğin iş).
+
 ## 2026-12-20 (gece) — Konuşma ağacının kutu-ok görünümü; haftalık inceleme
 **Yankı'dan gelen:** Yankı'ya yeni ayar eklenmedi; Atölye'de alınacak bir şey yoktu.
 

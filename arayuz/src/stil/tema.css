@@ -422,3 +422,21 @@ svg.yanki-tuval.koyma { cursor: crosshair; }
 .diyalog-agac .dy-ok.vurgu { stroke: var(--vurgu); stroke-width: 2; }
 .diyalog-agac marker path { fill: var(--yazi3); }
 .diyalog-agac .dy-ok-no { fill: var(--vurgu); font-size: 10.5px; font-weight: 700; }
+
+/* Genel (ölçekler) → Puan önizleme */
+.puan-ozet { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 12px; }
+.puan-ozet-kart { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 8px 12px; min-width: 170px; border-radius: var(--r);
+  border: 1px solid var(--cizgi2); background: var(--z2); color: var(--yazi); font: inherit; font-size: 12.5px; cursor: pointer; text-align: left; }
+.puan-ozet-kart b { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; }
+.puan-ozet-kart .soluk { font-size: 11px; }
+.puan-ozet-kart.secili { border-color: var(--vurgu); background: var(--vurgu-zemin); }
+.puan-ozet-kart.tanimsiz { border-left: 3px solid var(--kirmizi); }
+.puan-ozet-kart .arti, .puan-tablo .arti { color: var(--yesil); }
+.puan-ozet-kart .eksi, .puan-tablo .eksi { color: var(--kirmizi); }
+.puan-tablo-kap { overflow: auto; max-height: 520px; border: 1px solid var(--cizgi); border-radius: var(--r); margin-top: 8px; }
+.puan-tablo { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.puan-tablo th, .puan-tablo td { padding: 5px 9px; border-bottom: 1px solid var(--cizgi); text-align: left; vertical-align: top; }
+.puan-tablo th { position: sticky; top: 0; background: var(--z2); color: var(--yazi2); font-weight: 600; z-index: 1; }
+.puan-tablo tfoot td { position: sticky; bottom: 0; background: var(--z2); }
+.puan-tablo .sayi { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.puan-tablo tr.tiklanir:hover td { background: var(--z3); cursor: pointer; }

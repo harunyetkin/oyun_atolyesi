@@ -534,6 +534,19 @@ Harita ızgaraları ve ölçülmüş ekipman gibi araçlarla üretilen büyük v
 - Kaydetmeden **Başlangıç**'a basarsan düğme "Kaydetmeden çık?" olur; ikinci basışta çıkar.
 - Kaydettikten sonra değişiklikler oyun klasöründedir; GitHub Desktop'ta görünür, oradan commit edebilirsin.
 
+### Genel (ölçekler): puan önizleme (v0.27)
+
+**Oyun içeriği → Diğer → Genel (ölçekler)** iki sekmeyle açılır: **Puan önizleme** ve **Bütün alanlar** (ölçeklerin adı, açıklaması ve oyunun diğer genel ayarları).
+
+- Puan önizleme, oyundaki **bütün seçimlerin** (konuşma cevapları, karakter oluşturma soruları ve görünüm seçenekleri, haritadaki kapılar, eşyalar, sandıklar)
+  hangi ölçeğe ne kadar puan verdiğini tek tabloda gösterir. Üstte kaç seçimin puan verdiği, kaçının puansız olduğu yazar.
+- **Ölçek kartları:** her ölçeğin adı, kimliği, kaç seçimin ona puan verdiği ve toplam artı / eksi puan. Karta tıklayınca tablo yalnız o ölçeğe puan veren
+  seçimleri gösterir (bir daha tıkla: hepsi). oyun.json'da tanımlı olmayan bir ölçeğe puan veriliyorsa kırmızı kenarlı "tanımsız" kart çıkar.
+- **Süzgeçler:** dosya türü (konuşmalar / karakter oluşturma ve bedenler / haritalar / diğer), arama kutusu, **Puansız seçimleri de göster**.
+- **Tablo:** dosya, seçim (ör. "selam › Bilmiyorum, …", "Soru › Cevap", "Kıyafet › Üst › Gömlek") ve her ölçeğin sütunu (artı yeşil, eksi kırmızı); altta toplam.
+  Bir satıra tıklayınca o dosya açılır; puanı orada değiştirirsin.
+- **Dikkat** kutusu: hiçbir seçimin puan vermediği ölçek, tanımsız ölçek kimliği.
+
 ### Karakter oluşturma (v0.24)
 
 **Oyun içeriği → Diğer → Karakter oluşturma** üç sekmeyle açılır (seçtiğin sekme hatırlanır):
@@ -680,6 +693,7 @@ Her satır bir çalışma oturumudur; ayrıntılar GUNLUK.md'de.
 | 2026-12-08 gece | **v0.15** — Harita senaryosu | Hazır strateji haritalarında **illere tıklayarak** ülke, kültür ve din değiştirme (Boya), il kartı (başkent, nüfus, kaynaklar, ana ürün), ülkeler listesi (renk, kimlik, kültür, din), uyarılar. Yankı'nın yeni ayarı "ateş böceği başına dolum" (kırılan test önce onarıldı). |
 | 2026-12-10 gece | **v0.16** — Yankı: yarasa sürüsü | Yankı → Ayarlar'da **Yarasa sürüsü** kartı (başlangıç, aralık, büyüklük, hız, etki süresi, kanat gücü, savrulma, kanat gecikmesi), **sonik dalgada süzülme** ve **engeller arası en az yol**. Bu geceden itibaren Atölye, Yankı'nın yeniliklerini aynı gece alıyor. |
 | 2026-12-11 gece | **v0.17** — Yenilik ağacı | Strateji → Kurallar'da **Yenilik ağacı** sekmesi: çağ sütunları, öncül/ardıl vurgusu, yenilik ekleme/silme, gereklilik ve etki düzenleme, uyarılar. |
+| 2026-12-21 gece | **v0.27** — Puan önizleme | **Genel (ölçekler)** iki sekmeli: **Puan önizleme** (bütün seçimlerin hangi ölçeğe ne kadar puan verdiği tek tabloda; ölçek kartları, süzgeçler, toplam; satıra tıklayınca o dosya açılır) ve **Bütün alanlar**. |
 | 2026-12-20 gece | **v0.26** — Konuşma ağacının kutu-ok görünümü | Diyaloglarda **Liste / Ağaç** düğmeleri: Ağaç'ta her düğüm bir kutu, her cevap bir ok; başlangıç yeşil, sorunlu kırmızı, seçili mavi; seçili düğümün okları numaralı; kutuya tıklayınca altta düzenlenir. |
 | 2026-12-19 gece | **v0.25** — Karakter parçaları açılır listede | Karakter oluşturma → Görünüm seçenekleri'nde saç, kıyafet, ayakkabı, şapka… seçeneklerinin parça adı kutusu oyunun parça listesinden (`varliklar/insanlar_mh/bilgi.json`) **açılır liste** öneriyor; o bedende olmayan parça uyarılıyor. |
 | 2026-12-18 gece | **v0.24** — Karakter oluşturma düzenleyicisi | **Karakter oluşturma** üç sekmeli: **Sorular** (soru, cevaplar, ölçek puanları), **Görünüm seçenekleri** (ekrandaki sekmeler ve ayarları: kaydırıcı, seçim, renk; kimde görünür) ve **Bütün alanlar**; uyarılar. |
