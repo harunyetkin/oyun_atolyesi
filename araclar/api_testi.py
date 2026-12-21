@@ -71,6 +71,19 @@ with tempfile.TemporaryDirectory() as tmp:
     with open(os.path.join(oyun, "varliklar", "insanlar_mh", "bilgi.json"), "w", encoding="utf-8") as f:
         json.dump({"erkek": {"boy_m": 1.8, "parcalar": ["sac_short02", "ust_gomlek"]}, "kadin": {"parcalar": ["sac_uzun"]}}, f)
     assert a.insan_parcalari() == {"erkek": ["sac_short02", "ust_gomlek"], "kadin": ["sac_uzun"]}, a.insan_parcalari()
+    # 3B modeller: liste, okuma (base64), yol güvenliği
+    os.makedirs(os.path.join(oyun, "varliklar", "modeller", "kutu"))
+    with open(os.path.join(oyun, "varliklar", "modeller", "kutu", "kutu.gltf"), "w") as f: f.write('{"asset":{"version":"2.0"}}')
+    with open(os.path.join(oyun, "varliklar", "modeller", "kutu", "kutu.bin"), "wb") as f: f.write(b"\x00\x01\x02")
+    ml = a.model_listesi()
+    assert [m["yol"] for m in ml] == ["varliklar/modeller/kutu/kutu.gltf"] and ml[0]["boyut"] > 0, ml
+    import base64 as _b64
+    assert _b64.b64decode(a.varlik_oku("varliklar/modeller/kutu/kutu.bin")) == b"\x00\x01\x02"
+    for kotu in ["varliklar/../icerik/karakterler.json", "icerik/karakterler.json", "varliklar/modeller/kutu/../../../gizli.json", "varliklar/x.exe", "../gizli.json"]:
+        try:
+            a.varlik_oku(kotu); raise AssertionError("varlık yol kaçışı engellenmedi: " + kotu)
+        except (ValueError, OSError):
+            pass
     print("oyun içeriği:", a.icerik_listesi(), "yedek:", len(yedekler))
 # Yankı: klasör bulma, okuma, yazma (yedek, girinti), derlenmiş icerik.json ve Yanki.html'in yenilenmesi
 import shutil

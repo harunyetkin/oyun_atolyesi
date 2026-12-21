@@ -14,6 +14,7 @@ Oyun içeriği: Harun'un oyun klasöründeki icerik/*.json dosyaları (klasör b
                Belgeler/OyunAtolyesi/ayarlar.json'da hatırlanır). Her kayıttan önce eski hâli
                Belgeler/OyunAtolyesi/icerik_yedekleri/ altına kopyalanır.
 """
+import base64
 import datetime
 import json
 import os
@@ -256,6 +257,37 @@ class Api:
         with open(yol, encoding="utf-8") as f:
             b = json.load(f)
         return {c: [p for p in b[c].get("parcalar", []) if isinstance(p, str)] for c in ("erkek", "kadin") if isinstance(b.get(c), dict)}
+
+    # ---------------------------------------------------------------- 3B modeller (varliklar/ altındaki glTF/GLB; yalnız okunur)
+    MODEL_UZANTILARI = (".glb", ".gltf")
+    VARLIK_UZANTILARI = (".glb", ".gltf", ".bin", ".png", ".jpg", ".jpeg", ".webp")
+
+    def model_listesi(self):
+        """varliklar/ altındaki bütün glTF/GLB modelleri: [{yol: "varliklar/modeller/x/x.gltf", boyut: bayt}] (yol oyun klasörüne göre, / ile)."""
+        kok = os.path.join(self._oyun(), "varliklar")
+        sonuc = []
+        if not os.path.isdir(kok):
+            return sonuc
+        for klasor, _, dosyalar in os.walk(kok):
+            for ad in dosyalar:
+                if ad.lower().endswith(self.MODEL_UZANTILARI):
+                    tam = os.path.join(klasor, ad)
+                    sonuc.append({"yol": os.path.relpath(tam, self._oyun()).replace(os.sep, "/"), "boyut": os.path.getsize(tam)})
+        return sorted(sonuc, key=lambda x: x["yol"])
+
+    def varlik_oku(self, goreli):
+        """varliklar/ altındaki bir model ya da onun parçası (.bin, doku) — base64 metin. Dışarı çıkan yol ve başka uzantı reddedilir."""
+        kok = os.path.realpath(os.path.join(self._oyun(), "varliklar"))
+        goreli = str(goreli).replace("\\", "/")
+        if not goreli.startswith("varliklar/") or not goreli.lower().endswith(self.VARLIK_UZANTILARI):
+            raise ValueError("geçersiz varlık yolu")
+        yol = os.path.realpath(os.path.join(self._oyun(), *goreli.split("/")))
+        if not yol.startswith(kok + os.sep):
+            raise ValueError("geçersiz varlık yolu")
+        if os.path.getsize(yol) > 80 * 1024 * 1024:
+            raise ValueError("dosya çok büyük (80 MB üstü)")
+        with open(yol, "rb") as f:
+            return base64.b64encode(f.read()).decode("ascii")
 
     def icerik_yaz(self, goreli, veri):
         """Dosyayı yazar; önce eski hâlini yedekler. Girinti ve son satır sonu eskisi gibi kalır."""

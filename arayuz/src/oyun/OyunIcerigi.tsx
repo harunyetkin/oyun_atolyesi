@@ -2,7 +2,7 @@
 // kod yazmadan düzenleme ekranı. Şimdilik: karakterler.json (oyuncu ayarları ve kişilerin bedenleri)
 // ve haritalar (kişiler ve kalabalık, yerdeki eşyalar, sandıklar, görevler, mekânlar, Unreal ayarları, yol, ışık). Diğer dosyalar salt okunur gösterilir.
 // Giriş kutuları girisler.tsx'te, kroki Kroki.tsx'te, kişiler sayfası Kisiler.tsx'tedir.
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode, lazy, Suspense } from "react";
 import {
   Undo2, Redo2, Save, FolderOpen, Home, Users, Map as HaritaIkon, MessageSquare, FileJson, Settings2, UserRound, Package,
   Plus, Trash2, Copy, Box, Flag, DoorOpen, AlertTriangle, RotateCcw, Hand, Palette,
@@ -30,6 +30,9 @@ import { HalkSayfasi } from "./Halk";
 import { DiyalogSayfasi } from "./Diyalog";
 import { KarakterOlusturmaSayfasi } from "./KarakterOlusturma";
 import { OlceklerSayfasi } from "./PuanOnizleme";
+import { MODELLER_SAYFASI } from "./model3b";
+// 3B önizleme (three.js) büyük: yalnız açılınca yüklenir
+const ModelOnizlemeSayfasi = lazy(() => import("./ModelOnizleme").then(m => ({ default: m.ModelOnizlemeSayfasi })));
 import { HALK_DOSYASI } from "./halk";
 import { Harita3dSayfasi } from "./Kale";
 import { HARITA3D_DOSYASI } from "./kale";
@@ -272,6 +275,7 @@ function DosyaListesi() {
   const acik = useOyun(o => o.acik);
   const degisen = new Set(useOyun(o => o.degisenler().join("\n")).split("\n"));  // metin: her çizimde yeni dizi dönmesin
   const gizlenen = useOyun(o => o.gizlenen.length);
+  const kip = useOyun(o => o.kip);
   const ozel = (d: string) => ["karakterler", "harita", "diyalog", "yanki", "arayuz"].includes(dosyaTuru(d));
   const gruplar: [string, string[]][] = [
     ["Yankı", dosyalar.filter(d => dosyaTuru(d) === "yanki")],
@@ -297,6 +301,11 @@ function DosyaListesi() {
           );
         })}
       </div>)}
+      {kip === "oyun" && <div>
+        <div className="liste-baslik">Varlıklar</div>
+        <div className={"satir" + (acik === MODELLER_SAYFASI ? " secili" : "")} onClick={() => useOyun.getState().dosyaAc(MODELLER_SAYFASI)} data-testid="dosya-modeller"
+          title="varliklar/ altındaki 3B modeller (yalnız görüntüleme)"><Box size={14} /><span className="ad">3B modeller</span></div>
+      </div>}
       {gizlenen > 0 && <div className="cok-soluk" style={{ fontSize: 11, padding: "8px 10px" }} data-testid="gizlenen-dosyalar"
         title="Harita ızgaraları ve ölçülmüş ekipman verisi: araçlarla üretilir, elle düzenlenmez">{gizlenen} üretilmiş veri dosyası gizlendi</div>}
     </div>
@@ -359,6 +368,7 @@ export function OyunIcerigiEkrani() {
         </div>
         <div className="merkez" style={{ overflow: "auto" }}>
           {!acik ? <div className="bos-durum">Soldan bir dosya seç.</div>
+            : acik === MODELLER_SAYFASI ? <Suspense fallback={<div className="bos-durum">3B görüntüleyici yükleniyor…</div>}><ModelOnizlemeSayfasi /></Suspense>
             : tur === "karakterler" ? <KarakterlerSayfasi dosya={acik} />
             : tur === "harita" ? <HaritaSayfasi key={acik} dosya={acik} />
             : tur === "arayuz" ? <ArayuzSayfasi dosya={acik} />

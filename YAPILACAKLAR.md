@@ -124,7 +124,8 @@ Her madde yaklaşık bir günlük çalışmadır. Sıra önemlidir; üstten baş
 (Aşama 2 — 3D görünüm)
 - [ ] Merkezde "3D Harita" sekmesi: three.js (npm paketi, lockfile commit), yörünge kamerası
       (sağ tık döndür, orta tık kaydır, tekerlek yakınlaştır), ızgara zemin, eksen göstergesi
-- [ ] glTF/GLB model yükleme ve varlık tarayıcısında 3D küçük resim
+- [x] glTF/GLB model yükleme (2026-12-22: Oyun içeriği → Varlıklar → 3B modeller; three.js, döndürülebilir sahne, boyut/üçgen/malzeme bilgisi).
+- [ ] Varlık tarayıcısında 3D küçük resim; modeller.json çarpışma silindirini modelin üstünde gösterme; MakeHuman karakterini parçalarıyla gösterme.
 - [ ] 3D seçme ve taşı/döndür/ölçekle tutamaçları; özellik panelinde 3D dönüşüm
       (2D'deki geri al/yinele, çoklu seçim ve hizalama altyapısını kullan)
 - [ ] Ortam: güneş ışığı yönü, gökyüzü rengi/HDR, sis önizlemesi
@@ -169,6 +170,10 @@ Oyun 2026-11-15'te bu içerik türleriyle oynanabilir oldu; araçta her biri iç
 - [ ] Kabul testi: Kanat Çırp'ı araçta sıfırdan kur, `ornekler/kanat_cirp.json` olarak kaydet, otomatik testle oynat
 
 ## Tamamlandı
+- [x] 2026-12-22 (gece) — **3B model önizleme** (Oyun içeriği → Varlıklar → 3B modeller): oyunun `varliklar/` altındaki glTF/GLB modelleri listelenir
+      (klasöre göre, arama, dosya boyutu); seçilen model three.js sahnesinde döndürülür (yörünge kamerası, ızgara 1 m, Ortala); boyut (m), üçgen,
+      malzeme, okunamayan dış dosyalar. Masaüstüne `model_listesi`, `varlik_oku` (yalnız varliklar/, uzantı ve yol denetimli). three.js yalnız sayfa
+      açılınca yüklenir. Oyunun 135 dış dosya bağlantısının hepsi çözülüyor. Testler: 96 birim + 269 arayüz + API.
 - [x] 2026-12-21 (gece) — **Puan önizleme** (Genel (ölçekler), ilk sekme): bütün içerikteki `puanlar` (konuşma cevapları, karakter oluşturma soruları ve
       görünüm seçenekleri, harita kapıları/eşyaları/sandıkları) tek tabloda; ölçek kartları (kaç seçim, toplam artı/eksi; tıklayınca süzer), tür süzgeci,
       arama, puansız seçimler, toplam satırı, satıra tıklayınca dosya açılır; uyarılar (puan almayan ölçek, tanımsız ölçek). Testler: 94 birim + 264 arayüz + API.

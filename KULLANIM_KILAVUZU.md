@@ -534,6 +534,18 @@ Harita ızgaraları ve ölçülmüş ekipman gibi araçlarla üretilen büyük v
 - Kaydetmeden **Başlangıç**'a basarsan düğme "Kaydetmeden çık?" olur; ikinci basışta çıkar.
 - Kaydettikten sonra değişiklikler oyun klasöründedir; GitHub Desktop'ta görünür, oradan commit edebilirsin.
 
+### Varlıklar: 3B modeller (v0.28)
+
+**Oyun içeriği → (sol listenin altında) Varlıklar → 3B modeller**. Oyun klasöründeki `varliklar/` altında bulunan bütün 3B modelleri (glTF / GLB) gösterir;
+modellere dokunmaz, yalnız görüntüler.
+
+- **Sol liste:** modeller klasörlerine göre gruplu (modeller, insanlar_mh/erkek…), yanlarında dosya boyutu; üstte **Model ara** kutusu.
+- **Sahne:** seçilen model ortada. Fareyle **sürükle** = döndür, **tekerlek** = yaklaş/uzaklaş, **sağ tuş** ile sürükle = kaydır. **Ortala** kamerayı
+  modele yeniden yerleştirir. Zemindeki ızgaranın her karesi 1 metre (çok büyük modelde ızgara büyür).
+- **Bilgi satırı:** boyut (en × boy × derinlik, metre), üçgen sayısı, malzeme sayısı, dosya boyutu. Modelin dokularından ya da `.bin` dosyasından biri
+  bulunamazsa kırmızı "Okunamayan dosyalar" yazar.
+- Eski bir Atölye paketiyle açarsan "modelleri okuyamıyor" uyarısı çıkar: `exe_yap.bat` ile yeniden paketle.
+
 ### Genel (ölçekler): puan önizleme (v0.27)
 
 **Oyun içeriği → Diğer → Genel (ölçekler)** iki sekmeyle açılır: **Puan önizleme** ve **Bütün alanlar** (ölçeklerin adı, açıklaması ve oyunun diğer genel ayarları).
@@ -693,6 +705,7 @@ Her satır bir çalışma oturumudur; ayrıntılar GUNLUK.md'de.
 | 2026-12-08 gece | **v0.15** — Harita senaryosu | Hazır strateji haritalarında **illere tıklayarak** ülke, kültür ve din değiştirme (Boya), il kartı (başkent, nüfus, kaynaklar, ana ürün), ülkeler listesi (renk, kimlik, kültür, din), uyarılar. Yankı'nın yeni ayarı "ateş böceği başına dolum" (kırılan test önce onarıldı). |
 | 2026-12-10 gece | **v0.16** — Yankı: yarasa sürüsü | Yankı → Ayarlar'da **Yarasa sürüsü** kartı (başlangıç, aralık, büyüklük, hız, etki süresi, kanat gücü, savrulma, kanat gecikmesi), **sonik dalgada süzülme** ve **engeller arası en az yol**. Bu geceden itibaren Atölye, Yankı'nın yeniliklerini aynı gece alıyor. |
 | 2026-12-11 gece | **v0.17** — Yenilik ağacı | Strateji → Kurallar'da **Yenilik ağacı** sekmesi: çağ sütunları, öncül/ardıl vurgusu, yenilik ekleme/silme, gereklilik ve etki düzenleme, uyarılar. |
+| 2026-12-22 gece | **v0.28** — 3B model önizleme | **Varlıklar → 3B modeller**: oyun klasöründeki glTF/GLB modellerin listesi (klasöre göre, arama) ve seçilen modelin döndürülebilir 3B görüntüsü (sürükle, yaklaş, kaydır, Ortala); boyut, üçgen ve malzeme sayısı. |
 | 2026-12-21 gece | **v0.27** — Puan önizleme | **Genel (ölçekler)** iki sekmeli: **Puan önizleme** (bütün seçimlerin hangi ölçeğe ne kadar puan verdiği tek tabloda; ölçek kartları, süzgeçler, toplam; satıra tıklayınca o dosya açılır) ve **Bütün alanlar**. |
 | 2026-12-20 gece | **v0.26** — Konuşma ağacının kutu-ok görünümü | Diyaloglarda **Liste / Ağaç** düğmeleri: Ağaç'ta her düğüm bir kutu, her cevap bir ok; başlangıç yeşil, sorunlu kırmızı, seçili mavi; seçili düğümün okları numaralı; kutuya tıklayınca altta düzenlenir. |
 | 2026-12-19 gece | **v0.25** — Karakter parçaları açılır listede | Karakter oluşturma → Görünüm seçenekleri'nde saç, kıyafet, ayakkabı, şapka… seçeneklerinin parça adı kutusu oyunun parça listesinden (`varliklar/insanlar_mh/bilgi.json`) **açılır liste** öneriyor; o bedende olmayan parça uyarılıyor. |

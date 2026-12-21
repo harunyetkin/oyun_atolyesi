@@ -263,8 +263,8 @@ with sync_playwright() as p:
     s.wait_for_selector("[data-testid=oyun-icerigi]")
     time.sleep(0.3)
     kontrol("oyun içeriği açıldı", durum(s, "d.ekran") == "oyun")
-    kontrol("dosya listesi: karakterler + harita + 3 diyalog + arayüz + eşyalar + strateji kuralları, olaylar, meslekler, kültürler, deneme senaryosu, 3B harita, yerleşim halkı ve binaları, karakter oluşturma (üretilmiş harita gizli)",
-            s.locator("[data-testid=oyun-dosyalari] .satir").count() == 17 and "1 üretilmiş" in s.inner_text("[data-testid=gizlenen-dosyalar]"))
+    kontrol("dosya listesi: karakterler + harita + 3 diyalog + arayüz + eşyalar + strateji kuralları, olaylar, meslekler, kültürler, deneme senaryosu, 3B harita, yerleşim halkı ve binaları, karakter oluşturma, 3B modeller (üretilmiş harita gizli)",
+            s.locator("[data-testid=oyun-dosyalari] .satir").count() == 18 and "1 üretilmiş" in s.inner_text("[data-testid=gizlenen-dosyalar]"))
     kontrol("karakterler sayfası açık", s.locator(".kart-baslik:has-text('Kontrol biçimi')").count() == 1)
     kontrol("oyuncunun can ve dayanıklılık kartı var", s.locator(".kart-baslik:has-text('Can ve dayanıklılık')").count() == 1)
     # kontrol biçimi anahtarı 1 → 0 (sayı olarak kalmalı)
@@ -1019,6 +1019,24 @@ with sync_playwright() as p:
     s.screenshot(path=f"{CIKTI}/10k_puan_onizleme.png")
     s.locator("[data-testid=puan-tablo] tbody tr", has_text="Bilmiyorum").first.click()
     kontrol("satıra tıklayınca o konuşma açıldı", s.locator("[data-testid=diyalog-sayfasi]").count() == 1)
+    # 3B modeller (varliklar/): liste, seçilen model döndürülebilir sahnede, boyut bilgisi; dış .bin'li glTF de açılıyor
+    s.click("[data-testid=dosya-modeller]")
+    s.wait_for_selector("[data-testid=model-liste] .model-satir")
+    kontrol("3B modeller: örnek iki model listelendi", s.locator("[data-testid=model-liste] .model-satir").count() == 2)
+    s.click("[data-testid=model-ornek_kule]")
+    s.wait_for_function("window.__modelYuklendi === 'varliklar/modeller/ornek_kule/ornek_kule.glb'", timeout=15000)
+    bilgi = s.inner_text("[data-testid=model-bilgi]")
+    kontrol("GLB model açıldı: boyut 1 × 2,7 × 1 m, 24 üçgen, 2 malzeme", "1 × 2,7 × 1 m" in bilgi and "Üçgen 24" in bilgi and "Malzeme 2" in bilgi, bilgi)
+    piksel = s.evaluate("""(() => { const c = document.querySelector('[data-testid=model-tuval] canvas'); const g = c.getContext('webgl2') || c.getContext('webgl');
+        const p = new Uint8Array(4); g.readPixels(Math.floor(c.width / 2), Math.floor(c.height / 2), 1, 1, g.RGBA, g.UNSIGNED_BYTE, p); return Array.from(p); })()""")
+    kontrol("sahnenin ortasında model çiziliyor (arka plan renginden farklı)", abs(piksel[0] - 27) + abs(piksel[1] - 30) + abs(piksel[2] - 38) > 30, str(piksel))
+    s.click("[data-testid=model-ornek_sandik]")
+    s.wait_for_function("window.__modelYuklendi === 'varliklar/modeller/ornek_sandik/ornek_sandik.gltf'", timeout=15000)
+    bilgi = s.inner_text("[data-testid=model-bilgi]")
+    kontrol("dış .bin dosyalı glTF de açıldı (okunamayan dosya yok)", "Okunamayan" not in bilgi and "Boyut 1,02" in bilgi, bilgi)
+    s.screenshot(path=f"{CIKTI}/10l_modeller.png")
+    s.fill("[data-testid=model-arama]", "kule")
+    kontrol("model araması süzüyor", s.locator("[data-testid=model-liste] .model-satir").count() == 1)
     # kaydedilmemiş değişiklikle çıkışta onay
     s.click("[data-testid='dosya-karakterler.json']")
     s.click("[data-testid=oyun-sekme-oyuncu]")

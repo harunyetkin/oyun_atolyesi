@@ -2,6 +2,35 @@
 
 En yeni girdi en üsttedir.
 
+## 2026-12-22 (gece) — 3B model önizleme
+**Yankı'dan gelen:** Yankı'ya yeni ayar eklenmedi; Atölye'de alınacak bir şey yoktu.
+
+**Bu gece yapılanlar** (sıradaki iş sorusuna cevap gelmediği için duyurduğum gibi (a)'ya başladım: 3D önizlemenin ilk adımı)
+- **Oyun içeriği**'nin sol listesinin altında yeni bölüm: **Varlıklar → 3B modeller**. Oyun klasöründeki bütün 3B modeller (taşlar, ağaçlar, sandık,
+  bank, MakeHuman parçaları…) klasörlerine göre listeleniyor; arama kutusu ve dosya boyutları var.
+- Bir modele tıklayınca sağda **3B olarak** açılıyor: fareyle sürükleyince dönüyor, tekerlekle yaklaşıyor, sağ tuşla kayıyor; **Ortala** kamerayı modele
+  geri getiriyor. Zemindeki ızgaranın her karesi 1 metre, yani modelin oyundaki büyüklüğünü görebiliyorsun.
+- Altta modelin boyutu (metre), üçgen sayısı, malzeme sayısı ve dosya boyutu. Modelin dokusu ya da parçası bulunamazsa uyarıyor. Oyunun 135 dış dosya
+  bağlantısının hepsi doğru çözülüyor.
+- Atölye modellere dokunmuyor, yalnız gösteriyor. 3B kısım büyük olduğu için yalnız bu sayfa açılınca yükleniyor (Atölye'nin açılışı yavaşlamadı).
+- Masaüstü kısmına model okuma eklendi: bu yüzden `exe_yap.bat` ile yeniden paketlemek gerekiyor.
+- Testler: 96 birim testi (2'si yeni) + Chrome'da 269 otomatik kontrol (5'i yeni, modelin gerçekten çizildiği piksel denetimi dahil) + dosya işleri testi;
+  hepsi geçiyor.
+
+**Ekran görüntüsü:** `gunluk/2026-12-22/modeller.png` (deneme kipindeki örnek sandık modeli)
+
+**Nasıl denenir**
+1. GitHub Desktop: **Fetch origin → Pull origin** (`oyun_atolyesi`), sonra `exe_yap.bat` (bu sefer gerekli), sonra `OyunAtolyesi.exe`.
+2. **Oyun içeriği → Varlıklar → 3B modeller** → listeden "painted_wooden_bench" ya da "sandik_govde"yi seç; modeli fareyle döndür. Boyutun gerçekçi
+   olup olmadığına bak (bank yaklaşık 1,5–2 m olmalı).
+
+**Senin kararın gereken konular**
+- 3D önizlemenin sıradaki adımı ne olsun? (a) modelin **çarpışma silindirini** (modeller.json) üstünde gösterip ayarlatmak, (b) **MakeHuman karakterini**
+  karakter oluşturma ayarlarıyla (saç, kıyafet) giydirilmiş görmek, (c) **kaleyi** 3B parçalarıyla görmek. Cevap gelmezse (a) ile devam edeceğim
+  (en küçüğü ve oyundaki çarpışmaları doğrudan etkiliyor).
+
+**Sıradaki adım:** Gündüz Yankı'ya eklenenler (varsa), sonra seçtiğin 3D adımı (cevap yoksa çarpışma silindiri).
+
 ## 2026-12-21 (gece) — Puan önizleme
 **Yankı'dan gelen:** Yankı'ya yeni ayar eklenmedi; Atölye'de alınacak bir şey yoktu.
 
